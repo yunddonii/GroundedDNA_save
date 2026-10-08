@@ -23,6 +23,9 @@ def main():
     ap.add_argument("--cache_dir", required=True); ap.add_argument("--caption_file", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--K", type=int, default=128); ap.add_argument("--boot", type=int, default=1000); ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--max_df", type=float, default=0.20); ap.add_argument("--min_shared_colour", type=int, default=2)
+    ap.add_argument("--visual_global_npy", default=None,
+                    help="(Stage S0, 2026-10-09) image feature file indexed by cache row [N_cache, D] used for the probe and the "
+                         "image k-means instead of the cache's visual_global.f16.npy (e.g. pooled dense CLIP features)")
     a = ap.parse_args()
     from sklearn.cluster import KMeans
     from sklearn.linear_model import LogisticRegression
@@ -35,7 +38,8 @@ def main():
         r = json.loads(line); caps[str(r["image_id"])] = r.get("descriptions") or r.get("codebook_texts") or {}
     opt = [r for r in opt if str(ids[r]) in caps]; val = [r for r in allr if r not in set(opt) and str(ids[r]) in caps]
     tp = np.load(os.path.join(a.cache_dir, "text_part.f16.npy"), mmap_mode="r")
-    vg = np.load(os.path.join(a.cache_dir, "visual_global.f16.npy"), mmap_mode="r")
+    vg_path = a.visual_global_npy or os.path.join(a.cache_dir, "visual_global.f16.npy")
+    vg = np.load(vg_path, mmap_mode="r")
     Tt = np.stack([np.asarray(tp[r][1:5], dtype=np.float32) for r in opt]); Tv = np.stack([np.asarray(tp[r][1:5], dtype=np.float32) for r in val])
     mu = Tt.mean(0, keepdims=True); Tt -= mu; Tv -= mu
     Vt = np.stack([np.asarray(vg[r], dtype=np.float32) for r in opt]); Vv = np.stack([np.asarray(vg[r], dtype=np.float32) for r in val])
@@ -78,7 +82,7 @@ def main():
                 excl &= ~share[AXES[k + 1]]
         rules[ax] = {"lexical": share[ax] & iu, "lexical_axis_exclusive": excl & iu}
     reader = Reader(N, a.boot, a.seed)
-    res = {"cache_dir": a.cache_dir, "caption_file": a.caption_file, "val_rows": N, "opt_rows": len(opt), "K": a.K, "probe_accuracy": acc}
+    res = {"cache_dir": a.cache_dir, "caption_file": a.caption_file, "visual_feature_file": vg_path, "val_rows": N, "opt_rows": len(opt), "K": a.K, "probe_accuracy": acc}
     for name, code in (("oracle", oracle), ("probe", probe), ("image_kmeans", image)):
         c = torch.tensor(code)
         same = [(c[:, m][:, None] == c[:, m][None, :]) for m in range(M)]
