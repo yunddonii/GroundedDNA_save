@@ -1,0 +1,1150 @@
+{
+ "dataset": "flickr25k",
+ "T": 0.1,
+ "new_axis": "C_condition",
+ "lengths": {
+  "N4": {
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "off_label": "matched (run on s2cond; OFF reads no captions)",
+   "P1_pass_per_seed": {
+    "42": true,
+    "43": true,
+    "44": true
+   },
+   "P1": true,
+   "P2_dSobj_codon": {
+    "42": 0.2272,
+    "43": 0.4359,
+    "44": 0.1337
+   },
+   "P2_dSobj_codeword": {
+    "42": 0.1413,
+    "43": 0.4095,
+    "44": 0.2191
+   },
+   "P2": true,
+   "P3_R_new_axis": {
+    "42": [
+     0.0912,
+     0.0132
+    ],
+    "43": [
+     0.2666,
+     -0.0999
+    ],
+    "44": [
+     0.0444,
+     -0.0233
+    ]
+   },
+   "P3": true,
+   "arm": {
+    "42": {
+     "mAP": 0.7592830821191199,
+     "unique": 0.5,
+     "dead": 0.0375,
+     "codon_Sobj": 0.2073,
+     "codon_S4": 0.1133,
+     "codon_S4ci": [
+      0.067,
+      0.1582
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.2073,
+     "codon_R_C_condition": 0.0912,
+     "codon_R_C_activity_or_relation": 0.1335,
+     "codon_R_C_scene_type": 0.021,
+     "codeword_Sobj": 0.1317,
+     "codeword_S4": 0.0761,
+     "codeword_S4ci": [
+      0.0248,
+      0.1259
+     ],
+     "codeword_axes_pos": 4,
+     "codeword_R_C_primary_object": 0.1317,
+     "codeword_R_C_condition": 0.08,
+     "codeword_R_C_activity_or_relation": 0.0251,
+     "codeword_R_C_scene_type": 0.0675,
+     "cos": 0.8907,
+     "overlap": 0.582,
+     "nmi": 0.7218
+    },
+    "43": {
+     "mAP": 0.7650255095811106,
+     "unique": 0.5304444444444445,
+     "dead": 0.028125,
+     "codon_Sobj": 0.2681,
+     "codon_S4": 0.2496,
+     "codon_S4ci": [
+      0.1932,
+      0.2895
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.2681,
+     "codon_R_C_condition": 0.2666,
+     "codon_R_C_activity_or_relation": 0.2906,
+     "codon_R_C_scene_type": 0.1729,
+     "codeword_Sobj": 0.3643,
+     "codeword_S4": 0.2645,
+     "codeword_S4ci": [
+      0.222,
+      0.3033
+     ],
+     "codeword_axes_pos": 4,
+     "codeword_R_C_primary_object": 0.3643,
+     "codeword_R_C_condition": 0.3544,
+     "codeword_R_C_activity_or_relation": 0.1704,
+     "codeword_R_C_scene_type": 0.1687,
+     "cos": 0.8525,
+     "overlap": 0.5128,
+     "nmi": 0.7032
+    },
+    "44": {
+     "mAP": 0.7441517634273127,
+     "unique": 0.5497777777777778,
+     "dead": 0.01875,
+     "codon_Sobj": 0.1405,
+     "codon_S4": 0.1097,
+     "codon_S4ci": [
+      0.0616,
+      0.1583
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.1405,
+     "codon_R_C_condition": 0.0444,
+     "codon_R_C_activity_or_relation": 0.0451,
+     "codon_R_C_scene_type": 0.2089,
+     "codeword_Sobj": 0.1362,
+     "codeword_S4": 0.1261,
+     "codeword_S4ci": [
+      0.0888,
+      0.1732
+     ],
+     "codeword_axes_pos": 4,
+     "codeword_R_C_primary_object": 0.1362,
+     "codeword_R_C_condition": 0.1324,
+     "codeword_R_C_activity_or_relation": 0.0317,
+     "codeword_R_C_scene_type": 0.2042,
+     "cos": 0.8701,
+     "overlap": 0.5886,
+     "nmi": 0.6998
+    }
+   },
+   "arm_codebook_mean": {
+    "42": {
+     "mAP": 0.7522254617840075,
+     "unique": 0.5444444444444444,
+     "dead": 0.0375,
+     "codon_Sobj": 0.0789,
+     "codon_S4": 0.144,
+     "codon_S4ci": [
+      0.1002,
+      0.1852
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.0789,
+     "codon_R_C_condition": 0.2369,
+     "codon_R_C_activity_or_relation": 0.2539,
+     "codon_R_C_scene_type": 0.0065,
+     "codeword_Sobj": -0.2242,
+     "codeword_S4": 0.0721,
+     "codeword_S4ci": [
+      0.03,
+      0.1175
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": -0.2242,
+     "codeword_R_C_condition": 0.2017,
+     "codeword_R_C_activity_or_relation": 0.2647,
+     "codeword_R_C_scene_type": 0.0461,
+     "cos": 0.7532,
+     "overlap": 0.3095,
+     "nmi": 0.6473
+    },
+    "43": {
+     "mAP": 0.7481134946663162,
+     "unique": 0.5453333333333333,
+     "dead": 0.071875,
+     "codon_Sobj": 0.6076,
+     "codon_S4": 0.2226,
+     "codon_S4ci": [
+      0.1764,
+      0.2718
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.6076,
+     "codon_R_C_condition": -0.4132,
+     "codon_R_C_activity_or_relation": 0.3872,
+     "codon_R_C_scene_type": 0.3087,
+     "codeword_Sobj": 0.6577,
+     "codeword_S4": 0.2265,
+     "codeword_S4ci": [
+      0.1747,
+      0.2785
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.6577,
+     "codeword_R_C_condition": -0.5286,
+     "codeword_R_C_activity_or_relation": 0.4199,
+     "codeword_R_C_scene_type": 0.3572,
+     "cos": 0.6772,
+     "overlap": 0.2878,
+     "nmi": 0.6094
+    },
+    "44": {
+     "mAP": 0.7323072065634969,
+     "unique": 0.5366666666666666,
+     "dead": 0.065625,
+     "codon_Sobj": -0.1616,
+     "codon_S4": 0.013,
+     "codon_S4ci": [
+      -0.0357,
+      0.0543
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": -0.1616,
+     "codon_R_C_condition": -0.5992,
+     "codon_R_C_activity_or_relation": 0.4393,
+     "codon_R_C_scene_type": 0.3735,
+     "codeword_Sobj": 0.1078,
+     "codeword_S4": 0.0514,
+     "codeword_S4ci": [
+      0.0043,
+      0.0994
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.1078,
+     "codeword_R_C_condition": -0.7208,
+     "codeword_R_C_activity_or_relation": 0.4964,
+     "codeword_R_C_scene_type": 0.3222,
+     "cos": 0.6671,
+     "overlap": 0.3369,
+     "nmi": 0.5845
+    }
+   },
+   "off": {
+    "42": {
+     "mAP": 0.7286767060861292,
+     "unique": 0.44,
+     "dead": 0.0125,
+     "codon_Sobj": -0.0199,
+     "codon_S4": 0.0673,
+     "codon_S4ci": [
+      0.0236,
+      0.1114
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": -0.0199,
+     "codon_R_C_condition": 0.0132,
+     "codon_R_C_activity_or_relation": 0.2586,
+     "codon_R_C_scene_type": 0.0173,
+     "codeword_Sobj": -0.0096,
+     "codeword_S4": 0.0071,
+     "codeword_S4ci": [
+      -0.0358,
+      0.0491
+     ],
+     "codeword_axes_pos": 1,
+     "codeword_R_C_primary_object": -0.0096,
+     "codeword_R_C_condition": -0.0301,
+     "codeword_R_C_activity_or_relation": 0.0929,
+     "codeword_R_C_scene_type": -0.0248,
+     "cos": 0.9482,
+     "overlap": 0.5189,
+     "nmi": 0.7738
+    },
+    "43": {
+     "mAP": 0.733643101281273,
+     "unique": 0.44266666666666665,
+     "dead": 0.028125,
+     "codon_Sobj": -0.1678,
+     "codon_S4": -0.0918,
+     "codon_S4ci": [
+      -0.1289,
+      -0.0639
+     ],
+     "codon_axes_pos": 1,
+     "codon_R_C_primary_object": -0.1678,
+     "codon_R_C_condition": -0.0999,
+     "codon_R_C_activity_or_relation": -0.1527,
+     "codon_R_C_scene_type": 0.0532,
+     "codeword_Sobj": -0.0452,
+     "codeword_S4": -0.0205,
+     "codeword_S4ci": [
+      -0.0563,
+      0.0179
+     ],
+     "codeword_axes_pos": 1,
+     "codeword_R_C_primary_object": -0.0452,
+     "codeword_R_C_condition": -0.0539,
+     "codeword_R_C_activity_or_relation": -0.0234,
+     "codeword_R_C_scene_type": 0.0405,
+     "cos": 0.9478,
+     "overlap": 0.5381,
+     "nmi": 0.7618
+    },
+    "44": {
+     "mAP": 0.7315428473932729,
+     "unique": 0.436,
+     "dead": 0.0125,
+     "codon_Sobj": 0.0068,
+     "codon_S4": -0.0255,
+     "codon_S4ci": [
+      -0.0595,
+      0.0171
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": 0.0068,
+     "codon_R_C_condition": -0.0233,
+     "codon_R_C_activity_or_relation": -0.2687,
+     "codon_R_C_scene_type": 0.183,
+     "codeword_Sobj": -0.0829,
+     "codeword_S4": 0.0082,
+     "codeword_S4ci": [
+      -0.0256,
+      0.044
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": -0.0829,
+     "codeword_R_C_condition": -0.0457,
+     "codeword_R_C_activity_or_relation": 0.1083,
+     "codeword_R_C_scene_type": 0.0531,
+     "cos": 0.9516,
+     "overlap": 0.5281,
+     "nmi": 0.7669
+    }
+   },
+   "old_S2c_retrieval": {},
+   "decoding": {
+    "own_text": [
+     [
+      0.4737,
+      0.618,
+      0.3666,
+      0.3851
+     ],
+     [
+      0.5055,
+      0.6366,
+      0.3429,
+      0.3873
+     ],
+     [
+      0.4743,
+      0.6269,
+      0.3547,
+      0.3958
+     ]
+    ],
+    "own_off": [
+     [
+      0.487,
+      0.6142,
+      0.329,
+      0.3997
+     ],
+     [
+      0.489,
+      0.6096,
+      0.3436,
+      0.3786
+     ],
+     [
+      0.4602,
+      0.6095,
+      0.3535,
+      0.3798
+     ]
+    ],
+    "adv_text": [
+     [
+      0.0331,
+      -0.0011,
+      0.0199,
+      0.0238
+     ],
+     [
+      0.067,
+      0.0377,
+      0.0005,
+      0.0386
+     ],
+     [
+      0.0333,
+      0.0154,
+      0.0034,
+      0.029
+     ]
+    ],
+    "adv_off": [
+     [
+      0.0237,
+      0.0012,
+      -0.033,
+      0.0247
+     ],
+     [
+      0.0201,
+      -0.0018,
+      -0.0152,
+      0.0043
+     ],
+     [
+      -0.0051,
+      -0.0016,
+      0.0051,
+      0.0206
+     ]
+    ]
+   },
+   "matrix_text_mean": [
+    [
+     0.2053,
+     -0.1002,
+     0.0604,
+     -0.0432
+    ],
+    [
+     -0.2894,
+     0.1341,
+     -0.1737,
+     -0.1642
+    ],
+    [
+     0.2243,
+     -0.0387,
+     0.1564,
+     0.0569
+    ],
+    [
+     -0.2069,
+     -0.0073,
+     -0.073,
+     0.1343
+    ]
+   ],
+   "matrix_off_mean": [
+    [
+     -0.0603,
+     0.0638,
+     -0.1028,
+     0.0257
+    ],
+    [
+     0.0202,
+     -0.0367,
+     0.0292,
+     0.0179
+    ],
+    [
+     -0.062,
+     -0.0404,
+     -0.0543,
+     -0.1397
+    ],
+    [
+     0.0584,
+     0.0062,
+     0.0993,
+     0.0845
+    ]
+   ],
+   "epoch_curve": {
+    "4": {
+     "mAP": [
+      0.7561534517091811,
+      0.7312875515868917
+     ],
+     "codon_S4": [
+      0.15753333333333333,
+      -0.016666666666666666
+     ],
+     "codon_Sobj": [
+      0.20530000000000004,
+      -0.0603
+     ],
+     "codon_R_C_condition": [
+      0.13406666666666667,
+      -0.03666666666666667
+     ],
+     "cos": [
+      0.8711000000000001,
+      0.9491999999999999
+     ]
+    }
+   }
+  },
+  "N9": {
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "off_label": "matched (run on s2cond; OFF reads no captions)",
+   "P1_pass_per_seed": {
+    "42": true,
+    "43": true,
+    "44": true
+   },
+   "P1": true,
+   "P2_dSobj_codon": {
+    "42": 0.7546,
+    "43": 0.6145,
+    "44": 0.5032
+   },
+   "P2_dSobj_codeword": {
+    "42": 0.3294,
+    "43": 0.5976,
+    "44": 0.3518
+   },
+   "P2": true,
+   "P3_R_new_axis": {
+    "42": [
+     0.2127,
+     -0.018
+    ],
+    "43": [
+     0.3336,
+     -0.0508
+    ],
+    "44": [
+     0.2529,
+     -0.0402
+    ]
+   },
+   "P3": true,
+   "arm": {
+    "42": {
+     "mAP": 0.7343277701651997,
+     "unique": 0.5886666666666667,
+     "dead": 0.00625,
+     "codon_Sobj": 0.589,
+     "codon_S4": 0.1933,
+     "codon_S4ci": [
+      0.1424,
+      0.2471
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.589,
+     "codon_R_C_condition": 0.2127,
+     "codon_R_C_activity_or_relation": -0.2178,
+     "codon_R_C_scene_type": 0.1892,
+     "codeword_Sobj": 0.3601,
+     "codeword_S4": 0.1793,
+     "codeword_S4ci": [
+      0.1269,
+      0.2296
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.3601,
+     "codeword_R_C_condition": 0.3298,
+     "codeword_R_C_activity_or_relation": -0.166,
+     "codeword_R_C_scene_type": 0.1933,
+     "cos": 0.8383,
+     "overlap": 0.4891,
+     "nmi": 0.7028
+    },
+    "43": {
+     "mAP": 0.7442695765583828,
+     "unique": 0.5968888888888889,
+     "dead": 0.003125,
+     "codon_Sobj": 0.6006,
+     "codon_S4": 0.2575,
+     "codon_S4ci": [
+      0.2149,
+      0.3066
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.6006,
+     "codon_R_C_condition": 0.3336,
+     "codon_R_C_activity_or_relation": -0.1382,
+     "codon_R_C_scene_type": 0.234,
+     "codeword_Sobj": 0.5742,
+     "codeword_S4": 0.2441,
+     "codeword_S4ci": [
+      0.203,
+      0.2943
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.5742,
+     "codeword_R_C_condition": 0.2234,
+     "codeword_R_C_activity_or_relation": -0.0388,
+     "codeword_R_C_scene_type": 0.2176,
+     "cos": 0.8106,
+     "overlap": 0.455,
+     "nmi": 0.6797
+    },
+    "44": {
+     "mAP": 0.7419366289482946,
+     "unique": 0.5928888888888889,
+     "dead": 0.003125,
+     "codon_Sobj": 0.3889,
+     "codon_S4": 0.2719,
+     "codon_S4ci": [
+      0.2227,
+      0.3198
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.3889,
+     "codon_R_C_condition": 0.2529,
+     "codon_R_C_activity_or_relation": 0.1616,
+     "codon_R_C_scene_type": 0.2843,
+     "codeword_Sobj": 0.2888,
+     "codeword_S4": 0.2292,
+     "codeword_S4ci": [
+      0.1816,
+      0.2765
+     ],
+     "codeword_axes_pos": 4,
+     "codeword_R_C_primary_object": 0.2888,
+     "codeword_R_C_condition": 0.3573,
+     "codeword_R_C_activity_or_relation": 0.0041,
+     "codeword_R_C_scene_type": 0.2663,
+     "cos": 0.8283,
+     "overlap": 0.4864,
+     "nmi": 0.6889
+    }
+   },
+   "arm_codebook_mean": {
+    "42": {
+     "mAP": 0.7396659339120647,
+     "unique": 0.6068888888888889,
+     "dead": 0.0125,
+     "codon_Sobj": 0.0403,
+     "codon_S4": 0.1149,
+     "codon_S4ci": [
+      0.0622,
+      0.1681
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.0403,
+     "codon_R_C_condition": 0.1733,
+     "codon_R_C_activity_or_relation": 0.134,
+     "codon_R_C_scene_type": 0.1119,
+     "codeword_Sobj": -0.2767,
+     "codeword_S4": 0.0491,
+     "codeword_S4ci": [
+      -0.0035,
+      0.0973
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": -0.2767,
+     "codeword_R_C_condition": 0.1745,
+     "codeword_R_C_activity_or_relation": 0.2134,
+     "codeword_R_C_scene_type": 0.0853,
+     "cos": 0.7489,
+     "overlap": 0.3227,
+     "nmi": 0.6448
+    },
+    "43": {
+     "mAP": 0.7377499908190086,
+     "unique": 0.5782222222222222,
+     "dead": 0.01875,
+     "codon_Sobj": 0.8586,
+     "codon_S4": 0.2024,
+     "codon_S4ci": [
+      0.1577,
+      0.2401
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": 0.8586,
+     "codon_R_C_condition": -0.1853,
+     "codon_R_C_activity_or_relation": -0.1185,
+     "codon_R_C_scene_type": 0.2547,
+     "codeword_Sobj": 0.8477,
+     "codeword_S4": 0.222,
+     "codeword_S4ci": [
+      0.1746,
+      0.2674
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": 0.8477,
+     "codeword_R_C_condition": -0.1389,
+     "codeword_R_C_activity_or_relation": -0.0671,
+     "codeword_R_C_scene_type": 0.2463,
+     "cos": 0.7142,
+     "overlap": 0.3259,
+     "nmi": 0.6284
+    },
+    "44": {
+     "mAP": 0.7328880569082356,
+     "unique": 0.6002222222222222,
+     "dead": 0.046875,
+     "codon_Sobj": 0.2437,
+     "codon_S4": 0.1385,
+     "codon_S4ci": [
+      0.0908,
+      0.1865
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.2437,
+     "codon_R_C_condition": -0.3057,
+     "codon_R_C_activity_or_relation": 0.459,
+     "codon_R_C_scene_type": 0.1571,
+     "codeword_Sobj": 0.1584,
+     "codeword_S4": 0.09,
+     "codeword_S4ci": [
+      0.0432,
+      0.1304
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.1584,
+     "codeword_R_C_condition": -0.2748,
+     "codeword_R_C_activity_or_relation": 0.2823,
+     "codeword_R_C_scene_type": 0.1941,
+     "cos": 0.711,
+     "overlap": 0.3139,
+     "nmi": 0.6334
+    }
+   },
+   "off": {
+    "42": {
+     "mAP": 0.7061381198419607,
+     "unique": 0.4617777777777778,
+     "dead": 0.0,
+     "codon_Sobj": -0.1656,
+     "codon_S4": 0.0121,
+     "codon_S4ci": [
+      -0.0309,
+      0.0526
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": -0.1656,
+     "codon_R_C_condition": -0.018,
+     "codon_R_C_activity_or_relation": 0.1961,
+     "codon_R_C_scene_type": 0.0358,
+     "codeword_Sobj": 0.0307,
+     "codeword_S4": 0.0283,
+     "codeword_S4ci": [
+      -0.0062,
+      0.0566
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.0307,
+     "codeword_R_C_condition": -0.003,
+     "codeword_R_C_activity_or_relation": 0.057,
+     "codeword_R_C_scene_type": 0.0284,
+     "cos": 0.9538,
+     "overlap": 0.531,
+     "nmi": 0.7867
+    },
+    "43": {
+     "mAP": 0.7136091170570806,
+     "unique": 0.4802222222222222,
+     "dead": 0.0,
+     "codon_Sobj": -0.0139,
+     "codon_S4": 0.019,
+     "codon_S4ci": [
+      -0.0234,
+      0.0551
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": -0.0139,
+     "codon_R_C_condition": -0.0508,
+     "codon_R_C_activity_or_relation": 0.0927,
+     "codon_R_C_scene_type": 0.0481,
+     "codeword_Sobj": -0.0234,
+     "codeword_S4": 0.0196,
+     "codeword_S4ci": [
+      -0.0155,
+      0.056
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": -0.0234,
+     "codeword_R_C_condition": 0.017,
+     "codeword_R_C_activity_or_relation": 0.0272,
+     "codeword_R_C_scene_type": 0.0576,
+     "cos": 0.9554,
+     "overlap": 0.539,
+     "nmi": 0.7917
+    },
+    "44": {
+     "mAP": 0.7019391717042717,
+     "unique": 0.48355555555555557,
+     "dead": 0.0,
+     "codon_Sobj": -0.1143,
+     "codon_S4": -0.0597,
+     "codon_S4ci": [
+      -0.1052,
+      -0.0193
+     ],
+     "codon_axes_pos": 1,
+     "codon_R_C_primary_object": -0.1143,
+     "codon_R_C_condition": -0.0402,
+     "codon_R_C_activity_or_relation": -0.1277,
+     "codon_R_C_scene_type": 0.0434,
+     "codeword_Sobj": -0.063,
+     "codeword_S4": -0.019,
+     "codeword_S4ci": [
+      -0.0631,
+      0.0228
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": -0.063,
+     "codeword_R_C_condition": 0.009,
+     "codeword_R_C_activity_or_relation": -0.0271,
+     "codeword_R_C_scene_type": 0.0053,
+     "cos": 0.9518,
+     "overlap": 0.5294,
+     "nmi": 0.7745
+    }
+   },
+   "old_S2c_retrieval": {},
+   "decoding": {
+    "own_text": [
+     [
+      0.5149,
+      0.6457,
+      0.3487,
+      0.3975
+     ],
+     [
+      0.5296,
+      0.6518,
+      0.3503,
+      0.4025
+     ],
+     [
+      0.519,
+      0.6607,
+      0.3566,
+      0.4097
+     ]
+    ],
+    "own_off": [
+     [
+      0.4971,
+      0.6154,
+      0.3573,
+      0.4033
+     ],
+     [
+      0.5221,
+      0.6144,
+      0.3456,
+      0.3826
+     ],
+     [
+      0.4863,
+      0.6123,
+      0.361,
+      0.3942
+     ]
+    ],
+    "adv_text": [
+     [
+      0.0702,
+      0.0386,
+      -0.007,
+      0.019
+     ],
+     [
+      0.0754,
+      0.0544,
+      -0.0147,
+      0.0441
+     ],
+     [
+      0.0689,
+      0.0485,
+      -0.0016,
+      0.0475
+     ]
+    ],
+    "adv_off": [
+     [
+      0.0149,
+      -0.0064,
+      -0.0137,
+      0.013
+     ],
+     [
+      0.0319,
+      -0.0039,
+      -0.0199,
+      0.0016
+     ],
+     [
+      -0.017,
+      -0.0094,
+      0.0031,
+      0.0131
+     ]
+    ]
+   },
+   "matrix_text_mean": [
+    [
+     0.5262,
+     -0.1708,
+     0.2929,
+     -0.0387
+    ],
+    [
+     -0.5226,
+     0.2664,
+     -0.1541,
+     -0.2533
+    ],
+    [
+     -0.058,
+     -0.1596,
+     -0.0648,
+     0.0211
+    ],
+    [
+     -0.0926,
+     0.0308,
+     -0.1298,
+     0.2358
+    ]
+   ],
+   "matrix_off_mean": [
+    [
+     -0.0979,
+     0.0142,
+     -0.0106,
+     -0.0237
+    ],
+    [
+     -0.0807,
+     -0.0363,
+     -0.086,
+     0.0127
+    ],
+    [
+     0.1176,
+     0.02,
+     0.0537,
+     -0.0377
+    ],
+    [
+     0.0363,
+     0.0,
+     0.0303,
+     0.0424
+    ]
+   ],
+   "epoch_curve": {
+    "4": {
+     "mAP": [
+      0.7494799206316847,
+      0.731887180176814
+     ],
+     "codon_S4": [
+      0.1186,
+      -0.00823333333333333
+     ],
+     "codon_Sobj": [
+      0.2039333333333333,
+      0.06296666666666667
+     ],
+     "codon_R_C_condition": [
+      0.11313333333333332,
+      0.0074333333333333335
+     ],
+     "cos": [
+      0.9138999999999999,
+      0.9827
+     ]
+    },
+    "9": {
+     "mAP": [
+      0.7401779918906257,
+      0.707228802867771
+     ],
+     "codon_S4": [
+      0.24089999999999998,
+      -0.009533333333333335
+     ],
+     "codon_Sobj": [
+      0.5261666666666667,
+      -0.09793333333333333
+     ],
+     "codon_R_C_condition": [
+      0.2664,
+      -0.036333333333333336
+     ],
+     "cos": [
+      0.8257333333333333,
+      0.9536666666666666
+     ]
+    }
+   }
+  }
+ },
+ "P4": {
+  "N4": {
+   "pass": false,
+   "per_label": {
+    "sky": {
+     "text_slot2": [
+      0.42855,
+      0.47039,
+      0.40754
+     ],
+     "off_slot2": [
+      0.41057,
+      0.33548,
+      0.41548
+     ],
+     "text_gt_off": 2
+    },
+    "clouds": {
+     "text_slot2": [
+      0.43853,
+      0.44016,
+      0.39375
+     ],
+     "off_slot2": [
+      0.33208,
+      0.3458,
+      0.30695
+     ],
+     "text_gt_off": 3
+    },
+    "sunset": {
+     "text_slot2": [
+      0.25752,
+      0.17534,
+      0.198
+     ],
+     "off_slot2": [
+      0.16979,
+      0.20998,
+      0.2212
+     ],
+     "text_gt_off": 1
+    },
+    "night": {
+     "text_slot2": [
+      0.12606,
+      0.19965,
+      0.16222
+     ],
+     "off_slot2": [
+      0.09073,
+      0.09731,
+      0.11684
+     ],
+     "text_gt_off": 3
+    }
+   }
+  },
+  "N9": {
+   "pass": false,
+   "per_label": {
+    "sky": {
+     "text_slot2": [
+      0.47239,
+      0.51074,
+      0.56514
+     ],
+     "off_slot2": [
+      0.34109,
+      0.32491,
+      0.4151
+     ],
+     "text_gt_off": 3
+    },
+    "clouds": {
+     "text_slot2": [
+      0.44622,
+      0.42304,
+      0.54026
+     ],
+     "off_slot2": [
+      0.3265,
+      0.31435,
+      0.35369
+     ],
+     "text_gt_off": 3
+    },
+    "sunset": {
+     "text_slot2": [
+      0.2113,
+      0.24446,
+      0.24715
+     ],
+     "off_slot2": [
+      0.22724,
+      0.23122,
+      0.24121
+     ],
+     "text_gt_off": 2
+    },
+    "night": {
+     "text_slot2": [
+      0.15187,
+      0.18588,
+      0.20843
+     ],
+     "off_slot2": [
+      0.07532,
+      0.11028,
+      0.09766
+     ],
+     "text_gt_off": 3
+    }
+   }
+  }
+ },
+ "P5": {
+  "R_slot4_primary": [
+   0.6135,
+   0.5203,
+   0.3254
+  ],
+  "R_slot1_primary": [
+   -0.3142,
+   -0.5822,
+   -0.7755
+  ],
+  "R_slot1_newaxis": [
+   0.2259,
+   0.2361,
+   -0.0013
+  ],
+  "R_slot2_newaxis": [
+   -0.0383,
+   -0.1789,
+   -0.0558
+  ],
+  "primary_reading": "FOLLOWS",
+  "new_axis_moves": true,
+  "matrix_perm_mean": [
+   [
+    -0.5573,
+    0.1536,
+    -0.3782,
+    -0.2461
+   ],
+   [
+    0.1543,
+    -0.091,
+    0.2105,
+    0.0512
+   ],
+   [
+    -0.2635,
+    0.0504,
+    -0.132,
+    0.1991
+   ],
+   [
+    0.4864,
+    -0.1333,
+    0.2111,
+    -0.0343
+   ]
+  ],
+  "perm_mAP": [
+   0.7738549782810572,
+   0.7593871919864018,
+   0.7523335470234505
+  ]
+ }
+}

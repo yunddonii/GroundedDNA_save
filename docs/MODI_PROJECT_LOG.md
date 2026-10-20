@@ -42,6 +42,185 @@ analysis / 🔴 reverted or negative); tables over prose for numbers; each model
 
 ---
 
+## 2026-10-20 [15 cells, Flickr25K] Addendum Q: the condition axis on Flickr passes P1, P2, P3 and the permutation at N4 and N9; P4 misses only on sunset (and sky at N4)
+
+**Status:** ✅ result (reported dataset). Pre-registration addendum Q (before any cell); cache `flickr25k_clip_tokens_s1_s2cond` (option B by user
+decision); 15 cells `cmds_p_flickr/` (K64apG0 N4 / N9, K64apG0P N4, K64G0OFF N4 / N9 on the same cache; seeds 42–44), first cell gated (eval
+columns, e004) before the other 14; all rc 0 (2026-10-20 22:24–22:37). Scoring `post_pd_p.sh flickr25k` (A3 on 500 held-out + 1,500 captioned
+eval-DB rows): gstrat 27 / 27, permuted matrices 3 / 3, decoding 12 / 12, pin amend8 unchanged. `SUMMARY_P_FLICKR25K.md`. T = .10. n = 3, no test.
+
+| reading (codon, deployed student codes) | N4 (seeds 42 / 43 / 44) | N9 |
+|---|---|---|
+| P1 P-A3 (S4 [CI], axes R > 0) | +.11 [.07, .16] 4; +.25 4; +.11 4 → **pass** | +.19 3; +.26 3; +.27 4 → **pass** |
+| P2 Δ S_obj (primary) text − OFF | +.227 / +.436 / +.134 → **pass** | +.755 / +.615 / +.503 → **pass** |
+| P3 condition R text / OFF | +.09 / +.27 / +.04 vs +.01 / −.10 / −.02 → **pass** | +.21 / +.33 / +.25 vs −.02 / −.05 / −.04 → **pass** |
+| P4 slot-2 nMI text / OFF (seeds text > OFF) | sky .435 / .387 (2/3), clouds .424 / .328 (3/3), sunset .210 / .200 (1/3), night .163 / .102 (3/3) → **fail** | sky .516 / .360 (3/3), clouds .470 / .332 (3/3), sunset .234 / .233 (2/3), night .182 / .094 (3/3) → **fail** (sunset only) |
+| P5 permutation (N4) | primary **FOLLOWS** (R[slot 4, primary] +.61 / +.52 / +.33 vs R[slot 1] −.31 / −.58 / −.78); condition **moves** (R[slot 1] +.23 / +.24 / −.00 vs R[slot 2] −.04 / −.18 / −.06) | — |
+| val mAP@R text / OFF | .759 / .729; .765 / .734; .744 / .732 | .734 / .706; .744 / .714; .742 / .702 |
+| unique text / OFF | .50–.55 / .44 | .59–.60 / .46–.48 |
+
+Per-axis R (N4 / N9 means): primary +.21 / +.53, condition +.13 / +.27, activity +.16 / −.06 (N9 seeds −.22 / −.14 / +.16), scene +.13 / +.24. Matrix (N9
+mean) slot 2 row −.52 **+.27** −.15 −.25. Decoding own slot text / OFF: condition .63 / .61 (N4), .65 / .61 (N9, 3/3), primary .52 / .50 (N9 3/3), activity
+no advantage. Epoch curve (N9): mAP@R .749 → .740 (e004 → e009), S4 +.12 → +.24, condition R +.11 → +.27, slot cosine .91 → .83 (OFF .98 → .95). For
+reference, the approved anchor recipe B0 at N4 had val mAP@R .748 ± .015 (2026-10-07); no K64apG0 secondary-axis Flickr cell exists.
+
+**Reading.** Flickr repeats the NUS pattern at a smaller size: the condition slot is learned and moves with its caption, the primary-object P-TXT
+holds at both lengths, retrieval stays above OFF (+.013..+.040). P4 fails on the registered all-labels rule because of sunset (≈ 25 sunset images
+among the 500 held-out rows; text ≈ OFF) and, at N4, one sky seed; sky, clouds and night rise in slot 2 at N9 on 3 / 3. The activity axis is
+negative on two N9 seeds, consistent with the 2026-10-20 activity diagnosis.
+
+---
+
+## 2026-10-20 [analysis, no training] Cross-axis noun overlap in the current captions, and what a noun-free activity / relation field would keep
+
+**Status:** 🟡 analysis (user proposal 2026-10-20: the activity / relation field should state only the action or relation of the primary thing,
+never the primary or other objects' nouns; other axes likewise should not name each other's nouns). Script `stagePD/diag7/caption_overlap_diag.py`
+(`overlap_{nus,flickr,coco}.json`), train_all rows of the caches the cells train on (NUS / Flickr s2cond, COCO s2list) plus the v3 secondary field
+that the v3 activity prompt refers to. Noun = the scorer's noun rule + head noun (list items for other_things). The noun-free field is SIMULATED by
+deleting every dataset noun from the current phrases (a lower bound for a prompt that asks for it).
+
+| field mentions a noun of … (share of images) | NUS | Flickr | COCO |
+|---|---|---|---|
+| activity → secondary / scene / primary | .50 / .31 / .12 | .49 / .25 / .16 | .50 / .17 / .20 (other things .53) |
+| scene → activity / secondary / primary | .31 / .27 / .09 | .24 / .25 / .07 | .16 / .12 / .06 (other things .37) |
+| primary → secondary / activity / scene | .21 / .13 / .09 | .21 / .17 / .07 | .21 / .21 / .06 (other things .23) |
+| condition → any other field | .02–.05 | .02–.11 | — |
+| primary phrases with holding / wearing / with / carrying / riding; with ≥ 2 nouns | .34; .61 | .42; .67 | .37; .69 |
+
+**Noun-free activity (deletion simulation).** Distinct phrases 6,704 → 1,219 (NUS), 4,218 → 1,117 (Flickr), 6,979 → 1,452 (COCO); 74–83 % of the residuals
+are a pose or a bare preposition ("stands beside", "on", "in", "beside", "standing near"; top-10 residuals = 36–48 % of rows); 6–7 % empty; effective
+rank of the CLIP embeddings 323 → 183, 349 → 241, 336 → 225. Same-image CLIP cosine with the secondary phrase falls only a little (.78 → .74, .77 → .73,
+.75 → .72) and rises with the condition phrase (.70 → .73 NUS), because bare prepositions are generic.
+
+**Reading.** The overlap the user points to is real and concentrated in three places: the activity phrase names the other object (half of the
+images; H-A3), the primary phrase carries an action or a held object (a third), and the scene phrase lists countable objects (a quarter; COCO
+.37 with the list). Removing the nouns removes that overlap, but a relation without its object keeps little content: what survives in the
+current phrases is mostly a pose or a preposition, the field's diversity falls by a third to a half, and bare prepositions sit close to every
+other caption in CLIP space. The action part (verbs, AUC .83–.93) is what a noun-free field can carry; relations need a form that means something
+without the object (verb-like relations: holding, riding, leaning, carrying) and scenery images need a rule for "no action" (pose / state words
+such as upright, lying, flowing, moving) to avoid a few-state axis. Proposed rules for the unified prompt (plan §0.9): primary = one countable thing
++ appearance modifiers, no verbs or held objects; activity = verb phrase of the primary thing without nouns; scene = place + spread-out surfaces,
+no countable objects; condition = sky / weather / time / light (already clean). Pilot gates should add a cross-axis noun-overlap ceiling and a
+pose-only ceiling to the addendum-O gates.
+
+---
+
+## 2026-10-20 [analysis] 30-bit DNA baselines located (user request): they exist only under the official-test protocol; no record pairs with our validation numbers
+
+**Status:** 🟡 analysis. Searched `main`, `arch-exp-2026-09`, the main tree, the Phase 4 baseline tree `/data/yschoi/gdna_p4baseline`
+(branch phase4-baseline-selftransition, last 2026-09-09) and the anchor worktrees. 30-bit = 15-base DNA baseline records:
+(1) `docs/baseline_p0_matrix_seeds42-43-44_author_fixed_30b.md` (Phase 4 strict matrix, 2026-09-09; `author_fixed_final`, validation_ratio 0, full
+train, author horizon, official test, common DNA projection, 3 seeds; 105 / 108 cells, Bi-half NUS missing): NUS OH .8053, CroVCA .8002, CIMON .7980,
+SDC .7692, MLS³RDUH .7590, CIBHash .7449, GreedyHash .6504, HHCH .3844. (2) `main:docs/newmodel_analysis/baseline_30b_3seed.json` (2026-08-13,
+earlier 3-seed aggregate, official test): NUS OH .8011, CroVCA .7995, CIBHash .7977, CIMON .7923, MLS³RDUH .7586, SDC .7575, Bi-half .7532, GreedyHash
+.6504, HHCH .3746 (CIBHash differs from (1) by .05 — different protocol version). (3) `docs/baseline_p0_matrix_seeds42_legacy_cache.md` (seed 42, E*
+chosen on the validation split, refit, official test; diagnostic only, SHA drift): NUS CIBHash .799, CIMON .789, Bi-half .746 — the per-epoch
+validation values are not stored and the run directories were moved. `docs/baseline_p0_stage2.md` / `baseline_val_select/` hold validation values
+at 36 bits only. Our text-path models have validation numbers only. A 30-bit DNA comparison therefore needs one official-test evaluation of our
+final checkpoints with the same DNA projection (plan §0.9 step 7 schedules it once, after the unified rebuild) — a user decision.
+
+---
+
+## 2026-10-20 [plan] Future task recorded: once the axis set is fixed, regenerate every caption field with ONE prompt version and rebuild the caches in one pass
+
+User decision 2026-10-20. Written into the plan (`/home/yschoi/.claude/plans/hidden-tinkering-pine.md` §0.9): today's caches splice fields from
+different prompt versions (S2 v3 global / primary / activity; v5d condition and scene for Flickr / NUS; v5p list for COCO) and the v3 activity
+definition still refers to a secondary object that Flickr / NUS no longer have. Steps after the axes are final: one prompt version → 500-image pilot
+with pre-registered gates (addendum O gates + cross-axis noun overlap) → full generation → caches with refitted leakage-free whitening and PC1–PC5 →
+scorer tables in the same version → final cells (K64apG0, matched OFF reused after a bit-identity check, permutation; two lengths × 3 seeds) → on the
+user's decision, one official-test evaluation against the 30-bit DNA baselines. Not started.
+
+---
+
+## 2026-10-20 [analysis, no training] Activity / relation axis: half of its captions carry no action (static "stands beside X"), the verbs that exist follow the primary object, and the phrase embedding is dominated by the other object it names
+
+**Status:** 🟡 analysis (user request 2026-10-20). Script `stagePD/diag7/activity_axis_diag.py` (outputs `activity_{nus,flickr,coco}.json`), on the
+S2 v3 `C_activity_or_relation` field that every slot-3 cache uses (prompt: "what the primary thing is doing, or how it relates to the secondary
+thing, verb phrase of 2 to 6 words"), A3 validation rows (NUS 1,050 / Flickr 500 / COCO 1,000), the scorer's verb rule.
+
+| measure | NUS | Flickr | COCO |
+|---|---|---|---|
+| rows with a relation preposition | .87 | .82 | .81 |
+| first word "standing / stands" | .28 | .15 | .10 |
+| rows with ≥ 1 verb element (scorer rule) | .47 | .51 | .61 |
+| rows with no pair-defining element | .53 | .49 | .39 |
+| activity phrase names the secondary object's head noun / the primary's | .35 / .04 | .38 / .05 | .40 / .06 |
+| same-image CLIP cosine activity~secondary / ~primary / ~scene | .78 / .72 / .70 | .77 / .71 / .70 | .76 / .71 / .68 |
+| NMI(activity element, primary head noun) | .45 | .49 | .43 |
+| activity element predicted from the primary noun / from the overall top element | .16 / .04 | .15 / .05 | .18 / .05 |
+| self-consistency (pilot 500, element Jaccard): activity / primary / secondary | .78 / .80 / .69 | .77 / .83 / .71 | .79 / .86 / .75 |
+| image probe AUC (15 elements): activity / primary / scene | .93 / .96 / .94 | .83 / .96 / .90 | .93 / .97 / .94 |
+
+Top phrases: NUS "stands beside the water", "moored beside the dock", "reflected in still water", "standing beside the rock"; Flickr "smiling at camera",
+"resting on the surface"; COCO "sit beside the sink", "riding wave", "swinging racket to hit ball". Top elements: parked, resting, walking, floating,
+"building" (a noun caught by the -ing rule), flying (NUS); holding, resting, walking (Flickr); holding, walking, riding, eating (COCO). The scorer's
+stop list removes standing / sitting / lying / placed / positioned and the prepositions by design; participles such as moored, reflected,
+mounted, arranged are not elements. Trained results for reference: NUS activity R +.20 / +.14 (N9 / N14; one seed < 0), its sharing lands in slot 1
+as much as slot 3 (matrix slot 1 +.36, slot 3 +.20); COCO R −.03 / +.06.
+
+**Hypotheses (not tested).** H-A1 *no action to describe*: NUS / Flickr are mostly scenery and objects; the VLM fills the field with a static
+placement, so half of the images have no action element and add nothing to the axis. H-A2 *the verb follows the object*: where a verb exists it is
+largely fixed by the primary category (car → parked, boat → moored / floating, bird → flying; NMI .43–.49), so the content is image-predictable
+(AUC .83–.93) but not distinct from slot 1 — the same failure type as the COCO list axis (modality-general, not distinct). H-A3 *the relation
+object dominates the text*: 81–87 % of phrases are relations and 35–40 % name the secondary object; in CLIP text space the activity phrase sits
+closest to the secondary phrase, so the slot-3 anchor mostly encodes "the other object" — on NUS / Flickr an object no slot represents any more,
+chosen by the VLM (the secondary-object problem re-enters through slot 3); relation words themselves are near chance inside frozen CLIP. H-A4
+*measurement*: the verb rule sees only dynamic verbs, so static poses, participles and relations that slot 3 may encode are invisible to A3.
+Ruled out as the main cause: VLM inconsistency (activity self-consistency .77–.79 ≥ secondary .69–.75). Discriminating checks (proposed): A3 of slot 3
+with the activity phrase's nouns as elements (H-A3); A3 on the rows with a dynamic verb and with an extended rule (H-A1 / H-A4); a pilot of an
+action-only prompt ("what the primary thing is doing; no other object; 'still' when nothing happens") with the O gates.
+
+---
+
+## 2026-10-20 [analysis, no training] NUS retrieval against other baselines: on the same validation split the condition-axis model is in the baselines' band (below at the registered lengths, level at epoch 4); no comparable official-test number exists for our model
+
+**Status:** 🟡 analysis (user request 2026-10-20). Sources: `docs/baseline_val_select/{cibhash,cimon,mls3rduh}_nuswide.json` (validation-protocol
+records: split ratio .1, seed 42, multi-label random, 1,050 queries / 9,450 database = our split; 36-bit raw codes, one seed, 60 epochs, the earlier
+CLIP cache) and `docs/baseline_p0_matrix_seeds42-43-44_author_fixed_30b.md` (paper protocol: official test, 30 bits = 15 bases with the common DNA
+projection, three seeds, author horizon). Our numbers: last-epoch validation mAP@R from `log.csv`.
+
+| model (NUS-WIDE, validation split) | bits | seeds | val mAP@R |
+|---|---|---|---|
+| CIBHash (best epoch 4; .701 at epoch 59) | 36 raw | 1 | .713 |
+| CIMON (best epoch 59) | 36 raw | 1 | .721 |
+| MLS³RDUH (best epoch 59) | 36 raw | 1 | .724 |
+| approved anchor recipe B0 (N4, 2026-10-07) | 30 DNA | 3 | .7255 ± .0034 |
+| K64apG0 + secondary axis (N9 / N14) | 30 DNA | 3 | .712 / .708 |
+| **K64apG0 + condition axis** (N9 / N14) | 30 DNA | 3 | **.706 / .701** (e004 of the same runs .720 / .716) |
+| matched text-OFF (N9 / N14) | 30 DNA | 3 | .660 / .635 |
+
+Official test, paper table (30 bits DNA, 3 seeds): OH .805, CroVCA .800, CIMON .798, SDC .769, MLS³RDUH .759, CIBHash .745, GreedyHash .650, HHCH
+.384 (Bi-half missing). Our text-path models have no official-test evaluation (the protocol reserves the official test for final runs).
+
+**Reading.** On the same split the condition-axis model sits .007–.023 below the three baselines' best validation values at the registered lengths
+and level with them at epoch 4, with fewer bits and the DNA constraint (both in the baselines' favour; their validation numbers are single-seed).
+The anchor recipe B0 is the highest. The strongest official-test baselines (OH, CroVCA) have no validation-protocol record, so the comparison that
+matters for the paper needs either an official-test evaluation of our final checkpoints with the DNA projection (a protocol decision for the user)
+or 30-bit validation-protocol runs of OH / CroVCA. No test was run.
+
+---
+
+## 2026-10-20 [analysis, no training] COCO axes proposal {primary object identity / object colour-texture / relation to surrounding objects / place-background}: two of the four are the strongest axes we have; the colour-texture and relation axes have the weakest evidence on COCO
+
+**Status:** 🟡 analysis (user question 2026-10-20). No new computation; sources are earlier entries (S0 D9 probe ceilings 2026-10-09, axis
+candidates 2026-10-19, relation-axis check 2026-10-19, the activity diagnosis above, addendum P COCO).
+
+- **Primary object / place-background:** COCO primary R +.46, scene +.30 (addendum P), permutation FOLLOWS — keep.
+- **Colour / texture of the object:** COCO had this axis in the V5b captions: probe ceiling R .066 (lowest of every axis and dataset; T .18) and
+  trained codon R .067 (S0 D9); the caption colour of the primary object is the least image-predictable detail measured (balanced accuracy .08 /
+  .12, 2026-10-19); COCO labels contain no colour or material word (no retrieval relevance; the 2026-10-09 decision dropped a colour axis for this
+  reason); colour phrases cluster by colour in CLIP text space (desired for a colour axis, but most COCO objects have no distinctive colour and the
+  words are generic — white, black). In cross-modal terms it is distinct but carries little image-predictable content in frozen CLIP for COCO.
+  NUS (.45) / Flickr (.27) colour probes were high because their colour captions described sky and surfaces — now the condition / scene axes.
+- **Relation to surrounding objects:** this is the current activity / relation axis; relation words are near chance inside frozen CLIP; relation
+  phrases are dominated by the named other object (the activity analysis above, cosine with the secondary phrase .76); its predictability was the
+  lowest of the 2026-10-19 candidates (.14–.25) — a relation axis would re-create the "which other object" problem.
+- **Reading.** The proposal keeps COCO's two working axes and adds the two weakest. If tried, colour / texture should first pass the addendum-O gates
+  in a 500-image pilot (self-consistency, probe AUC vs the list axis, distinctness from primary / scene); the relation axis needs a form without
+  the other object (e.g. action-only) to test H-A3 above.
+
+---
+
 ## 2026-10-20 [reference] Summary of the survey's cross-modal transfer section (Fan et al., "Inter-modal Interactions in Multimodal Learning: A Comprehensive Survey", ACM Computing Surveys 37(4), Article 111, 2025; `papers/ACM_Computing_Surveys.pdf`, §5, with §4.3, §6.2, §7)
 
 **Status:** 📚 reference (user request 2026-10-20). Read in full; the methods below are summarised as the survey describes them (original papers not

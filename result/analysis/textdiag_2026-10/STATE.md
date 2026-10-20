@@ -19,6 +19,7 @@ Plan: `/home/yschoi/.claude/plans/hidden-tinkering-pine.md` (approved 2026-10-05
 - 2026-10-05 D1: 45 checkpoints scored (`d1/a2a3/*.json`, tmux `textdiag_d1b` rc 0). Logged in MODI (2026-10-05 D1 entry).
 
 ## In progress
+- 2026-10-20 23:0x KST: Flickr addendum Q DONE (P1/P2/P3/P5 pass at N4+N9; P4 fails on sunset). Also done today: commits 85ea093 (code) + c4efd34 (records); activity diag (diag7/activity_*.json, H-A1..H-A4); caption overlap diag (diag7/overlap_*.json); baseline search (30-bit DNA baselines only on official test); plan §0.9 (future unified caption+cache rebuild). Pending user: official-test evaluation decision for the 30-bit DNA comparison; COCO slot 2; activity prompt form.
 - 2026-10-20 21:3x KST: post coco rc 0 (counts ok). COCO: P2 PASS both lengths (first time), P1 N39 pass / N44 fail (s42), P3 FAIL (list R small, splits into scene slot), P4 pass as registered but gain spread over all slots, P5 primary FOLLOWS / list does not move; retrieval ~ old S2c. MODI entry + RESULT_P_COCO_20261020.md written. Nothing running. Next: user decision (cross-modal levers: consensus captions / gradient modulation; COCO slot 2 handling).
 - 2026-10-20 20:4x KST: cross-modal transfer analysis (Fan et al. ACM CSUR 2025) logged in MODI + ANALYSIS_CROSS_MODAL_TRANSFER_20261020.md. COCO 9 cells done; post coco scoring 156 dirs (waiter armed).
 - 2026-10-20 19:4x KST: post nus rc 0 (counts ok). NUS P1-P5 ALL PASS at N9 and N14 (SUMMARY_P_NUS.md); MODI entry + RESULT_P_NUS_20261020.md written. COCO cells/post still running.
