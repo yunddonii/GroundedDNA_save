@@ -1,0 +1,234 @@
+{
+ "targets": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageS0/d7_targets.npz",
+ "n_target_rows": 306,
+ "runs": {
+  "261007+mscoco_setting1_td3_coco_H2_s42+bs+64+e+60+proj_lr+0.001": {
+   "rows_used": 306,
+   "mode_caption_routed": "text",
+   "mode_deployed": "codebook_mean",
+   "plan_shape": [
+    306,
+    196,
+    4
+   ],
+   "caption_routed_patch_mass_sum_over_slots_mean": 0.00447,
+   "caption_routed": {
+    "slot1_primary_object": {
+     "mean": 1.7116,
+     "ci95": [
+      1.5775,
+      1.8631
+     ],
+     "n": 306
+    },
+    "slots2_4_mean": {
+     "mean": 0.8152,
+     "ci95": [
+      0.7668,
+      0.8599
+     ],
+     "n": 306
+    },
+    "slot1_minus_slots2_4": {
+     "mean": 0.8964,
+     "ci95": [
+      0.7213,
+      1.0934
+     ],
+     "n": 306
+    },
+    "per_slot_mean": [
+     1.7116,
+     0.7708,
+     0.9016,
+     0.7732
+    ]
+   },
+   "deployed_patch_mass_sum_over_slots_mean": 0.00443,
+   "deployed": {
+    "slot1_primary_object": {
+     "mean": 1.2035,
+     "ci95": [
+      1.1036,
+      1.3003
+     ],
+     "n": 306
+    },
+    "slots2_4_mean": {
+     "mean": 0.9547,
+     "ci95": [
+      0.923,
+      0.9881
+     ],
+     "n": 306
+    },
+    "slot1_minus_slots2_4": {
+     "mean": 0.2488,
+     "ci95": [
+      0.1153,
+      0.3753
+     ],
+     "n": 306
+    },
+    "per_slot_mean": [
+     1.2035,
+     0.8128,
+     1.2503,
+     0.801
+    ]
+   }
+  },
+  "261007+mscoco_setting1_td3_coco_H2_s43+bs+64+e+60+proj_lr+0.001": {
+   "rows_used": 306,
+   "mode_caption_routed": "text",
+   "mode_deployed": "codebook_mean",
+   "plan_shape": [
+    306,
+    196,
+    4
+   ],
+   "caption_routed_patch_mass_sum_over_slots_mean": 0.00446,
+   "caption_routed": {
+    "slot1_primary_object": {
+     "mean": 1.5294,
+     "ci95": [
+      1.4106,
+      1.6616
+     ],
+     "n": 306
+    },
+    "slots2_4_mean": {
+     "mean": 0.8692,
+     "ci95": [
+      0.8273,
+      0.9093
+     ],
+     "n": 306
+    },
+    "slot1_minus_slots2_4": {
+     "mean": 0.6602,
+     "ci95": [
+      0.5016,
+      0.8309
+     ],
+     "n": 306
+    },
+    "per_slot_mean": [
+     1.5294,
+     0.6848,
+     0.9655,
+     0.9572
+    ]
+   },
+   "deployed_patch_mass_sum_over_slots_mean": 0.00443,
+   "deployed": {
+    "slot1_primary_object": {
+     "mean": 1.3905,
+     "ci95": [
+      1.3143,
+      1.483
+     ],
+     "n": 306
+    },
+    "slots2_4_mean": {
+     "mean": 0.888,
+     "ci95": [
+      0.8612,
+      0.9122
+     ],
+     "n": 306
+    },
+    "slot1_minus_slots2_4": {
+     "mean": 0.5025,
+     "ci95": [
+      0.4064,
+      0.6212
+     ],
+     "n": 306
+    },
+    "per_slot_mean": [
+     1.3905,
+     0.9396,
+     0.7546,
+     0.9699
+    ]
+   }
+  },
+  "261007+mscoco_setting1_td3_coco_H2_s44+bs+64+e+60+proj_lr+0.001": {
+   "rows_used": 306,
+   "mode_caption_routed": "text",
+   "mode_deployed": "codebook_mean",
+   "plan_shape": [
+    306,
+    196,
+    4
+   ],
+   "caption_routed_patch_mass_sum_over_slots_mean": 0.00446,
+   "caption_routed": {
+    "slot1_primary_object": {
+     "mean": 1.5915,
+     "ci95": [
+      1.4631,
+      1.743
+     ],
+     "n": 306
+    },
+    "slots2_4_mean": {
+     "mean": 0.8482,
+     "ci95": [
+      0.8073,
+      0.8873
+     ],
+     "n": 306
+    },
+    "slot1_minus_slots2_4": {
+     "mean": 0.7434,
+     "ci95": [
+      0.5784,
+      0.9325
+     ],
+     "n": 306
+    },
+    "per_slot_mean": [
+     1.5915,
+     0.7249,
+     0.9975,
+     0.8221
+    ]
+   },
+   "deployed_patch_mass_sum_over_slots_mean": 0.00442,
+   "deployed": {
+    "slot1_primary_object": {
+     "mean": 1.166,
+     "ci95": [
+      1.093,
+      1.2381
+     ],
+     "n": 306
+    },
+    "slots2_4_mean": {
+     "mean": 0.9677,
+     "ci95": [
+      0.9461,
+      0.9922
+     ],
+     "n": 306
+    },
+    "slot1_minus_slots2_4": {
+     "mean": 0.1983,
+     "ci95": [
+      0.1053,
+      0.291
+     ],
+     "n": 306
+    },
+    "per_slot_mean": [
+     1.166,
+     0.5401,
+     0.7812,
+     1.5819
+    ]
+   }
+  }
+ }
+}

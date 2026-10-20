@@ -42,6 +42,73 @@ analysis / 🔴 reverted or negative); tables over prose for numbers; each model
 
 ---
 
+## 2026-10-09 [analysis, no training] Stage S0 input-side diagnostics: the router's current patch keys point AWAY from the named object, ClearCLIP-style dense keys point at it (mass ratio .37 vs 8.33) — S1 passes its pre-registered gate; the four axis captions of one image are closer to each other than to the same axis of other images; probe headroom exists on the MS-COCO and NUS-WIDE object axes
+
+**Status:** 🟢 S1 gate passed (4/4 conditions). Pre-registration `stageS0/PREREGISTRATION.md` (commit `92bb3d8`, 2026-10-08 19:12Z = 2026-10-09 04:12 KST, before any S0 computation); code `8814bd4`. Runs 2026-10-08 19:15–19:23Z, all rc 0 (tmux status files: `s0_d7` 74 s, `s0_d7c` 35 s, `s0_pooled` 339 s, `s0_d3_coco` 38 s, `s0_rest` 96 s; GPU 0 for the CLIP forwards, CPU for probes). Records: worktree `result/analysis/textdiag_2026-10/stageS0/` and main-tree bundle `/home/yschoi/GroundedDNA/result/analysis/textdiag_stageS0_input_diagnostics_20261009/` (`SUMMARY.md`, `s0_summary.json`, per-test JSON, run logs). Bootstrap 95 % CI over images (1,000 resamples, seed 1234); descriptive, no test.
+
+**Features (frozen CLIP ViT-B/16, the cache transform).** `current` = the residual-stream last-layer patch tokens the cache stores and the router uses today; `clear` = ClearCLIP-style last layer (out_proj(softmax(q qᵀ·d^-½) v) on ln_1(h_{L−1}), no residual, no FFN); `value` = MaskCLIP-style value path. All projected to the 512-d joint space.
+
+**Positive controls.** PC1 recomputed patch tokens = cache (interactive check on 16 held-out MS-COCO images: mean cos 1.00000, max |Δ| .031; not saved as a file). PC2 recomputed global = cached `visual_global` on every train row (5,000 / 10,500 / 10,000 rows, mean and min cos 1.0, `gdna_cache_dense/*_pooled/meta.json`). PC3 oracle pointing hit .982. PC4 masks shuffled across images: current ratio .89, clear 1.27 (a mild centre bias of the dense features). PC5 the modified `d3_ceilings.py` reproduces the existing probe R exactly on all three datasets.
+
+**D7 MS-COCO pointing game** (1,000 held-out rows; D7a = every annotated category, query "a photo of a {category}.", 1,979 pairs on 958 images; D7b = the image's own `C_primary_object` caption embedding as the query, target = categories named in it without a synonym table, 306 eligible images):
+
+| test | feature | hit − chance | mass ratio (chance 1) | AUC (chance .5) |
+|---|---|---|---|---|
+| D7a | current | −.063 [−.073, −.052] | **.37** [.35, .39] | **.239** |
+| D7a | clear | +.458 [.438, .478] | **8.33** [7.90, 8.72] | **.890** |
+| D7a | value | +.348 [.328, .369] | 8.05 [7.62, 8.51] | .824 |
+| D7a | oracle (PC3) | +.843 | 18.76 | 1.000 |
+| D7b | current | −.047 [−.080, −.013] | .46 [.38, .53] | .213 |
+| D7b | clear | +.509 [.459, .557] | 7.79 [6.85, 8.84] | .924 |
+
+Pass rule (all four TRUE): clear − current D7a ratio +7.96 [7.52, 8.36], D7a hit excess +.521 [.498, .544], D7b ratio +7.34 [6.38, 8.39]; clear D7a ratio CI above 1. Post-hoc control (not pre-registered; added after PC4 showed the centre bias): within the same image, the query of category c against the mask of another category c′ — clear right 8.84 vs wrong .91, value 8.71 vs .69, current .37 vs .63. The dense features are category-specific, not just salient-object detectors; the current tokens score the named object's patches LOWER than the rest of the image.
+
+**D7c the trained B1 MS-COCO router** (slot mass ratio on the D7b target; chance 1):
+
+| seed | routing | slot 1 primary | slot 2 | slot 3 | slot 4 | slot 1 − mean(2–4) |
+|---|---|---|---|---|---|---|
+| 42 | caption-routed | 1.71 | .77 | .90 | .77 | +.90 [.72, 1.09] |
+| 42 | deployed | 1.20 | .81 | 1.25 | .80 | +.25 [.12, .38] |
+| 43 | caption-routed | 1.53 | .68 | .97 | .96 | +.66 [.50, .83] |
+| 43 | deployed | 1.39 | .94 | .75 | .97 | +.50 [.41, .62] |
+| 44 | caption-routed | 1.59 | .72 | 1.00 | .82 | +.74 [.58, .93] |
+| 44 | deployed | 1.17 | .54 | .78 | 1.58 | +.20 [.11, .29] |
+
+**D8 axis-caption distinctness** (cache `text_part[:, 1:5]`; whitening = each dataset's `text_whiten_optTrain_localOnly.npz`, the model's formula):
+
+| dataset | space | within-image cross-axis cos | cross-image same-axis cos | axis identification (chance .25) |
+|---|---|---|---|---|
+| Flickr25K V4 | raw / whitened | .600 / .200 | .491 / .021 | .701 / .758 |
+| NUS-WIDE V4 | raw / whitened | .617 / .178 | .512 / .023 | .717 / .781 |
+| MS-COCO V5b | raw / whitened | .583 / .138 | .531 / .031 | .787 / .870 |
+
+D2 (existing `d2/*.json`, k = 10) passes for the primary and secondary object axes only.
+
+**D8e / D9 probe ceiling per axis and headroom over B1** (best probe R over the global, clear-mean and current-mean features; B1 = mean deployed codon R over 3 seeds):
+
+| dataset (T) | axis | best probe R (feature) | B1 codon R | headroom | kept (probe R ≥ T) |
+|---|---|---|---|---|---|
+| MS-COCO (.18) | primary object | .212 (global) | .102 | +.110 | yes |
+| MS-COCO (.18) | secondary object | .241 (global) | −.008 | +.249 | yes |
+| MS-COCO (.18) | activity/relation | .268 (global) | .035 | +.233 | yes |
+| MS-COCO (.18) | colour/texture | .066 (global) | .067 | −.001 | no |
+| NUS-WIDE (.15) | primary object | .382 (global) | .115 | +.267 | yes |
+| NUS-WIDE (.15) | secondary object | .024 (global) | .034 | −.010 | no |
+| NUS-WIDE (.15) | activity/relation | .310 (global) | −.059 | +.369 | yes |
+| NUS-WIDE (.15) | colour/texture | .450 (global) | .076 | +.373 | yes |
+| Flickr25K (.10) | primary object | .307 (global) | .449 | −.142 | yes |
+| Flickr25K (.10) | secondary object | .120 (clear-mean) | .137 | −.017 | yes |
+| Flickr25K (.10) | activity/relation | −.035 (global) | .101 | −.136 | no |
+| Flickr25K (.10) | colour/texture | .270 (current-mean) | −.066 | +.336 | yes |
+
+(Flickr B1 scores use 2,000 rows = 500 validation + 1,500 eval-DB; the probe uses the 500 validation rows.)
+
+**Reading.** (1) The router's current keys are anti-grounded: on CLIP's last layer the residual-stream patch tokens of the named object score lower than background (AUC .24), the known global-token behaviour of the last layer, so the router starts from keys that do not say where the object is (cause R3b confirmed at its root). Training-free dense keys from the same forward are strongly and category-specifically grounded (ratio 8.3, AUC .89). (2) The trained B1 router still learns some grounding through its adapter — slot 1 gets more mass on the named object than slots 2–4 (caption-routed +.66 to +.90, deployed +.20 to +.50) — but far below what the dense keys give for free. (3) The four axis captions of one image share more with each other (image identity) than with the same axis of other images, in raw and whitened space; the axis type is still identifiable (70–87 %), so the axis signal exists but is small next to the image signal (cause R3a confirmed). (4) Mean-pooled dense features do not raise the image-level probe ceiling; dense features help localisation, not image-level axis prediction, so S1 can only act through routing. (5) Headroom exists on MS-COCO (primary +.11, secondary +.25, activity +.23) and NUS-WIDE (primary +.27, activity +.37, colour +.37); on Flickr the B1 codon R already exceeds the probe on the object axes. Under the user's scope (object/scene axes; the 5-slot design has no scene axis, so this means the primary and secondary object slots), the claim axes are MS-COCO primary + secondary and NUS-WIDE primary; NUS-WIDE secondary falls out (probe R .024 < .15). (6) The planned GPU budget (~3 h) was not needed: S0 took about 8 minutes of wall time.
+
+**Next.** S1 (dense keys for the router cost only) per plan v2.1. Implementation deviation from the plan's `--routing_key_cache_dir`: a compact cache of packed tokens [current | dense] per patch with freshly drawn augmented views (the existing augmented views cannot be reproduced exactly: batch size and worker count were not recorded), so keys and values come from the same augmented image; the base is re-run on the same cache (`packed_residual`), recorded in `stageS1/PREREGISTRATION.md`.
+
+**Correction.** The Stage L entry below says the cells ran until "2026-10-09 17:00Z"; the last per-cell log (`td3_TDXM_N19_s44.log`) was written 2026-10-08 16:50:30Z, so the window is 2026-10-08 14:30Z – ≈16:50Z (the KST date was written next to a UTC clock).
+
 ## 2026-10-09 [design record, no results] Plan v2.1 after the critical re-review of plan v2: root causes R1–R5, candidate remedies K1–K7 with feasibility verdicts, user decisions (K1 deferred; claim scope = object/scene axes on MS-COCO/NUS-WIDE; S0 diagnostics approved)
 
 Full text: `~/.claude/plans/hidden-tinkering-pine.md` §0 (v2.1) — copied into `docs/TEXT_PATH_PLAN_v2_2026-10-09.md` §8 below. Summary: v2's two causes (slots see the same patches; axis captions barely differ) are necessary but not the root; the root is **R1 — no cross-image term in the objective** (every text loss aligns a slot with the SAME image's caption; the EMA codebook clusters by visual similarity), confirmed by D4 (caption-routed S vanishes on caption swap). R2 instance NT-Xent makes every slot carry the whole image and cannot be deleted (4-A). R4 B1's codon S is global information copied through the gate and fades with length (4-G, L). R5 frozen-CLIP ceiling (S_probe .13/.29/.20).

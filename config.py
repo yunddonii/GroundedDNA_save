@@ -612,6 +612,51 @@ class Config():
             type=int, default=None,
             help='Epochs the MIX alpha schedule spans (None -> '
                  '--sinkhorn_schedule_horizon -> --epoch).')
+        # (2026-10-13, Stage PD) caption-free student router + transport-plan
+        # distillation (StableMoE two-stage; Learning by Cheating). Default 'none'
+        # = no module, every code path untouched.
+        siglip2_arg.add_argument('--free_router', dest='free_router',
+            choices=['none', 'anchors'], default='none',
+            help="Stage PD (2026-10-13): 'anchors' adds a caption-free student "
+                 'that builds the 4 local routing anchors from the image\'s own '
+                 '(detached) routing keys with learned queries; the unchanged '
+                 'Sinkhorn router uses them wherever captions do not route '
+                 '(deployment; stage-2 training). Trained only by '
+                 '--lambda_plan_distill.')
+        siglip2_arg.add_argument('--epoch_checkpoint_every', dest='epoch_checkpoint_every',
+            type=int, default=0,
+            help='(2026-10-14) 0 (default) = off. K >= 1 = after every epoch e with (e+1) %% K == 0 '
+                 'save a SLIM checkpoint (every tensor except the ones sharing storage with the '
+                 'frozen backbone) with its runtime sidecar and a copy of args.txt into '
+                 '<run dir>/epoch_ckpt/e<eee>/, so each one can be scored like a run directory. '
+                 'Requires --freeze_backbone.')
+        siglip2_arg.add_argument('--free_router_freeze_epoch', dest='free_router_freeze_epoch',
+            type=int, default=0,
+            help='Stage PD: 0 (default) = one stage (student distilled all run, '
+                 'used only where captions do not route). E >= 1 = two stages: '
+                 'from epoch E the student is frozen and EVERY training forward '
+                 'routes with it (captions remain loss targets only).')
+        # (2026-10-09, Stage S1) routing KEYS from a packed cache. Default = no change.
+        siglip2_arg.add_argument('--routing_key_source', dest='routing_key_source',
+            choices=['residual', 'packed_residual', 'packed_dense'], default='residual',
+            help='Where the Sinkhorn router takes its patch KEYS from. residual (default, '
+                 'legacy): the cached residual-stream patch tokens (keys = values). '
+                 'packed_residual / packed_dense: the cache holds packed tokens '
+                 '[residual (H_v) | dense (H_v)] per patch (built by '
+                 'stageS1/build_s1_cache.py); values (slot pooling, every loss, the '
+                 'retrieval path) always use the residual half; the router cost uses '
+                 'the residual half (packed_residual = the base on the same cache) or '
+                 'the ClearCLIP-style dense half (packed_dense). Both packed modes '
+                 'refuse an unpacked cache and vice versa.')
+        # (2026-10-09, Stage S1v) slot VALUES from a packed cache. Default = no change.
+        siglip2_arg.add_argument('--patch_value_source', dest='patch_value_source',
+            choices=['residual', 'dense'], default='residual',
+            help='What the slots pool when the cache is packed [residual | dense] (the patch '
+                 'VALUES: slot tokens, every loss, the retrieval path): residual (default, the '
+                 'Stage S1 behaviour) or the ClearCLIP-style dense half. Requires '
+                 '--routing_key_source packed_residual or packed_dense. When keys and values '
+                 'come from the same half (packed_dense + dense, packed_residual + residual) '
+                 'the router reads the values themselves, exactly as in B1.')
         siglip2_arg.add_argument('--routing_perplexity_topk',
             dest='routing_perplexity_topk', action='store_true', default=False,
             help='v84a: per-patch top-k routing where k = ceil(M^H_norm). '
@@ -1287,6 +1332,18 @@ class Config():
         # Default OFF -> bit-exact identical to current v103a behavior.
         # Mutually exclusive with --codon_text_anchor, --codon_residual_split,
         # --codon_position_specific_head, --codon_head_hidden_dim>0.
+        siglip2_arg.add_argument('--text_slot_permutation', dest='text_slot_permutation',
+            type=str, default='',
+            help="Stage PD addendum N (2026-10-16): axis-permutation control. Comma-separated permutation of "
+                 "0..3: local slot 1+k receives the caption of axis 1+perm[k] (e.g. '1,2,3,0' = cyclic shift). "
+                 "Applied at the forward entry to every cached caption input. Default '' = off (bit-identical).")
+        siglip2_arg.add_argument('--codon_head_structure', dest='codon_head_structure',
+            type=str, default='shared', choices=['shared', 'per_position', 'tree'],
+            help="Stage PD addendum K (2026-10-15): codon-head structure. 'shared' (default) = one "
+                 "Linear(chunk, 4) for all three positions (legacy). 'per_position' = one classifier "
+                 "per position. 'tree' = position 1's classifier is selected by base 0 and position 2's "
+                 "by (base 0, base 1) (1/4/16 classifiers, straight-through), and the exact 64-codon "
+                 "joint feeds the codon_joint loss. New classifiers start as copies of the shared one.")
         siglip2_arg.add_argument('--codon_full_linear',
             dest='codon_full_linear', action='store_true', default=False,
             help='v105: CodonHead decoder uses Linear(d_model, 12)+view[B,3,4] '
@@ -1993,6 +2050,53 @@ class Config():
             help='v144: skip codebook 0 (C_global) when computing the '
                  'text_code_kl loss. Only local codebooks (cb1..cb5) '
                  'contribute. Recommended.')
+        # (2026-10-12, K1') cross-image soft sharing of the text->code target.
+        # The target distribution of image i becomes
+        #   (1 - share) * p_t(i) + share * sum_j w_ij p_t(j),
+        # w = softmax over the OTHER caption-bearing batch rows of the cosine
+        # between the per-slot caption features AFTER the text transform
+        # (out["text_part_transformed"]) divided by share_tau. share 0.0
+        # (default) is bit-identical to the v144 term. --text_code_kl_path
+        # "notext" applies the whole term to the slot tokens of an extra
+        # caption-free (deployment-routed) forward of the same view, whose
+        # quantizer EMA / revival is skipped; "text" (default) = the caption
+        # path as before.
+        loss_arg.add_argument('--text_code_kl_share',
+            dest='text_code_kl_share', type=float, default=0.0,
+            help="K1' (2026-10-12): weight in [0, 1) of the batch-mates' "
+                 'text->code targets in each image\'s text_code_kl target. '
+                 '0.0 (default) = the v144 term unchanged.')
+        loss_arg.add_argument('--text_code_kl_share_tau',
+            dest='text_code_kl_share_tau', type=float, default=0.0,
+            help="K1' (2026-10-12): softmax temperature on the caption-feature "
+                 'cosine between batch rows (required > 0 when share > 0).')
+        loss_arg.add_argument('--lambda_plan_distill',
+            dest='lambda_plan_distill', type=float, default=0.0,
+            help='Stage PD (2026-10-13): weight of KL(caption-routed transport '
+                 'plan rows || student plan rows), per patch, both pre-mask, '
+                 'teacher detached; reaches ONLY the --free_router student. '
+                 'Active while captions route (stage 1).')
+        loss_arg.add_argument('--plan_distill_target',
+            dest='plan_distill_target', type=str, default='premask',
+            choices=['premask', 'postmask'],
+            help="Stage PD (2026-10-14): which teacher plan the student copies. 'premask' "
+                 '(default) = the Sinkhorn plan before the routing masks; \'postmask\' = the '
+                 'plan the teacher actually pools with (after the confidence-adaptive top-p '
+                 'mask). The student side is always its pre-mask plan (dense, differentiable).')
+        loss_arg.add_argument('--lambda_anchor_distill',
+            dest='lambda_anchor_distill', type=float, default=0.0,
+            help='Stage PD addendum I (2026-10-15): weight of mean(1 - cos(student anchor, '
+                 'caption anchor)) over caption rows and local axes. The caption anchors are '
+                 'the axis-centred anchors the router used in this forward, detached; reaches '
+                 'ONLY the --free_router student. Active while captions route (stage 1). '
+                 'Requires --free_router anchors and --lambda_plan_distill > 0.')
+        loss_arg.add_argument('--text_code_kl_path',
+            dest='text_code_kl_path', type=str, default='text',
+            choices=['text', 'notext'],
+            help="K1' (2026-10-12): 'text' (default) applies text_code_kl to "
+                 "the caption-routed slot tokens; 'notext' applies it to the "
+                 'slot tokens of an extra caption-free forward (deployment '
+                 'routing, no EMA write) of the same view.')
         # v172 (routing-text supervision): directly supervise per-patch
         # routing weights using cosine sim to per-slot text embeddings.
         # Closes the gap that text_code_kl only touches codeword-INDEX
@@ -2256,6 +2360,23 @@ class Config():
         # v150: contrastive on pre-VQ routed visual tokens instead of
         # post-VQ continuous_code -- D-dim continuous uniformity gradient
         # at the routing layer.
+        # (2026-10-13, T1/T2) the text-similarity temperature: which caption space the
+        # per-pair cosine is measured in, and which forward the per-slot contrastive
+        # term acts on. Defaults are bit-identical to the recipe.
+        loss_arg.add_argument('--cibhash_dynamic_tau_space',
+            dest='cibhash_dynamic_tau_space', type=str, default='raw', choices=['raw', 'transformed'],
+            help="T1 (2026-10-13): 'raw' (default) measures the per-pair caption cosine on the "
+                 "cached raw CLIP text features; 'transformed' on the features after the text "
+                 "transform (partial whitening), the space the router and text_code_kl use.")
+        loss_arg.add_argument('--cibhash_path',
+            dest='cibhash_path', type=str, default='text', choices=['text', 'notext', 'both'],
+            help="T2 (2026-10-13): 'text' (default) = the per-slot two-view contrastive on the "
+                 "caption-routed forwards; 'notext' = on two extra caption-free (deployment-routed) "
+                 "forwards of the same views (no EMA write); 'both' = (1 - w) * text + w * notext "
+                 "with w = --cibhash_notext_weight. One term either way.")
+        loss_arg.add_argument('--cibhash_notext_weight',
+            dest='cibhash_notext_weight', type=float, default=0.5,
+            help="T2 (2026-10-13): weight of the caption-free path when --cibhash_path both (0 < w < 1).")
         loss_arg.add_argument('--cibhash_ntxent_source',
             dest='cibhash_ntxent_source', type=str, default='continuous_code',
             choices=['continuous_code', 'visual_token'],

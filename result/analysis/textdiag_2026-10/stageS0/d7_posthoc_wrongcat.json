@@ -1,0 +1,145 @@
+{
+ "images": 579,
+ "note": "post-hoc control, not pre-registered",
+ "current": {
+  "ratio_right": {
+   "mean": 0.3745,
+   "ci95": [
+    0.3495,
+    0.4014
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "ratio_wrong_same_image": {
+   "mean": 0.6307,
+   "ci95": [
+    0.5966,
+    0.6652
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "ratio_right_minus_wrong": {
+   "mean": -0.2562,
+   "ci95": [
+    -0.289,
+    -0.2246
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "auc_right": {
+   "mean": 0.2413,
+   "ci95": [
+    0.2324,
+    0.2511
+   ],
+   "n_images": 579,
+   "n_pairs": 1569
+  },
+  "auc_wrong_same_image": {
+   "mean": 0.4298,
+   "ci95": [
+    0.4204,
+    0.4398
+   ],
+   "n_images": 579,
+   "n_pairs": 1583
+  }
+ },
+ "clear": {
+  "ratio_right": {
+   "mean": 8.8367,
+   "ci95": [
+    8.3733,
+    9.3544
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "ratio_wrong_same_image": {
+   "mean": 0.9096,
+   "ci95": [
+    0.8202,
+    0.9985
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "ratio_right_minus_wrong": {
+   "mean": 7.9271,
+   "ci95": [
+    7.4648,
+    8.4462
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "auc_right": {
+   "mean": 0.8853,
+   "ci95": [
+    0.8783,
+    0.892
+   ],
+   "n_images": 579,
+   "n_pairs": 1569
+  },
+  "auc_wrong_same_image": {
+   "mean": 0.5008,
+   "ci95": [
+    0.4875,
+    0.5125
+   ],
+   "n_images": 579,
+   "n_pairs": 1583
+  }
+ },
+ "value": {
+  "ratio_right": {
+   "mean": 8.7058,
+   "ci95": [
+    8.1473,
+    9.2267
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "ratio_wrong_same_image": {
+   "mean": 0.6943,
+   "ci95": [
+    0.6072,
+    0.782
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "ratio_right_minus_wrong": {
+   "mean": 8.0115,
+   "ci95": [
+    7.4693,
+    8.5233
+   ],
+   "n_images": 579,
+   "n_pairs": 1600
+  },
+  "auc_right": {
+   "mean": 0.8219,
+   "ci95": [
+    0.8134,
+    0.8299
+   ],
+   "n_images": 579,
+   "n_pairs": 1569
+  },
+  "auc_wrong_same_image": {
+   "mean": 0.4777,
+   "ci95": [
+    0.4675,
+    0.4872
+   ],
+   "n_images": 579,
+   "n_pairs": 1583
+  }
+ }
+}

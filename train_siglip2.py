@@ -432,6 +432,8 @@ def _build_active_loss_types(args) -> list:
     if str(getattr(args, 'anchor_source', 'codebook_mean') or 'codebook_mean') != 'codebook_mean':
         keys.extend(['anchor_fidelity', 'anchor_ss_p'])
     if _on('lambda_anchor_pred'):       keys.append('loss_anchor_pred')
+    if _on('lambda_plan_distill'):      keys.extend(['loss_plan_distill', 'free_plan_agree'])   # (Stage PD)
+    if _on('lambda_anchor_distill'):    keys.extend(['loss_anchor_distill', 'free_anchor_cos'])  # (addendum I)
     if bool(getattr(args, 'anchor_mix', False)): keys.append('anchor_mix_alpha')
     if _on('lambda_sim_spread'):        keys.append('loss_sim_spread')
     if _on('lambda_bio_constraint'):    keys.append('loss_bio_constraint')
@@ -783,6 +785,31 @@ def _validate_anchor_source_args(args) -> None:
             raise ValueError("--anchor_mix requires --train_routing_mode text")
 
 
+def _validate_routing_key_source_args(args) -> None:
+    """(2026-10-09, Stage S1) startup validator for --routing_key_source. Default
+    "residual" always passes. packed_* needs the Sinkhorn router and refuses the
+    routing-input features that would read the packed tokens differently
+    (--residualize_visual_for_routing, --visual_adapter_after_router,
+    --bidirectional_token_prune). The cache layout itself is checked by the model
+    on the first forward (width 2*H_v)."""
+    src = str(getattr(args, "routing_key_source", "residual") or "residual")
+    if src not in ("residual", "packed_residual", "packed_dense"):
+        raise ValueError(f"--routing_key_source must be residual|packed_residual|packed_dense (got {src!r})")
+    # (2026-10-09, Stage S1v) --patch_value_source dense needs a packed cache.
+    pvs = str(getattr(args, "patch_value_source", "residual") or "residual")
+    if pvs not in ("residual", "dense"):
+        raise ValueError(f"--patch_value_source must be residual|dense (got {pvs!r})")
+    if src == "residual":
+        if pvs != "residual":
+            raise ValueError("--patch_value_source dense needs --routing_key_source packed_residual or packed_dense")
+        return
+    if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+        raise ValueError(f"--routing_key_source {src} supports --router_type sinkhorn only")
+    for flag in ("residualize_visual_for_routing", "visual_adapter_after_router", "bidirectional_token_prune"):
+        if bool(getattr(args, flag, False)):
+            raise ValueError(f"--routing_key_source {src} is incompatible with --{flag}")
+
+
 def _anchor_schedule_t(epoch: int, args) -> float:
     """Normalised position in [0, 1] of `epoch` on the Stage 3-C schedules.
     Horizon H: --anchor_ss_horizon / --anchor_mix_horizon (whichever is set)
@@ -815,6 +842,255 @@ def _anchor_mix_alpha_for_epoch(epoch: int, args) -> float:
     return 1.0 - _anchor_schedule_t(epoch, args)
 
 
+def _validate_text_code_kl_share_args(args) -> None:
+    """(2026-10-12, K1') startup validator for the text_code_kl soft-sharing
+    flags and the 'notext' path. Runs right after _validate_routing_key_source_args,
+    before the seed, the model, any checkpoint load or any DataLoader. Defaults
+    (share 0.0, path 'text') always pass.
+
+    Refused (ValueError):
+      * share outside [0, 1);
+      * share > 0 with lambda_text_code_kl == 0 (the flag would be inert) or
+        with share_tau <= 0 (no temperature);
+      * path 'notext' with lambda_text_code_kl == 0 (inert), with
+        --disable_text_supervision (no caption side), with --train_routing_mode
+        codebook_mean (the caption path already routes as deployment, the extra
+        forward would duplicate it), with --lambda_path_consistency > 0 (both
+        arms own the extra no-text forward; keep them distinct), or with
+        --eval_routing_mode text_prototype (the extra forward would not be the
+        served routing).
+    """
+    share = float(getattr(args, "text_code_kl_share", 0.0))
+    tau = float(getattr(args, "text_code_kl_share_tau", 0.0))
+    path = str(getattr(args, "text_code_kl_path", "text") or "text")
+    lam = float(getattr(args, "lambda_text_code_kl", 0.0))
+    problems = []
+    if not (0.0 <= share < 1.0):
+        problems.append(f"--text_code_kl_share must be in [0, 1) (got {share})")
+    if share > 0.0 and lam <= 0.0:
+        problems.append("--text_code_kl_share > 0 requires --lambda_text_code_kl > 0 (the flag would be inert)")
+    if share > 0.0 and tau <= 0.0:
+        problems.append(f"--text_code_kl_share > 0 requires --text_code_kl_share_tau > 0 (got {tau})")
+    if path not in ("text", "notext"):
+        problems.append(f"--text_code_kl_path must be text|notext (got {path!r})")
+    if path == "notext":
+        if lam <= 0.0:
+            problems.append("--text_code_kl_path notext requires --lambda_text_code_kl > 0 (the flag would be inert)")
+        if bool(getattr(args, "disable_text_supervision", False)):
+            problems.append("--text_code_kl_path notext is incompatible with --disable_text_supervision")
+        if str(getattr(args, "train_routing_mode", "text")) == "codebook_mean":
+            problems.append("--text_code_kl_path notext is incompatible with --train_routing_mode codebook_mean")
+        if float(getattr(args, "lambda_path_consistency", 0.0)) > 0.0:
+            problems.append("--text_code_kl_path notext is incompatible with --lambda_path_consistency > 0")
+        if str(getattr(args, "eval_routing_mode", "codebook_mean")) == "text_prototype":
+            problems.append("--text_code_kl_path notext is incompatible with --eval_routing_mode text_prototype")
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
+def _validate_cibhash_path_args(args) -> None:
+    """(2026-10-13, T1/T2) startup validator for --cibhash_dynamic_tau_space and --cibhash_path.
+    Runs right after _validate_text_code_kl_share_args, before the seed, the model, any
+    checkpoint load or any DataLoader. Defaults ('raw', 'text') always pass.
+
+    Refused (ValueError):
+      * space 'transformed' without --cibhash_dynamic_tau (inert);
+      * path 'notext'/'both' with lambda_cibhash_ntxent == 0 (inert), without
+        --use_paired_aug_ntxent (the term needs two cached views), with
+        --disable_text_supervision, --train_routing_mode codebook_mean,
+        --lambda_path_consistency > 0 or --eval_routing_mode text_prototype
+        (same reasons as for --text_code_kl_path notext);
+      * path 'both' with --cibhash_notext_weight outside (0, 1).
+    """
+    space = str(getattr(args, "cibhash_dynamic_tau_space", "raw") or "raw")
+    path = str(getattr(args, "cibhash_path", "text") or "text")
+    w = float(getattr(args, "cibhash_notext_weight", 0.5))
+    problems = []
+    if space not in ("raw", "transformed"):
+        problems.append(f"--cibhash_dynamic_tau_space must be raw|transformed (got {space!r})")
+    if space == "transformed" and not bool(getattr(args, "cibhash_dynamic_tau", False)):
+        problems.append("--cibhash_dynamic_tau_space transformed requires --cibhash_dynamic_tau (the flag would be inert)")
+    if path not in ("text", "notext", "both"):
+        problems.append(f"--cibhash_path must be text|notext|both (got {path!r})")
+    if path in ("notext", "both"):
+        if float(getattr(args, "lambda_cibhash_ntxent", 0.0)) <= 0.0:
+            problems.append(f"--cibhash_path {path} requires --lambda_cibhash_ntxent > 0 (the flag would be inert)")
+        if not bool(getattr(args, "use_paired_aug_ntxent", False)):
+            problems.append(f"--cibhash_path {path} requires --use_paired_aug_ntxent (two cached views)")
+        if bool(getattr(args, "disable_text_supervision", False)):
+            problems.append(f"--cibhash_path {path} is incompatible with --disable_text_supervision")
+        if str(getattr(args, "train_routing_mode", "text")) == "codebook_mean":
+            problems.append(f"--cibhash_path {path} is incompatible with --train_routing_mode codebook_mean")
+        if float(getattr(args, "lambda_path_consistency", 0.0)) > 0.0:
+            problems.append(f"--cibhash_path {path} is incompatible with --lambda_path_consistency > 0")
+        if str(getattr(args, "eval_routing_mode", "codebook_mean")) == "text_prototype":
+            problems.append(f"--cibhash_path {path} is incompatible with --eval_routing_mode text_prototype")
+    if path == "both" and not (0.0 < w < 1.0):
+        problems.append(f"--cibhash_path both needs 0 < --cibhash_notext_weight < 1 (got {w})")
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
+def _validate_free_router_args(args) -> None:
+    """(2026-10-13, Stage PD) startup validator for --free_router / --lambda_plan_distill /
+    --free_router_freeze_epoch. Runs right after _validate_cibhash_path_args, before the
+    seed, the model, any checkpoint load or any DataLoader. Defaults always pass.
+
+    Refused (ValueError):
+      * --lambda_plan_distill > 0 or --free_router_freeze_epoch != 0 without --free_router anchors (inert);
+      * --free_router anchors with --lambda_plan_distill <= 0 (an untrained student would route with noise);
+      * --lambda_anchor_distill < 0, or > 0 without --free_router anchors and --lambda_plan_distill > 0;
+      * --free_router_freeze_epoch < 0, or >= the last trained epoch (no stage 2 would happen);
+      * --free_router anchors with any routing input the student path does not reproduce:
+        router_type != sinkhorn, train_routing_mode != text, disable_text_supervision,
+        anchor_source != codebook_mean, anchor_mix, eval_routing_mode text_prototype,
+        use_null_centroid, route_global_text, routing_mass_alpha > 0, null_free_marginal,
+        bidirectional_token_prune / bidirectional_prune_only, routing_cls_verified_consensus_mask,
+        routing_text_evidence_penalty > 0, routing_token_ot_evidence, routing_specificity_marginal,
+        lambda_path_consistency > 0;
+      * two-stage (freeze_epoch >= 1) with --text_code_kl_path notext or --cibhash_path != text
+        (after the freeze every training forward is already caption-free).
+    """
+    mode = str(getattr(args, "free_router", "none") or "none")
+    lam = float(getattr(args, "lambda_plan_distill", 0.0) or 0.0)
+    fe = int(getattr(args, "free_router_freeze_epoch", 0) or 0)
+    problems = []
+    tgt = str(getattr(args, "plan_distill_target", "premask") or "premask")
+    if tgt not in ("premask", "postmask"):
+        problems.append(f"--plan_distill_target must be premask|postmask (got {tgt!r})")
+    if tgt == "postmask":
+        if mode != "anchors" or lam <= 0.0:
+            problems.append("--plan_distill_target postmask requires --free_router anchors and --lambda_plan_distill > 0 (inert otherwise)")
+        if not (bool(getattr(args, "routing_adaptive_topp", False)) or getattr(args, "routing_topp", None) is not None
+                or getattr(args, "routing_topk", None) is not None or bool(getattr(args, "routing_ambiguity_topk", False))):
+            problems.append("--plan_distill_target postmask needs a routing mask (adaptive top-p, top-p, top-k or ambiguity top-k); "
+                            "without one the post-mask plan equals the pre-mask plan")
+    lad = float(getattr(args, "lambda_anchor_distill", 0.0) or 0.0)
+    if lad < 0.0:
+        problems.append(f"--lambda_anchor_distill must be >= 0 (got {lad})")
+    elif lad > 0.0 and (mode != "anchors" or lam <= 0.0):
+        problems.append("--lambda_anchor_distill > 0 requires --free_router anchors and --lambda_plan_distill > 0 (inert otherwise)")
+    if mode not in ("none", "anchors"):
+        problems.append(f"--free_router must be none|anchors (got {mode!r})")
+    if mode == "none":
+        if lam > 0.0:
+            problems.append("--lambda_plan_distill > 0 requires --free_router anchors (the term would be inert)")
+        if fe != 0:
+            problems.append("--free_router_freeze_epoch requires --free_router anchors (the flag would be inert)")
+    else:
+        if lam <= 0.0:
+            problems.append("--free_router anchors requires --lambda_plan_distill > 0 (an untrained student would route with noise)")
+        last = getattr(args, "stop_after_epoch", None)
+        last = int(last) if last not in (None, 0) else int(getattr(args, "epoch", 0) or 0)
+        if fe < 0:
+            problems.append(f"--free_router_freeze_epoch must be >= 0 (got {fe})")
+        elif fe > 0 and fe >= last:
+            problems.append(f"--free_router_freeze_epoch {fe} >= the last trained epoch count {last}: no stage 2 would run")
+        checks = [
+            (str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn", "--router_type other than sinkhorn"),
+            (str(getattr(args, "train_routing_mode", "text")) != "text", "--train_routing_mode other than text"),
+            (bool(getattr(args, "disable_text_supervision", False)), "--disable_text_supervision"),
+            (str(getattr(args, "anchor_source", "codebook_mean") or "codebook_mean") != "codebook_mean", "--anchor_source other than codebook_mean"),
+            (bool(getattr(args, "anchor_mix", False)), "--anchor_mix"),
+            (str(getattr(args, "eval_routing_mode", "codebook_mean")) == "text_prototype", "--eval_routing_mode text_prototype"),
+            (bool(getattr(args, "use_null_centroid", False)), "--use_null_centroid"),
+            (bool(getattr(args, "route_global_text", False)), "--route_global_text"),
+            (float(getattr(args, "routing_mass_alpha", 0.0) or 0.0) > 0.0, "--routing_mass_alpha > 0"),
+            (bool(getattr(args, "null_free_marginal", False)), "--null_free_marginal"),
+            (bool(getattr(args, "bidirectional_token_prune", False)), "--bidirectional_token_prune"),
+            (bool(getattr(args, "bidirectional_prune_only", False)), "--bidirectional_prune_only"),
+            (bool(getattr(args, "routing_cls_verified_consensus_mask", False)), "--routing_cls_verified_consensus_mask"),
+            (float(getattr(args, "routing_text_evidence_penalty", 0.0) or 0.0) > 0.0, "--routing_text_evidence_penalty > 0"),
+            (bool(getattr(args, "routing_token_ot_evidence", False)), "--routing_token_ot_evidence"),
+            (bool(getattr(args, "routing_specificity_marginal", False)), "--routing_specificity_marginal"),
+            (float(getattr(args, "lambda_path_consistency", 0.0) or 0.0) > 0.0, "--lambda_path_consistency > 0"),
+        ]
+        for bad, name in checks:
+            if bad:
+                problems.append(f"--free_router anchors is incompatible with {name}")
+        if fe > 0:
+            if str(getattr(args, "text_code_kl_path", "text") or "text") != "text":
+                problems.append("two-stage --free_router (freeze_epoch >= 1) is incompatible with --text_code_kl_path notext")
+            if str(getattr(args, "cibhash_path", "text") or "text") != "text":
+                problems.append("two-stage --free_router (freeze_epoch >= 1) is incompatible with --cibhash_path other than text")
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
+# Routing modes a caption-free (deployment) forward may report: codebook-mean anchors, the
+# image-conditioned anchors of Stage 3-C (memory / predictor) and the Stage PD student router.
+# The trainer's no-text forward check uses this; extraction_siglip2 keeps its own copy.
+_DEPLOYMENT_ROUTING_MODES = ("codebook_mean", "memory", "predictor", "free_router")
+
+
+def _slim_state_dict(model) -> dict:
+    """(2026-10-14) the state dict without every tensor that shares storage with a backbone.*
+    tensor (the frozen CLIP and its aliases such as visual_encoder.* / text_encoder.*). With
+    --freeze_backbone those tensors are the pretrained weights the model rebuilds itself, so a
+    strict=False load of the slim dict restores the full state."""
+    sd = model.state_dict()
+    bb = {v.untyped_storage().data_ptr() for k, v in sd.items()
+          if k.startswith("backbone.") and torch.is_tensor(v)}
+    return {k: v for k, v in sd.items()
+            if not (torch.is_tensor(v) and v.untyped_storage().data_ptr() in bb)}
+
+
+def _save_epoch_checkpoint(model, args, e: int) -> str:
+    """(2026-10-14) slim checkpoint of epoch e in <run dir>/epoch_ckpt/e<eee>/ with its runtime
+    sidecar (the epoch the scorers' resolver reads) and a copy of args.txt."""
+    import shutil
+    from dna_utils.runtime_state import resolve_horizons as _rh, write_checkpoint_metadata as _wcm
+    d = os.path.join(args.save_model_state_path, "epoch_ckpt", f"e{int(e):03d}")
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, "model_state_dict.pth")
+    torch.save(_slim_state_dict(model), p)
+    src = os.path.join(args.save_model_state_path, "args.txt")
+    if os.path.exists(src):
+        shutil.copy2(src, os.path.join(d, "args.txt"))
+    _h = _rh(args)
+    _wcm(p,
+         checkpoint_epoch_zero_based=int(e),
+         training_epoch_budget=int(args.epoch),
+         stop_after_epoch=getattr(args, "stop_after_epoch", None),
+         lr_schedule_horizon=_h.lr_schedule_horizon,
+         sinkhorn_schedule_horizon=_h.sinkhorn_schedule_horizon,
+         sinkhorn_epsilon_init=getattr(args, "sinkhorn_epsilon_init", None),
+         sinkhorn_epsilon_final=getattr(args, "sinkhorn_epsilon_final", None),
+         lr_scheduler=str(getattr(args, "lr_scheduler", "cosine")),
+         extra={"checkpoint_role": "epoch_checkpoint_slim",
+                "excluded": "tensors sharing storage with backbone.* (frozen CLIP)"})
+    return d
+
+
+def _validate_epoch_checkpoint_args(args) -> None:
+    """(2026-10-14) --epoch_checkpoint_every: refuse K < 0, and K >= 1 without --freeze_backbone
+    (a slim checkpoint omits the backbone, valid only while it stays the pretrained weights)."""
+    k = int(getattr(args, "epoch_checkpoint_every", 0) or 0)
+    if k < 0:
+        raise ValueError(f"--epoch_checkpoint_every must be >= 0 (got {k})")
+    if k > 0 and not bool(getattr(args, "freeze_backbone", False)):
+        raise ValueError("--epoch_checkpoint_every requires --freeze_backbone (slim checkpoints omit the backbone)")
+
+
+def _free_router_enter_stage2(model, e: int, args) -> bool:
+    """(2026-10-13, Stage PD) at the start of epoch e: enter stage 2 (freeze the student
+    router, route every training forward with it) when --free_router_freeze_epoch E >= 1
+    and e >= E and the model is not in stage 2 yet. Returns True on the switching epoch."""
+    fe = int(getattr(args, "free_router_freeze_epoch", 0) or 0)
+    if (fe > 0 and e >= fe and getattr(model, "free_router", None) is not None
+            and not bool(getattr(model, "_free_router_stage2", False))):
+        model.set_free_router_stage2(True)
+        return True
+    return False
+
+
+def _k1d_should_run(using_cache: bool, active: bool) -> bool:
+    """(2026-10-12, K1'd) the extra caption-free forward runs on every cached
+    step, in training AND validation, when --text_code_kl_path notext is
+    active, so the criterion always receives `outputs_notext`. No RNG."""
+    return bool(using_cache) and bool(active)
+
+
 def _td_should_run(train: bool, using_cache: bool, lam: float, p: float,
                    gen: "torch.Generator") -> bool:
     """TD (2026-10-07): per-step gate for the extra no-text student forward.
@@ -843,6 +1119,12 @@ def main(args: Config):
     _validate_train_routing_mode_args(args)
     # (2026-10-08, Stage 3-C) refuse bad image-conditioned-anchor flag combinations.
     _validate_anchor_source_args(args)
+    # (2026-10-09, Stage S1) refuse bad routing-key-source combinations.
+    _validate_routing_key_source_args(args)
+    _validate_text_code_kl_share_args(args)
+    _validate_cibhash_path_args(args)
+    _validate_free_router_args(args)
+    _validate_epoch_checkpoint_args(args)
 
     # Seed before constructing the model, loaders, optimizer, or any auxiliary
     # clustering state. Keeping this inside main also covers programmatic
@@ -1227,6 +1509,16 @@ def main(args: Config):
     _td_lambda = float(getattr(args, "lambda_path_consistency", 0.0))
     _td_p      = float(getattr(args, "text_dropout_p", 0.0))
     _td_routing_checked = [False]   # one-time routing_mode assertion
+    # (2026-10-12, K1'd) text_code_kl on the caption-free forward: the extra
+    # forward runs every cached step (train and val) with the quantizer's EMA
+    # write and revival skipped once, so it changes no codebook state.
+    _k1d_active = (float(getattr(args, "lambda_text_code_kl", 0.0)) > 0.0
+                   and str(getattr(args, "text_code_kl_path", "text") or "text") == "notext")
+    # (2026-10-13, T2) the per-slot contrastive on the caption-free forwards: both views
+    # get an extra no-text forward (EMA write and revival skipped once each).
+    _cib_notext_active = (float(getattr(args, "lambda_cibhash_ntxent", 0.0)) > 0.0
+                          and str(getattr(args, "cibhash_path", "text") or "text") in ("notext", "both"))
+    _notext_active = _k1d_active or _cib_notext_active
     # Dedicated CPU generator for the per-step text-dropout draw. Creating it
     # does not touch the global RNG, and _td_should_run only draws from it
     # (and only when 0 < p < 1), so data order / worker seeds / dropout masks
@@ -1439,7 +1731,13 @@ def main(args: Config):
             # The per-step draw uses the dedicated `_td_gen` generator, never
             # the global RNG (see _td_should_run).
             out_notext = None
-            if _td_should_run(train, using_cache, _td_lambda, _td_p, _td_gen):
+            # `_td_should_run` is evaluated first so its RNG draws are unchanged
+            # by the K1'd gate (the validator refuses the two arms together).
+            _run_td = _td_should_run(train, using_cache, _td_lambda, _td_p, _td_gen)
+            if _run_td or _k1d_should_run(using_cache, _notext_active):
+                if _notext_active and train:
+                    # (2026-10-12, K1'd / 2026-10-13, T2) this forward must not write the codebook
+                    model.quantizer._ema_skip_once = True
                 out_notext = model(
                     pixel_values=None,
                     part_input_ids=None,
@@ -1451,13 +1749,29 @@ def main(args: Config):
                     cached_has_text=None,
                 )
                 if not _td_routing_checked[0]:
-                    if out_notext.get("routing_mode") not in ("codebook_mean", "memory", "predictor"):
+                    if out_notext.get("routing_mode") not in _DEPLOYMENT_ROUTING_MODES:
                         raise RuntimeError(
                             "[path_consistency] no-text forward returned "
                             f"routing_mode={out_notext.get('routing_mode')!r}, "
                             "expected a deployment routing mode"
                         )
                     _td_routing_checked[0] = True
+            # (2026-10-13, T2) caption-free forward of VIEW 2 for the per-slot contrastive on the
+            # deployment path; same inputs as `out_view2`, no text, no codebook write.
+            out_notext_view2 = None
+            if _k1d_should_run(using_cache, _cib_notext_active) and v29_aug_cached:
+                if train:
+                    model.quantizer._ema_skip_once = True
+                out_notext_view2 = model(
+                    pixel_values=None,
+                    part_input_ids=None,
+                    part_attention_mask=None,
+                    return_routing=True,
+                    cached_visual_tokens_raw=batch['cached_visual_tokens_aug1'].to(args.device),
+                    cached_visual_global=batch['cached_visual_global_aug1'].to(args.device),
+                    cached_text_part_raw=None,
+                    cached_has_text=None,
+                )
 
             # ---- labels ----------------------------------------------------
             mh_labels = batch.get('label',
@@ -1488,6 +1802,7 @@ def main(args: Config):
                 outputs_view2=out_view2,
                 enable_counterfactual=bool(train),
                 outputs_notext=out_notext,   # TD (2026-10-07); None when off
+                outputs_notext_view2=out_notext_view2,   # (2026-10-13, T2); None when off
             )
             loss = loss_dict['loss']
 
@@ -1572,6 +1887,10 @@ def main(args: Config):
             model.set_anchor_ss(_anchor_ss_p_for_epoch(e, args), _anchor_ss_gen)
         if hasattr(model, "set_anchor_mix_alpha"):
             model.set_anchor_mix_alpha(_anchor_mix_alpha_for_epoch(e, args))
+        # (2026-10-13, Stage PD) two-stage student router: freeze it and route every
+        # training forward with it from --free_router_freeze_epoch on.
+        if _free_router_enter_stage2(model, e, args):
+            print(f"[free-router] epoch {e}: stage 2 -- student frozen, training routes with it")
 
         # (c-1, 2026-09-20 branch arch-exp-2026-09) end of the VQ-free stage:
         # k-means the routed visual tokens into the codebook before this
@@ -1779,6 +2098,12 @@ def main(args: Config):
                          "selection_value": float(_eval_mAP),
                      })
                 print(f"[best-ckpt] new best mid-eval mAP={_eval_mAP:.4f} at epoch {e} — saved to model_state_dict_best.pth")
+
+        # (2026-10-14) slim epoch checkpoints every --epoch_checkpoint_every epochs (the mid-eval epochs at K = 5)
+        _eck = int(getattr(args, "epoch_checkpoint_every", 0) or 0)
+        if _eck > 0 and (e + 1) % _eck == 0:
+            _ecd = _save_epoch_checkpoint(model, args, e)
+            print(f"[epoch-ckpt] epoch {e}: slim checkpoint -> {_ecd}")
 
         # Save ONLY the final-epoch checkpoint. Per-epoch intermediates were
         # ~1.5 GB each (SigLIP2 backbone serialized), filling /home quickly.

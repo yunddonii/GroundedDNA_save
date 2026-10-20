@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 12261.43it/s]
+{
+ "dataset": "nuswide",
+ "source_cache": "/data/yschoi/groundeddna_cache_v6prov/nuswide_clip_tokens",
+ "n_cache_rows": 195834,
+ "rows": "train_all_rows.npy",
+ "n_rows": 10500,
+ "rows_sha256": "caecb83953efd92d122a5ccac006920dc7e7eddd6d313d4761951bc953429b69",
+ "transform": "extract_clip_features._default_transform(224)",
+ "backbone": "openai/clip-vit-base-patch16",
+ "definitions": {
+  "global": "visual_projection(post_layernorm(last_hidden_state[:,0]))",
+  "current_mean": "mean_p visual_projection(post_layernorm(last_hidden_state[:,1:]))",
+  "clear_mean": "mean_p visual_projection(post_layernorm(out_proj(softmax(q q^T*scale) v)(ln_1(h_{L-1}))[:,1:])), no residual, no FFN",
+  "value_mean": "mean_p visual_projection(post_layernorm(out_proj(v(ln_1(h_{L-1})))[:,1:])), no residual, no FFN"
+ },
+ "unreadable_images": 0,
+ "PC2_global_vs_cached_visual_global": {
+  "mean_cos": 1.0,
+  "min_cos": 1.0
+ },
+ "seconds": 91.8
+}

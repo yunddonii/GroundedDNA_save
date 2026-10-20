@@ -1182,7 +1182,13 @@ class SemanticCodebookQuantizer(nn.Module):
         )
         _ov = getattr(self, "_ema_assign_override", None)
         self._ema_assign_override = None                   # consumed by this call only
-        if self.update_mode == "ema" and self.training and not _frozen and not self.bypass:
+        # (2026-10-12, K1'd) one-shot skip of the EMA write and the revival
+        # counter for the extra caption-free forward, so that forward changes
+        # no codebook state. Consumed by this call whether or not the EMA
+        # branch would have run; False (default) keeps the behaviour exactly.
+        _skip_once = bool(getattr(self, "_ema_skip_once", False))
+        self._ema_skip_once = False
+        if self.update_mode == "ema" and self.training and not _frozen and not self.bypass and not _skip_once:
             _ema_idx = indices if _ov is None else torch.where(_ov >= 0, _ov, indices)
             self._ema_update(semantic_visual_tokens.detach(), _ema_idx)
             # dead-code rejuvenation -- run every `revive_every` training
@@ -1248,6 +1254,7 @@ class CodonHead(nn.Module):
         num_codons: int = 3,
         chunk_layernorm: bool = False,                 # v122: L = codon-positions per codebook
         chunk_interleave: bool = False,
+        structure: str = "shared",
     ) -> None:
         super().__init__()
         self.num_codons: int = int(num_codons)
@@ -1375,6 +1382,68 @@ class CodonHead(nn.Module):
             self.fc_pos_adapter = None
         self.use_gumbel_softmax: bool = bool(use_gumbel_softmax)
         self.gumbel_tau: float = float(gumbel_tau)
+        # (2026-10-15, Stage PD addendum K) codon-head structure. 'shared' = the
+        # legacy head (one Linear(chunk, 4) for every position). 'per_position' =
+        # one classifier per position; 'tree' = position p's classifier is
+        # SELECTED by the bases already chosen (1 / 4 / 16 classifiers), so the
+        # three positions can split the codewords jointly. Position 0 reuses
+        # self.fc; every new classifier is a COPY of self.fc (no RNG drawn), so at
+        # step 0 both structures compute exactly the legacy head.
+        self.structure: str = str(structure or "shared")
+        if self.structure not in ("shared", "per_position", "tree"):
+            raise ValueError(f"[CodonHead] structure must be shared|per_position|tree, got {self.structure!r}")
+        if self.structure != "shared":
+            bad = [n for n, v in (("use_text_anchor", self.use_text_anchor), ("residual_split", self.residual_split),
+                                  ("position_specific_head", self.position_specific_head),
+                                  ("head_hidden_dim > 0", self.head_hidden_dim > 0), ("use_full_linear", self.use_full_linear),
+                                  ("position_residual_adapter", self.position_residual_adapter),
+                                  ("use_residual", self.use_residual), ("chunk_layernorm", self.chunk_norm is not None),
+                                  ("chunk_interleave", self.chunk_interleave), ("use_gumbel_softmax", self.use_gumbel_softmax),
+                                  ("num_codons != 3", self.num_codons != 3)) if v]
+            if bad:
+                raise ValueError(f"[CodonHead] structure={self.structure!r} is incompatible with: {', '.join(bad)}")
+            w0 = self.fc.weight.detach().clone(); b0 = self.fc.bias.detach().clone()        # [4, chunk], [4]
+            n1, n2 = (1, 1) if self.structure == "per_position" else (4, 16)
+            self.pos1_w = nn.Parameter(w0.unsqueeze(0).repeat(n1, 1, 1))                    # [n1, 4, chunk]
+            self.pos1_b = nn.Parameter(b0.unsqueeze(0).repeat(n1, 1))                       # [n1, 4]
+            self.pos2_w = nn.Parameter(w0.unsqueeze(0).repeat(n2, 1, 1))                    # [n2, 4, chunk]
+            self.pos2_b = nn.Parameter(b0.unsqueeze(0).repeat(n2, 1))                       # [n2, 4]
+
+    def _structured_logits(self, h: torch.Tensor, train: bool):
+        """(addendum K) h [B, 3, chunk] -> (logits [B, 3, 4], exact joint [B, 64] | None).
+
+        per_position: three independent classifiers. tree: the classifier of
+        position 1 is selected by base 0 and that of position 2 by (base 0, base 1).
+        Forward value = the selected classifier exactly; in training the
+        straight-through term sum_a (soft_a - sg(soft_a)) * logits_a (value 0)
+        sends gradient into the earlier position's softmax, as d(hard - sg(soft) + soft).
+        The exact joint p0(a) p1(k|a) p2(m|a,k) is ordered a*16 + k*4 + m, the
+        flatten order of the outer product used by the codon_joint loss."""
+        l0 = self.fc(h[:, 0, :])                                                        # [B, 4]
+        if self.structure == "per_position":
+            l1 = F.linear(h[:, 1, :], self.pos1_w[0], self.pos1_b[0])
+            l2 = F.linear(h[:, 2, :], self.pos2_w[0], self.pos2_b[0])
+            return torch.stack([l0, l1, l2], dim=1), None
+        B = h.shape[0]
+        a1 = torch.einsum("bc,akc->bak", h[:, 1, :], self.pos1_w) + self.pos1_b         # [B, 4, 4]   (prefix a, base k)
+        a2 = torch.einsum("bc,akc->bak", h[:, 2, :], self.pos2_w) + self.pos2_b         # [B, 16, 4]  (prefix a*4+k, base m)
+        rows = torch.arange(B, device=h.device)
+        i0 = l0.argmax(dim=-1)                                                          # [B]
+        l1 = a1[rows, i0]                                                               # [B, 4]
+        if train:
+            s0 = l0.softmax(dim=-1)
+            l1 = l1 + ((s0 - s0.detach()).unsqueeze(-1) * a1).sum(dim=1)
+        i1 = l1.argmax(dim=-1)
+        l2 = a2[rows, i0 * 4 + i1]                                                      # [B, 4]
+        if train:
+            s1 = l1.softmax(dim=-1)
+            h0 = F.one_hot(i0, 4).to(s0.dtype); h1 = F.one_hot(i1, 4).to(s1.dtype)
+            dq = ((s0 - s0.detach()).unsqueeze(-1) * h1.unsqueeze(1)
+                  + h0.unsqueeze(-1) * (s1 - s1.detach()).unsqueeze(1)).reshape(B, 16)  # value 0
+            l2 = l2 + (dq.unsqueeze(-1) * a2).sum(dim=1)
+        p0 = l0.softmax(dim=-1); p1 = a1.softmax(dim=-1); p2 = a2.softmax(dim=-1)
+        joint = ((p0.unsqueeze(-1) * p1).reshape(B, 16).unsqueeze(-1) * p2).reshape(B, 64)
+        return torch.stack([l0, l1, l2], dim=1), joint
 
     def forward(
         self,
@@ -1404,6 +1473,7 @@ class CodonHead(nn.Module):
             gate_mean = gate.mean().detach()
             residual = gate.unsqueeze(-1) * residual                       # [B, D]
         L = self.num_codons
+        joint = None                                                      # (addendum K) exact joint, tree only
 
         def _split(t: torch.Tensor) -> torch.Tensor:
             """[B, d_model] -> [B, L, chunk]. Contiguous unless interleaving."""
@@ -1460,6 +1530,9 @@ class CodonHead(nn.Module):
                 # codeword (no chunk partition) -> reshape to [B, L, 4].
                 logits = self.fc(x).view(B, L, 4)                          # [B, L, 4]
                 loss_text_anchor = torch.zeros((), device=x.device, dtype=x.dtype)
+            elif self.structure != "shared":
+                logits, joint = self._structured_logits(h, train=self.training)   # (addendum K)
+                loss_text_anchor = torch.zeros((), device=x.device, dtype=x.dtype)
             else:
                 logits = self.fc(h)                                       # [B, L, 4]
                 if self.fc_pos_adapter is not None:
@@ -1501,6 +1574,7 @@ class CodonHead(nn.Module):
             "dna_hash_code_st":   st,       # always the gradient-bearing path
             "loss_text_anchor":   loss_text_anchor,  # scalar (v66 aux CE)
             "residual_gate_mean": gate_mean,         # scalar (v71a logging)
+            "codon_joint_probs":  joint,             # [B, 64] | None (addendum K, tree)
         }
 
     def decode_codeword(self, codewords: torch.Tensor) -> torch.Tensor:
@@ -1522,6 +1596,8 @@ class CodonHead(nn.Module):
         )
         L = self.num_codons
         h = codewords.view(K, L, self.chunk)
+        if self.structure != "shared":
+            return self._structured_logits(h, train=False)[0]           # (addendum K) greedy prefix
         if self.use_text_anchor:
             h_n = F.normalize(h, dim=-1)
             proto_n = F.normalize(self.proto, dim=-1)
@@ -1793,6 +1869,38 @@ class AnchorPredictor(nn.Module):
         return v.unsqueeze(1) + delta                                          # [B, L, D]
 
 
+class FreeAnchorRouter(nn.Module):
+    """(2026-10-13, Stage PD) caption-free student router (StableMoE two-stage
+    routing; Learning-by-Cheating privileged teacher -> sensor-only student).
+
+    Builds the L local routing anchors of one image from that image's own
+    routing keys [B, N, D] (passed in DETACHED) with L learned queries and one
+    cross-attention read: a_m = q_m + sum_n softmax_n(<q_m, W_k LN(k_n)> / sqrt(D)) W_v LN(k_n).
+    W_v starts as the identity, so at step 0 each anchor is its query plus an
+    attention-pooled key. The unchanged Sinkhorn router turns the anchors into
+    a transport plan; the student is trained only by the plan-distillation loss."""
+
+    def __init__(self, dim: int, num_local: int) -> None:
+        super().__init__()
+        self.dim = int(dim); self.num_local = int(num_local)
+        # Every parameter comes from a dedicated generator (LayerNorm init is
+        # deterministic), so building the student consumes NO global RNG: the
+        # data order and every other initialisation match the base run.
+        g = torch.Generator().manual_seed(20261013)
+        self.queries = nn.Parameter(torch.randn(num_local, dim, generator=g) * dim ** -0.5)
+        self.w_k = nn.Parameter(torch.randn(dim, dim, generator=g) * dim ** -0.5)
+        self.w_v = nn.Parameter(torch.eye(dim))
+        self.norm = nn.LayerNorm(dim)
+
+    def forward(self, keys: torch.Tensor, mask: Optional[torch.Tensor] = None) -> torch.Tensor:
+        x = self.norm(keys.to(self.queries.dtype))                             # [B, N, D]
+        logits = torch.einsum("md,bnd->bmn", self.queries, F.linear(x, self.w_k)) / math.sqrt(self.dim)  # [B, L, N]
+        if mask is not None:
+            logits = logits.masked_fill(~mask.to(torch.bool).unsqueeze(1), -float("inf"))
+        attn = logits.softmax(dim=-1)                                          # [B, L, N]
+        return self.queries.unsqueeze(0) + torch.bmm(attn, F.linear(x, self.w_v))   # [B, L, D]
+
+
 class SigLIP2SemanticOTModel(nn.Module):
     """SigLIP2 dual-encoder + visual/text adapters + Sinkhorn router + codebooks.
 
@@ -2047,6 +2155,25 @@ class SigLIP2SemanticOTModel(nn.Module):
         self.disable_text_supervision: bool = bool(
             getattr(args, "disable_text_supervision", False)
         )
+        # (2026-10-16, Stage PD addendum N) axis-permutation control: local slot 1+k receives the caption
+        # of axis 1+perm[k] ("1,2,3,0" = cyclic shift). Applied once at the forward entry to every cached
+        # caption input, so routing anchors, text losses and the student's teacher all follow it.
+        _tsp = str(getattr(args, "text_slot_permutation", "") or "").strip()
+        self.text_slot_perm: Optional[List[int]] = None
+        if _tsp:
+            try:
+                _perm = [int(x) for x in _tsp.split(",")]
+            except ValueError:
+                raise ValueError(f"--text_slot_permutation must be comma-separated integers, got {_tsp!r}")
+            if sorted(_perm) != list(range(NUM_LOCAL_PARTS)):
+                raise ValueError(f"--text_slot_permutation must be a permutation of 0..{NUM_LOCAL_PARTS - 1}, got {_tsp!r}")
+            bad = [n for n, v in (("disable_text_supervision", self.disable_text_supervision),
+                                  ("anchor_source other than codebook_mean",
+                                   str(getattr(args, "anchor_source", "codebook_mean") or "codebook_mean") != "codebook_mean"),
+                                  ("concept_label_ema", bool(getattr(args, "concept_label_ema", False)))) if v]
+            if bad:
+                raise ValueError(f"--text_slot_permutation is incompatible with: {', '.join(bad)}")
+            self.text_slot_perm = _perm
         # v185: bidirectional token pruning (visual + text).
         self.bidirectional_token_prune: bool = bool(
             getattr(args, "bidirectional_token_prune", False)
@@ -2290,6 +2417,25 @@ class SigLIP2SemanticOTModel(nn.Module):
         self._anchor_ss_gen = None                # dedicated CPU generator (trainer-owned)
         self.anchor_mix: bool = bool(getattr(args, "anchor_mix", False))
         self._anchor_mix_alpha: float = 1.0       # MIX blend weight on the caption query (set per epoch)
+        # ---------- (2026-10-09, Stage S1) routing keys from a packed cache
+        # packed_* : cached tokens are [residual | dense] (2*H_v); values = residual
+        # half, router cost keys = residual half (packed_residual) or dense half
+        # (packed_dense). Default "residual" leaves every path untouched.
+        self.routing_key_source: str = str(getattr(args, "routing_key_source", "residual") or "residual")
+        if self.routing_key_source not in ("residual", "packed_residual", "packed_dense"):
+            raise ValueError(f"--routing_key_source must be residual|packed_residual|packed_dense, got {self.routing_key_source!r}")
+        if self.routing_key_source != "residual":
+            if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+                raise ValueError("--routing_key_source packed_* supports --router_type sinkhorn only")
+            for _flag in ("residualize_visual_for_routing", "visual_adapter_after_router", "bidirectional_token_prune"):
+                if bool(getattr(args, _flag, False)):
+                    raise ValueError(f"--routing_key_source packed_* is incompatible with --{_flag}")
+        # (2026-10-09, Stage S1v) slot values from the packed cache: residual (default) or dense half.
+        self.patch_value_source: str = str(getattr(args, "patch_value_source", "residual") or "residual")
+        if self.patch_value_source not in ("residual", "dense"):
+            raise ValueError(f"--patch_value_source must be residual|dense, got {self.patch_value_source!r}")
+        if self.patch_value_source != "residual" and self.routing_key_source == "residual":
+            raise ValueError("--patch_value_source dense needs a packed cache: pass --routing_key_source packed_residual or packed_dense")
         if self.anchor_source != "codebook_mean":
             if self.anchor_source == "memory":
                 # Non-persistent: rebuilt from the training cache at construction, so a
@@ -2309,6 +2455,18 @@ class SigLIP2SemanticOTModel(nn.Module):
                                      "(an untrained predictor would route with noise)")
                 self.anchor_predictor = AnchorPredictor(
                     int(proj_dim), int(getattr(args, "anchor_pred_hidden", 1024) or 1024), NUM_LOCAL_PARTS)
+        # ---------- (2026-10-13, Stage PD) caption-free student router. 'none' (default)
+        # builds nothing and leaves every path untouched.
+        self.free_router_mode: str = str(getattr(args, "free_router", "none") or "none")
+        if self.free_router_mode not in ("none", "anchors"):
+            raise ValueError(f"--free_router must be none|anchors, got {self.free_router_mode!r}")
+        self.free_router: Optional[FreeAnchorRouter] = (
+            FreeAnchorRouter(self.d_model, NUM_LOCAL_PARTS) if self.free_router_mode == "anchors" else None)
+        self._free_router_stage2: bool = False   # trainer: from --free_router_freeze_epoch on
+        # (2026-10-14) offline student experiments only: when True, the caption-free routing uses the
+        # student's anchors WITHOUT detaching them, so a loss on that forward trains the student.
+        # Never set by the trainer; default False keeps every path unchanged.
+        self._free_router_grad: bool = False
 
         # ---------- Optional: visual-cross-attention text pooling (Option B / v22b)
         # When `--use_text_token_attention` is set, the model expects per-image
@@ -2806,6 +2964,16 @@ class SigLIP2SemanticOTModel(nn.Module):
             raise ValueError(
                 f"--codon_position_specific_head_slots={_psh_spec!r} out of range "
                 f"for num_codebooks={self.num_codebooks}")
+        # (2026-10-15, addendum K) codon-head structure; non-shared structures assume
+        # the plain learned head (no fixed concept layout, no codeword-level
+        # bijection terms whose joint is a product of per-position softmaxes).
+        self.codon_head_structure: str = str(getattr(args, "codon_head_structure", "shared") or "shared")
+        if self.codon_head_structure != "shared":
+            if getattr(self, "concept_layout", None) is not None:
+                raise ValueError("--codon_head_structure per_position|tree is incompatible with the fixed concept codon layout")
+            if self._compute_codeword_codon_logits:
+                raise ValueError("--codon_head_structure per_position|tree is incompatible with the codeword-level codon losses "
+                                 "(lambda_codeword_codon_* / text_cluster_codon_ot / text_codon_rel / hierarchical_cluster_codon)")
         self.codon_heads = nn.ModuleList(
             [
                 CodonHead(
@@ -2826,6 +2994,7 @@ class SigLIP2SemanticOTModel(nn.Module):
                     num_codons=self.num_codons_per_codebook,
                     chunk_layernorm=self.codon_chunk_layernorm,
                     chunk_interleave=self.codon_chunk_interleave,
+                    structure=self.codon_head_structure,
                 )
                 for _m in range(self.num_codebooks)
             ]
@@ -2918,6 +3087,20 @@ class SigLIP2SemanticOTModel(nn.Module):
 
     def set_anchor_mix_alpha(self, alpha: float) -> None:
         self._anchor_mix_alpha = float(alpha)
+
+    def set_free_router_stage2(self, on: bool) -> None:
+        """(Stage PD) Trainer, from --free_router_freeze_epoch on: freeze the student
+        router (no gradient, grads cleared so Adam skips it) and route EVERY training
+        forward with it; captions stay loss targets only."""
+        if self.free_router is None:
+            if on:
+                raise RuntimeError("set_free_router_stage2(True) without --free_router")
+            return
+        self._free_router_stage2 = bool(on)
+        if on:
+            for p in self.free_router.parameters():
+                p.requires_grad_(False)
+                p.grad = None
 
     def _whiten(self, flat: torch.Tensor) -> torch.Tensor:
         """partial_whiten on [N, D] raw caption-space features."""
@@ -4016,6 +4199,27 @@ class SigLIP2SemanticOTModel(nn.Module):
             cached_text_foil_token_mask = None
             compute_text_foil = False
 
+        # (2026-10-16, addendum N) axis-permutation control: reorder the LOCAL caption slots of every cached
+        # caption input (slot 0 = global caption unchanged); the live tokenizer path is refused.
+        if self.text_slot_perm is not None:
+            if part_input_ids is not None:
+                raise ValueError("--text_slot_permutation supports only the cached caption path")
+            _idx = [0] + [1 + p for p in self.text_slot_perm]
+            if cached_text_part_raw is not None:
+                cached_text_part_raw = cached_text_part_raw[:, _idx]
+            if cached_text_tokens is not None:
+                cached_text_tokens = cached_text_tokens[:, _idx]
+            if cached_text_token_mask is not None:
+                cached_text_token_mask = cached_text_token_mask[:, _idx]
+            if cached_text_foil_raw is not None:
+                cached_text_foil_raw = cached_text_foil_raw[:, _idx]
+            if cached_text_foil_valid is not None and cached_text_foil_valid.dim() >= 2:
+                cached_text_foil_valid = cached_text_foil_valid[:, _idx]
+            if cached_text_foil_tokens is not None:
+                cached_text_foil_tokens = cached_text_foil_tokens[:, _idx]
+            if cached_text_foil_token_mask is not None:
+                cached_text_foil_token_mask = cached_text_foil_token_mask[:, _idx]
+
         # Cached-features path: when the dataloader supplies precomputed
         # SigLIP2 outputs we skip the encoder pass entirely. The text-routing
         # rule then becomes "use text if (training AND any-row-has-real-text)";
@@ -4024,6 +4228,32 @@ class SigLIP2SemanticOTModel(nn.Module):
         # use text routing if ANY row in the batch has real text. (The loss
         # module already masks out 'none' rows via lambda weighting.)
         use_cached = cached_visual_tokens_raw is not None
+        # (2026-10-09, Stage S1) split packed [residual | dense] tokens at the entry so
+        # every downstream use of the cached tokens sees the residual half only.
+        routing_keys_raw: Optional[torch.Tensor] = None
+        _hv = getattr(getattr(self, "visual_encoder", None), "hidden_dim", None)
+        if self.routing_key_source != "residual":
+            if not use_cached:
+                raise ValueError("--routing_key_source packed_* needs cached packed tokens (no live encoder path)")
+            if _hv is None or int(cached_visual_tokens_raw.shape[-1]) != 2 * int(_hv):
+                raise ValueError(
+                    f"--routing_key_source {self.routing_key_source} expects packed tokens of width 2*H_v="
+                    f"{None if _hv is None else 2 * int(_hv)}, got {tuple(cached_visual_tokens_raw.shape)}; "
+                    "point --siglip2_feature_cache_dir at a cache built by stageS1/build_s1_cache.py")
+            _res = cached_visual_tokens_raw[..., :int(_hv)]
+            _dense = cached_visual_tokens_raw[..., int(_hv):]
+            # (2026-10-09, Stage S1v) values = residual (default) or dense half; keys per
+            # --routing_key_source. Separate routing keys only when keys and values differ;
+            # otherwise the router reads the values themselves, exactly as in B1.
+            _key_dense = self.routing_key_source == "packed_dense"
+            _val_dense = self.patch_value_source == "dense"
+            cached_visual_tokens_raw = _dense if _val_dense else _res
+            if _key_dense != _val_dense:
+                routing_keys_raw = _dense if _key_dense else _res
+        elif use_cached and _hv is not None and int(cached_visual_tokens_raw.shape[-1]) == 2 * int(_hv):
+            raise ValueError(
+                "the cached tokens are packed [residual | dense] (width 2*H_v); pass "
+                "--routing_key_source packed_residual or packed_dense")
         if use_cached:
             if pixel_values is not None:
                 # Defensive: cached_* takes priority. We do not run the encoder.
@@ -4046,7 +4276,8 @@ class SigLIP2SemanticOTModel(nn.Module):
             #                       (codebook-mean anchors) and text is only a
             #                       supervision target.
             compute_text_path = bool(self.training and has_real_text)
-            route_with_text = compute_text_path and self.train_routing_mode == "text"
+            route_with_text = (compute_text_path and self.train_routing_mode == "text"
+                               and not (self._free_router_stage2 and self.free_router is not None))
             routing_mode = "text" if route_with_text else "codebook_mean"
             feats = {
                 "visual_tokens_raw": cached_visual_tokens_raw,
@@ -4055,7 +4286,8 @@ class SigLIP2SemanticOTModel(nn.Module):
             }
         else:
             compute_text_path = bool(self.training and (part_input_ids is not None))
-            route_with_text = compute_text_path and self.train_routing_mode == "text"
+            route_with_text = (compute_text_path and self.train_routing_mode == "text"
+                               and not (self._free_router_stage2 and self.free_router is not None))
             routing_mode = "text" if route_with_text else "codebook_mean"
 
             # 0) encode (text path only when actually used)
@@ -4088,6 +4320,10 @@ class SigLIP2SemanticOTModel(nn.Module):
         _bi_visual_keep_ratio_per_slot: Optional[torch.Tensor] = None # [B, M_local]
         _bi_visual_union_keep_ratio: Optional[torch.Tensor] = None    # [B]
         _bi_text_keep_ratio_per_slot: Optional[torch.Tensor] = None   # [B, M_local]
+        # (2026-10-12, K1') per-slot caption features after the text transform
+        # (whitening etc.), before any prompt bias / adapter; detached. The
+        # text_code_kl sharing weights are computed on these.
+        text_part_transformed: Optional[torch.Tensor] = None            # [B, M, D_proj] | None
         if compute_text_path and feats["text_part_raw"] is not None:
             # v185: bidirectional token pruning. If enabled, OVERRIDE
             # feats["text_part_raw"] with a mean-pool over kept text tokens
@@ -4262,6 +4498,7 @@ class SigLIP2SemanticOTModel(nn.Module):
                 _loc = _flat.reshape(_loc.shape).to(_orig_dtype)
                 raw = torch.cat([_g, _loc], dim=1)                              # [B, 6, D]
             # "phrase_concept" and "none" require no runtime op here.
+            text_part_transformed = raw.detach()                                # (2026-10-12, K1')
 
             # v79b (#2.3): inject learnable per-codebook text prompt bias
             if self.codebook_text_prompts is not None:
@@ -4570,6 +4807,8 @@ class SigLIP2SemanticOTModel(nn.Module):
             "local_anchor_tokens":          local_anchor_tokens,
             "local_codebook_mean_anchors":  local_codebook_mean_anchors_raw,   # [5, D]
             # (2026-10-08, Stage 3-C) image-conditioned anchor diagnostics / loss inputs
+            "routing_key_source":           self.routing_key_source,           # (2026-10-09, Stage S1)
+            "patch_value_source":           self.patch_value_source,           # (2026-10-09, Stage S1v)
             "anchor_img_tokens":            img_anchor_tokens,                 # [B, L, D] | None
             "anchor_pred_raw":              anchor_pred_raw,                   # [B, L, D_proj] | None (grad)
             "anchor_pred_target_raw":       (feats["text_part_raw"][:, 1:1 + NUM_LOCAL_PARTS].detach()
@@ -4581,6 +4820,8 @@ class SigLIP2SemanticOTModel(nn.Module):
             "anchor_mix_alpha":             (float(self._anchor_mix_alpha) if self.anchor_mix else None),
             "anchor_fidelity":              anchor_fidelity,                   # [B] | None
             "cached_has_text":              (cached_has_text if anchor_pred_raw is not None else None),
+            "has_text_mask":                cached_has_text,                   # [B] bool | None (2026-10-12, K1')
+            "text_part_transformed":        text_part_transformed,             # [B, M, D_proj] | None, detached (2026-10-12, K1')
             "visual_global_feat":           feats["visual_global"],
             "text_global_feat":             feats["text_part_raw"],     # [B, 6, D_proj] or None
             "local_routing_matrix":         None,
@@ -4679,6 +4920,10 @@ class SigLIP2SemanticOTModel(nn.Module):
             visual_tokens_for_routing = F.normalize(
                 visual_tokens - _v_global, dim=-1
             )
+        elif routing_keys_raw is not None:
+            # (2026-10-09, Stage S1) router cost on the dense keys through the same
+            # visual adapter; slot pooling below still uses `visual_tokens` (values).
+            visual_tokens_for_routing = self.visual_adapter(routing_keys_raw.to(feats["visual_tokens_raw"].dtype))
         else:
             visual_tokens_for_routing = visual_tokens
 
@@ -4822,6 +5067,35 @@ class SigLIP2SemanticOTModel(nn.Module):
                 visual_mask=visual_attention_mask,
             )
             visual_attention_mask = _cls_verified_diag["keep"]             # [B, N]
+
+        # (2026-10-13, Stage PD) caption-free student router. Its anchors are built
+        # from the DETACHED routing keys. Wherever captions do not route (deployment,
+        # caption-free extra forwards, stage-2 training) they REPLACE the codebook-mean
+        # anchors, detached so that no loss but the plan distillation reaches the
+        # student. While captions route, a second call of the same router (same
+        # kwargs, keys detached) gives the student's own plan for the distillation.
+        free_anchor_tokens: Optional[torch.Tensor] = None
+        free_plan_premask: Optional[torch.Tensor] = None
+        free_plan_agree: Optional[torch.Tensor] = None
+        free_teacher_anchors: Optional[torch.Tensor] = None
+        if self.free_router is not None:
+            _fa = self.free_router(visual_tokens_for_routing.detach(), visual_attention_mask)  # [B, L, D]
+            if self.axis_center in ("anchors", "both"):
+                _fa = self._axis_center_local(_fa, 0, None)
+            free_anchor_tokens = _fa
+            if route_with_text:
+                # (2026-10-15, addendum I) the caption anchors this router call uses
+                # (axis-centred), detached: the target of --lambda_anchor_distill.
+                if tuple(route_centroids.shape) != tuple(_fa.shape):
+                    raise RuntimeError(f"--free_router: caption anchors {tuple(route_centroids.shape)} "
+                                       f"!= student anchors {tuple(_fa.shape)}")
+                free_teacher_anchors = route_centroids.detach()
+            if not route_with_text:
+                route_centroids = (_fa if self._free_router_grad else _fa.detach()).to(visual_tokens_for_routing.dtype)  # [B, L, D]
+                route_centroids_aug = route_centroids
+                route_part_mask_used_aug = None
+                routing_mode = "free_router"
+                out["routing_mode"] = routing_mode
 
         router_kwargs = {
             "visual_tokens":    visual_tokens_for_routing,
@@ -5114,6 +5388,20 @@ class SigLIP2SemanticOTModel(nn.Module):
             r_out = self.router(visual_tokens_for_routing)
         else:
             r_out = self.router(**router_kwargs)
+        if self.free_router is not None and route_with_text and self.training:
+            if router_kwargs.get("cost_bias") is not None:
+                raise RuntimeError("--free_router: a caption-derived cost_bias reached the router "
+                                   "(the validator should have refused this configuration)")
+            _kw = dict(router_kwargs)
+            _kw["visual_tokens"] = visual_tokens_for_routing.detach()
+            _kw["text_part_tokens"] = free_anchor_tokens.to(visual_tokens_for_routing.dtype)
+            _kw["part_mask"] = None
+            free_plan_premask = self.router(**_kw)["routing_matrix_premask"]                 # [B, N, L]
+            _tp = r_out["routing_matrix_premask"]
+            with torch.no_grad():
+                _has = _tp.sum(dim=-1) > 0                                                     # [B, N]
+                _same = (_tp.argmax(dim=-1) == free_plan_premask.argmax(dim=-1)) & _has
+                free_plan_agree = _same.sum(dim=-1).float() / _has.sum(dim=-1).clamp_min(1).float()  # [B]
         full_routing_matrix = r_out["routing_matrix"]              # [B, N, 5/6 (+ null)]
         # Pre-sparsification plan for the slot-diversity loss; only the
         # sinkhorn router publishes it, so keep this None-safe.
@@ -5596,6 +5884,7 @@ class SigLIP2SemanticOTModel(nn.Module):
         hard_list:          list[torch.Tensor] = []
         st_list:            list[torch.Tensor] = []
         indices_list:       list[torch.Tensor] = []
+        joint_list:         list = []
         # v66 aux: accumulate per-codebook text-anchored CE loss
         loss_text_anchor_sum: torch.Tensor = torch.zeros(
             (), device=head_inputs.device, dtype=head_inputs.dtype,
@@ -5617,7 +5906,10 @@ class SigLIP2SemanticOTModel(nn.Module):
             hard_list.append       (h_out["dna_hash_code_hard"])     # [B, 3, 4]
             st_list.append         (h_out["dna_hash_code_st"])       # [B, 3, 4]
             indices_list.append    (h_out["base_indices"])           # [B, 3]
+            joint_list.append      (h_out.get("codon_joint_probs"))  # [B, 64] | None (addendum K)
             loss_text_anchor_sum = loss_text_anchor_sum + h_out["loss_text_anchor"]
+        codon_joint_probs = (torch.stack(joint_list, dim=1)                                  # [B, M, 64] (tree)
+                             if joint_list and all(j is not None for j in joint_list) else None)
         codon_logits_per_codebook        = torch.stack(codon_logits_list, dim=1)  # [B, 6, 3, 4]
         continuous_codes_per_codebook    = torch.stack(continuous_list,   dim=1)  # [B, 6, 3, 4]
         dna_hash_codes_per_codebook      = torch.stack(hash_list,         dim=1)  # [B, 6, 3, 4]
@@ -5888,6 +6180,10 @@ class SigLIP2SemanticOTModel(nn.Module):
             "local_routing_matrix":         local_routing_matrix,
             "routing_matrix":               routing_matrix,
             "routing_matrix_premask":       routing_matrix_premask,
+            "free_plan_premask":            free_plan_premask,                 # [B, N, L] | None (Stage PD)
+            "free_plan_agree":              free_plan_agree,                   # [B] | None
+            "free_anchor_tokens":           free_anchor_tokens,                # [B, L, D] | None
+            "free_teacher_anchors":         free_teacher_anchors,              # [B, L, D] | None (addendum I)
             "routing_mean_effective_k":      routing_mean_effective_k.detach(),
             "routing_fraction_top1":         routing_fraction_top1.detach(),
             "routing_visual_specificity_mean": r_out.get(
@@ -5985,6 +6281,7 @@ class SigLIP2SemanticOTModel(nn.Module):
             # Shape [M, K_max, 3, 4] logits; None when bijection loss inactive.
             # Companion `codeword_K_active` [M] gives per-codebook active K
             # (handles adaptive K where K_active may vary per codebook).
+            "codon_joint_probs":                 codon_joint_probs,   # [B, M, 64] | None (addendum K, tree)
             "codeword_codon_logits":             codeword_codon_logits,
             "codeword_K_active":                 codeword_K_active,
         })

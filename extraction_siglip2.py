@@ -120,7 +120,9 @@ def encode_split(
             # (2026-10-08, Stage 3-C) "memory" / "predictor" are text-free deployment
             # routings computed from the image feature (--anchor_source); "text" is
             # still refused here: extraction must never route with captions.
-            assert outputs["routing_mode"] in ("codebook_mean", "memory", "predictor"), (
+            # (2026-10-13, Stage PD) "free_router": anchors built from the image's own
+            # routing keys by the caption-free student (--free_router anchors).
+            assert outputs["routing_mode"] in ("codebook_mean", "memory", "predictor", "free_router"), (
                 f"[extraction] expected a text-free deployment routing at eval, got "
                 f"{outputs['routing_mode']!r}"
             )

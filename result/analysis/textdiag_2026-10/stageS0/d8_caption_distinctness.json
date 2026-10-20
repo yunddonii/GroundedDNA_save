@@ -1,0 +1,290 @@
+{
+ "flickr25k": {
+  "rows": 5000,
+  "held_out_rows": 500,
+  "raw": {
+   "within_image_cross_axis_cos": 0.5999,
+   "within_image_pairs": {
+    "primary_object~secondary_object": 0.5559,
+    "primary_object~activity_or_relation": 0.6519,
+    "primary_object~color_texture": 0.5689,
+    "secondary_object~activity_or_relation": 0.6456,
+    "secondary_object~color_texture": 0.5816,
+    "activity_or_relation~color_texture": 0.5957
+   },
+   "cross_image_same_axis_cos": [
+    0.3999,
+    0.4558,
+    0.5791,
+    0.531
+   ],
+   "cross_image_same_axis_cos_mean": 0.4914,
+   "cross_image_cross_axis_cos": 0.4553,
+   "axis_identification_acc": 0.701,
+   "axis_identification_acc_per_axis": [
+    0.546,
+    0.518,
+    0.834,
+    0.906
+   ],
+   "chance": 0.25
+  },
+  "whitened": {
+   "within_image_cross_axis_cos": 0.1996,
+   "within_image_pairs": {
+    "primary_object~secondary_object": 0.1802,
+    "primary_object~activity_or_relation": 0.2981,
+    "primary_object~color_texture": 0.2018,
+    "secondary_object~activity_or_relation": 0.2287,
+    "secondary_object~color_texture": 0.1632,
+    "activity_or_relation~color_texture": 0.1256
+   },
+   "cross_image_same_axis_cos": [
+    0.0163,
+    0.0101,
+    0.0214,
+    0.0374
+   ],
+   "cross_image_same_axis_cos_mean": 0.0213,
+   "cross_image_cross_axis_cos": -0.0043,
+   "axis_identification_acc": 0.758,
+   "axis_identification_acc_per_axis": [
+    0.686,
+    0.566,
+    0.856,
+    0.924
+   ],
+   "chance": 0.25
+  },
+  "D2_k10": {
+   "C_primary_object": {
+    "own_axis_share": 0.6608,
+    "other_axis_share_mean": 0.2636,
+    "image_nbr_share": 0.4028,
+    "random_share": 0.0629,
+    "ratio_vs_other": 2.506,
+    "ratio_vs_image": 1.64,
+    "D2_pass": true
+   },
+   "C_secondary_object": {
+    "own_axis_share": 0.6154,
+    "other_axis_share_mean": 0.1926,
+    "image_nbr_share": 0.2376,
+    "random_share": 0.0637,
+    "ratio_vs_other": 3.195,
+    "ratio_vs_image": 2.59,
+    "D2_pass": true
+   },
+   "C_activity_or_relation": {
+    "own_axis_share": 0.2502,
+    "other_axis_share_mean": 0.0849,
+    "image_nbr_share": 0.1192,
+    "random_share": 0.0302,
+    "ratio_vs_other": 2.947,
+    "ratio_vs_image": 2.098,
+    "D2_pass": false
+   },
+   "C_color_texture": {
+    "own_axis_share": 0.9243,
+    "other_axis_share_mean": 0.6409,
+    "image_nbr_share": 0.6935,
+    "random_share": 0.478,
+    "ratio_vs_other": 1.442,
+    "ratio_vs_image": 1.333,
+    "D2_pass": false
+   }
+  }
+ },
+ "nuswide": {
+  "rows": 10500,
+  "held_out_rows": 1050,
+  "raw": {
+   "within_image_cross_axis_cos": 0.6166,
+   "within_image_pairs": {
+    "primary_object~secondary_object": 0.5823,
+    "primary_object~activity_or_relation": 0.6904,
+    "primary_object~color_texture": 0.581,
+    "secondary_object~activity_or_relation": 0.6589,
+    "secondary_object~color_texture": 0.5879,
+    "activity_or_relation~color_texture": 0.599
+   },
+   "cross_image_same_axis_cos": [
+    0.4399,
+    0.4921,
+    0.5792,
+    0.5388
+   ],
+   "cross_image_same_axis_cos_mean": 0.5125,
+   "cross_image_cross_axis_cos": 0.4762,
+   "axis_identification_acc": 0.7169,
+   "axis_identification_acc_per_axis": [
+    0.5895,
+    0.5676,
+    0.781,
+    0.9295
+   ],
+   "chance": 0.25
+  },
+  "whitened": {
+   "within_image_cross_axis_cos": 0.1784,
+   "within_image_pairs": {
+    "primary_object~secondary_object": 0.1533,
+    "primary_object~activity_or_relation": 0.2982,
+    "primary_object~color_texture": 0.1719,
+    "secondary_object~activity_or_relation": 0.2005,
+    "secondary_object~color_texture": 0.1358,
+    "activity_or_relation~color_texture": 0.1106
+   },
+   "cross_image_same_axis_cos": [
+    0.0145,
+    0.0124,
+    0.0203,
+    0.0455
+   ],
+   "cross_image_same_axis_cos_mean": 0.0232,
+   "cross_image_cross_axis_cos": -0.0045,
+   "axis_identification_acc": 0.781,
+   "axis_identification_acc_per_axis": [
+    0.7333,
+    0.5971,
+    0.8229,
+    0.9705
+   ],
+   "chance": 0.25
+  },
+  "D2_k10": {
+   "C_primary_object": {
+    "own_axis_share": 0.8274,
+    "other_axis_share_mean": 0.3784,
+    "image_nbr_share": 0.5432,
+    "random_share": 0.0832,
+    "ratio_vs_other": 2.187,
+    "ratio_vs_image": 1.523,
+    "D2_pass": true
+   },
+   "C_secondary_object": {
+    "own_axis_share": 0.7903,
+    "other_axis_share_mean": 0.3083,
+    "image_nbr_share": 0.3828,
+    "random_share": 0.131,
+    "ratio_vs_other": 2.564,
+    "ratio_vs_image": 2.065,
+    "D2_pass": true
+   },
+   "C_activity_or_relation": {
+    "own_axis_share": 0.3172,
+    "other_axis_share_mean": 0.1021,
+    "image_nbr_share": 0.1395,
+    "random_share": 0.0302,
+    "ratio_vs_other": 3.108,
+    "ratio_vs_image": 2.275,
+    "D2_pass": false
+   },
+   "C_color_texture": {
+    "own_axis_share": 0.9627,
+    "other_axis_share_mean": 0.7339,
+    "image_nbr_share": 0.8014,
+    "random_share": 0.5492,
+    "ratio_vs_other": 1.312,
+    "ratio_vs_image": 1.201,
+    "D2_pass": false
+   }
+  }
+ },
+ "mscoco": {
+  "rows": 10000,
+  "held_out_rows": 1000,
+  "raw": {
+   "within_image_cross_axis_cos": 0.5833,
+   "within_image_pairs": {
+    "primary_object~secondary_object": 0.5736,
+    "primary_object~activity_or_relation": 0.6153,
+    "primary_object~color_texture": 0.525,
+    "secondary_object~activity_or_relation": 0.6599,
+    "secondary_object~color_texture": 0.5498,
+    "activity_or_relation~color_texture": 0.5764
+   },
+   "cross_image_same_axis_cos": [
+    0.4666,
+    0.4791,
+    0.6268,
+    0.5511
+   ],
+   "cross_image_same_axis_cos_mean": 0.5309,
+   "cross_image_cross_axis_cos": 0.4752,
+   "axis_identification_acc": 0.7873,
+   "axis_identification_acc_per_axis": [
+    0.636,
+    0.659,
+    0.865,
+    0.989
+   ],
+   "chance": 0.25
+  },
+  "whitened": {
+   "within_image_cross_axis_cos": 0.1377,
+   "within_image_pairs": {
+    "primary_object~secondary_object": 0.1472,
+    "primary_object~activity_or_relation": 0.1592,
+    "primary_object~color_texture": 0.1191,
+    "secondary_object~activity_or_relation": 0.204,
+    "secondary_object~color_texture": 0.1237,
+    "activity_or_relation~color_texture": 0.0732
+   },
+   "cross_image_same_axis_cos": [
+    0.0306,
+    0.0171,
+    0.0315,
+    0.0461
+   ],
+   "cross_image_same_axis_cos_mean": 0.0313,
+   "cross_image_cross_axis_cos": -0.0066,
+   "axis_identification_acc": 0.8695,
+   "axis_identification_acc_per_axis": [
+    0.837,
+    0.772,
+    0.875,
+    0.994
+   ],
+   "chance": 0.25
+  },
+  "D2_k10": {
+   "C_primary_object": {
+    "own_axis_share": 0.9282,
+    "other_axis_share_mean": 0.495,
+    "image_nbr_share": 0.6454,
+    "random_share": 0.15,
+    "ratio_vs_other": 1.875,
+    "ratio_vs_image": 1.438,
+    "D2_pass": true
+   },
+   "C_secondary_object": {
+    "own_axis_share": 0.7989,
+    "other_axis_share_mean": 0.3031,
+    "image_nbr_share": 0.4122,
+    "random_share": 0.0559,
+    "ratio_vs_other": 2.635,
+    "ratio_vs_image": 1.938,
+    "D2_pass": true
+   },
+   "C_activity_or_relation": {
+    "own_axis_share": 0.4271,
+    "other_axis_share_mean": 0.1408,
+    "image_nbr_share": 0.1939,
+    "random_share": 0.0418,
+    "ratio_vs_other": 3.034,
+    "ratio_vs_image": 2.203,
+    "D2_pass": false
+   },
+   "C_color_texture": {
+    "own_axis_share": 0.9861,
+    "other_axis_share_mean": 0.8987,
+    "image_nbr_share": 0.9296,
+    "random_share": 0.8268,
+    "ratio_vs_other": 1.097,
+    "ratio_vs_image": 1.061,
+    "D2_pass": false
+   }
+  }
+ }
+}
