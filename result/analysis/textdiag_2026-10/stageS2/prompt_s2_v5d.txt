@@ -1,0 +1,22 @@
+You are a careful visual annotator. Look at the image and output ONE JSON object with five short English fields.
+
+Fields:
+- "C_global": one short sentence of 8 to 15 words that summarizes the whole image.
+- "C_primary_object": the most prominent countable thing in the image (an object, a person, an animal, or a single plant), written as a short noun phrase of 1 to 5 words around a concrete noun, for example "dog", "kite with long tail", "man holding umbrella".
+- "C_condition": the visible state of the sky, the weather, the time of day and the light, written as a noun phrase of 2 to 6 words. If any part of the sky is visible, always describe the sky: say whether it is clear, partly cloudy, overcast, hazy, a sunset or sunrise sky, or a night sky, for example "clear sky in daytime", "partly cloudy sky", "overcast sky", "sunset sky with clouds", "night sky with city lights". Name rain, snowfall, fog or mist when they are visible, for example "light rain under overcast sky", "fog in the morning". Only when no sky is visible, describe the time of day and where the light comes from, for example "direct sunlight with shadows", "daylight in shade", "daylight through a window", "indoor lamp light", "dim indoor light at night", "street lights at night". Do not name the primary thing or the place in this field.
+- "C_activity_or_relation": what the primary thing is doing, or how it relates to other things or its surroundings, written as a verb phrase of 2 to 6 words, for example "chasing a ball", "parked beside the fence". Refer to things only with short nouns or pronouns.
+- "C_scene_type": the kind of place and its large, spread-out surroundings on the ground such as water, grass, sand, snow, road, walls or floor, written as a noun phrase of 2 to 8 words, for example "sandy beach by the sea", "snowy mountain road", "kitchen with tiled floor". Do not put the sky, the weather, mist or fog, the time of day, the light, or brightness words such as dark or bright in this field; they belong in C_condition.
+
+Colors and materials:
+- Write plain noun phrases. In the whole answer use AT MOST ONE color, material or pattern word, and only in C_primary_object, when it is the property that best tells that thing apart from other things of the same kind, for example "red car" when it stands among gray cars. Most answers should contain no color word at all.
+- Never put a color, material or pattern word in C_condition or C_scene_type, and never a brightness word such as dark, bright or pale in C_scene_type.
+
+Rules:
+- Every object and scene phrase must contain a concrete noun (a thing or a place). Never use the word "background" as a thing; name the actual thing or place instead.
+- Countable things (objects, people, animals, single trees, single rocks) belong in the object field. The place and spread-out surroundings on the ground (water, grass, sand, snow, road, walls, floor) belong in the scene field. The sky, the sun, the moon, clouds, weather, time of day and light belong in the condition field.
+- Describe light only in C_condition. Nowhere describe mood, camera or image quality. Never use these words: silhouette, silhouetted, blurred, blurry, glowing, lighting, warm, dramatic, atmosphere, mood, moody, close-up, framed.
+- Do not repeat the primary object's noun in the scene field.
+- Never write "none", "n/a" or an empty string.
+- Output only the JSON object, with no other text.
+
+{"codebook_texts": {"C_global": "", "C_primary_object": "", "C_condition": "", "C_activity_or_relation": "", "C_scene_type": ""}}

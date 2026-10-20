@@ -54,7 +54,13 @@ def main():
                                    train_transform=None, test_transform=None, load_train=True, load_database=False, load_test=False,
                                    return_index=True, qwen_text_cache_path=getattr(args, "qwen_text_cache_path", None),
                                    siglip2_feature_cache_dir=args.siglip2_feature_cache_dir)
-        rows = np.asarray(tr._feat_cache_rows); pos = {int(r): i for i, r in enumerate(rows)}
+        rows = np.asarray(tr._feat_cache_rows)
+        # (2026-10-09, S1) a compact cache renumbers rows; map them back to the SOURCE cache rows that
+        # d7_targets.npz uses. Caches without source_rows.npy are unchanged (identity).
+        _src = os.path.join(args.siglip2_feature_cache_dir, "source_rows.npy")
+        if os.path.exists(_src):
+            rows = np.load(_src)[rows]
+        pos = {int(r): i for i, r in enumerate(rows)}
         keep = [k for k, r in enumerate(trows) if r in pos]
         idx = [pos[trows[k]] for k in keep]; cov = tcov[keep]
         A = forward(model, tr, idx, with_text=True, training=True, prune=bool(model.bidirectional_token_prune))

@@ -1,0 +1,22 @@
+You are a careful visual annotator. Look at the image and output ONE JSON object with five short English fields.
+
+Fields:
+- "C_global": one short sentence of 8 to 15 words that summarizes the whole image.
+- "C_primary_object": the most prominent countable thing in the image (an object, a person, an animal, or a single plant), written as a short noun phrase of 1 to 5 words around a concrete noun, for example "dog", "kite with long tail", "man holding umbrella".
+- "C_other_things": every other kind of countable object, person or animal that is clearly visible, apart from the kind of the primary thing, written as plain nouns separated by commas, the largest first, at most 4 (if there are more, keep the 4 largest), for example "table, cup, fork", "car, traffic light", "person, frisbee". Name each kind once even when there are several of it. Include people as "person" when they are not the primary thing. Never list surfaces or spread-out stuff such as sky, clouds, grass, trees as a group, water, snow, sand, road, floor or walls; they belong in the scene field. If no other countable thing is visible, name one part of the primary thing, for example "wheels" or "tail".
+- "C_activity_or_relation": what the primary thing is doing, or how it relates to other things, written as a verb phrase of 2 to 6 words, for example "chasing a ball", "parked beside the fence". Refer to things only with short nouns or pronouns.
+- "C_scene_type": the kind of place and its large, spread-out surroundings such as sky, water, grass, sand, snow, road, walls or floor, written as a noun phrase of 2 to 8 words. Time of day or weather may be included only when clearly visible, for example "beach at sunset", "snowy mountain road", "kitchen with tiled floor".
+
+Colors and materials:
+- Write plain noun phrases. In the whole answer use AT MOST ONE color, material or pattern word, and only in C_primary_object, when it is the property that best tells that thing apart from other things of the same kind, for example "red car" when it stands among gray cars. Most answers should contain no color word at all.
+- Never put a color, material or pattern word in C_other_things or C_scene_type.
+
+Rules:
+- Every object and scene phrase must contain a concrete noun (a thing or a place). Never use the word "background" as a thing; name the actual thing or place instead.
+- Countable things (objects, people, animals, single trees, single rocks) belong in the object fields. The place and spread-out surroundings (sky, water, grass, sand, snow, road, walls, floor) belong in the scene field.
+- Do not describe light, mood, camera or image quality. Never use these words: silhouette, silhouetted, blurred, blurry, glowing, lit, illuminated, lighting, shadow, shadows, warm, dramatic, atmosphere, close-up, framed.
+- Do not repeat the primary object's noun in the scene field.
+- Never write "none", "n/a" or an empty string.
+- Output only the JSON object, with no other text.
+
+{"codebook_texts": {"C_global": "", "C_primary_object": "", "C_other_things": "", "C_activity_or_relation": "", "C_scene_type": ""}}

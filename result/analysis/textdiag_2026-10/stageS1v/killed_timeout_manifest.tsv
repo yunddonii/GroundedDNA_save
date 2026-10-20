@@ -1,0 +1,7 @@
+path	bytes	mtime	reason
+/home/yschoi/gdna_textdiag/result/261009+mscoco_setting1_td1_coco_S1v_N44_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-09 20:49:25	killed at the 7200 s cell limit (rc 124); best mid-eval copy of an unfinished run, never scored
+/home/yschoi/gdna_textdiag/result/261009+mscoco_setting1_td1_coco_S1v_N44_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-09 20:49:27	killed at the 7200 s cell limit (rc 124); best mid-eval copy of an unfinished run, never scored
+/home/yschoi/gdna_textdiag/result/261009+mscoco_setting1_td1_coco_S1v_N44_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-09 21:42:02	killed at the 7200 s cell limit (rc 124); best mid-eval copy of an unfinished run, never scored
+/home/yschoi/gdna_textdiag/result/261009+mscoco_setting1_td1_coco_S1v_N44_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-09 21:42:03	killed at the 7200 s cell limit (rc 124); best mid-eval copy of an unfinished run, never scored
+/home/yschoi/gdna_textdiag/result/261009+mscoco_setting1_td1_coco_S1v_N44_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-09 21:49:48	killed at the 7200 s cell limit (rc 124); best mid-eval copy of an unfinished run, never scored
+/home/yschoi/gdna_textdiag/result/261009+mscoco_setting1_td1_coco_S1v_N44_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-09 21:49:49	killed at the 7200 s cell limit (rc 124); best mid-eval copy of an unfinished run, never scored

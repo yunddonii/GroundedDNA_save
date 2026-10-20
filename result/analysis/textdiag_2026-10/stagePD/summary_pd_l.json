@@ -1,0 +1,1243 @@
+{
+ "runs": {
+  "coco S2cK64ap_N44": {
+   "44": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s44+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s42+bs+64+e+60+proj_lr+0.001"
+  },
+  "coco S2cK64apG0_N44": {
+   "43": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64apG0_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64apG0_N44_s42+bs+64+e+60+proj_lr+0.001",
+   "44": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64apG0_N44_s44+bs+64+e+60+proj_lr+0.001"
+  },
+  "nus S2cK64G0OFF_N9": {
+   "44": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s44+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s43+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s42+bs+64+e+60+proj_lr+0.001"
+  },
+  "nus S2cK64apG0_N9": {
+   "44": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64apG0_N9_s44+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64apG0_N9_s42+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64apG0_N9_s43+bs+64+e+60+proj_lr+0.001"
+  },
+  "coco S2cK64G0OFF_N44": {
+   "44": "/home/yschoi/GroundedDNA/result/261016+mscoco_setting1_td1_coco_S2cK64G0OFF_N44_s44+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261016+mscoco_setting1_td1_coco_S2cK64G0OFF_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261016+mscoco_setting1_td1_coco_S2cK64G0OFF_N44_s42+bs+64+e+60+proj_lr+0.001"
+  },
+  "coco S2cK64apG0_N39": {
+   "42": "/home/yschoi/GroundedDNA/result/261016+mscoco_setting1_td1_coco_S2cK64apG0_N39_s42+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261016+mscoco_setting1_td1_coco_S2cK64apG0_N39_s43+bs+64+e+60+proj_lr+0.001",
+   "44": "/home/yschoi/GroundedDNA/result/261016+mscoco_setting1_td1_coco_S2cK64apG0_N39_s44+bs+64+e+60+proj_lr+0.001"
+  }
+ },
+ "ptxt": {
+  "coco S2cK64apG0_N44 codon": {
+   "delta": [
+    0.15594999999999998,
+    0.28959999999999997,
+    0.261
+   ],
+   "delta_S4": [
+    0.248,
+    0.24009999999999998,
+    0.1881
+   ],
+   "pass": 2,
+   "n": 3,
+   "T": 0.18,
+   "off": "S2cK64G0OFF_N44",
+   "off_epoch": 44,
+   "note": "matched"
+  },
+  "coco S2cK64apG0_N44 codeword": {
+   "delta": [
+    0.19245,
+    0.27445,
+    0.2585
+   ],
+   "delta_S4": [
+    0.2663,
+    0.24489999999999998,
+    0.21000000000000002
+   ],
+   "pass": 3,
+   "n": 3,
+   "T": 0.18,
+   "off": "S2cK64G0OFF_N44",
+   "off_epoch": 44,
+   "note": "matched"
+  },
+  "nus S2cK64apG0_N9 codon": {
+   "delta": [
+    0.4444,
+    0.5259,
+    0.3807
+   ],
+   "delta_S4": [
+    0.20829999999999999,
+    0.28659999999999997,
+    0.15180000000000002
+   ],
+   "pass": 3,
+   "n": 3,
+   "T": 0.15,
+   "off": "S2cK64G0OFF_N9",
+   "off_epoch": 9,
+   "note": "matched"
+  },
+  "nus S2cK64apG0_N9 codeword": {
+   "delta": [
+    0.33120000000000005,
+    0.6714,
+    0.5333
+   ],
+   "delta_S4": [
+    0.1828,
+    0.1961,
+    0.15259999999999999
+   ],
+   "pass": 3,
+   "n": 3,
+   "T": 0.15,
+   "off": "S2cK64G0OFF_N9",
+   "off_epoch": 9,
+   "note": "matched"
+  },
+  "coco S2cK64apG0_N39 codon": {
+   "delta": [
+    0.053,
+    0.014299999999999993,
+    0.25289999999999996
+   ],
+   "delta_S4": [
+    0.1661,
+    0.1712,
+    0.2358
+   ],
+   "pass": 1,
+   "n": 3,
+   "T": 0.18,
+   "off": "S2cK64G0OFF_N44",
+   "off_epoch": 39,
+   "note": "OFF = the N44 run's e039 checkpoint (N44 epsilon schedule)"
+  },
+  "coco S2cK64apG0_N39 codeword": {
+   "delta": [
+    0.06425,
+    -0.06365,
+    0.3004
+   ],
+   "delta_S4": [
+    0.1774,
+    0.1569,
+    0.2484
+   ],
+   "pass": 1,
+   "n": 3,
+   "T": 0.18,
+   "off": "S2cK64G0OFF_N44",
+   "off_epoch": 39,
+   "note": "OFF = the N44 run's e039 checkpoint (N44 epsilon schedule)"
+  }
+ },
+ "pa3": {
+  "coco S2cK64apG0_N44 codon": {
+   "S4": [
+    0.2328,
+    0.2425,
+    0.2084
+   ],
+   "ci_excl0": 3,
+   "axes_pos": [
+    3,
+    3,
+    4
+   ],
+   "within": [
+    0.40735,
+    0.26375,
+    0.2811
+   ]
+  },
+  "coco S2cK64apG0_N44 codeword": {
+   "S4": [
+    0.2596,
+    0.2473,
+    0.231
+   ],
+   "ci_excl0": 3,
+   "axes_pos": [
+    3,
+    3,
+    4
+   ],
+   "within": [
+    0.42574999999999996,
+    0.21355000000000005,
+    0.31405
+   ]
+  },
+  "coco S2cK64apG0_N39 codon": {
+   "S4": [
+    0.1681,
+    0.1941,
+    0.2154
+   ],
+   "ci_excl0": 3,
+   "axes_pos": [
+    3,
+    3,
+    3
+   ],
+   "within": [
+    -0.08365000000000002,
+    0.12244999999999998,
+    0.2045
+   ]
+  },
+  "coco S2cK64apG0_N39 codeword": {
+   "S4": [
+    0.1869,
+    0.1806,
+    0.2245
+   ],
+   "ci_excl0": 3,
+   "axes_pos": [
+    3,
+    3,
+    3
+   ],
+   "within": [
+    -0.03514999999999999,
+    0.13985000000000003,
+    0.1881
+   ]
+  },
+  "nus S2cK64apG0_N9 codon": {
+   "S4": [
+    0.2052,
+    0.2468,
+    0.2564
+   ],
+   "ci_excl0": 3,
+   "axes_pos": [
+    2,
+    4,
+    4
+   ],
+   "within": [
+    0.9501999999999999,
+    0.8671,
+    0.7419
+   ]
+  },
+  "nus S2cK64apG0_N9 codeword": {
+   "S4": [
+    0.1807,
+    0.1117,
+    0.1785
+   ],
+   "ci_excl0": 3,
+   "axes_pos": [
+    2,
+    2,
+    3
+   ],
+   "within": [
+    0.8653,
+    0.9195,
+    0.9712000000000001
+   ]
+  },
+  "coco S2cK64G0OFF_N44 codon": {
+   "S4": [
+    -0.0152,
+    0.0024,
+    0.0203
+   ],
+   "ci_excl0": 0,
+   "axes_pos": [
+    3,
+    2,
+    3
+   ],
+   "within": []
+  },
+  "coco S2cK64G0OFF_N44 codeword": {
+   "S4": [
+    -0.0067,
+    0.0024,
+    0.021
+   ],
+   "ci_excl0": 0,
+   "axes_pos": [
+    3,
+    2,
+    3
+   ],
+   "within": []
+  },
+  "nus S2cK64G0OFF_N9 codon": {
+   "S4": [
+    -0.0031,
+    -0.0398,
+    0.1046
+   ],
+   "ci_excl0": 1,
+   "axes_pos": [
+    2,
+    2,
+    3
+   ],
+   "within": []
+  },
+  "nus S2cK64G0OFF_N9 codeword": {
+   "S4": [
+    -0.0021,
+    -0.0844,
+    0.0259
+   ],
+   "ci_excl0": 0,
+   "axes_pos": [
+    2,
+    2,
+    2
+   ],
+   "within": []
+  }
+ },
+ "final": {
+  "coco S2cK64ap_N44": {
+   "42": {
+    "mAP": 0.6338800310308164,
+    "unique": 0.39244444444444443,
+    "dead": 0.0,
+    "codon_Sobj": 0.3841,
+    "codon_S4": 0.244,
+    "codon_S4ci": [
+     0.1987,
+     0.2921
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.6109,
+    "codon_R_secondary_object": 0.1573,
+    "codon_R_activity_or_relation": -0.0889,
+    "codon_R_scene_type": 0.2965,
+    "codeword_Sobj": 0.23854999999999998,
+    "codeword_S4": 0.2115,
+    "codeword_S4ci": [
+     0.1569,
+     0.2572
+    ],
+    "codeword_axes_pos": 4,
+    "codeword_R_primary_object": 0.3831,
+    "codeword_R_secondary_object": 0.094,
+    "codeword_R_activity_or_relation": 0.0391,
+    "codeword_R_scene_type": 0.3299,
+    "cos": 0.6961,
+    "overlap": 0.3381,
+    "nmi": 0.6518,
+    "label_lift1": 2.499
+   },
+   "43": {
+    "mAP": 0.63892323118368,
+    "unique": 0.40155555555555555,
+    "dead": 0.0,
+    "codon_Sobj": 0.28950000000000004,
+    "codon_S4": 0.2316,
+    "codon_S4ci": [
+     0.1767,
+     0.2913
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.6196,
+    "codon_R_secondary_object": -0.0406,
+    "codon_R_activity_or_relation": 0.1396,
+    "codon_R_scene_type": 0.2076,
+    "codeword_Sobj": 0.1533,
+    "codeword_S4": 0.1941,
+    "codeword_S4ci": [
+     0.1447,
+     0.246
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.4458,
+    "codeword_R_secondary_object": -0.1392,
+    "codeword_R_activity_or_relation": 0.0004,
+    "codeword_R_scene_type": 0.4694,
+    "cos": 0.7255,
+    "overlap": 0.3474,
+    "nmi": 0.6479,
+    "label_lift1": 2.366
+   },
+   "44": {
+    "mAP": 0.6355424501468838,
+    "unique": 0.39966666666666667,
+    "dead": 0.0,
+    "codon_Sobj": 0.26465,
+    "codon_S4": 0.2779,
+    "codon_S4ci": [
+     0.2195,
+     0.3344
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.5372,
+    "codon_R_secondary_object": -0.0079,
+    "codon_R_activity_or_relation": 0.2892,
+    "codon_R_scene_type": 0.2932,
+    "codeword_Sobj": 0.0131,
+    "codeword_S4": 0.2193,
+    "codeword_S4ci": [
+     0.1549,
+     0.2843
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.302,
+    "codeword_R_secondary_object": -0.2758,
+    "codeword_R_activity_or_relation": 0.5534,
+    "codeword_R_scene_type": 0.2975,
+    "cos": 0.7238,
+    "overlap": 0.3535,
+    "nmi": 0.6396,
+    "label_lift1": 2.53
+   }
+  },
+  "coco S2cK64apG0_N44": {
+   "42": {
+    "mAP": 0.6245539698957171,
+    "unique": 0.4111111111111111,
+    "dead": 0.0,
+    "codon_Sobj": 0.20215,
+    "codon_S4": 0.2328,
+    "codon_S4ci": [
+     0.1823,
+     0.288
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.4197,
+    "codon_R_secondary_object": -0.0154,
+    "codon_R_activity_or_relation": 0.1162,
+    "codon_R_scene_type": 0.4109,
+    "codeword_Sobj": 0.24715,
+    "codeword_S4": 0.2596,
+    "codeword_S4ci": [
+     0.2061,
+     0.3148
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.5411,
+    "codeword_R_secondary_object": -0.0468,
+    "codeword_R_activity_or_relation": 0.1261,
+    "codeword_R_scene_type": 0.4181,
+    "cos": 0.6943,
+    "overlap": 0.3346,
+    "nmi": 0.6498,
+    "label_lift1": 1.948
+   },
+   "43": {
+    "mAP": 0.6056471639582415,
+    "unique": 0.42077777777777775,
+    "dead": 0.0,
+    "codon_Sobj": 0.3046,
+    "codon_S4": 0.2425,
+    "codon_S4ci": [
+     0.191,
+     0.2928
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.6793,
+    "codon_R_secondary_object": -0.0701,
+    "codon_R_activity_or_relation": 0.1196,
+    "codon_R_scene_type": 0.2414,
+    "codeword_Sobj": 0.27980000000000005,
+    "codeword_S4": 0.2473,
+    "codeword_S4ci": [
+     0.194,
+     0.2994
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.7295,
+    "codeword_R_secondary_object": -0.1699,
+    "codeword_R_activity_or_relation": 0.1349,
+    "codeword_R_scene_type": 0.2948,
+    "cos": 0.709,
+    "overlap": 0.3407,
+    "nmi": 0.6449,
+    "label_lift1": 2.235
+   },
+   "44": {
+    "mAP": 0.6083520230397612,
+    "unique": 0.4098888888888889,
+    "dead": 0.0,
+    "codon_Sobj": 0.22285,
+    "codon_S4": 0.2084,
+    "codon_S4ci": [
+     0.1535,
+     0.2601
+    ],
+    "codon_axes_pos": 4,
+    "codon_R_primary_object": 0.1763,
+    "codon_R_secondary_object": 0.2694,
+    "codon_R_activity_or_relation": 0.1445,
+    "codon_R_scene_type": 0.2435,
+    "codeword_Sobj": 0.21785,
+    "codeword_S4": 0.231,
+    "codeword_S4ci": [
+     0.173,
+     0.2772
+    ],
+    "codeword_axes_pos": 4,
+    "codeword_R_primary_object": 0.2976,
+    "codeword_R_secondary_object": 0.1381,
+    "codeword_R_activity_or_relation": 0.2056,
+    "codeword_R_scene_type": 0.2828,
+    "cos": 0.6888,
+    "overlap": 0.341,
+    "nmi": 0.6515,
+    "label_lift1": 1.473
+   }
+  },
+  "coco S2cK64G0OFF_N44": {
+   "42": {
+    "mAP": 0.5152651215958295,
+    "unique": 0.22144444444444444,
+    "dead": 0.0,
+    "codon_Sobj": 0.046200000000000005,
+    "codon_S4": -0.0152,
+    "codon_S4ci": [
+     -0.0564,
+     0.0295
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.0482,
+    "codon_R_secondary_object": 0.0442,
+    "codon_R_activity_or_relation": -0.1732,
+    "codon_R_scene_type": 0.0201,
+    "codeword_Sobj": 0.0547,
+    "codeword_S4": -0.0067,
+    "codeword_S4ci": [
+     -0.0487,
+     0.0401
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.0403,
+    "codeword_R_secondary_object": 0.0691,
+    "codeword_R_activity_or_relation": -0.1467,
+    "codeword_R_scene_type": 0.0104,
+    "cos": 0.9435,
+    "overlap": 0.545,
+    "nmi": 0.76,
+    "label_lift1": 1.256
+   },
+   "43": {
+    "mAP": 0.5197551264521942,
+    "unique": 0.21911111111111112,
+    "dead": 0.0,
+    "codon_Sobj": 0.015,
+    "codon_S4": 0.0024,
+    "codon_S4ci": [
+     -0.0419,
+     0.047
+    ],
+    "codon_axes_pos": 2,
+    "codon_R_primary_object": 0.0823,
+    "codon_R_secondary_object": -0.0523,
+    "codon_R_activity_or_relation": 0.0149,
+    "codon_R_scene_type": -0.0351,
+    "codeword_Sobj": 0.005350000000000001,
+    "codeword_S4": 0.0024,
+    "codeword_S4ci": [
+     -0.0454,
+     0.0465
+    ],
+    "codeword_axes_pos": 2,
+    "codeword_R_primary_object": 0.0713,
+    "codeword_R_secondary_object": -0.0606,
+    "codeword_R_activity_or_relation": 0.033,
+    "codeword_R_scene_type": -0.0341,
+    "cos": 0.9458,
+    "overlap": 0.5418,
+    "nmi": 0.7602,
+    "label_lift1": 1.25
+   },
+   "44": {
+    "mAP": 0.5167211308670946,
+    "unique": 0.21344444444444444,
+    "dead": 0.0,
+    "codon_Sobj": -0.03815,
+    "codon_S4": 0.0203,
+    "codon_S4ci": [
+     -0.0216,
+     0.0607
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.0235,
+    "codon_R_secondary_object": -0.0998,
+    "codon_R_activity_or_relation": 0.1195,
+    "codon_R_scene_type": 0.0381,
+    "codeword_Sobj": -0.04065,
+    "codeword_S4": 0.021,
+    "codeword_S4ci": [
+     -0.0229,
+     0.067
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.0219,
+    "codeword_R_secondary_object": -0.1032,
+    "codeword_R_activity_or_relation": 0.1289,
+    "codeword_R_scene_type": 0.0366,
+    "cos": 0.9427,
+    "overlap": 0.5474,
+    "nmi": 0.7532,
+    "label_lift1": 1.278
+   }
+  },
+  "coco S2cK64apG0_N39": {
+   "42": {
+    "mAP": 0.6163435322993978,
+    "unique": 0.4112222222222222,
+    "dead": 0.0,
+    "codon_Sobj": 0.1037,
+    "codon_S4": 0.1681,
+    "codon_S4ci": [
+     0.1083,
+     0.2196
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.3916,
+    "codon_R_secondary_object": -0.1842,
+    "codon_R_activity_or_relation": 0.2822,
+    "codon_R_scene_type": 0.1828,
+    "codeword_Sobj": 0.12545,
+    "codeword_S4": 0.1869,
+    "codeword_S4ci": [
+     0.1283,
+     0.2429
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.471,
+    "codeword_R_secondary_object": -0.2201,
+    "codeword_R_activity_or_relation": 0.272,
+    "codeword_R_scene_type": 0.2245,
+    "cos": 0.7038,
+    "overlap": 0.34,
+    "nmi": 0.6548,
+    "label_lift1": 1.972
+   },
+   "43": {
+    "mAP": 0.6217575448066284,
+    "unique": 0.4096666666666667,
+    "dead": 0.0,
+    "codon_Sobj": 0.06935,
+    "codon_S4": 0.1941,
+    "codon_S4ci": [
+     0.1292,
+     0.2514
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.2299,
+    "codon_R_secondary_object": -0.0912,
+    "codon_R_activity_or_relation": 0.3009,
+    "codon_R_scene_type": 0.337,
+    "codeword_Sobj": -0.016799999999999995,
+    "codeword_S4": 0.1806,
+    "codeword_S4ci": [
+     0.1222,
+     0.2435
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.1433,
+    "codeword_R_secondary_object": -0.1769,
+    "codeword_R_activity_or_relation": 0.3803,
+    "codeword_R_scene_type": 0.3756,
+    "cos": 0.7127,
+    "overlap": 0.3459,
+    "nmi": 0.658,
+    "label_lift1": 1.997
+   },
+   "44": {
+    "mAP": 0.6217433493303675,
+    "unique": 0.4177777777777778,
+    "dead": 0.0,
+    "codon_Sobj": 0.24034999999999998,
+    "codon_S4": 0.2154,
+    "codon_S4ci": [
+     0.1609,
+     0.27
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.5537,
+    "codon_R_secondary_object": -0.073,
+    "codon_R_activity_or_relation": 0.156,
+    "codon_R_scene_type": 0.225,
+    "codeword_Sobj": 0.28185,
+    "codeword_S4": 0.2245,
+    "codeword_S4ci": [
+     0.1668,
+     0.284
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.6808,
+    "codeword_R_secondary_object": -0.1171,
+    "codeword_R_activity_or_relation": 0.1588,
+    "codeword_R_scene_type": 0.1754,
+    "cos": 0.7086,
+    "overlap": 0.3389,
+    "nmi": 0.6514,
+    "label_lift1": 1.918
+   }
+  },
+  "nus S2cK64apG0_N9": {
+   "42": {
+    "mAP": 0.7086866854465516,
+    "unique": 0.49693121693121695,
+    "dead": 0.0,
+    "codon_Sobj": 0.5151,
+    "codon_S4": 0.2052,
+    "codon_S4ci": [
+     0.1402,
+     0.2761
+    ],
+    "codon_axes_pos": 2,
+    "codon_R_primary_object": 0.5151,
+    "codon_R_secondary_object": -0.0021,
+    "codon_R_activity_or_relation": -0.0751,
+    "codon_R_scene_type": 0.383,
+    "codeword_Sobj": 0.4171,
+    "codeword_S4": 0.1807,
+    "codeword_S4ci": [
+     0.127,
+     0.2425
+    ],
+    "codeword_axes_pos": 2,
+    "codeword_R_primary_object": 0.4171,
+    "codeword_R_secondary_object": -0.0344,
+    "codeword_R_activity_or_relation": -0.0176,
+    "codeword_R_scene_type": 0.3575,
+    "cos": 0.6303,
+    "overlap": 0.1856,
+    "nmi": 0.6338,
+    "label_lift1": 1.62
+   },
+   "43": {
+    "mAP": 0.7140581217338489,
+    "unique": 0.5357671957671958,
+    "dead": 0.0,
+    "codon_Sobj": 0.3157,
+    "codon_S4": 0.2468,
+    "codon_S4ci": [
+     0.1818,
+     0.315
+    ],
+    "codon_axes_pos": 4,
+    "codon_R_primary_object": 0.3157,
+    "codon_R_secondary_object": 0.0472,
+    "codon_R_activity_or_relation": 0.3183,
+    "codon_R_scene_type": 0.3058,
+    "codeword_Sobj": 0.3543,
+    "codeword_S4": 0.1117,
+    "codeword_S4ci": [
+     0.0509,
+     0.1767
+    ],
+    "codeword_axes_pos": 2,
+    "codeword_R_primary_object": 0.3543,
+    "codeword_R_secondary_object": -0.0832,
+    "codeword_R_activity_or_relation": -0.1119,
+    "codeword_R_scene_type": 0.2874,
+    "cos": 0.6265,
+    "overlap": 0.1962,
+    "nmi": 0.6259,
+    "label_lift1": 1.594
+   },
+   "44": {
+    "mAP": 0.7136950225151479,
+    "unique": 0.5120634920634921,
+    "dead": 0.0,
+    "codon_Sobj": 0.4592,
+    "codon_S4": 0.2564,
+    "codon_S4ci": [
+     0.1999,
+     0.3298
+    ],
+    "codon_axes_pos": 4,
+    "codon_R_primary_object": 0.4592,
+    "codon_R_secondary_object": 0.1663,
+    "codon_R_activity_or_relation": 0.1486,
+    "codon_R_scene_type": 0.2515,
+    "codeword_Sobj": 0.4994,
+    "codeword_S4": 0.1785,
+    "codeword_S4ci": [
+     0.1043,
+     0.2729
+    ],
+    "codeword_axes_pos": 3,
+    "codeword_R_primary_object": 0.4994,
+    "codeword_R_secondary_object": 0.1563,
+    "codeword_R_activity_or_relation": -0.2731,
+    "codeword_R_scene_type": 0.3313,
+    "cos": 0.6426,
+    "overlap": 0.1934,
+    "nmi": 0.6217,
+    "label_lift1": 1.627
+   }
+  },
+  "nus S2cK64G0OFF_N9": {
+   "42": {
+    "mAP": 0.662216605919334,
+    "unique": 0.3565079365079365,
+    "dead": 0.0,
+    "codon_Sobj": 0.0707,
+    "codon_S4": -0.0031,
+    "codon_S4ci": [
+     -0.065,
+     0.0592
+    ],
+    "codon_axes_pos": 2,
+    "codon_R_primary_object": 0.0707,
+    "codon_R_secondary_object": -0.0761,
+    "codon_R_activity_or_relation": 0.0731,
+    "codon_R_scene_type": -0.0803,
+    "codeword_Sobj": 0.0859,
+    "codeword_S4": -0.0021,
+    "codeword_S4ci": [
+     -0.0641,
+     0.063
+    ],
+    "codeword_axes_pos": 2,
+    "codeword_R_primary_object": 0.0859,
+    "codeword_R_secondary_object": -0.1115,
+    "codeword_R_activity_or_relation": 0.0704,
+    "codeword_R_scene_type": -0.0532,
+    "cos": 0.9561,
+    "overlap": 0.396,
+    "nmi": 0.7424,
+    "label_lift1": 1.381
+   },
+   "43": {
+    "mAP": 0.6647213755250734,
+    "unique": 0.3562962962962963,
+    "dead": 0.0,
+    "codon_Sobj": -0.2102,
+    "codon_S4": -0.0398,
+    "codon_S4ci": [
+     -0.1004,
+     0.0153
+    ],
+    "codon_axes_pos": 2,
+    "codon_R_primary_object": -0.2102,
+    "codon_R_secondary_object": 0.0189,
+    "codon_R_activity_or_relation": -0.2033,
+    "codon_R_scene_type": 0.2353,
+    "codeword_Sobj": -0.3171,
+    "codeword_S4": -0.0844,
+    "codeword_S4ci": [
+     -0.1469,
+     -0.0222
+    ],
+    "codeword_axes_pos": 2,
+    "codeword_R_primary_object": -0.3171,
+    "codeword_R_secondary_object": 0.0067,
+    "codeword_R_activity_or_relation": -0.3222,
+    "codeword_R_scene_type": 0.2953,
+    "cos": 0.9535,
+    "overlap": 0.3912,
+    "nmi": 0.7434,
+    "label_lift1": 1.295
+   },
+   "44": {
+    "mAP": 0.6516781543980805,
+    "unique": 0.3511111111111111,
+    "dead": 0.0,
+    "codon_Sobj": 0.0785,
+    "codon_S4": 0.1046,
+    "codon_S4ci": [
+     0.0348,
+     0.179
+    ],
+    "codon_axes_pos": 3,
+    "codon_R_primary_object": 0.0785,
+    "codon_R_secondary_object": 0.0896,
+    "codon_R_activity_or_relation": 0.3008,
+    "codon_R_scene_type": -0.0507,
+    "codeword_Sobj": -0.0339,
+    "codeword_S4": 0.0259,
+    "codeword_S4ci": [
+     -0.0303,
+     0.0965
+    ],
+    "codeword_axes_pos": 2,
+    "codeword_R_primary_object": -0.0339,
+    "codeword_R_secondary_object": 0.063,
+    "codeword_R_activity_or_relation": 0.1404,
+    "codeword_R_scene_type": -0.066,
+    "cos": 0.9576,
+    "overlap": 0.4099,
+    "nmi": 0.7418,
+    "label_lift1": 1.442
+   }
+  }
+ },
+ "curves": {
+  "coco S2cK64apG0_N44 own": {
+   "4": {
+    "mAP": 0.6035021677667117,
+    "unique": 0.25003703703703706,
+    "codon_Sobj": 0.10490000000000001,
+    "codeword_Sobj": 0.04793333333333333,
+    "cos": 0.9318666666666666
+   },
+   "9": {
+    "mAP": 0.6165063738692066,
+    "unique": 0.26266666666666666,
+    "codon_Sobj": 0.15411666666666668,
+    "codeword_Sobj": 0.1114,
+    "cos": 0.9130333333333334
+   },
+   "14": {
+    "mAP": 0.6246982028445855,
+    "unique": 0.28903703703703704,
+    "codon_Sobj": 0.2017,
+    "codeword_Sobj": 0.14138333333333333,
+    "cos": 0.8806666666666666
+   },
+   "19": {
+    "mAP": 0.6291907959244173,
+    "unique": 0.3161481481481481,
+    "codon_Sobj": 0.2526333333333333,
+    "codeword_Sobj": 0.21658333333333332,
+    "cos": 0.8295333333333333
+   },
+   "24": {
+    "mAP": 0.6250570316637196,
+    "unique": 0.33555555555555555,
+    "codon_Sobj": 0.2302,
+    "codeword_Sobj": 0.2219,
+    "cos": 0.7952666666666667
+   },
+   "29": {
+    "mAP": 0.6250572103508105,
+    "unique": 0.3714074074074074,
+    "codon_Sobj": 0.20438333333333333,
+    "codeword_Sobj": 0.13853333333333331,
+    "cos": 0.7507
+   },
+   "34": {
+    "mAP": 0.6215351778822308,
+    "unique": 0.39366666666666666,
+    "codon_Sobj": 0.22551666666666667,
+    "codeword_Sobj": 0.20883333333333334,
+    "cos": 0.7192333333333334
+   },
+   "39": {
+    "mAP": 0.620431086614773,
+    "unique": 0.408,
+    "codon_Sobj": 0.2201,
+    "codeword_Sobj": 0.20684999999999998,
+    "cos": 0.7048333333333333
+   },
+   "44": {
+    "mAP": 0.6128510522979066,
+    "unique": 0.413925925925926,
+    "codon_Sobj": 0.2432,
+    "codeword_Sobj": 0.24826666666666666,
+    "cos": 0.6973666666666666
+   }
+  },
+  "coco S2cK64apG0_N44 cb": {
+   "4": {
+    "mAP": 0.5987119411407041,
+    "unique": 0.2544074074074074,
+    "codon_Sobj": 0.07386666666666668,
+    "codeword_Sobj": 0.021716666666666665,
+    "cos": 0.9182333333333332
+   },
+   "9": {
+    "mAP": 0.6031674518027882,
+    "unique": 0.25092592592592594,
+    "codon_Sobj": 0.1258,
+    "codeword_Sobj": 0.08243333333333334,
+    "cos": 0.9051333333333332
+   },
+   "14": {
+    "mAP": 0.6139560630730573,
+    "unique": 0.26766666666666666,
+    "codon_Sobj": 0.0491,
+    "codeword_Sobj": -0.05208333333333332,
+    "cos": 0.9341666666666667
+   },
+   "19": {
+    "mAP": 0.6212921711671454,
+    "unique": 0.29588888888888887,
+    "codon_Sobj": 0.1141,
+    "codeword_Sobj": 0.06384999999999999,
+    "cos": 0.9321666666666667
+   },
+   "24": {
+    "mAP": 0.6129087077308253,
+    "unique": 0.3167407407407407,
+    "codon_Sobj": 0.011366666666666669,
+    "codeword_Sobj": 0.011016666666666666,
+    "cos": 0.8976000000000001
+   },
+   "29": {
+    "mAP": 0.6077876387819767,
+    "unique": 0.3333703703703704,
+    "codon_Sobj": -0.09956666666666668,
+    "codeword_Sobj": -0.15269999999999997,
+    "cos": 0.8619666666666667
+   },
+   "34": {
+    "mAP": 0.598406930234744,
+    "unique": 0.3442962962962963,
+    "codon_Sobj": 0.021133333333333337,
+    "codeword_Sobj": -0.003500000000000003,
+    "cos": 0.7630666666666667
+   },
+   "39": {
+    "mAP": 0.6014091832237282,
+    "unique": 0.365962962962963,
+    "codon_Sobj": -0.0515,
+    "codeword_Sobj": -0.08316666666666667,
+    "cos": 0.7242666666666667
+   },
+   "44": {
+    "mAP": 0.5986608898932957,
+    "unique": 0.37307407407407406,
+    "codon_Sobj": -0.0742,
+    "codeword_Sobj": -0.06951666666666666,
+    "cos": 0.6948
+   }
+  },
+  "coco S2cK64G0OFF_N44 own": {
+   "4": {
+    "mAP": 0.5754050795485564,
+    "unique": 0.23614814814814813,
+    "codon_Sobj": 0.0076500000000000005,
+    "codeword_Sobj": -0.02315,
+    "cos": 0.9970333333333333
+   },
+   "9": {
+    "mAP": 0.5585814946742542,
+    "unique": 0.2215925925925926,
+    "codon_Sobj": -0.002316666666666666,
+    "codeword_Sobj": -0.03165,
+    "cos": 0.9969
+   },
+   "14": {
+    "mAP": 0.543694258230832,
+    "unique": 0.18855555555555556,
+    "codon_Sobj": -0.042583333333333334,
+    "codeword_Sobj": -0.062183333333333334,
+    "cos": 0.9965333333333333
+   },
+   "19": {
+    "mAP": 0.532047717856466,
+    "unique": 0.17751851851851852,
+    "codon_Sobj": -0.029333333333333333,
+    "codeword_Sobj": -0.038783333333333336,
+    "cos": 0.9966333333333334
+   },
+   "24": {
+    "mAP": 0.5251015632851735,
+    "unique": 0.16796296296296295,
+    "codon_Sobj": 0.0004833333333333333,
+    "codeword_Sobj": -0.010216666666666666,
+    "cos": 0.9950333333333333
+   },
+   "29": {
+    "mAP": 0.5189075544959606,
+    "unique": 0.16796296296296298,
+    "codon_Sobj": -0.0064,
+    "codeword_Sobj": -0.010416666666666666,
+    "cos": 0.9901
+   },
+   "34": {
+    "mAP": 0.5174856700185377,
+    "unique": 0.1912962962962963,
+    "codon_Sobj": -0.013966666666666669,
+    "codeword_Sobj": -0.015916666666666666,
+    "cos": 0.9747
+   },
+   "39": {
+    "mAP": 0.5186185137381579,
+    "unique": 0.2052962962962963,
+    "codon_Sobj": 0.03106666666666667,
+    "codeword_Sobj": 0.029833333333333337,
+    "cos": 0.9571333333333333
+   },
+   "44": {
+    "mAP": 0.5172471263050394,
+    "unique": 0.218,
+    "codon_Sobj": 0.007683333333333334,
+    "codeword_Sobj": 0.006466666666666667,
+    "cos": 0.944
+   }
+  },
+  "coco S2cK64apG0_N39 own": {
+   "4": {
+    "mAP": 0.6014942899628593,
+    "unique": 0.25233333333333335,
+    "codon_Sobj": 0.10759999999999999,
+    "codeword_Sobj": 0.06176666666666667,
+    "cos": 0.9361666666666667
+   },
+   "9": {
+    "mAP": 0.6158835754331106,
+    "unique": 0.2662962962962963,
+    "codon_Sobj": 0.18626666666666666,
+    "codeword_Sobj": 0.14146666666666666,
+    "cos": 0.9096666666666667
+   },
+   "14": {
+    "mAP": 0.6194649184681161,
+    "unique": 0.2885925925925926,
+    "codon_Sobj": 0.22135000000000002,
+    "codeword_Sobj": 0.15291666666666667,
+    "cos": 0.8739
+   },
+   "19": {
+    "mAP": 0.6227857974521392,
+    "unique": 0.31737037037037036,
+    "codon_Sobj": 0.2511333333333334,
+    "codeword_Sobj": 0.23686666666666667,
+    "cos": 0.8194666666666667
+   },
+   "24": {
+    "mAP": 0.6227597746867545,
+    "unique": 0.3456296296296297,
+    "codon_Sobj": 0.26414999999999994,
+    "codeword_Sobj": 0.20236666666666667,
+    "cos": 0.7718333333333334
+   },
+   "29": {
+    "mAP": 0.6233916133730738,
+    "unique": 0.3858148148148148,
+    "codon_Sobj": 0.2286,
+    "codeword_Sobj": 0.2172833333333333,
+    "cos": 0.7317666666666667
+   },
+   "34": {
+    "mAP": 0.6211982982885151,
+    "unique": 0.4015555555555555,
+    "codon_Sobj": 0.23576666666666668,
+    "codeword_Sobj": 0.20121666666666668,
+    "cos": 0.7066
+   },
+   "39": {
+    "mAP": 0.6199481421454646,
+    "unique": 0.41288888888888886,
+    "codon_Sobj": 0.1378,
+    "codeword_Sobj": 0.13016666666666668,
+    "cos": 0.7083666666666667
+   }
+  },
+  "coco S2cK64apG0_N39 cb": {
+   "4": {
+    "mAP": 0.5964819985247728,
+    "unique": 0.258037037037037,
+    "codon_Sobj": 0.07113333333333334,
+    "codeword_Sobj": 0.028516666666666666,
+    "cos": 0.9129333333333333
+   },
+   "9": {
+    "mAP": 0.6065321911954568,
+    "unique": 0.2521111111111111,
+    "codon_Sobj": 0.11395,
+    "codeword_Sobj": 0.03406666666666666,
+    "cos": 0.9404333333333333
+   },
+   "14": {
+    "mAP": 0.6118458026991139,
+    "unique": 0.27181481481481484,
+    "codon_Sobj": 0.02848333333333333,
+    "codeword_Sobj": -0.0627,
+    "cos": 0.9054666666666668
+   },
+   "19": {
+    "mAP": 0.6153645385652203,
+    "unique": 0.29085185185185186,
+    "codon_Sobj": 0.07468333333333334,
+    "codeword_Sobj": 0.08033333333333333,
+    "cos": 0.9213666666666667
+   },
+   "24": {
+    "mAP": 0.6118367033086493,
+    "unique": 0.3214814814814815,
+    "codon_Sobj": 0.07413333333333333,
+    "codeword_Sobj": 0.04208333333333333,
+    "cos": 0.8813666666666666
+   },
+   "29": {
+    "mAP": 0.6078976077261967,
+    "unique": 0.34974074074074074,
+    "codon_Sobj": 0.09303333333333334,
+    "codeword_Sobj": 0.09181666666666667,
+    "cos": 0.8254333333333334
+   },
+   "34": {
+    "mAP": 0.6033661715885708,
+    "unique": 0.3627037037037037,
+    "codon_Sobj": 0.039483333333333336,
+    "codeword_Sobj": 0.03561666666666665,
+    "cos": 0.7481
+   },
+   "39": {
+    "mAP": 0.6026184545261315,
+    "unique": 0.37192592592592594,
+    "codon_Sobj": 0.05670000000000001,
+    "codeword_Sobj": 0.03256666666666666,
+    "cos": 0.7118666666666668
+   }
+  },
+  "nus S2cK64apG0_N9 own": {
+   "4": {
+    "mAP": 0.7215876232014559,
+    "unique": 0.48888888888888893,
+    "codon_Sobj": 0.4652333333333334,
+    "codeword_Sobj": 0.3171,
+    "cos": 0.6591333333333332
+   },
+   "9": {
+    "mAP": 0.7121466098985162,
+    "unique": 0.5149206349206349,
+    "codon_Sobj": 0.43,
+    "codeword_Sobj": 0.42360000000000003,
+    "cos": 0.6331333333333333
+   }
+  },
+  "nus S2cK64apG0_N9 cb": {
+   "4": {
+    "mAP": 0.706138993207345,
+    "unique": 0.45082892416225745,
+    "codon_Sobj": 0.21636666666666668,
+    "codeword_Sobj": 0.051399999999999994,
+    "cos": 0.7527666666666666
+   },
+   "9": {
+    "mAP": 0.6938129090964306,
+    "unique": 0.4920282186948854,
+    "codon_Sobj": -0.4230666666666667,
+    "codeword_Sobj": -0.4950666666666666,
+    "cos": 0.6627000000000001
+   }
+  },
+  "nus S2cK64G0OFF_N9 own": {
+   "4": {
+    "mAP": 0.6787217155190306,
+    "unique": 0.3773192239858907,
+    "codon_Sobj": 0.06856666666666668,
+    "codeword_Sobj": 0.021633333333333334,
+    "cos": 0.9715666666666666
+   },
+   "9": {
+    "mAP": 0.6595387119474959,
+    "unique": 0.3546384479717813,
+    "codon_Sobj": -0.020333333333333328,
+    "codeword_Sobj": -0.08836666666666666,
+    "cos": 0.9557333333333333
+   }
+  }
+ }
+}

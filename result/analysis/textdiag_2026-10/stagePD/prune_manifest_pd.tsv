@@ -1,0 +1,3 @@
+path	bytes	mtime	sidecar_sha256	sidecar_epoch
+/home/yschoi/GroundedDNA/result/261013+flickr25k_setting1_td1_flickr_PDgate_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-13T21:19:56	d4cb310cc22c945b3fc327f7fd4b7978d3a8dab180dc98702305df01b17ea5cf	4
+/home/yschoi/GroundedDNA/result/261013+flickr25k_setting1_td1_flickr_PDgate_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-13T21:19:56		

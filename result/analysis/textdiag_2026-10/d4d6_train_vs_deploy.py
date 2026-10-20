@@ -110,7 +110,7 @@ def main():
     A = forward(model, tr, idx, with_text=True, training=True, prune=bool(model.bidirectional_token_prune))
     B = forward(model, tr, idx, with_text=False, training=False, prune=bool(model.bidirectional_token_prune))
     A2 = forward(model, tr, idx, with_text=True, training=True, prune=False)
-    assert A["mode"] == "text" and B["mode"] in ("codebook_mean", "memory", "predictor"), (A["mode"], B["mode"])
+    assert A["mode"] == "text" and B["mode"] in ("codebook_mean", "memory", "predictor", "free_router"), (A["mode"], B["mode"])  # free_router: Stage PD 2026-10-13
 
     res = {"result_dir": a.result_dir, "dataset": args.dataset, "rows": N, "axis_center": getattr(args, "axis_center", None),
            "use_gumbel_softmax": bool(getattr(args, "use_gumbel_softmax", False)), "prune_in_recipe": bool(model.bidirectional_token_prune),

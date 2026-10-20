@@ -1,0 +1,2898 @@
+{
+ "runs": {
+  "S2cK64_N44": {
+   "43": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64_N44_s42+bs+64+e+60+proj_lr+0.001",
+   "44": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64_N44_s44+bs+64+e+60+proj_lr+0.001"
+  },
+  "S2cK64m_N44": {
+   "42": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64m_N44_s42+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64m_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "44": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64m_N44_s44+bs+64+e+60+proj_lr+0.001"
+  },
+  "S2cK64b_N44": {
+   "44": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64b_N44_s44+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64b_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64b_N44_s42+bs+64+e+60+proj_lr+0.001"
+  },
+  "S2cK64ap_N44": {
+   "44": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s44+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s42+bs+64+e+60+proj_lr+0.001"
+  },
+  "S2cK64mb_N44": {
+   "44": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64mb_N44_s44+bs+64+e+60+proj_lr+0.001",
+   "43": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64mb_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64mb_N44_s42+bs+64+e+60+proj_lr+0.001"
+  },
+  "S2c_N44": {
+   "43": "/home/yschoi/GroundedDNA/result/261010+mscoco_setting1_td1_coco_S2c_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "44": "/home/yschoi/GroundedDNA/result/261010+mscoco_setting1_td1_coco_S2c_N44_s44+bs+64+e+60+proj_lr+0.001",
+   "42": "/home/yschoi/GroundedDNA/result/261010+mscoco_setting1_td1_coco_S2c_N44_s42+bs+64+e+60+proj_lr+0.001"
+  }
+ },
+ "final": {
+  "S2cK64ap_N44": {
+   "44": {
+    "mAP": 0.6355424501468838,
+    "unique": 0.39966666666666667,
+    "dead": 0.0,
+    "kept_student": 2.4339897632598877,
+    "S_obj": 0.26465,
+    "R_primary": 0.5372,
+    "R_scene": 0.2932,
+    "label_lift1": 2.53,
+    "agree": 0.6697500000000001,
+    "cos": 0.7238,
+    "overlap": 0.3535,
+    "nmi": 0.6396,
+    "d7_slot1": 1.7493
+   },
+   "43": {
+    "mAP": 0.63892323118368,
+    "unique": 0.40155555555555555,
+    "dead": 0.0,
+    "kept_student": 2.4194183349609375,
+    "S_obj": 0.28950000000000004,
+    "R_primary": 0.6196,
+    "R_scene": 0.2076,
+    "label_lift1": 2.366,
+    "agree": 0.6882499999999999,
+    "cos": 0.7255,
+    "overlap": 0.3474,
+    "nmi": 0.6479,
+    "d7_slot1": 1.8472
+   },
+   "42": {
+    "mAP": 0.6338800310308164,
+    "unique": 0.39244444444444443,
+    "dead": 0.0,
+    "kept_student": 2.3838980197906494,
+    "S_obj": 0.3841,
+    "R_primary": 0.6109,
+    "R_scene": 0.2965,
+    "label_lift1": 2.499,
+    "agree": 0.6767500000000001,
+    "cos": 0.6961,
+    "overlap": 0.3381,
+    "nmi": 0.6518,
+    "d7_slot1": 1.7999
+   }
+  },
+  "S2cK64b_N44": {
+   "44": {
+    "mAP": 0.5811151395134816,
+    "unique": 0.40355555555555556,
+    "dead": 0.01875,
+    "kept_student": 2.2471325397491455,
+    "S_obj": 0.014500000000000013,
+    "R_primary": -0.1662,
+    "R_scene": -0.2189,
+    "label_lift1": 1.513,
+    "agree": 0.47875,
+    "cos": 0.6411,
+    "overlap": 0.3027,
+    "nmi": 0.5891,
+    "d7_slot1": 0.7634
+   },
+   "43": {
+    "mAP": 0.62142970895396,
+    "unique": 0.402,
+    "dead": 0.034375,
+    "kept_student": 2.166163206100464,
+    "S_obj": 0.17404999999999998,
+    "R_primary": 0.1084,
+    "R_scene": -0.088,
+    "label_lift1": 2.168,
+    "agree": 0.48500000000000004,
+    "cos": 0.5917,
+    "overlap": 0.2771,
+    "nmi": 0.5826,
+    "d7_slot1": 1.1528
+   },
+   "42": {
+    "mAP": 0.5649575420400837,
+    "unique": 0.38722222222222225,
+    "dead": 0.03125,
+    "kept_student": 2.1641223430633545,
+    "S_obj": -0.1933,
+    "R_primary": 0.0106,
+    "R_scene": -0.0806,
+    "label_lift1": 1.59,
+    "agree": 0.4355,
+    "cos": 0.5508,
+    "overlap": 0.2753,
+    "nmi": 0.5564,
+    "d7_slot1": 0.9738
+   }
+  },
+  "S2cK64mb_N44": {
+   "44": {
+    "mAP": 0.6095512571716706,
+    "unique": 0.4131111111111111,
+    "dead": 0.0,
+    "kept_student": 2.877000093460083,
+    "S_obj": 0.32405,
+    "R_primary": 0.2893,
+    "R_scene": 0.2746,
+    "label_lift1": 2.188,
+    "agree": 0.6395,
+    "cos": 0.7571,
+    "overlap": 0.4811,
+    "nmi": 0.6347,
+    "d7_slot1": 1.5889
+   },
+   "43": {
+    "mAP": 0.6212987596919334,
+    "unique": 0.40544444444444444,
+    "dead": 0.0,
+    "kept_student": 2.761091947555542,
+    "S_obj": 0.22694999999999999,
+    "R_primary": 0.7051,
+    "R_scene": 0.295,
+    "label_lift1": 2.489,
+    "agree": 0.64425,
+    "cos": 0.7248,
+    "overlap": 0.4441,
+    "nmi": 0.6366,
+    "d7_slot1": 1.6719
+   },
+   "42": {
+    "mAP": 0.5989026882452897,
+    "unique": 0.41233333333333333,
+    "dead": 0.0,
+    "kept_student": 2.818030595779419,
+    "S_obj": 0.34905,
+    "R_primary": 0.5068,
+    "R_scene": 0.2287,
+    "label_lift1": 1.954,
+    "agree": 0.633,
+    "cos": 0.7389,
+    "overlap": 0.4611,
+    "nmi": 0.6481,
+    "d7_slot1": 1.46
+   }
+  },
+  "S2cK64_N44": {
+   "43": {
+    "mAP": 0.6160343182852116,
+    "unique": 0.38033333333333336,
+    "dead": 0.015625,
+    "kept_student": 2.356346845626831,
+    "S_obj": 0.1474,
+    "R_primary": 0.1708,
+    "R_scene": -0.1903,
+    "label_lift1": 2.008,
+    "agree": 0.5515000000000001,
+    "cos": 0.7119,
+    "overlap": 0.3262,
+    "nmi": 0.6123,
+    "d7_slot1": 1.265
+   },
+   "42": {
+    "mAP": 0.6256410000306901,
+    "unique": 0.3635555555555556,
+    "dead": 0.0125,
+    "kept_student": 2.3934693336486816,
+    "S_obj": 0.15995,
+    "R_primary": 0.4247,
+    "R_scene": 0.2308,
+    "label_lift1": 2.184,
+    "agree": 0.5215000000000001,
+    "cos": 0.6983,
+    "overlap": 0.3379,
+    "nmi": 0.6048,
+    "d7_slot1": 1.1979
+   },
+   "44": {
+    "mAP": 0.6207864420761352,
+    "unique": 0.34955555555555556,
+    "dead": 0.0125,
+    "kept_student": 2.4428470134735107,
+    "S_obj": -0.09109999999999999,
+    "R_primary": -0.047,
+    "R_scene": 0.0306,
+    "label_lift1": 1.773,
+    "agree": 0.5365,
+    "cos": 0.7113,
+    "overlap": 0.3503,
+    "nmi": 0.6147,
+    "d7_slot1": 1.0687
+   }
+  },
+  "S2cK64m_N44": {
+   "42": {
+    "mAP": 0.6309747893495746,
+    "unique": 0.37655555555555553,
+    "dead": 0.0,
+    "kept_student": 2.6519386768341064,
+    "S_obj": 0.38465000000000005,
+    "R_primary": 0.6528,
+    "R_scene": 0.2606,
+    "label_lift1": 2.501,
+    "agree": 0.6875,
+    "cos": 0.7345,
+    "overlap": 0.4166,
+    "nmi": 0.6505,
+    "d7_slot1": 1.8122
+   },
+   "43": {
+    "mAP": 0.6390373162953331,
+    "unique": 0.396,
+    "dead": 0.0,
+    "kept_student": 2.6801633834838867,
+    "S_obj": 0.31005,
+    "R_primary": 0.6331,
+    "R_scene": 0.1575,
+    "label_lift1": 2.395,
+    "agree": 0.691,
+    "cos": 0.7644,
+    "overlap": 0.4272,
+    "nmi": 0.6487,
+    "d7_slot1": 1.9036
+   },
+   "44": {
+    "mAP": 0.6363717722555209,
+    "unique": 0.3771111111111111,
+    "dead": 0.0,
+    "kept_student": 2.710602045059204,
+    "S_obj": 0.21810000000000002,
+    "R_primary": 0.4907,
+    "R_scene": 0.3189,
+    "label_lift1": 2.509,
+    "agree": 0.6812499999999999,
+    "cos": 0.7602,
+    "overlap": 0.4314,
+    "nmi": 0.6547,
+    "d7_slot1": 1.8446
+   }
+  }
+ },
+ "delta": {
+  "S2cK64ap_N44": {
+   "mAP": {
+    "mean": 0.0006539448203171835,
+    "per_seed": [
+     0.0029052416812417325,
+     -0.00011408511165311719,
+     -0.000829322108637065
+    ]
+   },
+   "unique": {
+    "mean": 0.014666666666666661,
+    "per_seed": [
+     0.015888888888888897,
+     0.005555555555555536,
+     0.02255555555555555
+    ]
+   },
+   "dead": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "S_obj": {
+    "mean": 0.008483333333333324,
+    "per_seed": [
+     -0.0005500000000000504,
+     -0.020549999999999957,
+     0.04654999999999998
+    ]
+   },
+   "R_primary": {
+    "mean": -0.002966666666666673,
+    "per_seed": [
+     -0.04190000000000005,
+     -0.013499999999999956,
+     0.046499999999999986
+    ]
+   },
+   "cos": {
+    "mean": -0.03789999999999997,
+    "per_seed": [
+     -0.03839999999999999,
+     -0.038899999999999935,
+     -0.03639999999999999
+    ]
+   },
+   "overlap": {
+    "mean": -0.07873333333333336,
+    "per_seed": [
+     -0.07850000000000001,
+     -0.07980000000000004,
+     -0.07790000000000002
+    ]
+   },
+   "kept_student": {
+    "mean": -0.2684659957885742,
+    "per_seed": [
+     -0.26804065704345703,
+     -0.2607450485229492,
+     -0.2766122817993164
+    ]
+   }
+  },
+  "S2cK64b_N44": {
+   "mAP": {
+    "mean": -0.031653123294837195,
+    "per_seed": [
+     -0.06068345799060637,
+     0.00539539066874839,
+     -0.03967130256265361
+    ]
+   },
+   "unique": {
+    "mean": 0.03311111111111111,
+    "per_seed": [
+     0.02366666666666667,
+     0.021666666666666667,
+     0.05399999999999999
+    ]
+   },
+   "dead": {
+    "mean": 0.014583333333333335,
+    "per_seed": [
+     0.01875,
+     0.018750000000000003,
+     0.006249999999999999
+    ]
+   },
+   "S_obj": {
+    "mean": -0.07366666666666667,
+    "per_seed": [
+     -0.35325,
+     0.02664999999999998,
+     0.1056
+    ]
+   },
+   "R_primary": {
+    "mean": -0.19856666666666667,
+    "per_seed": [
+     -0.4141,
+     -0.06240000000000001,
+     -0.11919999999999999
+    ]
+   },
+   "cos": {
+    "mean": -0.11263333333333336,
+    "per_seed": [
+     -0.14750000000000008,
+     -0.12019999999999997,
+     -0.07020000000000004
+    ]
+   },
+   "overlap": {
+    "mean": -0.05309999999999998,
+    "per_seed": [
+     -0.06259999999999999,
+     -0.04909999999999998,
+     -0.047599999999999976
+    ]
+   },
+   "kept_student": {
+    "mean": -0.20508170127868652,
+    "per_seed": [
+     -0.22934699058532715,
+     -0.1901836395263672,
+     -0.19571447372436523
+    ]
+   }
+  },
+  "S2cK64mb_N44": {
+   "mAP": {
+    "mean": -0.02554372426384499,
+    "per_seed": [
+     -0.032072101104284934,
+     -0.017738556603399736,
+     -0.026820515083850305
+    ]
+   },
+   "unique": {
+    "mean": 0.027074074074074066,
+    "per_seed": [
+     0.0357777777777778,
+     0.009444444444444422,
+     0.035999999999999976
+    ]
+   },
+   "dead": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "S_obj": {
+    "mean": -0.004250000000000013,
+    "per_seed": [
+     -0.03560000000000002,
+     -0.08310000000000001,
+     0.10594999999999999
+    ]
+   },
+   "R_primary": {
+    "mean": -0.09180000000000003,
+    "per_seed": [
+     -0.14600000000000002,
+     0.07199999999999995,
+     -0.20140000000000002
+    ]
+   },
+   "cos": {
+    "mean": -0.012766666666666667,
+    "per_seed": [
+     0.0043999999999999595,
+     -0.03959999999999997,
+     -0.0030999999999999917
+    ]
+   },
+   "overlap": {
+    "mean": 0.03703333333333333,
+    "per_seed": [
+     0.044499999999999984,
+     0.01689999999999997,
+     0.04970000000000002
+    ]
+   },
+   "kept_student": {
+    "mean": 0.13780617713928223,
+    "per_seed": [
+     0.1660919189453125,
+     0.08092856407165527,
+     0.1663980484008789
+    ]
+   }
+  }
+ },
+ "codonmap": {
+  "S2c_N44": {
+   "43": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261010+mscoco_setting1_td1_coco_S2c_N44_s43+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 128,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9983384609222412,
+     0.9986020922660828,
+     0.9988921284675598,
+     0.9985830783843994
+    ],
+    "distinct_codons_codeword_only": [
+     64,
+     64,
+     64,
+     64,
+     62
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 128,
+      "codons_used": 64,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.8901208595930457,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 2.0,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 111,
+      "codons_used": 63,
+      "H_codon_given_codeword_bits": 0.31785516116675905,
+      "H_codeword_given_codon_bits": 0.9429441198275615,
+      "codons_per_used_codeword": 1.2882882882882882,
+      "codewords_per_used_codon": 2.2698412698412698,
+      "share_codon_equals_codeword_only_decode": 0.896
+     },
+     {
+      "codewords_used": 112,
+      "codons_used": 61,
+      "H_codon_given_codeword_bits": 0.13848358713146228,
+      "H_codeword_given_codon_bits": 1.036092935268966,
+      "codons_per_used_codeword": 1.1696428571428572,
+      "codewords_per_used_codon": 2.1475409836065573,
+      "share_codon_equals_codeword_only_decode": 0.915
+     },
+     {
+      "codewords_used": 119,
+      "codons_used": 62,
+      "H_codon_given_codeword_bits": 0.6258009094255627,
+      "H_codeword_given_codon_bits": 1.008935297354827,
+      "codons_per_used_codeword": 1.2016806722689075,
+      "codewords_per_used_codon": 2.306451612903226,
+      "share_codon_equals_codeword_only_decode": 0.818
+     },
+     {
+      "codewords_used": 116,
+      "codons_used": 60,
+      "H_codon_given_codeword_bits": 0.17377324414583217,
+      "H_codeword_given_codon_bits": 1.0671933078151803,
+      "codons_per_used_codeword": 1.1810344827586208,
+      "codewords_per_used_codon": 2.283333333333333,
+      "share_codon_equals_codeword_only_decode": 0.924
+     }
+    ],
+    "unique_codeword_tuples_all": 0.841,
+    "unique_codeword_tuples_local": 0.758,
+    "unique_codon_codes_all": 0.756,
+    "unique_codon_codes_local": 0.695
+   },
+   "44": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261010+mscoco_setting1_td1_coco_S2c_N44_s44+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 128,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9984111785888672,
+     0.9985339641571045,
+     0.9988176226615906,
+     0.9984349608421326
+    ],
+    "distinct_codons_codeword_only": [
+     64,
+     61,
+     64,
+     63,
+     62
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 127,
+      "codons_used": 64,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.8694867990062201,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.984375,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 110,
+      "codons_used": 63,
+      "H_codon_given_codeword_bits": 0.7421067300865167,
+      "H_codeword_given_codon_bits": 1.0938751624916878,
+      "codons_per_used_codeword": 1.3363636363636364,
+      "codewords_per_used_codon": 2.3333333333333335,
+      "share_codon_equals_codeword_only_decode": 0.764
+     },
+     {
+      "codewords_used": 108,
+      "codons_used": 61,
+      "H_codon_given_codeword_bits": 0.8062528199885156,
+      "H_codeword_given_codon_bits": 1.2343457111293374,
+      "codons_per_used_codeword": 1.3425925925925926,
+      "codewords_per_used_codon": 2.377049180327869,
+      "share_codon_equals_codeword_only_decode": 0.784
+     },
+     {
+      "codewords_used": 115,
+      "codons_used": 61,
+      "H_codon_given_codeword_bits": 0.6107698044333234,
+      "H_codeword_given_codon_bits": 1.1637855329262654,
+      "codons_per_used_codeword": 1.2869565217391303,
+      "codewords_per_used_codon": 2.4262295081967213,
+      "share_codon_equals_codeword_only_decode": 0.808
+     },
+     {
+      "codewords_used": 109,
+      "codons_used": 60,
+      "H_codon_given_codeword_bits": 0.30293716689688616,
+      "H_codeword_given_codon_bits": 0.7424148079162777,
+      "codons_per_used_codeword": 1.165137614678899,
+      "codewords_per_used_codon": 2.1166666666666667,
+      "share_codon_equals_codeword_only_decode": 0.891
+     }
+    ],
+    "unique_codeword_tuples_all": 0.816,
+    "unique_codeword_tuples_local": 0.698,
+    "unique_codon_codes_all": 0.741,
+    "unique_codon_codes_local": 0.686
+   },
+   "42": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261010+mscoco_setting1_td1_coco_S2c_N44_s42+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 128,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9983803033828735,
+     0.9987837672233582,
+     0.9988158941268921,
+     0.9984810948371887
+    ],
+    "distinct_codons_codeword_only": [
+     64,
+     64,
+     63,
+     64,
+     62
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 127,
+      "codons_used": 64,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.896937316728322,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.984375,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 112,
+      "codons_used": 60,
+      "H_codon_given_codeword_bits": 0.3161427173588263,
+      "H_codeword_given_codon_bits": 0.9278718875898547,
+      "codons_per_used_codeword": 1.1160714285714286,
+      "codewords_per_used_codon": 2.0833333333333335,
+      "share_codon_equals_codeword_only_decode": 0.902
+     },
+     {
+      "codewords_used": 109,
+      "codons_used": 59,
+      "H_codon_given_codeword_bits": 0.22512002426391758,
+      "H_codeword_given_codon_bits": 0.9221667095049293,
+      "codons_per_used_codeword": 1.1926605504587156,
+      "codewords_per_used_codon": 2.2033898305084745,
+      "share_codon_equals_codeword_only_decode": 0.926
+     },
+     {
+      "codewords_used": 118,
+      "codons_used": 64,
+      "H_codon_given_codeword_bits": 0.36612511624789407,
+      "H_codeword_given_codon_bits": 1.0033989834749888,
+      "codons_per_used_codeword": 1.2796610169491525,
+      "codewords_per_used_codon": 2.359375,
+      "share_codon_equals_codeword_only_decode": 0.877
+     },
+     {
+      "codewords_used": 108,
+      "codons_used": 57,
+      "H_codon_given_codeword_bits": 0.49973333619037796,
+      "H_codeword_given_codon_bits": 1.2596101681663217,
+      "codons_per_used_codeword": 1.3611111111111112,
+      "codewords_per_used_codon": 2.5789473684210527,
+      "share_codon_equals_codeword_only_decode": 0.838
+     }
+    ],
+    "unique_codeword_tuples_all": 0.825,
+    "unique_codeword_tuples_local": 0.741,
+    "unique_codon_codes_all": 0.727,
+    "unique_codon_codes_local": 0.66
+   }
+  },
+  "S2cK64_N44": {
+   "43": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64_N44_s43+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9986213445663452,
+     0.998916745185852,
+     0.9990227222442627,
+     0.9988042116165161
+    ],
+    "distinct_codons_codeword_only": [
+     59,
+     56,
+     49,
+     54,
+     48
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 59,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.11872388922083148,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.0847457627118644,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 59,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 1.0042187123106765,
+      "H_codeword_given_codon_bits": 0.5862552701256708,
+      "codons_per_used_codeword": 1.4915254237288136,
+      "codewords_per_used_codon": 1.5714285714285714,
+      "share_codon_equals_codeword_only_decode": 0.739
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.6930950397984398,
+      "H_codeword_given_codon_bits": 0.6035524272536733,
+      "codons_per_used_codeword": 1.4603174603174602,
+      "codewords_per_used_codon": 1.6727272727272726,
+      "share_codon_equals_codeword_only_decode": 0.76
+     },
+     {
+      "codewords_used": 62,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.8937172550701713,
+      "H_codeword_given_codon_bits": 0.7142726201090261,
+      "codons_per_used_codeword": 1.6451612903225807,
+      "codewords_per_used_codon": 1.7586206896551724,
+      "share_codon_equals_codeword_only_decode": 0.748
+     },
+     {
+      "codewords_used": 62,
+      "codons_used": 51,
+      "H_codon_given_codeword_bits": 0.6589737337811072,
+      "H_codeword_given_codon_bits": 0.5294681293306069,
+      "codons_per_used_codeword": 1.2903225806451613,
+      "codewords_per_used_codon": 1.5686274509803921,
+      "share_codon_equals_codeword_only_decode": 0.786
+     }
+    ],
+    "unique_codeword_tuples_all": 0.713,
+    "unique_codeword_tuples_local": 0.617,
+    "unique_codon_codes_all": 0.676,
+    "unique_codon_codes_local": 0.646
+   },
+   "42": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64_N44_s42+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9985696077346802,
+     0.9989343285560608,
+     0.9989539384841919,
+     0.9988445043563843
+    ],
+    "distinct_codons_codeword_only": [
+     58,
+     57,
+     54,
+     50,
+     50
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.13178739507224518,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.103448275862069,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 60,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 1.3604629775067947,
+      "H_codeword_given_codon_bits": 0.6674644013047504,
+      "codons_per_used_codeword": 1.5833333333333333,
+      "codewords_per_used_codon": 1.6964285714285714,
+      "share_codon_equals_codeword_only_decode": 0.682
+     },
+     {
+      "codewords_used": 61,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.7268234882437885,
+      "H_codeword_given_codon_bits": 0.5263638298257743,
+      "codons_per_used_codeword": 1.3934426229508197,
+      "codewords_per_used_codon": 1.5454545454545454,
+      "share_codon_equals_codeword_only_decode": 0.774
+     },
+     {
+      "codewords_used": 60,
+      "codons_used": 51,
+      "H_codon_given_codeword_bits": 0.6286728616815264,
+      "H_codeword_given_codon_bits": 0.5444496441998652,
+      "codons_per_used_codeword": 1.35,
+      "codewords_per_used_codon": 1.588235294117647,
+      "share_codon_equals_codeword_only_decode": 0.776
+     },
+     {
+      "codewords_used": 58,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.8150497155418759,
+      "H_codeword_given_codon_bits": 0.5541284335916269,
+      "codons_per_used_codeword": 1.5172413793103448,
+      "codewords_per_used_codon": 1.6,
+      "share_codon_equals_codeword_only_decode": 0.76
+     }
+    ],
+    "unique_codeword_tuples_all": 0.715,
+    "unique_codeword_tuples_local": 0.595,
+    "unique_codon_codes_all": 0.656,
+    "unique_codon_codes_local": 0.623
+   },
+   "44": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64_N44_s44+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9985047578811646,
+     0.9989370703697205,
+     0.998991072177887,
+     0.9988787770271301
+    ],
+    "distinct_codons_codeword_only": [
+     60,
+     55,
+     54,
+     50,
+     52
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 60,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.08607592790999255,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.0666666666666667,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 61,
+      "codons_used": 57,
+      "H_codon_given_codeword_bits": 0.8032769074557498,
+      "H_codeword_given_codon_bits": 0.49028539056397463,
+      "codons_per_used_codeword": 1.2950819672131149,
+      "codewords_per_used_codon": 1.3859649122807018,
+      "share_codon_equals_codeword_only_decode": 0.739
+     },
+     {
+      "codewords_used": 61,
+      "codons_used": 53,
+      "H_codon_given_codeword_bits": 0.7410585902315697,
+      "H_codeword_given_codon_bits": 0.5194523639324249,
+      "codons_per_used_codeword": 1.4262295081967213,
+      "codewords_per_used_codon": 1.6415094339622642,
+      "share_codon_equals_codeword_only_decode": 0.8
+     },
+     {
+      "codewords_used": 61,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 0.3640944999546337,
+      "H_codeword_given_codon_bits": 0.5691635255649669,
+      "codons_per_used_codeword": 1.4918032786885247,
+      "codewords_per_used_codon": 1.625,
+      "share_codon_equals_codeword_only_decode": 0.819
+     },
+     {
+      "codewords_used": 61,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 1.127154440149275,
+      "H_codeword_given_codon_bits": 0.6659011086694557,
+      "codons_per_used_codeword": 1.459016393442623,
+      "codewords_per_used_codon": 1.6181818181818182,
+      "share_codon_equals_codeword_only_decode": 0.672
+     }
+    ],
+    "unique_codeword_tuples_all": 0.679,
+    "unique_codeword_tuples_local": 0.586,
+    "unique_codon_codes_all": 0.618,
+    "unique_codon_codes_local": 0.59
+   }
+  },
+  "S2cK64m_N44": {
+   "42": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64m_N44_s42+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9985696077346802,
+     0.9989343285560608,
+     0.9989539384841919,
+     0.9988445043563843
+    ],
+    "distinct_codons_codeword_only": [
+     58,
+     57,
+     54,
+     50,
+     50
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.13178739507224518,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.103448275862069,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 59,
+      "H_codon_given_codeword_bits": 0.5359361726683214,
+      "H_codeword_given_codon_bits": 0.47092496858230837,
+      "codons_per_used_codeword": 1.46875,
+      "codewords_per_used_codon": 1.5932203389830508,
+      "share_codon_equals_codeword_only_decode": 0.87
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 0.4881580607004918,
+      "H_codeword_given_codon_bits": 0.5199439220985477,
+      "codons_per_used_codeword": 1.4375,
+      "codewords_per_used_codon": 1.6428571428571428,
+      "share_codon_equals_codeword_only_decode": 0.836
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 54,
+      "H_codon_given_codeword_bits": 0.3985180672243796,
+      "H_codeword_given_codon_bits": 0.5983544844517686,
+      "codons_per_used_codeword": 1.380952380952381,
+      "codewords_per_used_codon": 1.6111111111111112,
+      "share_codon_equals_codeword_only_decode": 0.812
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.4498506753960655,
+      "H_codeword_given_codon_bits": 0.6191099080184336,
+      "codons_per_used_codeword": 1.4285714285714286,
+      "codewords_per_used_codon": 1.6363636363636365,
+      "share_codon_equals_codeword_only_decode": 0.862
+     }
+    ],
+    "unique_codeword_tuples_all": 0.703,
+    "unique_codeword_tuples_local": 0.643,
+    "unique_codon_codes_all": 0.657,
+    "unique_codon_codes_local": 0.614
+   },
+   "43": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64m_N44_s43+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9986213445663452,
+     0.998916745185852,
+     0.9990227222442627,
+     0.9988042116165161
+    ],
+    "distinct_codons_codeword_only": [
+     59,
+     56,
+     49,
+     54,
+     48
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 59,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.11872388922083148,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.0847457627118644,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 60,
+      "H_codon_given_codeword_bits": 0.5387719103394903,
+      "H_codeword_given_codon_bits": 0.5283296189756395,
+      "codons_per_used_codeword": 1.40625,
+      "codewords_per_used_codon": 1.5,
+      "share_codon_equals_codeword_only_decode": 0.838
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.5406521194222165,
+      "H_codeword_given_codon_bits": 0.5967586258178321,
+      "codons_per_used_codeword": 1.4285714285714286,
+      "codewords_per_used_codon": 1.6363636363636365,
+      "share_codon_equals_codeword_only_decode": 0.787
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 60,
+      "H_codon_given_codeword_bits": 0.7045020889799688,
+      "H_codeword_given_codon_bits": 0.6462079480430932,
+      "codons_per_used_codeword": 1.5625,
+      "codewords_per_used_codon": 1.6666666666666667,
+      "share_codon_equals_codeword_only_decode": 0.799
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 52,
+      "H_codon_given_codeword_bits": 0.41395596465075385,
+      "H_codeword_given_codon_bits": 0.6144226827015212,
+      "codons_per_used_codeword": 1.328125,
+      "codewords_per_used_codon": 1.6346153846153846,
+      "share_codon_equals_codeword_only_decode": 0.865
+     }
+    ],
+    "unique_codeword_tuples_all": 0.708,
+    "unique_codeword_tuples_local": 0.647,
+    "unique_codon_codes_all": 0.677,
+    "unique_codon_codes_local": 0.638
+   },
+   "44": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64m_N44_s44+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9985047578811646,
+     0.9989370703697205,
+     0.998991072177887,
+     0.9988787770271301
+    ],
+    "distinct_codons_codeword_only": [
+     60,
+     55,
+     54,
+     50,
+     52
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 60,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.08607592790999255,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.0666666666666667,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 61,
+      "H_codon_given_codeword_bits": 0.6026077087577024,
+      "H_codeword_given_codon_bits": 0.545465234125017,
+      "codons_per_used_codeword": 1.5238095238095237,
+      "codewords_per_used_codon": 1.5737704918032787,
+      "share_codon_equals_codeword_only_decode": 0.832
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 54,
+      "H_codon_given_codeword_bits": 0.5240736053528652,
+      "H_codeword_given_codon_bits": 0.5291217399234251,
+      "codons_per_used_codeword": 1.380952380952381,
+      "codewords_per_used_codon": 1.6111111111111112,
+      "share_codon_equals_codeword_only_decode": 0.846
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 0.30253827675097483,
+      "H_codeword_given_codon_bits": 0.5615435440316671,
+      "codons_per_used_codeword": 1.4375,
+      "codewords_per_used_codon": 1.6428571428571428,
+      "share_codon_equals_codeword_only_decode": 0.832
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 57,
+      "H_codon_given_codeword_bits": 0.4915225472357734,
+      "H_codeword_given_codon_bits": 0.4721276177051605,
+      "codons_per_used_codeword": 1.4285714285714286,
+      "codewords_per_used_codon": 1.5789473684210527,
+      "share_codon_equals_codeword_only_decode": 0.834
+     }
+    ],
+    "unique_codeword_tuples_all": 0.686,
+    "unique_codeword_tuples_local": 0.629,
+    "unique_codon_codes_all": 0.635,
+    "unique_codon_codes_local": 0.601
+   }
+  },
+  "S2cK64ap_N44": {
+   "44": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s44+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9985047578811646,
+     0.9989370703697205,
+     0.998991072177887,
+     0.9988787770271301
+    ],
+    "distinct_codons_codeword_only": [
+     60,
+     55,
+     54,
+     50,
+     52
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 60,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.08607592790999255,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.0666666666666667,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 63,
+      "H_codon_given_codeword_bits": 0.6175723209790809,
+      "H_codeword_given_codon_bits": 0.5540634804422682,
+      "codons_per_used_codeword": 1.5873015873015872,
+      "codewords_per_used_codon": 1.5873015873015872,
+      "share_codon_equals_codeword_only_decode": 0.839
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 54,
+      "H_codon_given_codeword_bits": 0.5143163387634829,
+      "H_codeword_given_codon_bits": 0.5273403841120976,
+      "codons_per_used_codeword": 1.380952380952381,
+      "codewords_per_used_codon": 1.6111111111111112,
+      "share_codon_equals_codeword_only_decode": 0.845
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 0.3199088043679263,
+      "H_codeword_given_codon_bits": 0.563971146819135,
+      "codons_per_used_codeword": 1.4761904761904763,
+      "codewords_per_used_codon": 1.6607142857142858,
+      "share_codon_equals_codeword_only_decode": 0.829
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.47284834640320966,
+      "H_codeword_given_codon_bits": 0.4783518782051872,
+      "codons_per_used_codeword": 1.4285714285714286,
+      "codewords_per_used_codon": 1.5517241379310345,
+      "share_codon_equals_codeword_only_decode": 0.838
+     }
+    ],
+    "unique_codeword_tuples_all": 0.699,
+    "unique_codeword_tuples_local": 0.652,
+    "unique_codon_codes_all": 0.655,
+    "unique_codon_codes_local": 0.623
+   },
+   "43": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s43+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9986213445663452,
+     0.998916745185852,
+     0.9990227222442627,
+     0.9988042116165161
+    ],
+    "distinct_codons_codeword_only": [
+     59,
+     56,
+     49,
+     54,
+     48
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 59,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.11872388922083148,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.0847457627118644,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 61,
+      "H_codon_given_codeword_bits": 0.5318401652985424,
+      "H_codeword_given_codon_bits": 0.5437626034803145,
+      "codons_per_used_codeword": 1.4375,
+      "codewords_per_used_codon": 1.5081967213114753,
+      "share_codon_equals_codeword_only_decode": 0.841
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.5465514922846997,
+      "H_codeword_given_codon_bits": 0.5677536383312594,
+      "codons_per_used_codeword": 1.40625,
+      "codewords_per_used_codon": 1.6363636363636365,
+      "share_codon_equals_codeword_only_decode": 0.789
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 61,
+      "H_codon_given_codeword_bits": 0.7001915862042536,
+      "H_codeword_given_codon_bits": 0.653428017733594,
+      "codons_per_used_codeword": 1.609375,
+      "codewords_per_used_codon": 1.6885245901639345,
+      "share_codon_equals_codeword_only_decode": 0.792
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 52,
+      "H_codon_given_codeword_bits": 0.35513318123633764,
+      "H_codeword_given_codon_bits": 0.5947774897688038,
+      "codons_per_used_codeword": 1.328125,
+      "codewords_per_used_codon": 1.6346153846153846,
+      "share_codon_equals_codeword_only_decode": 0.87
+     }
+    ],
+    "unique_codeword_tuples_all": 0.711,
+    "unique_codeword_tuples_local": 0.649,
+    "unique_codon_codes_all": 0.681,
+    "unique_codon_codes_local": 0.641
+   },
+   "42": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64ap_N44_s42+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9985696077346802,
+     0.9989343285560608,
+     0.9989539384841919,
+     0.9988445043563843
+    ],
+    "distinct_codons_codeword_only": [
+     58,
+     57,
+     54,
+     50,
+     50
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.13178739507224518,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.103448275862069,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 59,
+      "H_codon_given_codeword_bits": 0.552177825297152,
+      "H_codeword_given_codon_bits": 0.5017290559921079,
+      "codons_per_used_codeword": 1.484375,
+      "codewords_per_used_codon": 1.6101694915254237,
+      "share_codon_equals_codeword_only_decode": 0.868
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.4926992304770805,
+      "H_codeword_given_codon_bits": 0.5052606625868944,
+      "codons_per_used_codeword": 1.421875,
+      "codewords_per_used_codon": 1.5689655172413792,
+      "share_codon_equals_codeword_only_decode": 0.829
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 53,
+      "H_codon_given_codeword_bits": 0.40231075788717463,
+      "H_codeword_given_codon_bits": 0.5988471228654009,
+      "codons_per_used_codeword": 1.4126984126984128,
+      "codewords_per_used_codon": 1.679245283018868,
+      "share_codon_equals_codeword_only_decode": 0.805
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.4920173050184619,
+      "H_codeword_given_codon_bits": 0.6570732157541422,
+      "codons_per_used_codeword": 1.492063492063492,
+      "codewords_per_used_codon": 1.709090909090909,
+      "share_codon_equals_codeword_only_decode": 0.851
+     }
+    ],
+    "unique_codeword_tuples_all": 0.702,
+    "unique_codeword_tuples_local": 0.633,
+    "unique_codon_codes_all": 0.652,
+    "unique_codon_codes_local": 0.609
+   }
+  },
+  "S2cK64b_N44": {
+   "44": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64b_N44_s44+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9953790903091431,
+     0.9948193430900574,
+     0.9948973059654236,
+     0.9911553859710693
+    ],
+    "distinct_codons_codeword_only": [
+     56,
+     51,
+     52,
+     50,
+     49
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.21402774482096165,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.1428571428571428,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 61,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.07632259511531501,
+      "H_codeword_given_codon_bits": 0.21190829920667195,
+      "codons_per_used_codeword": 1.1639344262295082,
+      "codewords_per_used_codon": 1.290909090909091,
+      "share_codon_equals_codeword_only_decode": 0.944
+     },
+     {
+      "codewords_used": 60,
+      "codons_used": 53,
+      "H_codon_given_codeword_bits": 0.18837342435629212,
+      "H_codeword_given_codon_bits": 0.4599582617095235,
+      "codons_per_used_codeword": 1.25,
+      "codewords_per_used_codon": 1.4150943396226414,
+      "share_codon_equals_codeword_only_decode": 0.879
+     },
+     {
+      "codewords_used": 62,
+      "codons_used": 49,
+      "H_codon_given_codeword_bits": 0.4537067254909804,
+      "H_codeword_given_codon_bits": 0.725612633830139,
+      "codons_per_used_codeword": 1.3709677419354838,
+      "codewords_per_used_codon": 1.7346938775510203,
+      "share_codon_equals_codeword_only_decode": 0.758
+     },
+     {
+      "codewords_used": 60,
+      "codons_used": 52,
+      "H_codon_given_codeword_bits": 0.41652152659800534,
+      "H_codeword_given_codon_bits": 0.45484076866408485,
+      "codons_per_used_codeword": 1.2666666666666666,
+      "codewords_per_used_codon": 1.4615384615384615,
+      "share_codon_equals_codeword_only_decode": 0.84
+     }
+    ],
+    "unique_codeword_tuples_all": 0.736,
+    "unique_codeword_tuples_local": 0.655,
+    "unique_codon_codes_all": 0.704,
+    "unique_codon_codes_local": 0.651
+   },
+   "43": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64b_N44_s43+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9955105781555176,
+     0.9956600069999695,
+     0.996466875076294,
+     0.9921667575836182
+    ],
+    "distinct_codons_codeword_only": [
+     57,
+     50,
+     50,
+     48,
+     43
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 57,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.18516802243244088,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.1228070175438596,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 54,
+      "codons_used": 52,
+      "H_codon_given_codeword_bits": 0.8476025709345016,
+      "H_codeword_given_codon_bits": 0.5899114952708935,
+      "codons_per_used_codeword": 1.3148148148148149,
+      "codewords_per_used_codon": 1.3653846153846154,
+      "share_codon_equals_codeword_only_decode": 0.786
+     },
+     {
+      "codewords_used": 58,
+      "codons_used": 52,
+      "H_codon_given_codeword_bits": 0.16023388271813338,
+      "H_codeword_given_codon_bits": 0.2845781902544065,
+      "codons_per_used_codeword": 1.206896551724138,
+      "codewords_per_used_codon": 1.3461538461538463,
+      "share_codon_equals_codeword_only_decode": 0.929
+     },
+     {
+      "codewords_used": 60,
+      "codons_used": 53,
+      "H_codon_given_codeword_bits": 0.22347892874726547,
+      "H_codeword_given_codon_bits": 0.5898826899298697,
+      "codons_per_used_codeword": 1.2333333333333334,
+      "codewords_per_used_codon": 1.3962264150943395,
+      "share_codon_equals_codeword_only_decode": 0.887
+     },
+     {
+      "codewords_used": 60,
+      "codons_used": 53,
+      "H_codon_given_codeword_bits": 0.28473881910905696,
+      "H_codeword_given_codon_bits": 0.613355385038872,
+      "codons_per_used_codeword": 1.3,
+      "codewords_per_used_codon": 1.471698113207547,
+      "share_codon_equals_codeword_only_decode": 0.86
+     }
+    ],
+    "unique_codeword_tuples_all": 0.741,
+    "unique_codeword_tuples_local": 0.663,
+    "unique_codon_codes_all": 0.71,
+    "unique_codon_codes_local": 0.657
+   },
+   "42": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64b_N44_s42+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "codebook_mean",
+    "global_gate": [
+     0.9957855343818665,
+     0.9951646327972412,
+     0.9967106580734253,
+     0.9915736317634583
+    ],
+    "distinct_codons_codeword_only": [
+     58,
+     48,
+     53,
+     51,
+     46
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.18491244144440097,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.103448275862069,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 62,
+      "codons_used": 51,
+      "H_codon_given_codeword_bits": 0.48842512896168117,
+      "H_codeword_given_codon_bits": 0.7268090065674475,
+      "codons_per_used_codeword": 1.2903225806451613,
+      "codewords_per_used_codon": 1.5686274509803921,
+      "share_codon_equals_codeword_only_decode": 0.815
+     },
+     {
+      "codewords_used": 51,
+      "codons_used": 47,
+      "H_codon_given_codeword_bits": 0.49178979673590506,
+      "H_codeword_given_codon_bits": 0.21749805447999698,
+      "codons_per_used_codeword": 1.1764705882352942,
+      "codewords_per_used_codon": 1.2765957446808511,
+      "share_codon_equals_codeword_only_decode": 0.837
+     },
+     {
+      "codewords_used": 61,
+      "codons_used": 54,
+      "H_codon_given_codeword_bits": 0.10337427525074509,
+      "H_codeword_given_codon_bits": 0.5193905871024158,
+      "codons_per_used_codeword": 1.1639344262295082,
+      "codewords_per_used_codon": 1.3148148148148149,
+      "share_codon_equals_codeword_only_decode": 0.898
+     },
+     {
+      "codewords_used": 59,
+      "codons_used": 49,
+      "H_codon_given_codeword_bits": 0.24163037907106255,
+      "H_codeword_given_codon_bits": 0.6206756461297531,
+      "codons_per_used_codeword": 1.305084745762712,
+      "codewords_per_used_codon": 1.5714285714285714,
+      "share_codon_equals_codeword_only_decode": 0.892
+     }
+    ],
+    "unique_codeword_tuples_all": 0.721,
+    "unique_codeword_tuples_local": 0.618,
+    "unique_codon_codes_all": 0.684,
+    "unique_codon_codes_local": 0.612
+   }
+  },
+  "S2cK64mb_N44": {
+   "44": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64mb_N44_s44+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9953790903091431,
+     0.9948193430900574,
+     0.9948973059654236,
+     0.9911553859710693
+    ],
+    "distinct_codons_codeword_only": [
+     56,
+     51,
+     52,
+     50,
+     49
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.21402774482096165,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.1428571428571428,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.04803162045476821,
+      "H_codeword_given_codon_bits": 0.39416298918653003,
+      "codons_per_used_codeword": 1.09375,
+      "codewords_per_used_codon": 1.2727272727272727,
+      "share_codon_equals_codeword_only_decode": 0.953
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.20644665525586237,
+      "H_codeword_given_codon_bits": 0.43292484524064495,
+      "codons_per_used_codeword": 1.2222222222222223,
+      "codewords_per_used_codon": 1.4,
+      "share_codon_equals_codeword_only_decode": 0.882
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 54,
+      "H_codon_given_codeword_bits": 0.4425604218616477,
+      "H_codeword_given_codon_bits": 0.6997862169859183,
+      "codons_per_used_codeword": 1.34375,
+      "codewords_per_used_codon": 1.5925925925925926,
+      "share_codon_equals_codeword_only_decode": 0.759
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 57,
+      "H_codon_given_codeword_bits": 0.29328294357248247,
+      "H_codeword_given_codon_bits": 0.523814224566186,
+      "codons_per_used_codeword": 1.3968253968253967,
+      "codewords_per_used_codon": 1.543859649122807,
+      "share_codon_equals_codeword_only_decode": 0.862
+     }
+    ],
+    "unique_codeword_tuples_all": 0.73,
+    "unique_codeword_tuples_local": 0.692,
+    "unique_codon_codes_all": 0.698,
+    "unique_codon_codes_local": 0.666
+   },
+   "43": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64mb_N44_s43+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9955105781555176,
+     0.9956600069999695,
+     0.996466875076294,
+     0.9921667575836182
+    ],
+    "distinct_codons_codeword_only": [
+     57,
+     50,
+     50,
+     48,
+     43
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 57,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.18516802243244088,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.1228070175438596,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 57,
+      "H_codon_given_codeword_bits": 0.30362624997143944,
+      "H_codeword_given_codon_bits": 0.4499053441238204,
+      "codons_per_used_codeword": 1.265625,
+      "codewords_per_used_codon": 1.4210526315789473,
+      "share_codon_equals_codeword_only_decode": 0.894
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 0.1528474563190953,
+      "H_codeword_given_codon_bits": 0.46806285195119296,
+      "codons_per_used_codeword": 1.1875,
+      "codewords_per_used_codon": 1.3571428571428572,
+      "share_codon_equals_codeword_only_decode": 0.941
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 53,
+      "H_codon_given_codeword_bits": 0.25899093538668916,
+      "H_codeword_given_codon_bits": 0.5215930133505484,
+      "codons_per_used_codeword": 1.2380952380952381,
+      "codewords_per_used_codon": 1.471698113207547,
+      "share_codon_equals_codeword_only_decode": 0.871
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 52,
+      "H_codon_given_codeword_bits": 0.32975929920159575,
+      "H_codeword_given_codon_bits": 0.7743582699610619,
+      "codons_per_used_codeword": 1.359375,
+      "codewords_per_used_codon": 1.6730769230769231,
+      "share_codon_equals_codeword_only_decode": 0.851
+     }
+    ],
+    "unique_codeword_tuples_all": 0.746,
+    "unique_codeword_tuples_local": 0.681,
+    "unique_codon_codes_all": 0.702,
+    "unique_codon_codes_local": 0.658
+   },
+   "42": {
+    "result_dir": "/home/yschoi/GroundedDNA/result/261015+mscoco_setting1_td1_coco_S2cK64mb_N44_s42+bs+64+e+60+proj_lr+0.001",
+    "epoch": 44,
+    "split": "random (multi-label split)",
+    "n_val": 1000,
+    "K": 64,
+    "M": 5,
+    "routing": "student",
+    "global_gate": [
+     0.9957855343818665,
+     0.9951646327972412,
+     0.9967106580734253,
+     0.9915736317634583
+    ],
+    "distinct_codons_codeword_only": [
+     58,
+     48,
+     53,
+     51,
+     46
+    ],
+    "per_codebook": [
+     {
+      "codewords_used": 64,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.0,
+      "H_codeword_given_codon_bits": 0.18491244144440097,
+      "codons_per_used_codeword": 1.0,
+      "codewords_per_used_codon": 1.103448275862069,
+      "share_codon_equals_codeword_only_decode": 1.0
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 56,
+      "H_codon_given_codeword_bits": 0.42249036462255235,
+      "H_codeword_given_codon_bits": 0.6681815901795802,
+      "codons_per_used_codeword": 1.328125,
+      "codewords_per_used_codon": 1.5178571428571428,
+      "share_codon_equals_codeword_only_decode": 0.82
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 58,
+      "H_codon_given_codeword_bits": 0.17685545584335563,
+      "H_codeword_given_codon_bits": 0.34636138692239776,
+      "codons_per_used_codeword": 1.1875,
+      "codewords_per_used_codon": 1.3103448275862069,
+      "share_codon_equals_codeword_only_decode": 0.892
+     },
+     {
+      "codewords_used": 63,
+      "codons_used": 57,
+      "H_codon_given_codeword_bits": 0.13986892371738086,
+      "H_codeword_given_codon_bits": 0.4869975376382925,
+      "codons_per_used_codeword": 1.1904761904761905,
+      "codewords_per_used_codon": 1.3157894736842106,
+      "share_codon_equals_codeword_only_decode": 0.868
+     },
+     {
+      "codewords_used": 64,
+      "codons_used": 55,
+      "H_codon_given_codeword_bits": 0.23689830255122854,
+      "H_codeword_given_codon_bits": 0.6686671832349713,
+      "codons_per_used_codeword": 1.296875,
+      "codewords_per_used_codon": 1.509090909090909,
+      "share_codon_equals_codeword_only_decode": 0.87
+     }
+    ],
+    "unique_codeword_tuples_all": 0.714,
+    "unique_codeword_tuples_local": 0.667,
+    "unique_codon_codes_all": 0.681,
+    "unique_codon_codes_local": 0.65
+   }
+  }
+ },
+ "codonmap_mean": {
+  "S2c_N44": {
+   "K": 128,
+   "distinct_codeword_only": [
+    64.0,
+    63.0,
+    63.666666666666664,
+    63.666666666666664,
+    62.0
+   ],
+   "codons_used_local": 60.916666666666664,
+   "H_codon_given_codeword_local": 0.4270917181113228,
+   "codewords_per_codon_local": 2.290457618372653,
+   "share_equal_local": 0.8619166666666667,
+   "unique_tuples": 0.8273333333333334,
+   "unique_codon_codes": 0.7413333333333333,
+   "n_seeds": 3
+  },
+  "S2cK64_N44": {
+   "K": 64,
+   "distinct_codeword_only": [
+    59.0,
+    56.0,
+    52.333333333333336,
+    51.333333333333336,
+    50.0
+   ],
+   "codons_used_local": 54.833333333333336,
+   "H_codon_given_codeword_local": 0.8180498518104674,
+   "codewords_per_codon_local": 1.6060148800180798,
+   "share_equal_local": 0.7545833333333333,
+   "unique_tuples": 0.7023333333333334,
+   "unique_codon_codes": 0.65,
+   "n_seeds": 3
+  },
+  "S2cK64m_N44": {
+   "K": 64,
+   "distinct_codeword_only": [
+    59.0,
+    56.0,
+    52.333333333333336,
+    51.333333333333336,
+    50.0
+   ],
+   "codons_used_local": 56.583333333333336,
+   "H_codon_given_codeword_local": 0.4992572664565837,
+   "codewords_per_codon_local": 1.6106570025961011,
+   "share_equal_local": 0.8344166666666667,
+   "unique_tuples": 0.699,
+   "unique_codon_codes": 0.6563333333333333,
+   "n_seeds": 3
+  },
+  "S2cK64ap_N44": {
+   "K": 64,
+   "distinct_codeword_only": [
+    59.0,
+    56.0,
+    52.333333333333336,
+    51.333333333333336,
+    50.0
+   ],
+   "codons_used_local": 57.083333333333336,
+   "H_codon_given_codeword_local": 0.49979727951811687,
+   "codewords_per_codon_local": 1.6205018879490858,
+   "share_equal_local": 0.8330000000000001,
+   "unique_tuples": 0.7040000000000001,
+   "unique_codon_codes": 0.6626666666666666,
+   "n_seeds": 3
+  },
+  "S2cK64b_N44": {
+   "K": 64,
+   "distinct_codeword_only": [
+    57.0,
+    49.666666666666664,
+    51.666666666666664,
+    49.666666666666664,
+    46.0
+   ],
+   "codons_used_local": 51.666666666666664,
+   "H_codon_given_codeword_local": 0.331349837757412,
+   "codewords_per_codon_local": 1.4344304451138494,
+   "share_equal_local": 0.8604166666666666,
+   "unique_tuples": 0.7326666666666667,
+   "unique_codon_codes": 0.6993333333333333,
+   "n_seeds": 3
+  },
+  "S2cK64mb_N44": {
+   "K": 64,
+   "distinct_codeword_only": [
+    57.0,
+    49.666666666666664,
+    51.666666666666664,
+    49.666666666666664,
+    46.0
+   ],
+   "codons_used_local": 55.416666666666664,
+   "H_codon_given_codeword_local": 0.25097155239650815,
+   "codewords_per_codon_local": 1.448769366055618,
+   "share_equal_local": 0.8719166666666668,
+   "unique_tuples": 0.73,
+   "unique_codon_codes": 0.6936666666666667,
+   "n_seeds": 3
+  }
+ },
+ "curves": {
+  "coco S2cK64ap_N44": {
+   "4": {
+    "cbmean": {
+     "mAP": 0.6174483094008989,
+     "unique": 0.2232222222222222,
+     "dead": 0.0,
+     "S_obj": 0.11575000000000002,
+     "R_primary": 0.23256666666666667,
+     "R_scene": 0.056966666666666665,
+     "label_lift1": 2.0166666666666666,
+     "d7_slot1": 1.0677333333333334,
+     "agree": 0.9411666666666667,
+     "cos": 0.9857,
+     "overlap": 0.9293333333333332,
+     "nmi": 0.8321000000000001,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6177612241745861,
+     "unique": 0.2192962962962963,
+     "dead": 0.0,
+     "S_obj": 0.1375833333333333,
+     "R_primary": 0.25833333333333336,
+     "R_scene": 0.05823333333333334,
+     "label_lift1": 1.999666666666667,
+     "d7_slot1": 1.0957333333333334,
+     "agree": 0.9495833333333333,
+     "cos": 0.9692333333333333,
+     "overlap": 0.9372333333333334,
+     "nmi": 0.8324666666666666,
+     "kept_student": 3.9827448527018228
+    }
+   },
+   "9": {
+    "cbmean": {
+     "mAP": 0.6227385267145072,
+     "unique": 0.24655555555555556,
+     "dead": 0.0,
+     "S_obj": 0.07393333333333334,
+     "R_primary": 0.19443333333333335,
+     "R_scene": 0.07523333333333333,
+     "label_lift1": 2.1316666666666664,
+     "d7_slot1": 1.0771,
+     "agree": 0.8588333333333334,
+     "cos": 0.9097333333333332,
+     "overlap": 0.9131333333333335,
+     "nmi": 0.7961666666666667,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.627208865777636,
+     "unique": 0.24496296296296297,
+     "dead": 0.0,
+     "S_obj": 0.11126666666666667,
+     "R_primary": 0.26330000000000003,
+     "R_scene": 0.08923333333333333,
+     "label_lift1": 2.1606666666666663,
+     "d7_slot1": 1.1804666666666666,
+     "agree": 0.8951666666666668,
+     "cos": 0.9280666666666667,
+     "overlap": 0.9024000000000001,
+     "nmi": 0.7928000000000001,
+     "kept_student": 3.9458741346995034
+    }
+   },
+   "14": {
+    "cbmean": {
+     "mAP": 0.6231946157654721,
+     "unique": 0.2568888888888889,
+     "dead": 0.0031250000000000006,
+     "S_obj": 0.11209999999999999,
+     "R_primary": 0.19469999999999998,
+     "R_scene": 0.05666666666666667,
+     "label_lift1": 2.143333333333333,
+     "d7_slot1": 1.0534333333333334,
+     "agree": 0.8245,
+     "cos": 0.9324666666666667,
+     "overlap": 0.9110333333333333,
+     "nmi": 0.7752666666666667,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6287483147804146,
+     "unique": 0.2657407407407408,
+     "dead": 0.0010416666666666667,
+     "S_obj": 0.21561666666666668,
+     "R_primary": 0.40443333333333337,
+     "R_scene": 0.14709999999999998,
+     "label_lift1": 2.3036666666666665,
+     "d7_slot1": 1.2379,
+     "agree": 0.8664166666666667,
+     "cos": 0.9032666666666667,
+     "overlap": 0.8584333333333333,
+     "nmi": 0.7619999999999999,
+     "kept_student": 3.8762516180674234
+    }
+   },
+   "19": {
+    "cbmean": {
+     "mAP": 0.6251938296921947,
+     "unique": 0.2788888888888889,
+     "dead": 0.005208333333333333,
+     "S_obj": 0.03553333333333333,
+     "R_primary": 0.10233333333333335,
+     "R_scene": 0.0682,
+     "label_lift1": 2.1189999999999998,
+     "d7_slot1": 1.0369666666666666,
+     "agree": 0.783,
+     "cos": 0.9478333333333332,
+     "overlap": 0.8919666666666667,
+     "nmi": 0.7481333333333334,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6337673804946823,
+     "unique": 0.2942962962962963,
+     "dead": 0.0010416666666666667,
+     "S_obj": 0.1932,
+     "R_primary": 0.3729,
+     "R_scene": 0.20909999999999998,
+     "label_lift1": 2.318,
+     "d7_slot1": 1.3589333333333335,
+     "agree": 0.8311666666666667,
+     "cos": 0.8638333333333333,
+     "overlap": 0.7950333333333334,
+     "nmi": 0.7354333333333333,
+     "kept_student": 3.743554433186849
+    }
+   },
+   "24": {
+    "cbmean": {
+     "mAP": 0.6164892284056652,
+     "unique": 0.30503703703703705,
+     "dead": 0.0062499999999999995,
+     "S_obj": -0.03203333333333333,
+     "R_primary": 0.0466,
+     "R_scene": 0.07293333333333334,
+     "label_lift1": 1.9969999999999999,
+     "d7_slot1": 1.0938333333333334,
+     "agree": 0.7108333333333333,
+     "cos": 0.8680333333333333,
+     "overlap": 0.8022,
+     "nmi": 0.7018000000000001,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6360976660804423,
+     "unique": 0.32562962962962966,
+     "dead": 0.0,
+     "S_obj": 0.25015000000000004,
+     "R_primary": 0.4261000000000001,
+     "R_scene": 0.19949999999999998,
+     "label_lift1": 2.35,
+     "d7_slot1": 1.4395666666666667,
+     "agree": 0.79675,
+     "cos": 0.8195666666666667,
+     "overlap": 0.7192333333333334,
+     "nmi": 0.7065666666666667,
+     "kept_student": 3.55920402208964
+    }
+   },
+   "29": {
+    "cbmean": {
+     "mAP": 0.6285932327066411,
+     "unique": 0.32455555555555554,
+     "dead": 0.009375,
+     "S_obj": 0.004066666666666663,
+     "R_primary": -0.0326,
+     "R_scene": 0.044500000000000005,
+     "label_lift1": 1.9599999999999997,
+     "d7_slot1": 1.1342666666666668,
+     "agree": 0.6528333333333333,
+     "cos": 0.8203,
+     "overlap": 0.6816,
+     "nmi": 0.6658000000000001,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6412617261482166,
+     "unique": 0.3430740740740741,
+     "dead": 0.0,
+     "S_obj": 0.22683333333333333,
+     "R_primary": 0.46016666666666667,
+     "R_scene": 0.24760000000000001,
+     "label_lift1": 2.4280000000000004,
+     "d7_slot1": 1.5614999999999999,
+     "agree": 0.75075,
+     "cos": 0.7736999999999999,
+     "overlap": 0.6125333333333334,
+     "nmi": 0.6774,
+     "kept_student": 3.2722551027933755
+    }
+   },
+   "34": {
+    "cbmean": {
+     "mAP": 0.6200424436977813,
+     "unique": 0.3406666666666667,
+     "dead": 0.011458333333333334,
+     "S_obj": 0.09189999999999998,
+     "R_primary": 0.027,
+     "R_scene": -0.056100000000000004,
+     "label_lift1": 1.8963333333333334,
+     "d7_slot1": 1.1031333333333333,
+     "agree": 0.5837499999999999,
+     "cos": 0.7610666666666667,
+     "overlap": 0.5478999999999999,
+     "nmi": 0.6243,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6363630456912845,
+     "unique": 0.3731111111111111,
+     "dead": 0.0,
+     "S_obj": 0.26153333333333334,
+     "R_primary": 0.44183333333333336,
+     "R_scene": 0.3048,
+     "label_lift1": 2.3876666666666666,
+     "d7_slot1": 1.6925000000000001,
+     "agree": 0.7045,
+     "cos": 0.7407666666666666,
+     "overlap": 0.5032,
+     "nmi": 0.6606,
+     "kept_student": 2.943221171696981
+    }
+   },
+   "39": {
+    "cbmean": {
+     "mAP": 0.6203295049694431,
+     "unique": 0.36314814814814816,
+     "dead": 0.01875,
+     "S_obj": -0.01596666666666667,
+     "R_primary": -0.12003333333333334,
+     "R_scene": -0.11296666666666666,
+     "label_lift1": 1.805,
+     "d7_slot1": 1.1380333333333335,
+     "agree": 0.5558333333333333,
+     "cos": 0.7264,
+     "overlap": 0.40536666666666665,
+     "nmi": 0.6116666666666667,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6374714461038465,
+     "unique": 0.39096296296296296,
+     "dead": 0.0,
+     "S_obj": 0.22161666666666666,
+     "R_primary": 0.45236666666666664,
+     "R_scene": 0.317,
+     "label_lift1": 2.363,
+     "d7_slot1": 1.7957333333333334,
+     "agree": 0.6871666666666666,
+     "cos": 0.7225333333333334,
+     "overlap": 0.39433333333333337,
+     "nmi": 0.6470333333333333,
+     "kept_student": 2.5821598370869956
+    }
+   },
+   "44": {
+    "cbmean": {
+     "mAP": 0.6208205867973456,
+     "unique": 0.36448148148148146,
+     "dead": 0.013541666666666667,
+     "S_obj": 0.07208333333333335,
+     "R_primary": 0.18283333333333332,
+     "R_scene": 0.023700000000000002,
+     "label_lift1": 1.9883333333333333,
+     "d7_slot1": 1.1772,
+     "agree": 0.5365000000000001,
+     "cos": 0.7071666666666667,
+     "overlap": 0.33813333333333334,
+     "nmi": 0.6105999999999999,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6361152374537934,
+     "unique": 0.3978888888888889,
+     "dead": 0.0,
+     "S_obj": 0.31275000000000003,
+     "R_primary": 0.5892333333333334,
+     "R_scene": 0.26576666666666665,
+     "label_lift1": 2.465,
+     "d7_slot1": 1.7988,
+     "agree": 0.6782499999999999,
+     "cos": 0.7151333333333335,
+     "overlap": 0.3463333333333333,
+     "nmi": 0.6464333333333333,
+     "kept_student": 2.4124353726704917
+    }
+   },
+   "best_epoch": {
+    "cbmean:mAP": {
+     "epoch": 29,
+     "value": 0.6285932327066411
+    },
+    "cbmean:unique": {
+     "epoch": 44,
+     "value": 0.36448148148148146
+    },
+    "cbmean:dead": {
+     "epoch": 4,
+     "value": 0.0
+    },
+    "cbmean:S_obj": {
+     "epoch": 4,
+     "value": 0.11575000000000002
+    },
+    "cbmean:R_primary": {
+     "epoch": 4,
+     "value": 0.23256666666666667
+    },
+    "cbmean:R_scene": {
+     "epoch": 9,
+     "value": 0.07523333333333333
+    },
+    "cbmean:label_lift1": {
+     "epoch": 14,
+     "value": 2.143333333333333
+    },
+    "cbmean:d7_slot1": {
+     "epoch": 44,
+     "value": 1.1772
+    },
+    "cbmean:agree": {
+     "epoch": 4,
+     "value": 0.9411666666666667
+    },
+    "cbmean:cos": {
+     "epoch": 44,
+     "value": 0.7071666666666667
+    },
+    "cbmean:overlap": {
+     "epoch": 44,
+     "value": 0.33813333333333334
+    },
+    "cbmean:nmi": {
+     "epoch": 44,
+     "value": 0.6105999999999999
+    },
+    "student:mAP": {
+     "epoch": 29,
+     "value": 0.6412617261482166
+    },
+    "student:unique": {
+     "epoch": 44,
+     "value": 0.3978888888888889
+    },
+    "student:dead": {
+     "epoch": 4,
+     "value": 0.0
+    },
+    "student:S_obj": {
+     "epoch": 44,
+     "value": 0.31275000000000003
+    },
+    "student:R_primary": {
+     "epoch": 44,
+     "value": 0.5892333333333334
+    },
+    "student:R_scene": {
+     "epoch": 39,
+     "value": 0.317
+    },
+    "student:label_lift1": {
+     "epoch": 44,
+     "value": 2.465
+    },
+    "student:d7_slot1": {
+     "epoch": 44,
+     "value": 1.7988
+    },
+    "student:agree": {
+     "epoch": 4,
+     "value": 0.9495833333333333
+    },
+    "student:cos": {
+     "epoch": 44,
+     "value": 0.7151333333333335
+    },
+    "student:overlap": {
+     "epoch": 44,
+     "value": 0.3463333333333333
+    },
+    "student:nmi": {
+     "epoch": 44,
+     "value": 0.6464333333333333
+    },
+    "student:kept_student": {
+     "epoch": 44,
+     "value": 2.4124353726704917
+    }
+   }
+  },
+  "coco S2cK64b_N44": {
+   "4": {
+    "student": {
+     "mAP": 0.5999926335982042,
+     "unique": 0.2922962962962963,
+     "dead": 0.0010416666666666667,
+     "S_obj": -0.010049999999999995,
+     "R_primary": -0.1993,
+     "R_scene": 0.10410000000000001,
+     "label_lift1": 1.86,
+     "d7_slot1": 1.0871333333333333,
+     "agree": 0.8115833333333334,
+     "cos": 0.8085333333333332,
+     "overlap": 0.8832999999999999,
+     "nmi": 0.7608666666666667,
+     "kept_student": 3.8932789166768393
+    }
+   },
+   "9": {
+    "student": {
+     "mAP": 0.5989459719142629,
+     "unique": 0.3008888888888889,
+     "dead": 0.011458333333333334,
+     "S_obj": 0.0010000000000000193,
+     "R_primary": 0.5263,
+     "R_scene": -0.038299999999999994,
+     "label_lift1": 2.1963333333333335,
+     "d7_slot1": 1.1351,
+     "agree": 0.74675,
+     "cos": 0.7914,
+     "overlap": 0.8564666666666666,
+     "nmi": 0.7130666666666667,
+     "kept_student": 3.866799275080363
+    }
+   },
+   "14": {
+    "student": {
+     "mAP": 0.5929619831824006,
+     "unique": 0.33155555555555555,
+     "dead": 0.008333333333333333,
+     "S_obj": 0.10809999999999999,
+     "R_primary": 0.5257,
+     "R_scene": -0.0738,
+     "label_lift1": 2.2433333333333336,
+     "d7_slot1": 1.1009333333333335,
+     "agree": 0.7039166666666666,
+     "cos": 0.7600000000000001,
+     "overlap": 0.8151666666666667,
+     "nmi": 0.6842,
+     "kept_student": 3.786231279373169
+    }
+   },
+   "19": {
+    "student": {
+     "mAP": 0.6012606650716689,
+     "unique": 0.34374074074074074,
+     "dead": 0.010416666666666666,
+     "S_obj": 0.07508333333333332,
+     "R_primary": 0.45599999999999996,
+     "R_scene": -0.03516666666666667,
+     "label_lift1": 2.2230000000000003,
+     "d7_slot1": 1.1239666666666668,
+     "agree": 0.6604166666666668,
+     "cos": 0.7506,
+     "overlap": 0.7747,
+     "nmi": 0.6679666666666666,
+     "kept_student": 3.701265335083008
+    }
+   },
+   "24": {
+    "student": {
+     "mAP": 0.5947638374122691,
+     "unique": 0.36296296296296293,
+     "dead": 0.015625,
+     "S_obj": 0.1646,
+     "R_primary": 0.4232,
+     "R_scene": -0.17679999999999998,
+     "label_lift1": 2.1096666666666666,
+     "d7_slot1": 1.1792666666666667,
+     "agree": 0.6288333333333332,
+     "cos": 0.7398666666666668,
+     "overlap": 0.6859999999999999,
+     "nmi": 0.6529666666666666,
+     "kept_student": 3.4839489459991455
+    }
+   },
+   "29": {
+    "student": {
+     "mAP": 0.5894318213288167,
+     "unique": 0.37462962962962965,
+     "dead": 0.02395833333333333,
+     "S_obj": 0.029566666666666647,
+     "R_primary": 0.5754666666666667,
+     "R_scene": 0.030166666666666665,
+     "label_lift1": 2.2733333333333334,
+     "d7_slot1": 1.0641333333333332,
+     "agree": 0.5424166666666667,
+     "cos": 0.6653333333333333,
+     "overlap": 0.5851999999999999,
+     "nmi": 0.5882666666666667,
+     "kept_student": 3.2087857723236084
+    }
+   },
+   "34": {
+    "student": {
+     "mAP": 0.602359865513122,
+     "unique": 0.3789259259259259,
+     "dead": 0.02291666666666667,
+     "S_obj": -0.06009999999999999,
+     "R_primary": 0.13233333333333333,
+     "R_scene": 0.26953333333333335,
+     "label_lift1": 1.96,
+     "d7_slot1": 0.9520666666666666,
+     "agree": 0.5123333333333333,
+     "cos": 0.6438333333333334,
+     "overlap": 0.4757,
+     "nmi": 0.5915666666666667,
+     "kept_student": 2.880448897679647
+    }
+   },
+   "39": {
+    "student": {
+     "mAP": 0.6020936755323021,
+     "unique": 0.41125925925925927,
+     "dead": 0.021875000000000002,
+     "S_obj": 0.02548333333333334,
+     "R_primary": 0.01753333333333333,
+     "R_scene": 0.16449999999999998,
+     "label_lift1": 1.8446666666666667,
+     "d7_slot1": 0.9727666666666667,
+     "agree": 0.47774999999999995,
+     "cos": 0.6099666666666667,
+     "overlap": 0.3398333333333334,
+     "nmi": 0.5811000000000001,
+     "kept_student": 2.4019829432169595
+    }
+   },
+   "44": {
+    "student": {
+     "mAP": 0.5891674635025085,
+     "unique": 0.39759259259259255,
+     "dead": 0.028125,
+     "S_obj": -0.0015833333333333348,
+     "R_primary": -0.015733333333333332,
+     "R_scene": -0.12916666666666668,
+     "label_lift1": 1.757,
+     "d7_slot1": 0.9633333333333333,
+     "agree": 0.4664166666666667,
+     "cos": 0.5945333333333334,
+     "overlap": 0.2850333333333333,
+     "nmi": 0.5760333333333333,
+     "kept_student": 2.1924726963043213
+    }
+   },
+   "best_epoch": {
+    "student:mAP": {
+     "epoch": 34,
+     "value": 0.602359865513122
+    },
+    "student:unique": {
+     "epoch": 39,
+     "value": 0.41125925925925927
+    },
+    "student:dead": {
+     "epoch": 4,
+     "value": 0.0010416666666666667
+    },
+    "student:S_obj": {
+     "epoch": 24,
+     "value": 0.1646
+    },
+    "student:R_primary": {
+     "epoch": 29,
+     "value": 0.5754666666666667
+    },
+    "student:R_scene": {
+     "epoch": 34,
+     "value": 0.26953333333333335
+    },
+    "student:label_lift1": {
+     "epoch": 29,
+     "value": 2.2733333333333334
+    },
+    "student:d7_slot1": {
+     "epoch": 24,
+     "value": 1.1792666666666667
+    },
+    "student:agree": {
+     "epoch": 4,
+     "value": 0.8115833333333334
+    },
+    "student:cos": {
+     "epoch": 44,
+     "value": 0.5945333333333334
+    },
+    "student:overlap": {
+     "epoch": 44,
+     "value": 0.2850333333333333
+    },
+    "student:nmi": {
+     "epoch": 44,
+     "value": 0.5760333333333333
+    },
+    "student:kept_student": {
+     "epoch": 44,
+     "value": 2.1924726963043213
+    }
+   }
+  },
+  "coco S2cK64mb_N44": {
+   "4": {
+    "cbmean": {
+     "mAP": 0.5999926335982042,
+     "unique": 0.2922962962962963,
+     "dead": 0.0010416666666666667,
+     "S_obj": -0.010049999999999995,
+     "R_primary": -0.1993,
+     "R_scene": 0.10410000000000001,
+     "label_lift1": 1.86,
+     "d7_slot1": 1.0871333333333333,
+     "agree": 0.8115833333333334,
+     "cos": 0.8085333333333332,
+     "overlap": 0.8832999999999999,
+     "nmi": 0.7608666666666667,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6089322859641094,
+     "unique": 0.26525925925925925,
+     "dead": 0.0,
+     "S_obj": 0.1297,
+     "R_primary": 0.19583333333333333,
+     "R_scene": 0.013166666666666667,
+     "label_lift1": 2.082666666666667,
+     "d7_slot1": 1.0700333333333334,
+     "agree": 0.9121666666666667,
+     "cos": 0.9524,
+     "overlap": 0.9493333333333333,
+     "nmi": 0.8114333333333333,
+     "kept_student": 3.987680276234945
+    }
+   },
+   "9": {
+    "cbmean": {
+     "mAP": 0.5989459719142629,
+     "unique": 0.3008888888888889,
+     "dead": 0.011458333333333334,
+     "S_obj": 0.0010000000000000193,
+     "R_primary": 0.5263,
+     "R_scene": -0.038299999999999994,
+     "label_lift1": 2.1963333333333335,
+     "d7_slot1": 1.1351,
+     "agree": 0.74675,
+     "cos": 0.7914,
+     "overlap": 0.8564666666666666,
+     "nmi": 0.7130666666666667,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6153215758421405,
+     "unique": 0.2758888888888889,
+     "dead": 0.0,
+     "S_obj": 0.18600000000000003,
+     "R_primary": 0.41040000000000004,
+     "R_scene": -0.011066666666666667,
+     "label_lift1": 2.259,
+     "d7_slot1": 1.1671666666666667,
+     "agree": 0.8561666666666667,
+     "cos": 0.9296666666666668,
+     "overlap": 0.9129666666666667,
+     "nmi": 0.7816000000000001,
+     "kept_student": 3.9527347087860107
+    }
+   },
+   "14": {
+    "cbmean": {
+     "mAP": 0.5929619831824006,
+     "unique": 0.33155555555555555,
+     "dead": 0.008333333333333333,
+     "S_obj": 0.10809999999999999,
+     "R_primary": 0.5257,
+     "R_scene": -0.0738,
+     "label_lift1": 2.2433333333333336,
+     "d7_slot1": 1.1009333333333335,
+     "agree": 0.7039166666666666,
+     "cos": 0.7600000000000001,
+     "overlap": 0.8151666666666667,
+     "nmi": 0.6842,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6131386471798702,
+     "unique": 0.30418518518518517,
+     "dead": 0.0010416666666666667,
+     "S_obj": 0.24508333333333335,
+     "R_primary": 0.47353333333333336,
+     "R_scene": 0.06733333333333334,
+     "label_lift1": 2.3030000000000004,
+     "d7_slot1": 1.2812,
+     "agree": 0.8209166666666666,
+     "cos": 0.887,
+     "overlap": 0.8639666666666667,
+     "nmi": 0.7436333333333334,
+     "kept_student": 3.8672924836476645
+    }
+   },
+   "19": {
+    "cbmean": {
+     "mAP": 0.6012606650716689,
+     "unique": 0.34374074074074074,
+     "dead": 0.010416666666666666,
+     "S_obj": 0.07508333333333332,
+     "R_primary": 0.45599999999999996,
+     "R_scene": -0.03516666666666667,
+     "label_lift1": 2.2230000000000003,
+     "d7_slot1": 1.1239666666666668,
+     "agree": 0.6604166666666668,
+     "cos": 0.7506,
+     "overlap": 0.7747,
+     "nmi": 0.6679666666666666,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6211566248241102,
+     "unique": 0.32392592592592595,
+     "dead": 0.0,
+     "S_obj": 0.2247333333333333,
+     "R_primary": 0.44106666666666666,
+     "R_scene": 0.1561,
+     "label_lift1": 2.2773333333333334,
+     "d7_slot1": 1.2917333333333334,
+     "agree": 0.7801666666666666,
+     "cos": 0.8523999999999999,
+     "overlap": 0.816,
+     "nmi": 0.7181666666666667,
+     "kept_student": 3.782676855723063
+    }
+   },
+   "24": {
+    "cbmean": {
+     "mAP": 0.5947638374122691,
+     "unique": 0.36296296296296293,
+     "dead": 0.015625,
+     "S_obj": 0.1646,
+     "R_primary": 0.4232,
+     "R_scene": -0.17679999999999998,
+     "label_lift1": 2.1096666666666666,
+     "d7_slot1": 1.1792666666666667,
+     "agree": 0.6288333333333332,
+     "cos": 0.7398666666666668,
+     "overlap": 0.6859999999999999,
+     "nmi": 0.6529666666666666,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6128114703328608,
+     "unique": 0.3553703703703704,
+     "dead": 0.0020833333333333333,
+     "S_obj": 0.29723333333333335,
+     "R_primary": 0.5350333333333332,
+     "R_scene": 0.18776666666666664,
+     "label_lift1": 2.304,
+     "d7_slot1": 1.4160333333333333,
+     "agree": 0.7478333333333333,
+     "cos": 0.7961333333333332,
+     "overlap": 0.7351333333333333,
+     "nmi": 0.6955666666666667,
+     "kept_student": 3.602483034133911
+    }
+   },
+   "29": {
+    "cbmean": {
+     "mAP": 0.5894318213288167,
+     "unique": 0.37462962962962965,
+     "dead": 0.02395833333333333,
+     "S_obj": 0.029566666666666647,
+     "R_primary": 0.5754666666666667,
+     "R_scene": 0.030166666666666665,
+     "label_lift1": 2.2733333333333334,
+     "d7_slot1": 1.0641333333333332,
+     "agree": 0.5424166666666667,
+     "cos": 0.6653333333333333,
+     "overlap": 0.5851999999999999,
+     "nmi": 0.5882666666666667,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6126331477654797,
+     "unique": 0.3677037037037037,
+     "dead": 0.0020833333333333333,
+     "S_obj": 0.29785,
+     "R_primary": 0.5336333333333333,
+     "R_scene": 0.1648,
+     "label_lift1": 2.3253333333333335,
+     "d7_slot1": 1.5001666666666666,
+     "agree": 0.7110833333333333,
+     "cos": 0.7613,
+     "overlap": 0.6605333333333334,
+     "nmi": 0.6730333333333333,
+     "kept_student": 3.4043299357096353
+    }
+   },
+   "34": {
+    "cbmean": {
+     "mAP": 0.602359865513122,
+     "unique": 0.3789259259259259,
+     "dead": 0.02291666666666667,
+     "S_obj": -0.06009999999999999,
+     "R_primary": 0.13233333333333333,
+     "R_scene": 0.26953333333333335,
+     "label_lift1": 1.96,
+     "d7_slot1": 0.9520666666666666,
+     "agree": 0.5123333333333333,
+     "cos": 0.6438333333333334,
+     "overlap": 0.4757,
+     "nmi": 0.5915666666666667,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6069963844106939,
+     "unique": 0.3884814814814815,
+     "dead": 0.0,
+     "S_obj": 0.3631166666666667,
+     "R_primary": 0.5994333333333334,
+     "R_scene": 0.2021666666666667,
+     "label_lift1": 2.3126666666666664,
+     "d7_slot1": 1.5053333333333334,
+     "agree": 0.6679166666666667,
+     "cos": 0.7460333333333334,
+     "overlap": 0.5746666666666667,
+     "nmi": 0.6512666666666668,
+     "kept_student": 3.1696768601735434
+    }
+   },
+   "39": {
+    "cbmean": {
+     "mAP": 0.6020936755323021,
+     "unique": 0.41125925925925927,
+     "dead": 0.021875000000000002,
+     "S_obj": 0.02548333333333334,
+     "R_primary": 0.01753333333333333,
+     "R_scene": 0.16449999999999998,
+     "label_lift1": 1.8446666666666667,
+     "d7_slot1": 0.9727666666666667,
+     "agree": 0.47774999999999995,
+     "cos": 0.6099666666666667,
+     "overlap": 0.3398333333333334,
+     "nmi": 0.5811000000000001,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6090238569124419,
+     "unique": 0.4093703703703704,
+     "dead": 0.0,
+     "S_obj": 0.3405,
+     "R_primary": 0.6490666666666666,
+     "R_scene": 0.2654666666666667,
+     "label_lift1": 2.2513333333333336,
+     "d7_slot1": 1.5902666666666665,
+     "agree": 0.6455833333333333,
+     "cos": 0.7333,
+     "overlap": 0.4884666666666666,
+     "nmi": 0.6427999999999999,
+     "kept_student": 2.903033971786499
+    }
+   },
+   "44": {
+    "cbmean": {
+     "mAP": 0.5891674635025085,
+     "unique": 0.39759259259259255,
+     "dead": 0.028125,
+     "S_obj": -0.0015833333333333348,
+     "R_primary": -0.015733333333333332,
+     "R_scene": -0.12916666666666668,
+     "label_lift1": 1.757,
+     "d7_slot1": 0.9633333333333333,
+     "agree": 0.4664166666666667,
+     "cos": 0.5945333333333334,
+     "overlap": 0.2850333333333333,
+     "nmi": 0.5760333333333333,
+     "kept_student": null
+    },
+    "student": {
+     "mAP": 0.6099175683696313,
+     "unique": 0.4102962962962963,
+     "dead": 0.0,
+     "S_obj": 0.30001666666666665,
+     "R_primary": 0.5004,
+     "R_scene": 0.2661,
+     "label_lift1": 2.2103333333333333,
+     "d7_slot1": 1.5735999999999999,
+     "agree": 0.6389166666666667,
+     "cos": 0.7402666666666667,
+     "overlap": 0.4621,
+     "nmi": 0.6398,
+     "kept_student": 2.818707545598348
+    }
+   },
+   "best_epoch": {
+    "cbmean:mAP": {
+     "epoch": 34,
+     "value": 0.602359865513122
+    },
+    "cbmean:unique": {
+     "epoch": 39,
+     "value": 0.41125925925925927
+    },
+    "cbmean:dead": {
+     "epoch": 4,
+     "value": 0.0010416666666666667
+    },
+    "cbmean:S_obj": {
+     "epoch": 24,
+     "value": 0.1646
+    },
+    "cbmean:R_primary": {
+     "epoch": 29,
+     "value": 0.5754666666666667
+    },
+    "cbmean:R_scene": {
+     "epoch": 34,
+     "value": 0.26953333333333335
+    },
+    "cbmean:label_lift1": {
+     "epoch": 29,
+     "value": 2.2733333333333334
+    },
+    "cbmean:d7_slot1": {
+     "epoch": 24,
+     "value": 1.1792666666666667
+    },
+    "cbmean:agree": {
+     "epoch": 4,
+     "value": 0.8115833333333334
+    },
+    "cbmean:cos": {
+     "epoch": 44,
+     "value": 0.5945333333333334
+    },
+    "cbmean:overlap": {
+     "epoch": 44,
+     "value": 0.2850333333333333
+    },
+    "cbmean:nmi": {
+     "epoch": 44,
+     "value": 0.5760333333333333
+    },
+    "student:mAP": {
+     "epoch": 19,
+     "value": 0.6211566248241102
+    },
+    "student:unique": {
+     "epoch": 44,
+     "value": 0.4102962962962963
+    },
+    "student:dead": {
+     "epoch": 4,
+     "value": 0.0
+    },
+    "student:S_obj": {
+     "epoch": 34,
+     "value": 0.3631166666666667
+    },
+    "student:R_primary": {
+     "epoch": 39,
+     "value": 0.6490666666666666
+    },
+    "student:R_scene": {
+     "epoch": 44,
+     "value": 0.2661
+    },
+    "student:label_lift1": {
+     "epoch": 29,
+     "value": 2.3253333333333335
+    },
+    "student:d7_slot1": {
+     "epoch": 39,
+     "value": 1.5902666666666665
+    },
+    "student:agree": {
+     "epoch": 4,
+     "value": 0.9121666666666667
+    },
+    "student:cos": {
+     "epoch": 39,
+     "value": 0.7333
+    },
+    "student:overlap": {
+     "epoch": 44,
+     "value": 0.4621
+    },
+    "student:nmi": {
+     "epoch": 44,
+     "value": 0.6398
+    },
+    "student:kept_student": {
+     "epoch": 44,
+     "value": 2.818707545598348
+    }
+   }
+  }
+ }
+}
