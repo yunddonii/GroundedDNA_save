@@ -58,6 +58,10 @@ if __name__ == "__main__":
         import a3_v2_s2c as W
     elif _mode == "list":
         import a3_v2_s2l as W
+    elif _mode == "v6c":                     # stageV6 (2026-10-22): axes_v6 caches, NUS / Flickr
+        import a3_v2_v6c as W
+    elif _mode == "v6o":                     # stageV6 (2026-10-22): axes_v6 COCO caches (C1 / C2)
+        import a3_v2_v6o as W
     else:
         raise SystemExit(f"unknown --slot2 {_mode}")
     W.main()

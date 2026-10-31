@@ -106,7 +106,7 @@ A.Reader = SReader
 def main():
     argv = sys.argv
     if "--axes" not in argv:
-        raise SystemExit("--axes plain|s2|scene|s2c|s2l is required")
+        raise SystemExit("--axes plain|s2|scene|s2c|s2l|v6c|v6o is required")
     k = argv.index("--axes"); mode = argv[k + 1]; del argv[k:k + 2]
     if mode == "plain":
         A.main()
@@ -121,6 +121,12 @@ def main():
         W.main()
     elif mode == "s2l":                     # addendum P (2026-10-20): slot 2 = C_other_things
         import a3_v2_s2l as W
+        W.main()
+    elif mode == "v6c":                     # stageV6 (2026-10-22): axes_v6 caches, NUS / Flickr (slot 3 = C_action)
+        import a3_v2_v6c as W
+        W.main()
+    elif mode == "v6o":                     # stageV6 (2026-10-22): axes_v6 COCO caches, slot 2 = one object (C1 / C2)
+        import a3_v2_v6o as W
         W.main()
     else:
         raise SystemExit(f"unknown --axes {mode}")

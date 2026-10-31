@@ -55,6 +55,11 @@ def build(args_txt, overrides, drop=()):
         else:
             f["value"] = max(a.option_strings, key=len)
     recorded = read_args_txt(args_txt)
+    # (2026-10-27) restore minus signs swallowed by the args.txt dash padding ('-1' reads as '1') from the run's config.pt
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location("_gdna_args_txt_sign", os.path.join(WORKTREE, "dna_utils", "args_txt_sign.py"))
+    _mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+    recorded = _mod.repair(recorded, args_txt)
     for k in drop:
         recorded.pop(k, None)
     recorded.update({k: str(v) for k, v in overrides.items()})

@@ -58,10 +58,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--result_dir", required=True); ap.add_argument("--caption_file", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--slot2_field", default="C_secondary_object", help="addendum P: C_condition (NUS) / C_other_things (COCO)")
+    ap.add_argument("--slot3_field", default="C_activity_or_relation", help="stageV6 (2026-10-22): C_action for the axes_v6 captions")
     ap.add_argument("--alpha", type=float, default=HD.DEFAULT_ALPHA); ap.add_argument("--min_support", type=int, default=HD.DEFAULT_MIN_SUPPORT)
     ap.add_argument("--shuffle_seed", type=int, default=1234)
     a = ap.parse_args()
     AXES[1] = a.slot2_field          # in place (module list); default keeps the S2 secondary-object axis
+    AXES[2] = a.slot3_field          # in place; default keeps the S2 activity axis
     os.environ.setdefault("GDNA_NUM_SEMANTIC_PARTS", "5")
     args = parse_args_txt(os.path.join(a.result_dir, "args.txt"))
     dev = "cuda" if torch.cuda.is_available() else "cpu"

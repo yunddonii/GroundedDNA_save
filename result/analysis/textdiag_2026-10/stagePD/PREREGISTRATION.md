@@ -551,3 +551,58 @@ other 14 start. No trainer source change (pin amend8). Scoring `post_pd_p.sh fli
 `--extra_rows_from_caption_file`, as in addendum L; decoding and label nMI on the 500 held-out rows). Readings P1–P5 exactly as addendum P with
 T(Flickr) = .10 (fixed 2026-10-07) and P4 labels sky / clouds / sunset / night. Flickr stays a reported dataset (plan §0.5); no old K64apG0
 Flickr cell exists, so the secondary-axis retrieval comparison is not available. n = 3, no test.
+
+## Addendum R (2026-10-21 KST, before any cell): CLIP-Adapter-style text adapters (architecture review item R2)
+
+User decision 2026-10-21: before the unified caption / cache rebuild, test item 1 of the architecture review — the per-slot text adapters.
+Today each slot's caption vector (512-d, CLIP text space, partially whitened) goes through its own 2-layer MLP 512 → 1536 → 768 with no residual
+path (`models/adapters.py`: residual is disabled when in ≠ out), ≈ 2.0 M parameters per slot. Arm `--text_adapter_form clip_adapter` (Gao et al.,
+CLIP-Adapter, arXiv 2110.04544): per slot y = P((1 − α) x + α A(x)), A = Linear(512, 128) → GELU → Linear(128, 512) with the second layer
+zero-initialised, P = one Linear(512, 768) shared by all slots, α = .2 fixed — so the per-slot freedom is a small residual in CLIP text space and
+every slot starts from the same linear image of its caption. The legacy adapters are still built first (global RNG consumed as in the base; the new
+modules come from a dedicated seed), so arm and base are paired by seed. Prior on record (different regime): v59 (2026-05-20, SigLIP2 era, 768-d
+text, one seed) bottlenecked the text MLP to 128 hidden units and lost .015 mAP — discarded; it had no shared projection and no fixed mixing ratio.
+
+**Code.** `models/adapters.py` (`ClipStyleTextAdapter`, `build_clip_style_text_adapters`), `model_siglip2.py` (construction + refusals),
+`config.py` (`--text_adapter_form {mlp, clip_adapter}`, `--text_adapter_bottleneck` 128, `--text_adapter_alpha` .2); tests
+`tests/test_text_adapter_form.py` (14: default bit-identity, RNG pairing, hand computation, shared projection and gradient routing, refusals,
+state-dict round trip, caption-free forward = default); sandboxed mutants `mutants_r.py` 8 / 8 killed; full suite `run_suite9.sh` (no new
+failure required); source pin `SOURCE_DIGESTS_amend9.txt` after the suite. Gates before the cells: G1 the unchanged default command on NUS s2cond
+stopped after epoch 1 reproduces `td1_nus_S2condK64apG0_smoke_s42` (every train column of both rows); G2 a 5-epoch arm smoke (flags in args.txt,
+eval columns, e004, the model reloads with only backbone keys missing).
+
+**Cells** (seeds 42–44; 5-epoch checkpoints; the addendum P / Q K64apG0 commands + `--text_adapter_form clip_adapter --text_adapter_bottleneck 128
+--text_adapter_alpha 0.2`, tag `…K64apG0CA…`): NUS N9 (s2cond), Flickr N9 (s2cond), COCO N44 (s2list) = 9 cells. Base = the same-seed K64apG0
+cell of addendum P / Q at the same length and cache; matched text-OFF unchanged (OFF does not use the text adapters).
+
+**Readings fixed now** (codon level, deployed codes, scorers of addendum P / Q; paired Δ = arm − base, same seed; T = .15 / .10 / .18; n = 3, no
+test): (a) P1 and P2 (vs the matched OFF) still 3/3; (b) retrieval: mean Δ val mAP@R ≥ −.008 = not worse (−.008..−.03 user zone, < −.03 worse);
+(c) interpretability: mean Δ S_obj ≥ −T/2 and mean Δ R(slot-2 axis) ≥ −T/2 = not worse. Verdict: ADOPT the CLIP-style adapter for the rebuild if (a)
+holds on all three datasets and (b) and (c) hold on ≥ 2 of 3 (it is the smaller, CLIP-anchored design, so "not worse" suffices); otherwise KEEP the
+MLP adapters. Reported: per-axis R, slot cosine, unique / dead codes, decoding, label nMI (P4 labels), final training values of the text terms.
+
+## Addendum R2 (2026-10-21 KST, before any cell): per-slot projections for the CLIP-style text adapters; Step 0 gradient diagnosis for R3
+
+User decisions 2026-10-21 after addendum R: "(b) slot별 projection이 중요하지" and "진단부터 시작하고 다시 논의하자".
+
+**R2 arm.** Addendum R's adapter with one projection per slot: per slot y = P_m((1 − α) x + α A_m(x)) (`--text_adapter_proj per_slot`; default
+`shared` = addendum R bit for bit). Code: `models/adapters.py` (`build_clip_style_text_adapters(shared=…)`), `model_siglip2.py`, `config.py`;
+`tests/test_text_adapter_form.py` 18 (4 new: parser default, explicit shared = addendum R, separate projections + RNG pairing + gradient routing,
+refusals); mutants `mutants_r.py` R1–R11; full suite suite10 (no new failure); pin `SOURCE_DIGESTS_amend10.txt`. Gates: G1 the unchanged default
+(MLP) command reproduces `td1_nus_S2condK64apG0_smoke_s42` (epochs 0–1); G1b the addendum-R arm command (shared projection) stopped after epoch 1
+reproduces the first two rows of `td1_nus_S2condK64apG0CA_N9_s42`; G2 a 5-epoch R2 smoke (flags in args.txt, eval columns, e004, reload).
+Cells: NUS N9, Flickr N9 (s2cond), COCO N44 (s2list), seeds 42–44, tag `…K64apG0CAS…` = 9 cells.
+
+**Readings fixed now** (codon level, deployed codes, the addendum-R scorers; n = 3, no test): the addendum-R readings (a) P1 / P2 vs matched OFF
+3/3, (b) mean Δ val mAP@R ≥ −.008 vs the MLP base, (c) mean Δ S_obj ≥ −T/2 and mean Δ R(slot-2 axis) ≥ −T/2 vs the MLP base; plus (d) the scene
+axis that addendum R lost: mean Δ R(scene) ≥ −T/2 vs the MLP base. Choice for the rebuild: per-slot projection if (a) holds on all three datasets and
+(b), (c), (d) hold on ≥ 2 of 3; else, if addendum R's shared projection meets the same four readings on ≥ 2 of 3 (it fails (d) on NUS and COCO by its
+recorded means −.19 / −.15), the shared projection; else the MLP adapters. Shared vs per-slot is also reported paired by seed.
+
+**Step 0 (diagnostic, no verdict).** `diag8/grad_share_probe.py`: for the MLP base and the addendum-R arm (NUS N9, Flickr N9, COCO N44; seeds 42–44;
+epoch 4 and the final checkpoint; 10 training batches, view 1 + view 2 with captions, codebook EMA frozen), the gradient of each λ-weighted loss
+term w.r.t. the pre-VQ slot tokens of both views: per-slot norm, share of the summed norms, and the cosine between the visual instance term and the
+summed text terms (PCGrad's conflict criterion); also per-term norms on the visual adapter, text adapter, codon heads and student router; sum of
+per-term gradients checked against the total (one 2-batch smoke on NUS s42 e009 was looked at before this paragraph: sum-check exact, cibhash
+.51–.59 of the local-slot norm, text terms .34–.40, cosine ≈ 0). R2 runs are added to Step 0 after their cells. R3 is designed only after the user
+reads Step 0.
