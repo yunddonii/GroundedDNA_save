@@ -199,6 +199,20 @@ class Config():
             help='Override hidden_dim for text_adapter only. None defaults '
                  'to --adapter_hidden_dim (shared). Set to a small value '
                  '(e.g. 64, 128) to bottleneck text features asymmetrically.')
+        # (2026-10-21, text-path addendum R) CLIP-Adapter-style text adapters (Gao et al., arXiv 2110.04544).
+        siglip2_arg.add_argument('--text_adapter_form', dest='text_adapter_form',
+            type=str, default='mlp', choices=['mlp', 'clip_adapter'],
+            help='mlp (default, legacy): one 2-layer MLP per slot (512 -> 2*d_model -> d_model, no residual when dims differ). '
+                 'clip_adapter: per slot y = P((1-alpha) x + alpha A(x)), A = a small bottleneck in CLIP text space (second '
+                 'layer zero-initialised), P = one linear map to d_model shared by every slot. Needs --per_slot_text_adapter.')
+        siglip2_arg.add_argument('--text_adapter_bottleneck', dest='text_adapter_bottleneck', type=int, default=128,
+            help='clip_adapter only: bottleneck width of A.')
+        siglip2_arg.add_argument('--text_adapter_proj', dest='text_adapter_proj', type=str, default='shared',
+            choices=['shared', 'per_slot'],
+            help='clip_adapter only (2026-10-21, addendum R2): shared (default) = one projection P for every slot; '
+                 'per_slot = each slot its own projection P_m.')
+        siglip2_arg.add_argument('--text_adapter_alpha', dest='text_adapter_alpha', type=float, default=0.2,
+            help='clip_adapter only: residual mixing ratio alpha in (0, 1] (CLIP-Adapter uses 0.2 for generic data).')
         siglip2_arg.add_argument('--adapter_hidden_dim', dest='adapter_hidden_dim',
             type=int, default=None,
             help="MLP hidden dim (only used when adapter_type=mlp). "
@@ -599,6 +613,14 @@ class Config():
             type=int, default=None,
             help='Epochs the SS schedule spans (p_end reached at epoch H-1). '
                  'None -> --sinkhorn_schedule_horizon -> --epoch.')
+        # (2026-10-22, stage V6 addendum Y: D1 + D2) where the scheduled-sampling query comes from.
+        # image (default) = the Stage 3-C image-conditioned anchor (--anchor_source memory|predictor);
+        # free_router = the student router's anchors (--free_router anchors): on the Bernoulli(p) rows the
+        # training forward is routed by the student (LbC stage 2 / DAgger), and the EMA codebooks see
+        # those tokens. Plan distillation is computed on caption-routed rows only.
+        siglip2_arg.add_argument('--anchor_ss_source', dest='anchor_ss_source',
+            choices=['image', 'free_router'], default='image',
+            help='Scheduled-sampling query source: image (Stage 3-C anchors) or free_router (student anchors).')
         siglip2_arg.add_argument('--anchor_pred_hidden', dest='anchor_pred_hidden',
             type=int, default=1024,
             help='Hidden width of the anchor predictor MLP (--anchor_source predictor).')
@@ -657,6 +679,38 @@ class Config():
                  '--routing_key_source packed_residual or packed_dense. When keys and values '
                  'come from the same half (packed_dense + dense, packed_residual + residual) '
                  'the router reads the values themselves, exactly as in B1.')
+        siglip2_arg.add_argument('--routing_space', dest='routing_space',
+            choices=['adapted', 'clip_dense'], default='adapted',
+            help="(2026-10-25, stage V6 addendum AA) where the router computes its cost. 'adapted' (default) = the "
+                 "adapted routing keys against the adapted caption / student anchors. 'clip_dense' = frozen CLIP joint "
+                 'space: keys = visual_projection(post_layernorm(dense half of the packed cache)) (no gradient), '
+                 'caption anchors = the raw cached CLIP caption embeddings of the four local axes (no whitening, no '
+                 'adapter), and the --free_router student reads those keys and emits anchors in that space. Slot '
+                 'values, every loss input and the retrieval path are unchanged. Requires a packed cache '
+                 '(--routing_key_source packed_*), --free_router anchors and --axis_center none.')
+        siglip2_arg.add_argument('--lambda_ground_distill', dest='lambda_ground_distill', type=float, default=0.0,
+            help='(2026-10-25, stage V6 addendum AB) weight of KL(frozen-CLIP dense plan rows || caption-routed plan '
+                 'rows), per patch, both pre-mask, on caption rows. The target is the same Sinkhorn router run, '
+                 'without gradient, on visual_projection(post_layernorm(dense half)) and the raw caption embeddings; '
+                 'the gradient reaches the adapted keys and the text adapters through the caption-routed plan. '
+                 'Requires a packed cache and --routing_space adapted. 0 (default) = off.')
+        siglip2_arg.add_argument('--routing_plan_detach_pool', dest='routing_plan_detach_pool',
+            action='store_true', default=False,
+            help='(2026-10-28, stage V6 addendum PDT) the local slot pooling reads the OT plan without gradient, so the '
+                 'plan (caption anchors and routing keys through the router) is trained by the Wasserstein term alone; '
+                 'the pooled values keep their gradient and every forward value is unchanged. Needs the Sinkhorn router, '
+                 '--lambda_wasserstein > 0 and the default pooling (no slot_sequential_residual / per-cb attention '
+                 'pool / route_global_text) with --routing_space adapted.')
+        siglip2_arg.add_argument('--routing_sparse_ot_gamma_per_eps', dest='routing_sparse_ot_gamma_per_eps',
+            type=float, default=None,
+            help='(2026-10-29, stage V6 addendum SOT) the plan used downstream (slot pooling, the Wasserstein term, the '
+                 'teacher side of plan distillation, deployment) becomes the quadratically regularised unbalanced OT plan '
+                 '(models/sparse_ot.py; Blondel et al. 2018 with the router\'s KL-relaxed marginals; exact zeros, an adaptive '
+                 'number of slots per patch) with gamma = this value x the current Sinkhorn epsilon (400: gamma 400 -> 40 as '
+                 'epsilon anneals 1 -> .1). It replaces the routing mask: the entropic plan stays routing_matrix_premask '
+                 '(the student side of plan distillation). Needs the Sinkhorn router, --sinkhorn_lambda_b, '
+                 '--no_routing_adaptive_topp and no other routing mask or visual-mask marginal, no null centroid, no '
+                 '--routing_hard; gamma at the smallest epsilon >= 1. None (default) = off.')
         siglip2_arg.add_argument('--routing_perplexity_topk',
             dest='routing_perplexity_topk', action='store_true', default=False,
             help='v84a: per-patch top-k routing where k = ceil(M^H_norm). '
@@ -1069,6 +1123,13 @@ class Config():
                  'instance = unchanged; axis_soft = soft target over the batch, '
                  'softmax(cos of per-axis-centred axis-m captions / tau); none = no '
                  'instance NT-Xent on local slots.')
+        siglip2_arg.add_argument('--cibhash_slot_negatives', dest='cibhash_slot_negatives',
+            type=str, default='none', choices=['none', 'local'],
+            help='(2026-10-28, addendum SN) extra candidates of the per-slot visual-token NT-Xent '
+                 'for the LOCAL slots: none = unchanged; local = the other local slots of the '
+                 'same image (both views) join the candidates at the static temperature. '
+                 'Needs --cibhash_ntxent_source visual_token, '
+                 '--cibhash_mode per_codebook, --cibhash_local_target instance.')
         siglip2_arg.add_argument('--cibhash_ntxent_slot_norm', dest='cibhash_ntxent_slot_norm',
             type=str, default='computed', choices=['computed', 'all'],
             help='(2026-10-08, plan 4a) how the per-slot visual-token NT-Xent terms are '
@@ -1566,6 +1627,15 @@ class Config():
                  '1 = full whitening). Default 0.25 (partial).')
         siglip2_arg.add_argument('--text_whiten_eps',
             dest='text_whiten_eps', type=float, default=1e-5)
+        # (2026-10-22, text-path stage V6) per-slot fixed-statistic whitening: the npz holds one
+        # (mu, U, S) per text_part column ([M, D], [M, D, D], [M, D]) and slot m's caption is
+        # whitened with its own field's training statistics only. Default False = one shared
+        # transform (bit-identical). Used with --axis_center none so that no slot's anchor depends
+        # on the other captions of the same image.
+        siglip2_arg.add_argument('--text_whiten_per_slot',
+            dest='text_whiten_per_slot', action='store_true', default=False,
+            help='partial_whiten with one (mu, W) per slot from a per-slot npz '
+                 '(stageV6/build_per_slot_whiten.py). Default: one shared transform.')
         siglip2_arg.add_argument('--residualize_visual_for_routing',
             dest='residualize_visual_for_routing', action='store_true',
             default=False,
@@ -2083,6 +2153,19 @@ class Config():
                  '(default) = the Sinkhorn plan before the routing masks; \'postmask\' = the '
                  'plan the teacher actually pools with (after the confidence-adaptive top-p '
                  'mask). The student side is always its pre-mask plan (dense, differentiable).')
+        loss_arg.add_argument('--plan_distill_select',
+            dest='plan_distill_select', type=str, default='all',
+            choices=['all', 'kl_lowest'],
+            help="(2026-10-22, stage V6 addendum Z: D3 selective distillation) 'all' (default) = the plan KL "
+                 "averages over every patch with teacher mass on caption rows; 'kl_lowest' = per caption row, "
+                 'only the --plan_distill_keep fraction of those patches with the smallest detached teacher-student '
+                 'KL enter the mean (C2KD-style on-the-fly selection: patches whose caption-routed assignment the '
+                 'image-only student can approximate; the rest are left out as caption-specific). Requires '
+                 '--free_router anchors, --lambda_plan_distill > 0 and --plan_distill_keep < 1.')
+        loss_arg.add_argument('--plan_distill_keep',
+            dest='plan_distill_keep', type=float, default=1.0,
+            help='(2026-10-22, addendum Z) fraction in (0, 1] of each caption row\'s valid patches kept by '
+                 '--plan_distill_select kl_lowest (ceil, at least one patch). 1.0 (default) keeps all.')
         loss_arg.add_argument('--lambda_anchor_distill',
             dest='lambda_anchor_distill', type=float, default=0.0,
             help='Stage PD addendum I (2026-10-15): weight of mean(1 - cos(student anchor, '
@@ -2364,10 +2447,12 @@ class Config():
         # per-pair cosine is measured in, and which forward the per-slot contrastive
         # term acts on. Defaults are bit-identical to the recipe.
         loss_arg.add_argument('--cibhash_dynamic_tau_space',
-            dest='cibhash_dynamic_tau_space', type=str, default='raw', choices=['raw', 'transformed'],
+            dest='cibhash_dynamic_tau_space', type=str, default='raw', choices=['raw', 'transformed', 'centered'],
             help="T1 (2026-10-13): 'raw' (default) measures the per-pair caption cosine on the "
                  "cached raw CLIP text features; 'transformed' on the features after the text "
-                 "transform (partial whitening), the space the router and text_code_kl use.")
+                 "transform (partial whitening), the space the router and text_code_kl use. "
+                 "(2026-10-28, addendum TC) 'centered' = raw features minus the per-slot whitening "
+                 "mean (no whitening); needs --text_embed_transform partial_whiten --text_whiten_per_slot.")
         loss_arg.add_argument('--cibhash_path',
             dest='cibhash_path', type=str, default='text', choices=['text', 'notext', 'both'],
             help="T2 (2026-10-13): 'text' (default) = the per-slot two-view contrastive on the "

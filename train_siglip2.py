@@ -431,8 +431,14 @@ def _build_active_loss_types(args) -> list:
     # columns only when the source is on (log.csv bit-identical otherwise).
     if str(getattr(args, 'anchor_source', 'codebook_mean') or 'codebook_mean') != 'codebook_mean':
         keys.extend(['anchor_fidelity', 'anchor_ss_p'])
+    # (2026-10-22, addendum Y) student-routed scheduled sampling: probability + realised fraction
+    if str(getattr(args, 'anchor_ss_source', 'image') or 'image') == 'free_router':
+        keys.extend(['anchor_ss_p', 'student_routed_frac'])
     if _on('lambda_anchor_pred'):       keys.append('loss_anchor_pred')
     if _on('lambda_plan_distill'):      keys.extend(['loss_plan_distill', 'free_plan_agree'])   # (Stage PD)
+    if str(getattr(args, 'plan_distill_select', 'all') or 'all') == 'kl_lowest':
+        keys.append('plan_distill_kept_frac')                                               # (addendum Z)
+    if _on('lambda_ground_distill'):    keys.append('loss_ground_distill')                  # (addendum AB)
     if _on('lambda_anchor_distill'):    keys.extend(['loss_anchor_distill', 'free_anchor_cos'])  # (addendum I)
     if bool(getattr(args, 'anchor_mix', False)): keys.append('anchor_mix_alpha')
     if _on('lambda_sim_spread'):        keys.append('loss_sim_spread')
@@ -770,9 +776,24 @@ def _validate_anchor_source_args(args) -> None:
         raise ValueError("--anchor_source predictor requires --lambda_anchor_pred > 0")
     if lam > 0.0 and src != "predictor":
         raise ValueError("--lambda_anchor_pred > 0 requires --anchor_source predictor")
+    ss_src = str(getattr(args, "anchor_ss_source", "image") or "image")
+    if ss_src not in ("image", "free_router"):
+        raise ValueError(f"--anchor_ss_source must be image|free_router (got {ss_src!r})")
+    if ss_src == "free_router":                              # (2026-10-22, addendum Y: D1 + D2)
+        if not ss_on:
+            raise ValueError("--anchor_ss_source free_router needs --anchor_ss_p_start/--anchor_ss_p_end > 0 (inert otherwise)")
+        if str(getattr(args, "free_router", "none") or "none") != "anchors":
+            raise ValueError("--anchor_ss_source free_router requires --free_router anchors (the student supplies the query)")
+        if src != "codebook_mean":
+            raise ValueError("--anchor_ss_source free_router requires --anchor_source codebook_mean (one deployment anchor source)")
+        if bool(getattr(args, "disable_text_supervision", False)):
+            raise ValueError("--anchor_ss_source free_router is incompatible with --disable_text_supervision")
     if ss_on:
-        if src == "codebook_mean":
-            raise ValueError("--anchor_ss_p_start/--anchor_ss_p_end > 0 require --anchor_source memory|predictor")
+        if src == "codebook_mean" and ss_src != "free_router":
+            raise ValueError("--anchor_ss_p_start/--anchor_ss_p_end > 0 require --anchor_source memory|predictor "
+                             "or --anchor_ss_source free_router")
+        if src != "codebook_mean" and ss_src == "free_router":
+            raise ValueError("--anchor_ss_source free_router requires --anchor_source codebook_mean")
         if str(getattr(args, "train_routing_mode", "text")) != "text":
             raise ValueError("--anchor_ss_p_start/--anchor_ss_p_end > 0 require --train_routing_mode text "
                              "(scheduled sampling swaps the caption routing query)")
@@ -808,6 +829,92 @@ def _validate_routing_key_source_args(args) -> None:
     for flag in ("residualize_visual_for_routing", "visual_adapter_after_router", "bidirectional_token_prune"):
         if bool(getattr(args, flag, False)):
             raise ValueError(f"--routing_key_source {src} is incompatible with --{flag}")
+
+
+def _validate_routing_space_args(args) -> None:
+    """(2026-10-25, stage V6 addenda AA / AB) startup validator for --routing_space and --lambda_ground_distill.
+    Defaults (adapted, 0) always pass. Both read the dense half of a packed cache through the frozen CLIP head:
+    they need --routing_key_source packed_*, a CLIP backbone, the Sinkhorn router, caption routing in training
+    (--train_routing_mode text) and text supervision. clip_dense also needs --free_router anchors (the
+    deployment anchors must live in the CLIP space), --axis_center none and no null centroid / global-caption
+    route; the grounding loss needs --routing_space adapted (under clip_dense the plan has no trainable input).
+    (2026-10-28, addendum PDT) also checks --routing_plan_detach_pool: Sinkhorn router, --lambda_wasserstein > 0,
+    --routing_space adapted, and none of the pooling variants the detach does not cover."""
+    space = str(getattr(args, "routing_space", "adapted") or "adapted")
+    lam = float(getattr(args, "lambda_ground_distill", 0.0) or 0.0)
+    _sot = getattr(args, "routing_sparse_ot_gamma_per_eps", None)
+    if _sot is not None:
+        # (2026-10-29, addendum SOT) the sparse plan replaces the routing mask; the solver covers relaxed slot marginals
+        # and gamma >= 0.5 (checked to machine precision for gamma >= 10; here gamma at the smallest epsilon >= 1).
+        sot = []
+        if not float(_sot) > 0.0:
+            sot.append("--routing_sparse_ot_gamma_per_eps must be > 0")
+        if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+            sot.append("--routing_sparse_ot_gamma_per_eps needs --router_type sinkhorn")
+        if bool(getattr(args, "routing_adaptive_topp", False)) and not bool(getattr(args, "no_routing_adaptive_topp", False)):
+            sot.append("--routing_sparse_ot_gamma_per_eps replaces the top-p mask: add --no_routing_adaptive_topp")
+        for flag in ("routing_topk", "routing_topp"):
+            if getattr(args, flag, None) is not None:
+                sot.append(f"--routing_sparse_ot_gamma_per_eps does not combine with --{flag}")
+        for flag in ("routing_ambiguity_topk", "routing_perplexity_topk", "routing_codebook_choice",
+                     "routing_specificity_marginal", "routing_centered_consensus_mask",
+                     "routing_cls_verified_consensus_mask", "use_null_centroid", "routing_hard"):
+            if bool(getattr(args, flag, False)):
+                sot.append(f"--routing_sparse_ot_gamma_per_eps does not combine with --{flag}")
+        if getattr(args, "sinkhorn_lambda_b", None) is None:
+            sot.append("--routing_sparse_ot_gamma_per_eps needs --sinkhorn_lambda_b (relaxed slot marginal)")
+        _ei, _ef = getattr(args, "sinkhorn_epsilon_init", None), getattr(args, "sinkhorn_epsilon_final", None)
+        _eps_min = min(float(_ei), float(_ef)) if (_ei is not None and _ef is not None) \
+            else float(getattr(args, "sinkhorn_temperature", 0.05))
+        if float(_sot) > 0.0 and float(_sot) * _eps_min < 1.0:
+            sot.append(f"--routing_sparse_ot_gamma_per_eps x the smallest epsilon ({float(_sot) * _eps_min:g}) must be >= 1")
+        if sot:
+            raise ValueError("; ".join(sot))
+    if bool(getattr(args, "routing_plan_detach_pool", False)):
+        # (2026-10-28, addendum PDT) the detach covers the default local pooling only, and the plan's only remaining
+        # training signal is the Wasserstein term.
+        pdt = []
+        if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+            pdt.append("--routing_plan_detach_pool needs --router_type sinkhorn")
+        if float(getattr(args, "lambda_wasserstein", 0.0) or 0.0) <= 0.0:
+            pdt.append("--routing_plan_detach_pool needs --lambda_wasserstein > 0 (otherwise the plan has no training signal)")
+        if space != "adapted":
+            pdt.append("--routing_plan_detach_pool needs --routing_space adapted (under clip_dense the plan has no trainable input)")
+        for flag in ("slot_sequential_residual", "use_per_cb_attn_pool", "route_global_text"):
+            if bool(getattr(args, flag, False)):
+                pdt.append(f"--routing_plan_detach_pool does not cover --{flag}")
+        if pdt:
+            raise ValueError("; ".join(pdt))
+    if space not in ("adapted", "clip_dense"):
+        raise ValueError(f"--routing_space must be adapted|clip_dense (got {space!r})")
+    if lam < 0.0:
+        raise ValueError(f"--lambda_ground_distill must be >= 0 (got {lam})")
+    if space == "adapted" and lam == 0.0:
+        return
+    what = "--routing_space clip_dense" if space == "clip_dense" else "--lambda_ground_distill > 0"
+    problems = []
+    if space == "clip_dense" and lam > 0.0:
+        problems.append("--lambda_ground_distill > 0 needs --routing_space adapted (under clip_dense the plan has no trainable input)")
+    if str(getattr(args, "routing_key_source", "residual") or "residual") not in ("packed_residual", "packed_dense"):
+        problems.append(f"{what} needs a packed cache: --routing_key_source packed_residual or packed_dense")
+    if str(getattr(args, "backbone_type", "clip") or "clip") != "clip":
+        problems.append(f"{what} needs --backbone_type clip")
+    if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+        problems.append(f"{what} needs --router_type sinkhorn")
+    if str(getattr(args, "train_routing_mode", "text") or "text") != "text":
+        problems.append(f"{what} needs --train_routing_mode text")
+    if bool(getattr(args, "disable_text_supervision", False)):
+        problems.append(f"{what} is incompatible with --disable_text_supervision")
+    for flag in ("use_null_centroid", "route_global_text"):
+        if bool(getattr(args, flag, False)):
+            problems.append(f"{what} is incompatible with --{flag}")
+    if space == "clip_dense":
+        if str(getattr(args, "free_router", "none") or "none") != "anchors":
+            problems.append("--routing_space clip_dense requires --free_router anchors")
+        if str(getattr(args, "axis_center", "none") or "none") != "none":
+            problems.append("--routing_space clip_dense requires --axis_center none")
+    if problems:
+        raise ValueError("; ".join(problems))
 
 
 def _anchor_schedule_t(epoch: int, args) -> float:
@@ -906,10 +1013,27 @@ def _validate_cibhash_path_args(args) -> None:
     path = str(getattr(args, "cibhash_path", "text") or "text")
     w = float(getattr(args, "cibhash_notext_weight", 0.5))
     problems = []
-    if space not in ("raw", "transformed"):
-        problems.append(f"--cibhash_dynamic_tau_space must be raw|transformed (got {space!r})")
-    if space == "transformed" and not bool(getattr(args, "cibhash_dynamic_tau", False)):
-        problems.append("--cibhash_dynamic_tau_space transformed requires --cibhash_dynamic_tau (the flag would be inert)")
+    if space not in ("raw", "transformed", "centered"):
+        problems.append(f"--cibhash_dynamic_tau_space must be raw|transformed|centered (got {space!r})")
+    if space in ("transformed", "centered") and not bool(getattr(args, "cibhash_dynamic_tau", False)):
+        problems.append(f"--cibhash_dynamic_tau_space {space} requires --cibhash_dynamic_tau (the flag would be inert)")
+    if space == "centered" and not (str(getattr(args, "text_embed_transform", "none")) == "partial_whiten"
+                                    and bool(getattr(args, "text_whiten_per_slot", False))):
+        problems.append("--cibhash_dynamic_tau_space centered requires --text_embed_transform partial_whiten "
+                        "--text_whiten_per_slot (the per-slot mean comes from the whitening file)")
+    # (2026-10-28, addendum SN)
+    sneg = str(getattr(args, "cibhash_slot_negatives", "none") or "none")
+    if sneg not in ("none", "local"):
+        problems.append(f"--cibhash_slot_negatives must be none|local (got {sneg!r})")
+    if sneg == "local":
+        if float(getattr(args, "lambda_cibhash_ntxent", 0.0)) <= 0.0:
+            problems.append("--cibhash_slot_negatives local requires --lambda_cibhash_ntxent > 0 (the flag would be inert)")
+        if str(getattr(args, "cibhash_ntxent_source", "continuous_code")) != "visual_token":
+            problems.append("--cibhash_slot_negatives local requires --cibhash_ntxent_source visual_token")
+        if str(getattr(args, "cibhash_mode", "per_codebook")) != "per_codebook":
+            problems.append("--cibhash_slot_negatives local requires --cibhash_mode per_codebook")
+        if str(getattr(args, "cibhash_local_target", "instance")) != "instance":
+            problems.append("--cibhash_slot_negatives local requires --cibhash_local_target instance")
     if path not in ("text", "notext", "both"):
         problems.append(f"--cibhash_path must be text|notext|both (got {path!r})")
     if path in ("notext", "both"):
@@ -940,6 +1064,8 @@ def _validate_free_router_args(args) -> None:
       * --lambda_plan_distill > 0 or --free_router_freeze_epoch != 0 without --free_router anchors (inert);
       * --free_router anchors with --lambda_plan_distill <= 0 (an untrained student would route with noise);
       * --lambda_anchor_distill < 0, or > 0 without --free_router anchors and --lambda_plan_distill > 0;
+      * (addendum Z) --plan_distill_keep outside (0, 1]; keep < 1 without --plan_distill_select kl_lowest;
+        kl_lowest without --free_router anchors and --lambda_plan_distill > 0, or with keep 1.0 (inert);
       * --free_router_freeze_epoch < 0, or >= the last trained epoch (no stage 2 would happen);
       * --free_router anchors with any routing input the student path does not reproduce:
         router_type != sinkhorn, train_routing_mode != text, disable_text_supervision,
@@ -965,6 +1091,20 @@ def _validate_free_router_args(args) -> None:
                 or getattr(args, "routing_topk", None) is not None or bool(getattr(args, "routing_ambiguity_topk", False))):
             problems.append("--plan_distill_target postmask needs a routing mask (adaptive top-p, top-p, top-k or ambiguity top-k); "
                             "without one the post-mask plan equals the pre-mask plan")
+    # (2026-10-22, addendum Z: D3) selective plan distillation
+    sel = str(getattr(args, "plan_distill_select", "all") or "all")
+    keep = float(getattr(args, "plan_distill_keep", 1.0))
+    if sel not in ("all", "kl_lowest"):
+        problems.append(f"--plan_distill_select must be all|kl_lowest (got {sel!r})")
+    if not (0.0 < keep <= 1.0):
+        problems.append(f"--plan_distill_keep must be in (0, 1] (got {keep})")
+    elif sel == "all" and keep != 1.0:
+        problems.append("--plan_distill_keep < 1 requires --plan_distill_select kl_lowest (inert otherwise)")
+    if sel == "kl_lowest":
+        if mode != "anchors" or lam <= 0.0:
+            problems.append("--plan_distill_select kl_lowest requires --free_router anchors and --lambda_plan_distill > 0 (inert otherwise)")
+        if keep == 1.0:
+            problems.append("--plan_distill_select kl_lowest with --plan_distill_keep 1.0 keeps every patch (inert)")
     lad = float(getattr(args, "lambda_anchor_distill", 0.0) or 0.0)
     if lad < 0.0:
         problems.append(f"--lambda_anchor_distill must be >= 0 (got {lad})")
@@ -1121,6 +1261,7 @@ def main(args: Config):
     _validate_anchor_source_args(args)
     # (2026-10-09, Stage S1) refuse bad routing-key-source combinations.
     _validate_routing_key_source_args(args)
+    _validate_routing_space_args(args)                   # (2026-10-25, addenda AA / AB)
     _validate_text_code_kl_share_args(args)
     _validate_cibhash_path_args(args)
     _validate_free_router_args(args)

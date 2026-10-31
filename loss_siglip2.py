@@ -212,8 +212,8 @@ class DNACodonHashLoss(nn.Module):
         self.cibhash_dynamic_tau_space = str(getattr(cfg, "cibhash_dynamic_tau_space", "raw") or "raw")
         self.cibhash_path = str(getattr(cfg, "cibhash_path", "text") or "text")
         self.cibhash_notext_weight = float(getattr(cfg, "cibhash_notext_weight", 0.5))
-        if self.cibhash_dynamic_tau_space not in ("raw", "transformed"):
-            raise ValueError(f"--cibhash_dynamic_tau_space must be raw|transformed, got {self.cibhash_dynamic_tau_space!r}")
+        if self.cibhash_dynamic_tau_space not in ("raw", "transformed", "centered"):
+            raise ValueError(f"--cibhash_dynamic_tau_space must be raw|transformed|centered, got {self.cibhash_dynamic_tau_space!r}")
         if self.cibhash_path not in ("text", "notext", "both"):
             raise ValueError(f"--cibhash_path must be text|notext|both, got {self.cibhash_path!r}")
         if self.cibhash_path == "both" and not (0.0 < self.cibhash_notext_weight < 1.0):
@@ -334,9 +334,20 @@ class DNACodonHashLoss(nn.Module):
         self.lambda_anchor_pred              = float(getattr(cfg, "lambda_anchor_pred", 0.0) or 0.0)
         # (2026-10-13, Stage PD) transport-plan distillation into the caption-free student router.
         self.lambda_plan_distill             = float(getattr(cfg, "lambda_plan_distill", 0.0) or 0.0)
+        # (2026-10-25, stage V6 addendum AB) grounding distillation toward the frozen-CLIP dense plan
+        self.lambda_ground_distill           = float(getattr(cfg, "lambda_ground_distill", 0.0) or 0.0)
+        if self.lambda_ground_distill < 0.0:
+            raise ValueError(f"lambda_ground_distill must be >= 0, got {self.lambda_ground_distill}")
         self.plan_distill_target             = str(getattr(cfg, "plan_distill_target", "premask") or "premask")
         if self.plan_distill_target not in ("premask", "postmask"):
             raise ValueError(f"plan_distill_target must be premask|postmask, got {self.plan_distill_target!r}")
+        # (2026-10-22, stage V6 addendum Z: D3) selective plan distillation
+        self.plan_distill_select             = str(getattr(cfg, "plan_distill_select", "all") or "all")
+        self.plan_distill_keep               = float(getattr(cfg, "plan_distill_keep", 1.0))
+        if self.plan_distill_select not in ("all", "kl_lowest"):
+            raise ValueError(f"plan_distill_select must be all|kl_lowest, got {self.plan_distill_select!r}")
+        if not (0.0 < self.plan_distill_keep <= 1.0):
+            raise ValueError(f"plan_distill_keep must be in (0, 1], got {self.plan_distill_keep}")
         self.lambda_anchor_distill           = float(getattr(cfg, "lambda_anchor_distill", 0.0) or 0.0)
         self.path_consistency_tau            = float(getattr(cfg, "path_consistency_tau", 0.5))
         self.path_consistency_include_global = bool(getattr(cfg, "path_consistency_include_global", False))
@@ -445,6 +456,10 @@ class DNACodonHashLoss(nn.Module):
         # concept cross-entropy of the named concept codebook.
         self.cibhash_local_target = str(getattr(cfg, "cibhash_local_target", "instance") or "instance")
         self.cibhash_local_target_tau = float(getattr(cfg, "cibhash_local_target_tau", 0.2))
+        # (2026-10-28, addendum SN) other local slots of every image as extra candidates of the local terms.
+        self.cibhash_slot_negatives = str(getattr(cfg, "cibhash_slot_negatives", "none") or "none")
+        if self.cibhash_slot_negatives not in ("none", "local"):
+            raise ValueError(f"--cibhash_slot_negatives must be none|local, got {self.cibhash_slot_negatives!r}")
         # (2026-10-08, plan 4a) normalisation of the per-slot NT-Xent sum: "computed" (legacy
         # mean over computed terms) or "all" (sum / M so a dropped local half is not re-weighted).
         self.cibhash_ntxent_slot_norm = str(getattr(cfg, "cibhash_ntxent_slot_norm", "computed") or "computed")
@@ -1603,6 +1618,7 @@ class DNACodonHashLoss(nn.Module):
         local_target_tau: float = 0.2,
         axis_text: Optional[torch.Tensor] = None,     # [B, M, D_text] centred, normalised
         queue: Optional[Tuple[torch.Tensor, torch.Tensor]] = None,   # ([Q, M, D], [Q, M, D_text])
+        slot_negatives: str = "none",
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """v150: per-codebook NtXent on pre-VQ routed visual tokens.
 
@@ -1675,6 +1691,14 @@ class DNACodonHashLoss(nn.Module):
             N = 2 * B
             eye = torch.eye(N, device=sim.device, dtype=torch.bool)
             sim = sim.masked_fill(eye, -1e9)
+            if m > 0 and slot_negatives == "local":
+                # (2026-10-28, addendum SN) the other local slots of the SAME image (both views) are appended as
+                # candidates at the static temperature; the positive column and the same-slot columns are unchanged.
+                others = [mm for mm in range(1, M) if mm != m]
+                vo = torch.cat([visual_tokens_view1[:, others, :], visual_tokens_view2[:, others, :]], dim=1)   # [B, 2 (M-2), D]
+                vo = torch.cat([vo, vo], dim=0)                                                            # [2B, 2 (M-2), D]
+                vo_n = F.normalize(vo, dim=-1, eps=1e-8)
+                sim = torch.cat([sim, (torch.einsum("rd,rkd->rk", v_n, vo_n) / T).to(sim.dtype)], dim=1)  # [2B, 2B + 2 (M-2)]
             pos_idx = torch.cat([
                 torch.arange(B, 2 * B, device=sim.device),
                 torch.arange(0, B,     device=sim.device),
@@ -3253,9 +3277,13 @@ class DNACodonHashLoss(nn.Module):
         # without a caption are excluded. Present only while captions route (stage 1).
         loss_plan_distill = u.new_zeros(())
         free_plan_agree_mean = u.new_zeros(())
+        plan_distill_kept_frac = u.new_zeros(())              # (addendum Z) fraction of valid patches kept by kl_lowest
         _fpa = outputs.get("free_plan_agree")
         if _fpa is not None:
-            free_plan_agree_mean = _fpa.detach().float().mean().to(u.dtype)
+            # (2026-10-22, addendum Y) student-routed rows carry NaN (their plan is the student's own)
+            _fpa_d = _fpa.detach().float()
+            if bool(torch.isfinite(_fpa_d).any()):
+                free_plan_agree_mean = _fpa_d[torch.isfinite(_fpa_d)].mean().to(u.dtype)
         if self.lambda_plan_distill > 0.0:
             _ps = outputs.get("free_plan_premask")
             # (2026-10-14) teacher = the pre-mask plan (default) or the plan the teacher actually
@@ -3273,10 +3301,47 @@ class DNACodonHashLoss(nn.Module):
                 _ht = outputs.get("has_text_mask")
                 if _ht is not None:
                     _valid = _valid & _ht.to(device=_valid.device, dtype=torch.bool).unsqueeze(-1)
+                _srm = outputs.get("student_routed_mask")       # (2026-10-22, addendum Y) teacher plan absent there
+                if _srm is not None:
+                    _valid = _valid & ~_srm.to(device=_valid.device, dtype=torch.bool).unsqueeze(-1)
                 _pt_n = _t / _tr.clamp_min(1e-12); _ps_n = _s / _sr.clamp_min(1e-12)
                 _kl = (_pt_n * (_pt_n.clamp_min(1e-12).log() - _ps_n.clamp_min(1e-12).log())).sum(dim=-1)  # [B, N]
+                if self.plan_distill_select == "kl_lowest":
+                    # (2026-10-22, addendum Z: D3) per caption row keep the ceil(keep x n_valid) patches with the
+                    # smallest detached KL (stable sort: ties go to the lower patch index); the rest leave the mean.
+                    _n = _valid.sum(dim=-1)                                                          # [B]
+                    _k = torch.ceil(_n.to(torch.float64) * self.plan_distill_keep).to(_n.dtype)       # >= 1 when n > 0
+                    _score = _kl.detach().masked_fill(~_valid, float("inf"))
+                    _order = torch.sort(_score, dim=-1, stable=True).indices
+                    _rank = torch.empty_like(_order).scatter_(-1, _order, torch.arange(_order.shape[-1], device=_order.device).expand_as(_order))
+                    _sel = _valid & (_rank < _k.unsqueeze(-1))
+                    if bool(_valid.any()):
+                        plan_distill_kept_frac = (_sel.sum().float() / _valid.sum().float()).to(u.dtype)
+                    _valid = _sel
                 if bool(_valid.any()):
                     loss_plan_distill = _kl[_valid].mean().to(u.dtype)
+
+        # (2026-10-25, stage V6 addendum AB) grounding distillation: per caption row and patch,
+        # KL(frozen-CLIP dense plan row || caption-routed plan row), both pre-mask, rows normalised
+        # over the four local slots. The target arrives without gradient; the gradient reaches the
+        # adapted keys and the text adapters through the caption-routed plan. Patches with no mass
+        # in either plan and rows without a caption are excluded.
+        loss_ground_distill = u.new_zeros(())
+        if self.lambda_ground_distill > 0.0:
+            _gp = outputs.get("ground_plan_premask"); _tp = outputs.get("routing_matrix_premask")
+            if _gp is not None and _tp is not None:
+                if tuple(_gp.shape) != tuple(_tp.shape):
+                    raise ValueError(f"[DNACodonHashLoss] ground_plan_premask {tuple(_gp.shape)} != routing_matrix_premask {tuple(_tp.shape)}")
+                _g = _gp.detach().float(); _t = _tp.float()
+                _gr = _g.sum(dim=-1, keepdim=True); _trr = _t.sum(dim=-1, keepdim=True)
+                _gv = (_gr.squeeze(-1) > 0) & (_trr.squeeze(-1) > 0)                       # [B, N]
+                _ht = outputs.get("has_text_mask")
+                if _ht is not None:
+                    _gv = _gv & _ht.to(device=_gv.device, dtype=torch.bool).unsqueeze(-1)
+                _gn = _g / _gr.clamp_min(1e-12); _tn = _t / _trr.clamp_min(1e-12)
+                _gkl = (_gn * (_gn.clamp_min(1e-12).log() - _tn.clamp_min(1e-12).log())).sum(dim=-1)   # [B, N]
+                if bool(_gv.any()):
+                    loss_ground_distill = _gkl[_gv].mean().to(u.dtype)
 
         # (2026-10-15, Stage PD addendum I) anchor distillation: per caption row and local axis,
         # 1 - cos(student anchor, caption anchor the router used in this forward). The caption
@@ -3426,8 +3491,11 @@ class DNACodonHashLoss(nn.Module):
         ):
             # (2026-10-13, T1) 'transformed' = the caption features after the text transform
             # (None when the text path did not run, e.g. validation -> static tau for that batch).
+            # (2026-10-28, addendum TC) 'centered' = raw caption features minus the per-slot whitening mean.
+            _space = getattr(self, "cibhash_dynamic_tau_space", "raw")
             _ttp_raw = (
-                (outputs.get("text_part_transformed") if getattr(self, "cibhash_dynamic_tau_space", "raw") == "transformed"
+                (outputs.get("text_part_transformed") if _space == "transformed"
+                 else outputs.get("text_part_centered") if _space == "centered"
                  else outputs.get("text_global_feat"))
                 if getattr(self, "cibhash_dynamic_tau", False)
                 else None
@@ -3469,6 +3537,7 @@ class DNACodonHashLoss(nn.Module):
                             local_target_tau=self.cibhash_local_target_tau,
                             axis_text=_axis_text,
                             queue=_queue,
+                            slot_negatives=self.cibhash_slot_negatives,
                         )
                         if self.cibhash_local_queue > 0 and _axis_text is not None and self.training:
                             self._enqueue(F.normalize(sv_v1.detach().float(), dim=-1), _axis_text)
@@ -3767,6 +3836,8 @@ class DNACodonHashLoss(nn.Module):
         # (2026-10-13, Stage PD) added only when active (default total unchanged).
         if self.lambda_plan_distill > 0.0:
             total = total + self.lambda_plan_distill * loss_plan_distill
+        if self.lambda_ground_distill > 0.0:                      # (2026-10-25, addendum AB)
+            total = total + self.lambda_ground_distill * loss_ground_distill
         if self.lambda_anchor_distill > 0.0:
             total = total + self.lambda_anchor_distill * loss_anchor_distill
 
@@ -4118,10 +4189,14 @@ class DNACodonHashLoss(nn.Module):
             "loss_anchor_pred":  loss_anchor_pred,        # (2026-10-08, Stage 3-C)
             "loss_plan_distill": loss_plan_distill,       # (2026-10-13, Stage PD)
             "free_plan_agree":   free_plan_agree_mean,
+            "plan_distill_kept_frac": plan_distill_kept_frac,  # (2026-10-22, addendum Z)
+            "loss_ground_distill": loss_ground_distill,        # (2026-10-25, addendum AB)
             "loss_anchor_distill": loss_anchor_distill,   # (2026-10-15, addendum I)
             "free_anchor_cos":     free_anchor_cos_mean,
             "anchor_fidelity":   anchor_fidelity_mean,
             "anchor_ss_p":       u.new_tensor(float(outputs.get("anchor_ss_p", 0.0) or 0.0)),
+            "student_routed_frac": (outputs["student_routed_mask"].float().mean().to(u.dtype)      # (addendum Y)
+                                    if outputs.get("student_routed_mask") is not None else u.new_zeros(())),
             "anchor_mix_alpha":  u.new_tensor(float(outputs.get("anchor_mix_alpha", 1.0) if outputs.get("anchor_mix_alpha") is not None else 1.0)),
             "loss_codeword_text_proto": loss_codeword_text_proto,
             "loss_codeword_codon_sinkhorn": loss_codeword_codon_sinkhorn,

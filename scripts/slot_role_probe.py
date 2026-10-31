@@ -52,6 +52,13 @@ def parse_args_txt(path):
         m = re.match(r"([A-Za-z_][A-Za-z0-9_]*)(.*)$", line)
         if m and m.group(1) not in known:
             setattr(ns, m.group(1), m.group(2).strip())
+    # (2026-10-27) `regen_viz_routing` above resolves to the MAIN tree (REPO is prepended), whose parser drops a negative value's minus sign
+    # ('-1' reads as 1); restore it from the run's config.pt with THIS tree's helper, loaded by file path (idempotent on repaired values).
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location("_gdna_args_txt_sign", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dna_utils", "args_txt_sign.py"))
+    _mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+    for _k, _v in _mod.repair(vars(ns), path).items():
+        setattr(ns, _k, _v)
     return ns
 
 

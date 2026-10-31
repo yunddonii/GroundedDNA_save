@@ -38,6 +38,7 @@ from dna_utils.bio_constraints import (          # noqa: E402
     is_valid_batch, project_to_valid,
     DEFAULT_GC_MIN_FRAC, DEFAULT_GC_MAX_FRAC, DEFAULT_MAX_HOMOPOLYMER_RUN,
     PROJECTION_TIE_POLICY,
+    PROJECTION_POLICIES, PROJECTION_POLICY_DP, project_to_valid_global_first,
 )
 from baseline.base_model import _ap_at_r, _multi_hot_relevance  # noqa: E402
 from baseline.cache_provenance import (                       # noqa: E402
@@ -305,8 +306,10 @@ def project_batch_memoized(
     max_run: int,
     *,
     allow_projection_failures: bool = False,
+    policy: str = PROJECTION_POLICY_DP,
 ) -> dict:
     """Same as batch_project_to_valid but projects each UNIQUE code once.
+    ``policy`` (2026-10-30) selects the tie-break among minimum-edit solutions (dna_utils.PROJECTION_POLICIES).
 
     The DP projection is a pure function of the code, so identical codes map to
     identical projections. Our codes have low DB-unique (0.19-0.40), so most
@@ -328,6 +331,9 @@ def project_batch_memoized(
         raise ValueError(
             f"no integer GC count satisfies [{gc_min}, {gc_max}] for L={L}: "
             f"[{gc_min_count}, {gc_max_count}]")
+    if policy not in PROJECTION_POLICIES:
+        raise ValueError(f"unknown projection policy {policy!r}")
+    project_one = project_to_valid if policy == PROJECTION_POLICY_DP else project_to_valid_global_first
     uniq, inv = np.unique(arr, axis=0, return_inverse=True)      # [U, L], [N]
     valid_u = is_valid_batch(uniq, gc_min, gc_max, max_run)      # [U]
     proj_u = uniq.copy()
@@ -335,7 +341,7 @@ def project_batch_memoized(
     for i in range(len(uniq)):
         if valid_u[i]:
             continue
-        p, cost = project_to_valid(uniq[i], gc_min, gc_max, max_run)
+        p, cost = project_one(uniq[i], gc_min, gc_max, max_run)
         proj_u[i] = p
         edit_u[i] = cost
     out = proj_u[inv]
@@ -356,6 +362,7 @@ def project_batch_memoized(
         "max_edit_distance": int(succ.max()) if succ.size else 0,
         "n_failed": n_failed,
         "n_unique": int(len(uniq)),
+        **({} if policy == PROJECTION_POLICY_DP else {"projection_policy": PROJECTION_POLICIES[policy]}),
     }
 
 CUTOFF = {"Flickr25k": 5000, "MSCOCO": 5000, "NUSWIDE": 5000, "CIFAR10": 1000}
@@ -942,6 +949,7 @@ def run_cell(
     allow_projection_failures: bool = False,
     require_provenance: bool = False,
     device: Optional[str] = None,
+    projection_policy: str = PROJECTION_POLICY_DP,
 ) -> dict:
     directory = Path(ddir)
     db = _load_extraction(
@@ -988,10 +996,10 @@ def run_cell(
 
     proj_db = project_batch_memoized(
         dbb, gc_min, gc_max, max_run,
-        allow_projection_failures=allow_projection_failures)
+        allow_projection_failures=allow_projection_failures, policy=projection_policy)
     proj_qy = project_batch_memoized(
         qb, gc_min, gc_max, max_run,
-        allow_projection_failures=allow_projection_failures)
+        allow_projection_failures=allow_projection_failures, policy=projection_policy)
     dbb_p, qb_p = proj_db["projected_codes"], proj_qy["projected_codes"]
     map_post = map_at_r(qb_p, dbb_p, ql, dl, R, device=retrieval_device)
     dna_unique_post = dna_unique(dbb_p)
@@ -1017,7 +1025,7 @@ def run_cell(
                 "bio_gc_min_frac": np.asarray(gc_min, dtype=np.float64),
                 "bio_gc_max_frac": np.asarray(gc_max, dtype=np.float64),
                 "bio_max_homopolymer_run": np.asarray(max_run, dtype=np.int64),
-                "projection_tie_policy": np.asarray(PROJECTION_TIE_POLICY),
+                "projection_tie_policy": np.asarray(PROJECTION_POLICIES[projection_policy]),
                 "source_npz_sha256": np.asarray(source["sha256"]),
                 "protocol_identity_sha256": np.asarray(
                     provenance.get("protocol_identity_sha256") or ""),
@@ -1036,7 +1044,8 @@ def run_cell(
 
         for tag, source, projection in (
                 ("db", db, proj_db), ("query", qy, proj_qy)):
-            destination = directory / f"extract_{tag}_bioproj.npz"
+            destination = directory / (f"extract_{tag}_bioproj.npz" if projection_policy == PROJECTION_POLICY_DP
+                                       else f"extract_{tag}_bioproj__{projection_policy}.npz")
             digest = _atomic_savez(
                 destination, **projected_payload(source, projection))
             output_artifacts[tag] = {
@@ -1073,7 +1082,7 @@ def run_cell(
         "R": R,
         "ranking_tie_policy": RETRIEVAL_TIE_POLICY,
         "retrieval_device": retrieval_device,
-        "projection_tie_policy": PROJECTION_TIE_POLICY,
+        "projection_tie_policy": PROJECTION_POLICIES[projection_policy],
         "input_artifacts": {
             "db": {"path": db["path"], "sha256": db["sha256"],
                    "image_paths_status": db["image_paths_status"]},
@@ -1091,6 +1100,8 @@ def main():
     ap.add_argument("--gc_min", type=float, default=DEFAULT_GC_MIN_FRAC)
     ap.add_argument("--gc_max", type=float, default=DEFAULT_GC_MAX_FRAC)
     ap.add_argument("--max_run", type=int, default=DEFAULT_MAX_HOMOPOLYMER_RUN)
+    ap.add_argument("--projection_policy", default=PROJECTION_POLICY_DP, choices=sorted(PROJECTION_POLICIES),
+                    help="tie-break among minimum-edit projections (2026-10-30); the same rule is applied to every method")
     ap.add_argument(
         "--device", default=None,
         help="Device for retrieval-distance evaluation (e.g. cpu or cuda:1).",
@@ -1172,7 +1183,7 @@ def main():
         "max_homopolymer_run": args.max_run,
         "expected_length": args.expected_length,
         "device_request": args.device,
-        "projection_tie_policy": PROJECTION_TIE_POLICY,
+        "projection_tie_policy": PROJECTION_POLICIES[args.projection_policy],
         "ranking_tie_policy": RETRIEVAL_TIE_POLICY,
         "allow_projection_failures": args.allow_projection_failures,
         "allow_missing_provenance": args.allow_missing_provenance,
@@ -1187,6 +1198,7 @@ def main():
             allow_projection_failures=args.allow_projection_failures,
             require_provenance=(explicit_cells and not args.allow_missing_provenance),
             device=args.device,
+            projection_policy=args.projection_policy,
         )
         results.append(r)
         print(f"{name:10s}{ds:10s}{r['pre_compliance_db']:>9.3f}{r['mean_edit_db']:>9.3f}"

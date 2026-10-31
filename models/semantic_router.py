@@ -39,6 +39,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from .sparse_ot import sparse_uot_plan
+
 
 def _log_sinkhorn(
     log_K: torch.Tensor,    # [B, N, M]
@@ -144,6 +146,7 @@ class SemanticSinkhornRouter(nn.Module):
         uot_lambda_b:     Optional[float] = None,
         part_marginal:    Optional[torch.Tensor] = None,  # [B, M] (a-1)
         free_part_mask:   Optional[torch.Tensor] = None,  # [M] bool (a-2)
+        sparse_ot_gamma:  Optional[float] = None,         # (2026-10-29, addendum SOT)
     ) -> Dict[str, torch.Tensor]:
         # ---- shape sanity ------------------------------------------------
         B, N, D = visual_tokens.shape
@@ -413,6 +416,29 @@ class SemanticSinkhornRouter(nn.Module):
         # the opposite of what the term is for.
         P_premask = P
 
+        # ---- 4d') (2026-10-29, addendum SOT) quadratic-regularised UOT plan -----
+        # Replaces the entropic plan downstream (pooling, ot_cost, routing_matrix) and takes the place of the routing
+        # masks, which it refuses; same kernel cost and marginals. The entropic plan stays routing_matrix_premask.
+        sparse_ot_resid = None
+        if sparse_ot_gamma is not None:
+            _bad = [n for n, v in (("topk_per_patch", topk_per_patch), ("topp_per_patch", topp_per_patch),
+                                   ("ambiguity_topk_threshold", ambiguity_topk_threshold),
+                                   ("adaptive_topp_min", adaptive_topp_min), ("adaptive_topp_max", adaptive_topp_max),
+                                   ("codebook_choice_capacity", codebook_choice_capacity),
+                                   ("free_part_mask", free_part_mask)) if v is not None]
+            _bad += [n for n, v in (("perplexity_topk", perplexity_topk),
+                                    ("specificity_weighted_marginal", specificity_weighted_marginal),
+                                    ("centered_consensus_mask", centered_consensus_mask),
+                                    ("hard_visual_mask", hard_visual_mask)) if v]
+            if _bad or uot_lambda_b is None or not float(sparse_ot_gamma) > 0.0:
+                raise ValueError(
+                    "sparse_ot_gamma needs gamma > 0, uot_lambda_b and none of " + ", ".join(_bad or ["(ok)"])
+                    + f" (gamma {sparse_ot_gamma}, uot_lambda_b {uot_lambda_b})"
+                )
+            P, _, _, sparse_ot_resid = sparse_uot_plan(
+                kernel_cost, a, b, float(sparse_ot_gamma), uot_lambda_a, uot_lambda_b,
+            )                                                                  # [B, N, M], exact zeros
+
         # ---- 4e) optional confidence-adaptive top-p mask per patch --------
         # Patch-specific threshold is driven either by max-probability
         # confidence or normalized entropy over the local parts. Confident /
@@ -553,6 +579,7 @@ class SemanticSinkhornRouter(nn.Module):
             "visual_consensus_mask_ratio": visual_consensus_mask_ratio,
             "visual_consensus_remaining_ratio": visual_consensus_remaining_ratio,
             "visual_consensus_fallback": visual_consensus_fallback,
+            "sparse_ot_col_residual": sparse_ot_resid,  # [B] float64 or None (addendum SOT)
         }
 
 

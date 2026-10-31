@@ -124,3 +124,47 @@ class VisualLinearAdapter(_LinearAdapter):
 
 class TextLinearAdapter(_LinearAdapter):
     pass
+
+
+# =====================================================================
+# CLIP-Adapter-style text adapter (2026-10-21, text-path addendum R)
+# =====================================================================
+# Gao et al., "CLIP-Adapter: Better Vision-Language Models with Feature Adapters" (arXiv 2110.04544): a small bottleneck MLP whose output is
+# MIXED with the frozen CLIP feature by a fixed residual ratio alpha, so the adapted feature stays close to CLIP's aligned space. Our text
+# features (512-d, CLIP text projection space) must reach d_model (768), so the mixed feature goes through ONE linear map shared by every
+# slot; per-slot freedom is only the small residual bottleneck.
+class ClipStyleTextAdapter(nn.Module):
+    """y = P((1 - alpha) * x + alpha * A(x)),  A = Linear(in, b) -> GELU -> Linear(b, in),  P = shared Linear(in, out).
+
+    A's second layer is zero-initialised, so at step 0 every slot maps its caption vector through the same linear P."""
+
+    def __init__(self, in_dim: int, out_dim: int, bottleneck: int, alpha: float, shared_proj: nn.Linear) -> None:
+        super().__init__()
+        if not (0.0 < float(alpha) <= 1.0):
+            raise ValueError(f"ClipStyleTextAdapter: alpha must be in (0, 1], got {alpha}")
+        if int(bottleneck) < 1:
+            raise ValueError(f"ClipStyleTextAdapter: bottleneck must be >= 1, got {bottleneck}")
+        if shared_proj.in_features != int(in_dim) or shared_proj.out_features != int(out_dim):
+            raise ValueError("ClipStyleTextAdapter: shared projection has the wrong shape")
+        self.in_dim, self.out_dim = int(in_dim), int(out_dim)
+        self.alpha = float(alpha)
+        self.down = nn.Linear(in_dim, bottleneck)
+        self.act = nn.GELU()
+        self.up = nn.Linear(bottleneck, in_dim)
+        nn.init.zeros_(self.up.weight)
+        nn.init.zeros_(self.up.bias)
+        self.proj = shared_proj
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = (1.0 - self.alpha) * x + self.alpha * self.up(self.act(self.down(x)))
+        return self.proj(h)
+
+
+def build_clip_style_text_adapters(n_slots: int, in_dim: int, out_dim: int, bottleneck: int, alpha: float,
+                                   shared: bool = True) -> nn.ModuleList:
+    """One ClipStyleTextAdapter per slot. shared=True (addendum R): every slot holds the SAME projection module;
+    shared=False (2026-10-21, addendum R2): every slot gets its own projection P_m (built right before its bottleneck)."""
+    if shared:
+        proj = nn.Linear(in_dim, out_dim)
+        return nn.ModuleList([ClipStyleTextAdapter(in_dim, out_dim, bottleneck, alpha, proj) for _ in range(int(n_slots))])
+    return nn.ModuleList([ClipStyleTextAdapter(in_dim, out_dim, bottleneck, alpha, nn.Linear(in_dim, out_dim)) for _ in range(int(n_slots))])

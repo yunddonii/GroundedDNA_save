@@ -58,6 +58,7 @@ from models.text_encoder import TextEncoder
 from models.adapters import (
     VisualAdapter, TextAdapter,
     VisualLinearAdapter, TextLinearAdapter,
+    build_clip_style_text_adapters,
 )
 from models.semantic_router import (
     SemanticSinkhornRouter,
@@ -2112,6 +2113,30 @@ class SigLIP2SemanticOTModel(nn.Module):
                     residual=True,                       # auto-disabled if D_proj != D
                 )
 
+        # (2026-10-21, addendum R) --text_adapter_form clip_adapter: replace the per-slot 2-layer MLPs by CLIP-Adapter-style
+        # adapters (small residual bottleneck in CLIP text space, fixed mixing ratio, one linear map to d_model shared by all
+        # slots). The legacy adapters above are still built first, so the global RNG is consumed exactly as in the default
+        # model (every other initialisation and the data order stay paired by seed); the new modules come from a dedicated seed.
+        self.text_adapter_form = str(getattr(args, "text_adapter_form", "mlp") or "mlp")
+        if self.text_adapter_form not in ("mlp", "clip_adapter"):
+            raise ValueError(f"--text_adapter_form must be mlp or clip_adapter, got {self.text_adapter_form!r}")
+        self.text_adapter_proj = str(getattr(args, "text_adapter_proj", "shared") or "shared")
+        if self.text_adapter_proj not in ("shared", "per_slot"):
+            raise ValueError(f"--text_adapter_proj must be shared or per_slot, got {self.text_adapter_proj!r}")
+        if self.text_adapter_proj != "shared" and self.text_adapter_form != "clip_adapter":
+            raise ValueError("--text_adapter_proj per_slot needs --text_adapter_form clip_adapter")
+        if self.text_adapter_form == "clip_adapter":
+            if not self.per_slot_text_adapter or self.adapter_type != "mlp" or _text_hidden_override is not None:
+                raise ValueError("--text_adapter_form clip_adapter requires --per_slot_text_adapter, --adapter_type mlp "
+                                 "and no --text_adapter_hidden_dim")
+            with torch.random.fork_rng(devices=[]):
+                torch.manual_seed(20261021)
+                self.text_adapter = build_clip_style_text_adapters(
+                    _n_text_slots, in_dim=int(proj_dim), out_dim=self.d_model,
+                    bottleneck=int(getattr(args, "text_adapter_bottleneck", 128)),
+                    alpha=float(getattr(args, "text_adapter_alpha", 0.2)),
+                    shared=(self.text_adapter_proj == "shared"))
+
         # v79b (#2.3): learnable per-codebook text prompts.
         # Adds a [M, proj_dim] parameter (one prompt vector per slot)
         # that is summed onto the cached text_part_raw before the
@@ -2358,6 +2383,10 @@ class SigLIP2SemanticOTModel(nn.Module):
                 f"local_residual_gamma must be >= 0, got {self.local_residual_gamma}"
             )
         self._text_whiten_ready: bool = False
+        self._text_whiten_per_slot: bool = bool(getattr(args, "text_whiten_per_slot", False))
+        if self._text_whiten_per_slot and self.text_embed_transform != "partial_whiten":
+            raise ValueError("--text_whiten_per_slot requires --text_embed_transform partial_whiten "
+                             f"(got {self.text_embed_transform!r})")
         if self.text_embed_transform in ("partial_whiten", "global_residual_whiten"):
             _npz_path = getattr(args, "text_whiten_npz", None)
             if _npz_path is None or not os.path.exists(str(_npz_path)):
@@ -2377,13 +2406,25 @@ class SigLIP2SemanticOTModel(nn.Module):
             require_leakage_free_whitening(str(_npz_path))
             import numpy as _np
             _b = _np.load(str(_npz_path))
-            _mu_np = _np.asarray(_b["mu"], dtype=_np.float32)               # [D]
-            _U_np  = _np.asarray(_b["U"],  dtype=_np.float32)               # [D, D]
-            _S_np  = _np.asarray(_b["S"],  dtype=_np.float32)               # [D]
+            _mu_np = _np.asarray(_b["mu"], dtype=_np.float32)               # [D] (per slot: [M, D])
+            _U_np  = _np.asarray(_b["U"],  dtype=_np.float32)               # [D, D] (per slot: [M, D, D])
+            _S_np  = _np.asarray(_b["S"],  dtype=_np.float32)               # [D] (per slot: [M, D])
             _gamma = float(getattr(args, "text_whiten_gamma", 0.25))
             _eps   = float(getattr(args, "text_whiten_eps",   1e-5))
-            _inv_pow = (_S_np + _eps) ** (-_gamma)                          # [D]
-            _W_np = _U_np @ _np.diag(_inv_pow) @ _U_np.T                    # [D, D]
+            if (_mu_np.ndim == 2) != self._text_whiten_per_slot:
+                raise ValueError(
+                    f"[model_siglip2] {_npz_path} holds a {'per-slot' if _mu_np.ndim == 2 else 'shared'} whitening "
+                    f"(mu {tuple(_mu_np.shape)}) but --text_whiten_per_slot is {self._text_whiten_per_slot}")
+            if self._text_whiten_per_slot:
+                if _mu_np.shape[0] != NUM_SEMANTIC_PARTS or _U_np.shape[:1] != (NUM_SEMANTIC_PARTS,) or _S_np.shape != _mu_np.shape:
+                    raise ValueError(
+                        f"[model_siglip2] per-slot whitening needs mu [M, D], U [M, D, D], S [M, D] with M = "
+                        f"{NUM_SEMANTIC_PARTS}; got {tuple(_mu_np.shape)}, {tuple(_U_np.shape)}, {tuple(_S_np.shape)}")
+                _W_np = _np.stack([_U_np[m] @ _np.diag((_S_np[m] + _eps) ** (-_gamma)) @ _U_np[m].T
+                                   for m in range(_mu_np.shape[0])])         # [M, D, D]
+            else:
+                _inv_pow = (_S_np + _eps) ** (-_gamma)                      # [D]
+                _W_np = _U_np @ _np.diag(_inv_pow) @ _U_np.T                # [D, D]
             self.register_buffer(
                 "text_whiten_mu",
                 torch.from_numpy(_mu_np).to(torch.float32),
@@ -2396,7 +2437,8 @@ class SigLIP2SemanticOTModel(nn.Module):
             )
             self._text_whiten_ready = True
             print(f"[model_siglip2] v113 partial whitening loaded: "
-                  f"D={_mu_np.shape[0]}, gamma={_gamma:.3f}, eps={_eps:.1e}")
+                  f"D={_mu_np.shape[-1]}, gamma={_gamma:.3f}, eps={_eps:.1e}"
+                  + (f", PER SLOT (M={_mu_np.shape[0]})" if self._text_whiten_per_slot else ""))
 
         # ---------- (2026-10-08, Stage 3-C) image-conditioned routing anchors
         # Anchor used whenever the router is NOT caption-routed. "memory" =
@@ -2415,6 +2457,11 @@ class SigLIP2SemanticOTModel(nn.Module):
         self.anchor_predictor = None
         self._anchor_ss_p: float = 0.0            # scheduled-sampling swap probability (set per epoch)
         self._anchor_ss_gen = None                # dedicated CPU generator (trainer-owned)
+        # (2026-10-22, addendum Y: D1 + D2) "free_router": the SS query is the student's anchors (training only;
+        # a no-op without a student, so a scorer that rebuilds the model without the student is unaffected).
+        self.anchor_ss_source: str = str(getattr(args, "anchor_ss_source", "image") or "image")
+        if self.anchor_ss_source not in ("image", "free_router"):
+            raise ValueError(f"--anchor_ss_source must be image|free_router, got {self.anchor_ss_source!r}")
         self.anchor_mix: bool = bool(getattr(args, "anchor_mix", False))
         self._anchor_mix_alpha: float = 1.0       # MIX blend weight on the caption query (set per epoch)
         # ---------- (2026-10-09, Stage S1) routing keys from a packed cache
@@ -2460,8 +2507,28 @@ class SigLIP2SemanticOTModel(nn.Module):
         self.free_router_mode: str = str(getattr(args, "free_router", "none") or "none")
         if self.free_router_mode not in ("none", "anchors"):
             raise ValueError(f"--free_router must be none|anchors, got {self.free_router_mode!r}")
+        # ---------- (2026-10-25, stage V6 addenda AA / AB) frozen-CLIP dense routing space.
+        # 'adapted' (default) and lambda_ground_distill 0 leave every path untouched.
+        # (2026-10-28, addendum PDT) the local slot pooling reads the plan without gradient.
+        self.routing_plan_detach_pool: bool = bool(getattr(args, "routing_plan_detach_pool", False))
+        self.routing_space: str = str(getattr(args, "routing_space", "adapted") or "adapted")
+        if self.routing_space not in ("adapted", "clip_dense"):
+            raise ValueError(f"--routing_space must be adapted|clip_dense, got {self.routing_space!r}")
+        self.ground_distill_on: bool = float(getattr(args, "lambda_ground_distill", 0.0) or 0.0) > 0.0
+        if self.routing_space == "clip_dense" or self.ground_distill_on:
+            _what = "--routing_space clip_dense" if self.routing_space == "clip_dense" else "--lambda_ground_distill > 0"
+            if self.routing_key_source not in ("packed_residual", "packed_dense"):
+                raise ValueError(f"{_what} needs the dense half of a packed cache: pass --routing_key_source packed_residual or packed_dense")
+            if self.routing_space == "clip_dense" and self.ground_distill_on:
+                raise ValueError("--lambda_ground_distill > 0 needs --routing_space adapted (under clip_dense the plan has no trainable input)")
+            if self.routing_space == "clip_dense":
+                if self.free_router_mode != "anchors":
+                    raise ValueError("--routing_space clip_dense requires --free_router anchors (deployment anchors must live in the CLIP space)")
+                if str(getattr(args, "axis_center", "none") or "none") != "none":
+                    raise ValueError("--routing_space clip_dense requires --axis_center none")
         self.free_router: Optional[FreeAnchorRouter] = (
-            FreeAnchorRouter(self.d_model, NUM_LOCAL_PARTS) if self.free_router_mode == "anchors" else None)
+            FreeAnchorRouter(int(proj_dim) if self.routing_space == "clip_dense" else self.d_model, NUM_LOCAL_PARTS)
+            if self.free_router_mode == "anchors" else None)
         self._free_router_stage2: bool = False   # trainer: from --free_router_freeze_epoch on
         # (2026-10-14) offline student experiments only: when True, the caption-free routing uses the
         # student's anchors WITHOUT detaching them, so a loss on that forward trains the student.
@@ -2744,6 +2811,9 @@ class SigLIP2SemanticOTModel(nn.Module):
             self.per_cb_attn_queries = None
         # v55: UOT KL marginal penalties (None = balanced Sinkhorn)
         self.sinkhorn_lambda_a      = getattr(args, "sinkhorn_lambda_a",      None)
+        # (2026-10-29, addendum SOT) sparse (quadratic) UOT plan downstream, gamma = this x the current epsilon.
+        _sot = getattr(args, "routing_sparse_ot_gamma_per_eps", None)
+        self.routing_sparse_ot_gamma_per_eps = None if _sot is None else float(_sot)
         self.sinkhorn_lambda_b      = getattr(args, "sinkhorn_lambda_b",      None)
         # v56: optional learnable null/background centroid
         self.use_null_centroid      = bool(getattr(args, "use_null_centroid", False))
@@ -3107,7 +3177,31 @@ class SigLIP2SemanticOTModel(nn.Module):
         if not getattr(self, "_text_whiten_ready", False):
             raise RuntimeError("[model_siglip2] partial_whiten selected but whitening buffers "
                                "were not loaded (see --text_whiten_npz).")
+        if self._text_whiten_per_slot:
+            raise RuntimeError("[model_siglip2] _whiten(flat) is the shared transform; per-slot whitening goes through _whiten_slots")
         return (flat.to(self.text_whiten_mu.dtype) - self.text_whiten_mu) @ self.text_whiten_W
+
+    def _whiten_slots(self, x: torch.Tensor, slot_offset: int = 0) -> torch.Tensor:
+        """(2026-10-22) per-slot partial whitening of [B, M', D] (slot axis 1): column j uses the fixed training
+        statistics of text_part column slot_offset + j only, so no slot's output depends on another slot's caption."""
+        if not getattr(self, "_text_whiten_ready", False) or not self._text_whiten_per_slot:
+            raise RuntimeError("[model_siglip2] _whiten_slots needs per-slot whitening buffers (--text_whiten_per_slot)")
+        M_ = x.shape[1]
+        mu = self.text_whiten_mu[slot_offset:slot_offset + M_]                     # [M', D]
+        W = self.text_whiten_W[slot_offset:slot_offset + M_]                       # [M', D, D]
+        return torch.einsum("bmd,mde->bme", x.to(mu.dtype) - mu.unsqueeze(0), W)
+
+    def _clip_dense_keys(self, dense_raw: torch.Tensor) -> torch.Tensor:
+        """(2026-10-25, addenda AA / AB) frozen CLIP joint-space patch keys: visual_projection(post_layernorm(x))
+        of the ClearCLIP-style dense half of the packed cache, [B, N, H_v] -> [B, N, P]. No gradient (frozen backbone)."""
+        core = getattr(self.backbone, "model", None)
+        vm = getattr(core, "vision_model", None)
+        if core is None or vm is None or not hasattr(vm, "post_layernorm") or not hasattr(core, "visual_projection"):
+            raise RuntimeError("--routing_space clip_dense / --lambda_ground_distill need a CLIP backbone "
+                               "(vision_model.post_layernorm and visual_projection)")
+        with torch.no_grad():
+            w = core.visual_projection.weight
+            return core.visual_projection(vm.post_layernorm(dense_raw.to(w.dtype)))
 
     def _local_raw_to_anchor_tokens(self, raw_local: torch.Tensor) -> torch.Tensor:
         """Raw caption-space vectors [B, L, D_proj] -> routing anchors [B, L, D] through
@@ -3116,7 +3210,9 @@ class SigLIP2SemanticOTModel(nn.Module):
         B, L, Dp = raw_local.shape
         x = raw_local
         _tx_mode = getattr(self, "text_embed_transform", "none")
-        if _tx_mode == "partial_whiten":
+        if _tx_mode == "partial_whiten" and self._text_whiten_per_slot:
+            x = self._whiten_slots(x, 1).to(raw_local.dtype)
+        elif _tx_mode == "partial_whiten":
             x = self._whiten(x.reshape(-1, Dp)).reshape(B, L, Dp).to(raw_local.dtype)
         elif _tx_mode not in ("none", None):
             raise RuntimeError(f"--anchor_source memory/predictor supports text_embed_transform "
@@ -3600,9 +3696,13 @@ class SigLIP2SemanticOTModel(nn.Module):
                     "(see --text_whiten_npz)."
                 )
             orig_dtype = tokens.dtype
-            flat = tokens.reshape(-1, tokens.shape[-1]).to(self.text_whiten_mu.dtype)
-            flat = (flat - self.text_whiten_mu) @ self.text_whiten_W
-            tokens = flat.reshape(B_, M_, T_, -1).to(orig_dtype)
+            if self._text_whiten_per_slot:                                        # (2026-10-22) slot m uses (mu_m, W_m)
+                tokens = torch.einsum("bmtd,mde->bmte", tokens.to(self.text_whiten_mu.dtype) - self.text_whiten_mu[:M_].unsqueeze(0).unsqueeze(2),
+                                      self.text_whiten_W[:M_]).to(orig_dtype)
+            else:
+                flat = tokens.reshape(-1, tokens.shape[-1]).to(self.text_whiten_mu.dtype)
+                flat = (flat - self.text_whiten_mu) @ self.text_whiten_W
+                tokens = flat.reshape(B_, M_, T_, -1).to(orig_dtype)
 
         if self.codebook_text_prompts is not None:
             assert self.codebook_text_prompts.shape[0] == M_, (
@@ -3840,10 +3940,13 @@ class SigLIP2SemanticOTModel(nn.Module):
                 raise RuntimeError(
                     "counterfactual text path requires loaded partial-whiten buffers"
                 )
-            shape = raw.shape
-            flat = raw.reshape(-1, shape[-1]).to(self.text_whiten_mu.dtype)
-            flat = (flat - self.text_whiten_mu) @ self.text_whiten_W
-            raw = flat.reshape(shape).to(original_dtype)
+            if self._text_whiten_per_slot:                                        # (2026-10-22) slot m uses (mu_m, W_m)
+                raw = self._whiten_slots(raw, 0).to(original_dtype)
+            else:
+                shape = raw.shape
+                flat = raw.reshape(-1, shape[-1]).to(self.text_whiten_mu.dtype)
+                flat = (flat - self.text_whiten_mu) @ self.text_whiten_W
+                raw = flat.reshape(shape).to(original_dtype)
         elif tx_mode == "global_residual_whiten":
             if not getattr(self, "_text_whiten_ready", False):
                 raise RuntimeError(
@@ -4231,6 +4334,7 @@ class SigLIP2SemanticOTModel(nn.Module):
         # (2026-10-09, Stage S1) split packed [residual | dense] tokens at the entry so
         # every downstream use of the cached tokens sees the residual half only.
         routing_keys_raw: Optional[torch.Tensor] = None
+        packed_dense_raw: Optional[torch.Tensor] = None      # (2026-10-25, addenda AA / AB) dense half, for the CLIP-space keys
         _hv = getattr(getattr(self, "visual_encoder", None), "hidden_dim", None)
         if self.routing_key_source != "residual":
             if not use_cached:
@@ -4242,6 +4346,7 @@ class SigLIP2SemanticOTModel(nn.Module):
                     "point --siglip2_feature_cache_dir at a cache built by stageS1/build_s1_cache.py")
             _res = cached_visual_tokens_raw[..., :int(_hv)]
             _dense = cached_visual_tokens_raw[..., int(_hv):]
+            packed_dense_raw = _dense
             # (2026-10-09, Stage S1v) values = residual (default) or dense half; keys per
             # --routing_key_source. Separate routing keys only when keys and values differ;
             # otherwise the router reads the values themselves, exactly as in B1.
@@ -4474,6 +4579,8 @@ class SigLIP2SemanticOTModel(nn.Module):
                 _loc = raw[:, 1:, :] - _g
                 _loc = F.normalize(_loc, dim=-1)
                 raw = torch.cat([_g, _loc], dim=1)
+            elif _tx_mode == "partial_whiten" and self._text_whiten_per_slot:
+                raw = self._whiten_slots(raw, 0).to(feats["text_part_raw"].dtype)      # (2026-10-22) one (mu, W) per column
             elif _tx_mode == "partial_whiten":
                 _shape = raw.shape
                 _flat = self._whiten(raw.reshape(-1, _shape[-1]))
@@ -4822,6 +4929,12 @@ class SigLIP2SemanticOTModel(nn.Module):
             "cached_has_text":              (cached_has_text if anchor_pred_raw is not None else None),
             "has_text_mask":                cached_has_text,                   # [B] bool | None (2026-10-12, K1')
             "text_part_transformed":        text_part_transformed,             # [B, M, D_proj] | None, detached (2026-10-12, K1')
+            # (2026-10-28, addendum TC) raw caption features minus the per-slot whitening mean, detached;
+            # None without per-slot whitening buffers (the dynamic-tau 'centered' space of the per-slot contrastive).
+            "text_part_centered":           ((feats["text_part_raw"].to(self.text_whiten_mu.dtype)
+                                              - self.text_whiten_mu[:feats["text_part_raw"].shape[1]].unsqueeze(0)).detach()
+                                             if (feats.get("text_part_raw") is not None and getattr(self, "_text_whiten_ready", False)
+                                                 and getattr(self, "_text_whiten_per_slot", False)) else None),
             "visual_global_feat":           feats["visual_global"],
             "text_global_feat":             feats["text_part_raw"],     # [B, 6, D_proj] or None
             "local_routing_matrix":         None,
@@ -4926,6 +5039,22 @@ class SigLIP2SemanticOTModel(nn.Module):
             visual_tokens_for_routing = self.visual_adapter(routing_keys_raw.to(feats["visual_tokens_raw"].dtype))
         else:
             visual_tokens_for_routing = visual_tokens
+
+        # (2026-10-25, addenda AA / AB) frozen-CLIP dense keys: visual_projection(post_layernorm(dense half)),
+        # no gradient. AA routes on them with the raw caption embeddings as the caption anchors; AB only uses
+        # them for the grounding target below. The student (if any) then reads these keys too.
+        clip_dense_keys: Optional[torch.Tensor] = None
+        if self.routing_space == "clip_dense" or self.ground_distill_on:
+            if packed_dense_raw is None:
+                raise RuntimeError("--routing_space clip_dense / --lambda_ground_distill need the packed cached tokens")
+            clip_dense_keys = self._clip_dense_keys(packed_dense_raw).to(visual_tokens.dtype)            # [B, N, P]
+        if self.routing_space == "clip_dense":
+            visual_tokens_for_routing = clip_dense_keys
+            if route_with_text:
+                if route_centroids.shape[1] != NUM_LOCAL_PARTS or route_centroids_aug.shape[1] != NUM_LOCAL_PARTS:
+                    raise RuntimeError("--routing_space clip_dense supports the four local caption anchors only")
+                route_centroids = cached_text_part_raw[:, 1:1 + NUM_LOCAL_PARTS].to(visual_tokens.dtype)   # [B, L, P] raw CLIP captions
+                route_centroids_aug = route_centroids
 
         _cls_verified_diag: Optional[Dict[str, torch.Tensor]] = None
 
@@ -5078,6 +5207,7 @@ class SigLIP2SemanticOTModel(nn.Module):
         free_plan_premask: Optional[torch.Tensor] = None
         free_plan_agree: Optional[torch.Tensor] = None
         free_teacher_anchors: Optional[torch.Tensor] = None
+        student_routed_mask: Optional[torch.Tensor] = None
         if self.free_router is not None:
             _fa = self.free_router(visual_tokens_for_routing.detach(), visual_attention_mask)  # [B, L, D]
             if self.axis_center in ("anchors", "both"):
@@ -5090,6 +5220,31 @@ class SigLIP2SemanticOTModel(nn.Module):
                     raise RuntimeError(f"--free_router: caption anchors {tuple(route_centroids.shape)} "
                                        f"!= student anchors {tuple(_fa.shape)}")
                 free_teacher_anchors = route_centroids.detach()
+                # (2026-10-22, addendum Y: D1 + D2) on-policy rows: on a Bernoulli(p) subset (dedicated generator;
+                # no draw at p == 0 or p >= 1) the router is fed the student's anchors (detached) instead of the
+                # caption anchors, so every downstream module -- and the EMA codebook update -- sees a
+                # student-routed forward. The teacher anchors above stay the caption anchors.
+                if self.training and self.anchor_ss_source == "free_router" and self._anchor_ss_p > 0.0:
+                    if self._anchor_ss_p >= 1.0:
+                        student_routed_mask = torch.ones(B, dtype=torch.bool, device=route_centroids.device)
+                    else:
+                        _g = self._anchor_ss_gen
+                        _u = torch.rand((B,), generator=_g) if _g is not None else torch.rand((B,))
+                        student_routed_mask = (_u < self._anchor_ss_p).to(route_centroids.device)
+                    if bool(student_routed_mask.any()):
+                        _m3 = student_routed_mask.view(B, 1, 1)
+                        _fa_d = _fa.detach().to(route_centroids.dtype)
+                        route_centroids = torch.where(_m3, _fa_d, route_centroids)
+                        if route_centroids_aug.shape[1] == route_centroids.shape[1]:
+                            route_centroids_aug = route_centroids
+                        else:                                            # learnable null column(s) kept as they are
+                            _L = route_centroids.shape[1]
+                            route_centroids_aug = torch.cat(
+                                [torch.where(_m3, _fa_d, route_centroids_aug[:, :_L]), route_centroids_aug[:, _L:]], dim=1)
+                        if route_part_mask_used_aug is not None:         # the student fills all four local axes
+                            route_part_mask_used_aug = torch.where(
+                                student_routed_mask.view(B, 1), torch.ones_like(route_part_mask_used_aug), route_part_mask_used_aug)
+                    anchor_ss_mask = student_routed_mask
             if not route_with_text:
                 route_centroids = (_fa if self._free_router_grad else _fa.detach()).to(visual_tokens_for_routing.dtype)  # [B, L, D]
                 route_centroids_aug = route_centroids
@@ -5297,6 +5452,10 @@ class SigLIP2SemanticOTModel(nn.Module):
                 router_kwargs["uot_lambda_a"]     = float(self.sinkhorn_lambda_a)
             if self.sinkhorn_lambda_b is not None:
                 router_kwargs["uot_lambda_b"]     = float(self.sinkhorn_lambda_b)
+            if self.routing_sparse_ot_gamma_per_eps is not None:
+                # (2026-10-29, addendum SOT) gamma follows the epsilon schedule; the router refuses masks with it.
+                _eps_g = cur_eps if cur_eps is not None else float(self.router.epsilon)
+                router_kwargs["sparse_ot_gamma"] = self.routing_sparse_ot_gamma_per_eps * float(_eps_g)
         elif self.router_type == "attention":
             # v107a-attn: forward the confidence-adaptive top-p kwargs to the
             # attention router (analogous to sinkhorn router's adaptive_topp).
@@ -5396,12 +5555,27 @@ class SigLIP2SemanticOTModel(nn.Module):
             _kw["visual_tokens"] = visual_tokens_for_routing.detach()
             _kw["text_part_tokens"] = free_anchor_tokens.to(visual_tokens_for_routing.dtype)
             _kw["part_mask"] = None
+            _kw.pop("sparse_ot_gamma", None)        # (addendum SOT) the student reads the entropic premask only
             free_plan_premask = self.router(**_kw)["routing_matrix_premask"]                 # [B, N, L]
             _tp = r_out["routing_matrix_premask"]
             with torch.no_grad():
                 _has = _tp.sum(dim=-1) > 0                                                     # [B, N]
                 _same = (_tp.argmax(dim=-1) == free_plan_premask.argmax(dim=-1)) & _has
                 free_plan_agree = _same.sum(dim=-1).float() / _has.sum(dim=-1).clamp_min(1).float()  # [B]
+                if student_routed_mask is not None:              # (addendum Y) the forward's plan is the student's own there
+                    free_plan_agree = free_plan_agree.masked_fill(student_routed_mask, float("nan"))
+        # (2026-10-25, addendum AB) grounding target: the same router, without gradient, on the frozen CLIP dense
+        # keys and the raw caption embeddings (caption-routed training forwards only).
+        ground_plan_premask: Optional[torch.Tensor] = None
+        if self.ground_distill_on and route_with_text and self.training:
+            if route_centroids_aug.shape[1] != NUM_LOCAL_PARTS:
+                raise RuntimeError("--lambda_ground_distill supports the four local caption anchors only")
+            with torch.no_grad():
+                _gkw = dict(router_kwargs)
+                _gkw["visual_tokens"] = clip_dense_keys
+                _gkw["text_part_tokens"] = cached_text_part_raw[:, 1:1 + NUM_LOCAL_PARTS].to(clip_dense_keys.dtype)
+                _gkw.pop("sparse_ot_gamma", None)   # (addendum SOT) premask only
+                ground_plan_premask = self.router(**_gkw)["routing_matrix_premask"]                  # [B, N, L]
         full_routing_matrix = r_out["routing_matrix"]              # [B, N, 5/6 (+ null)]
         # Pre-sparsification plan for the slot-diversity loss; only the
         # sinkhorn router publishes it, so keep this None-safe.
@@ -5480,9 +5654,12 @@ class SigLIP2SemanticOTModel(nn.Module):
             local_semantic_visual_tokens = semantic_visual_tokens[:, 1:, :]           # [B, 5, D]
         else:
             # explicit re-normalize for numerical stability
-            denom = local_routing_matrix.sum(dim=1).clamp_min(1e-6)                   # [B, 5]
+            # (2026-10-28, addendum PDT) --routing_plan_detach_pool: the pooling reads the plan without gradient,
+            # so the plan is trained by the Wasserstein term alone; the values keep their gradient.
+            _P_pool = local_routing_matrix.detach() if self.routing_plan_detach_pool else local_routing_matrix
+            denom = _P_pool.sum(dim=1).clamp_min(1e-6)                                # [B, 5]
             local_semantic_visual_tokens = (
-                torch.bmm(local_routing_matrix.transpose(1, 2), visual_tokens)        # [B, 5, D]
+                torch.bmm(_P_pool.transpose(1, 2), visual_tokens)                     # [B, 5, D]
                 / denom.unsqueeze(-1)
             )
 
@@ -6176,14 +6353,18 @@ class SigLIP2SemanticOTModel(nn.Module):
         assert dna_hash_code  .shape == (B, Mp3, 4)
         assert base_indices   .shape == (B, Mp3)
 
+        if student_routed_mask is not None:                     # (addendum Y) the SS mask came from the student swap
+            out["anchor_ss_mask"] = student_routed_mask
         out.update({
             "local_routing_matrix":         local_routing_matrix,
             "routing_matrix":               routing_matrix,
             "routing_matrix_premask":       routing_matrix_premask,
             "free_plan_premask":            free_plan_premask,                 # [B, N, L] | None (Stage PD)
             "free_plan_agree":              free_plan_agree,                   # [B] | None
+            "ground_plan_premask":          ground_plan_premask,               # [B, N, L] | None (2026-10-25, addendum AB)
             "free_anchor_tokens":           free_anchor_tokens,                # [B, L, D] | None
             "free_teacher_anchors":         free_teacher_anchors,              # [B, L, D] | None (addendum I)
+            "student_routed_mask":          student_routed_mask,               # [B] bool | None (addendum Y)
             "routing_mean_effective_k":      routing_mean_effective_k.detach(),
             "routing_fraction_top1":         routing_fraction_top1.detach(),
             "routing_visual_specificity_mean": r_out.get(

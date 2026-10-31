@@ -74,6 +74,13 @@ def _parse_args_txt(path: str) -> SimpleNamespace:
                             if inner.startswith("'") and inner.endswith("'"):
                                 val = [inner[1:-1]]
             setattr(ns, key, val)
+    # (2026-10-27) the dash padding swallows a negative value's minus sign ('-1' reads as 1); restore it from the run's
+    # config.pt (dna_utils/args_txt_sign.py, loaded from THIS tree by file path so a main-tree dna_utils cannot shadow it).
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location("_gdna_args_txt_sign", os.path.join(_REPO_ROOT, "dna_utils", "args_txt_sign.py"))
+    _mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+    for _k, _v in _mod.repair(vars(ns), path).items():
+        setattr(ns, _k, _v)
     return ns
 
 

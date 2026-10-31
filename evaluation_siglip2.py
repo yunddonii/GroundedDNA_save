@@ -530,8 +530,12 @@ def _apply_bio_projection(
     gc_max_frac: float,
     max_run:     int,
     tag:         str,
+    policy:      str = "dp_base_hamming_v1",
 ) -> Dict[str, Any]:
     """Project all DNA codes in `extract` to bio-valid via DP minimum-edit.
+
+    ``policy`` (2026-10-30) selects the tie-break among minimum-edit solutions
+    (dna_utils.PROJECTION_POLICIES); the default is the original dp_base_hamming_v1.
 
     Mutates `extract['base_indices']` and (if present) `extract['hash_2bit']`
     so downstream retrieval uses the projected codes. Returns a stats dict.
@@ -542,11 +546,12 @@ def _apply_bio_projection(
         base_indices_to_2bit_flat,
     )
     import torch as _t
-    bi = np.ascontiguousarray(extract["base_indices"]).astype(np.int8)        # [N, L]
+    from dna_utils.bio_constraints import _validated_code_array
+    bi = np.ascontiguousarray(_validated_code_array(extract["base_indices"], ndim=2))   # [N, L] int8, checked before the cast
     pre_valid = is_valid_batch(bi, gc_min_frac, gc_max_frac, max_run)
     pre_compliance = float(pre_valid.mean())
     res = batch_project_to_valid(
-        bi, gc_min_frac=gc_min_frac, gc_max_frac=gc_max_frac, max_run=max_run,
+        bi, gc_min_frac=gc_min_frac, gc_max_frac=gc_max_frac, max_run=max_run, policy=policy,
     )
     extract["base_indices"] = res["projected_codes"].astype(np.int64)
     # rebuild hash_2bit from the projected base indices so bit2-mode distance
@@ -572,6 +577,8 @@ def _apply_bio_projection(
         f"max_edit={stats[f'{tag}_max_edit_distance']}, "
         f"invalid_in={stats[f'{tag}_num_pre_invalid']}/{stats[f'{tag}_num_total']}"
     )
+    if policy != "dp_base_hamming_v1":     # (2026-10-31) default outputs keep their canonical key set
+        stats[f"{tag}_projection_policy"] = res["projection_policy"]
     return stats
 
 
@@ -589,6 +596,7 @@ def evaluation(
     map_at_r: Optional[int] = None,
     query_chunk_size: int = 64,
     dataset_name: Optional[str] = None,
+    bio_projection_policy: str = "dp_base_hamming_v1",
 ) -> Dict[str, Any]:
     if distance_mode not in {"base", "bit2"}:
         raise ValueError(f"[evaluation] unknown distance_mode={distance_mode!r}")
@@ -660,9 +668,11 @@ def evaluation(
                 "mAP_R_cutoff"]
         bio_stats.update(_apply_bio_projection(
             db, bio_gc_min_frac, bio_gc_max_frac, bio_max_homopolymer_run, tag="db",
+            policy=bio_projection_policy,
         ))
         bio_stats.update(_apply_bio_projection(
             qy, bio_gc_min_frac, bio_gc_max_frac, bio_max_homopolymer_run, tag="qy",
+            policy=bio_projection_policy,
         ))
 
     retrieval = evaluate_retrieval(
@@ -707,8 +717,12 @@ def evaluation(
         result["bio_gc_max_frac"] = float(bio_gc_max_frac)
         result["bio_max_homopolymer_run"] = int(bio_max_homopolymer_run)
         result["bio_stats"] = bio_stats
-        # tag the output filename so pre/post artifacts don't overwrite each other
-        suffix = "_bioproj"
+        if bio_projection_policy != "dp_base_hamming_v1":   # default outputs keep their canonical key set
+            from dna_utils import PROJECTION_POLICIES as _PP
+            result["bio_projection_policy"] = _PP[bio_projection_policy]
+        # tag the output filename so pre/post artifacts don't overwrite each other; a non-default projection
+        # policy gets its own file (2026-10-30: the default name is kept for dp_base_hamming_v1 only)
+        suffix = "_bioproj" if bio_projection_policy == "dp_base_hamming_v1" else f"_bioproj__{bio_projection_policy}"
     else:
         suffix = ""
 
@@ -767,6 +781,10 @@ if __name__ == "__main__":
     parser.add_argument("--bio_gc_min_frac", type=float, default=0.40)
     parser.add_argument("--bio_gc_max_frac", type=float, default=0.60)
     parser.add_argument("--bio_max_homopolymer_run", type=int, default=3)
+    parser.add_argument("--bio_projection_policy", default="dp_base_hamming_v1",
+        choices=["dp_base_hamming_v1", "dp_base_hamming_global_first_v1"],
+        help="Tie-break among minimum-edit projections (2026-10-30). The text-path model uses "
+             "dp_base_hamming_global_first_v1 (user decision); the default keeps the original policy.")
     cfg = parser.parse_args()
     cutoff = cfg.map_at_r
     if cfg.dataset is not None and cutoff is None:
@@ -784,4 +802,5 @@ if __name__ == "__main__":
         bio_gc_min_frac=cfg.bio_gc_min_frac,
         bio_gc_max_frac=cfg.bio_gc_max_frac,
         bio_max_homopolymer_run=cfg.bio_max_homopolymer_run,
+        bio_projection_policy=cfg.bio_projection_policy,
     )
