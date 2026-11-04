@@ -877,6 +877,30 @@ class SemanticCodebookQuantizer(nn.Module):
             self.embed_avg.copy_(self.codebooks * cs.unsqueeze(-1))
 
     @torch.no_grad()
+    @torch.no_grad()
+    def _dw_local_statistics(self, z: torch.Tensor, indices: torch.Tensor, local: torch.Tensor,
+                             codebooks: torch.Tensor, active_mask: torch.Tensor):
+        """(2026-11-01, DW) replace the EMA statistics input of the local slots 1..M-1 by caption-free tokens.
+
+        z / indices: the teacher's [B, M, D] tokens and [B, M] assignments (slot 0 kept as is).
+        local: [B, M-1, D] caption-free tokens of the same images; each is assigned to its nearest active
+        codeword of the CURRENT (pre-update) codebook with the quantizer's own distance mode.
+        Returns (z', indices') for _ema_update and dead-code revival."""
+        B, M, D = z.shape
+        if tuple(local.shape) != (B, M - 1, D):
+            raise ValueError(f"[SemanticCodebookQuantizer] caption-free EMA input must be [B, M-1, D] = {(B, M - 1, D)}, got {tuple(local.shape)}")
+        loc = local.detach().to(device=z.device, dtype=z.dtype)
+        cb = codebooks[1:].to(loc.dtype)
+        if self.distance_mode == "cosine":
+            d = 1.0 - torch.einsum("bmd,mkd->bmk", F.normalize(loc, dim=-1), F.normalize(cb, dim=-1))
+        else:
+            d = ((loc.unsqueeze(2) - cb.unsqueeze(0)) ** 2).sum(dim=-1)
+        if self.K_max != self.codebook_size or (~active_mask).any():
+            d = d.masked_fill((~active_mask[1:]).unsqueeze(0), float("inf"))
+        z2 = torch.cat([z[:, :1], loc], dim=1)
+        idx2 = torch.cat([indices[:, :1], d.argmin(dim=-1).to(indices.dtype)], dim=1)
+        return z2, idx2
+
     def _ema_update(self, z: torch.Tensor, indices: torch.Tensor) -> None:
         """In-place EMA update of self.codebooks using new (z, indices) pairs.
 
@@ -1189,16 +1213,26 @@ class SemanticCodebookQuantizer(nn.Module):
         # branch would have run; False (default) keeps the behaviour exactly.
         _skip_once = bool(getattr(self, "_ema_skip_once", False))
         self._ema_skip_once = False
+        # (2026-11-01, DW) one-shot caption-free tokens for the LOCAL slots' EMA statistics (train_siglip2
+        # --ema_writer notext). Consumed by this call whether or not it writes; None (default) keeps the
+        # behaviour exactly.
+        _loc = getattr(self, "_ema_local_input", None)
+        self._ema_local_input = None
         if self.update_mode == "ema" and self.training and not _frozen and not self.bypass and not _skip_once:
             _ema_idx = indices if _ov is None else torch.where(_ov >= 0, _ov, indices)
-            self._ema_update(semantic_visual_tokens.detach(), _ema_idx)
+            _ema_z = semantic_visual_tokens.detach()
+            if _loc is not None:
+                if _ov is not None:
+                    raise RuntimeError("[SemanticCodebookQuantizer] the caption-free EMA input cannot be combined with an assignment override")
+                _ema_z, _ema_idx = self._dw_local_statistics(_ema_z, _ema_idx, _loc, codebooks, active_mask)
+            self._ema_update(_ema_z, _ema_idx)
             # dead-code rejuvenation -- run every `revive_every` training
             # forwards. We skip it on the very first step so the EMA has at
             # least one batch of real assignments to compute "max" against.
             if self.revive_dead:
                 self._revive_step.add_(1)
                 if int(self._revive_step.item()) > 1 and (int(self._revive_step.item()) % self.revive_every == 0):
-                    self._revive_dead_codes(semantic_visual_tokens.detach())
+                    self._revive_dead_codes(_ema_z)
 
         return {
             "quantized_tokens":     quantized_st,    # [B, M, D]

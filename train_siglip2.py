@@ -25,6 +25,7 @@ Required batch keys provided by `dataloaders.ImgRtvCIFAR10` /
     cached_text_foil_token_mask BoolTensor [B, 6, T]
 """
 
+import contextlib
 import os
 import json
 import math
@@ -609,6 +610,68 @@ def _mid_train_eval(model, loader, device, distance_mode: str, codebook_size: in
     )
     collapse = evaluate_code_collapse(ext_db, codebook_size=codebook_size)
     return retrieval, collapse
+
+
+def _validate_ema_writer_args(args) -> None:
+    """(2026-11-01, DW) --ema_writer notext: the local slots' EMA statistics come from a caption-free prepass of the
+    same view. Refused combinations keep the write source single (no mixture with other caption-free training
+    forwards) and the quantizer input untransformed. The default ('caption') always passes."""
+    w = str(getattr(args, "ema_writer", "caption") or "caption")
+    if w not in ("caption", "notext"):
+        raise ValueError(f"--ema_writer must be caption or notext, got {w!r}")
+    if w == "caption":
+        return
+    bad = []
+    if str(getattr(args, "codebook_update", "ema")) != "ema":
+        bad.append("--codebook_update must be ema")
+    if float(getattr(args, "lambda_path_consistency", 0.0) or 0.0) > 0.0 or float(getattr(args, "text_dropout_p", 0.0) or 0.0) > 0.0:
+        bad.append("TD / path consistency (--lambda_path_consistency, --text_dropout_p)")
+    if str(getattr(args, "text_code_kl_path", "text") or "text") == "notext":
+        bad.append("--text_code_kl_path notext")
+    if str(getattr(args, "cibhash_path", "text") or "text") in ("notext", "both"):
+        bad.append("--cibhash_path notext|both")
+    for flag in ("concept_label_ema", "share_codebook", "quant_center_local", "pq_slot_subspace", "disable_text_supervision"):
+        if bool(getattr(args, flag, False)):
+            bad.append(f"--{flag}")
+    if bad:
+        raise ValueError("--ema_writer notext cannot be combined with: " + "; ".join(bad))
+
+
+def _dw_local_tokens(model, cached_vt, cached_vg):
+    """(2026-11-01, DW) caption-free prepass of the SAME view in the model's current (train) mode with the current
+    parameters: no gradient, the quantizer's EMA write and revival counter skipped once, nothing else changed.
+    Returns the local slots' quantizer-input tokens [B, M-1, D] for the next caption-routed forward's EMA update."""
+    if cached_vt is None:
+        raise RuntimeError("--ema_writer notext needs cached visual features")
+    model.quantizer._ema_skip_once = True
+    try:
+        with torch.no_grad():
+            o = model(pixel_values=None, part_input_ids=None, part_attention_mask=None, return_routing=True,
+                      cached_visual_tokens_raw=cached_vt, cached_visual_global=cached_vg,
+                      cached_text_part_raw=None, cached_has_text=None)
+    finally:
+        model.quantizer._ema_skip_once = False
+    if o.get("routing_mode") not in _DEPLOYMENT_ROUTING_MODES:
+        raise RuntimeError(f"[ema_writer] caption-free prepass returned routing_mode={o.get('routing_mode')!r}")
+    return o["quantizer_input"][:, 1:].detach()
+
+
+@contextlib.contextmanager
+def _dw_writer(model, active, cached_vt, cached_vg):
+    """(2026-11-01, DW) wrap ONE caption-routed training forward: hand the quantizer the caption-free local tokens of the
+    same view (one-shot, consumed at the image VQ's EMA update); afterwards require that it was consumed and clear it,
+    also when the forward raises. Inactive (default) = no prepass, nothing set."""
+    if not active:
+        yield
+        return
+    model.quantizer._ema_local_input = _dw_local_tokens(model, cached_vt, cached_vg)
+    try:
+        yield
+    finally:
+        left = getattr(model.quantizer, "_ema_local_input", None)
+        model.quantizer._ema_local_input = None
+    if left is not None:
+        raise RuntimeError("[ema_writer] the caption-free EMA input was not consumed by the training forward")
 
 
 def _validate_path_consistency_args(args) -> None:
@@ -1266,6 +1329,7 @@ def main(args: Config):
     _validate_cibhash_path_args(args)
     _validate_free_router_args(args)
     _validate_epoch_checkpoint_args(args)
+    _validate_ema_writer_args(args)                      # (2026-11-01, DW)
 
     # Seed before constructing the model, loaders, optimizer, or any auxiliary
     # clustering state. Keeping this inside main also covers programmatic
@@ -1660,6 +1724,8 @@ def main(args: Config):
     _cib_notext_active = (float(getattr(args, "lambda_cibhash_ntxent", 0.0)) > 0.0
                           and str(getattr(args, "cibhash_path", "text") or "text") in ("notext", "both"))
     _notext_active = _k1d_active or _cib_notext_active
+    # (2026-11-01, DW) caption-free prepass supplies the local slots' EMA statistics input (default off).
+    _dw_active = str(getattr(args, "ema_writer", "caption") or "caption") == "notext"
     # Dedicated CPU generator for the per-step text-dropout draw. Creating it
     # does not touch the global RNG, and _td_should_run only draws from it
     # (and only when 0 < p < 1), so data order / worker seeds / dropout masks
@@ -1790,24 +1856,25 @@ def main(args: Config):
                 cached_ttm = cached_ttm.to(args.device) if cached_ttm is not None else None
 
             # ---- forward --------------------------------------------------
-            out = model(
-                pixel_values=pixel_values,
-                part_input_ids=part_input_ids,
-                part_attention_mask=part_attn,
-                return_routing=True,
-                cached_visual_tokens_raw=cached_vt,
-                cached_visual_global=cached_vg,
-                cached_text_part_raw=cached_tp,
-                cached_has_text=cached_ht,
-                cached_text_tokens=cached_tt,
-                cached_text_token_mask=cached_ttm,
-                cached_text_foil_raw=cached_tf,
-                cached_text_foil_valid=cached_tfv,
-                cached_text_foil_tokens=cached_tft,
-                cached_text_foil_token_mask=cached_tftm,
-                mec_image_ids=(batch.get("image_path")
-                               if getattr(model, "mec", None) is not None else None),
-            )
+            with _dw_writer(model, _dw_active and train, cached_vt, cached_vg):
+                out = model(
+                    pixel_values=pixel_values,
+                    part_input_ids=part_input_ids,
+                    part_attention_mask=part_attn,
+                    return_routing=True,
+                    cached_visual_tokens_raw=cached_vt,
+                    cached_visual_global=cached_vg,
+                    cached_text_part_raw=cached_tp,
+                    cached_has_text=cached_ht,
+                    cached_text_tokens=cached_tt,
+                    cached_text_token_mask=cached_ttm,
+                    cached_text_foil_raw=cached_tf,
+                    cached_text_foil_valid=cached_tfv,
+                    cached_text_foil_tokens=cached_tft,
+                    cached_text_foil_token_mask=cached_tftm,
+                    mec_image_ids=(batch.get("image_path")
+                                   if getattr(model, "mec", None) is not None else None),
+                )
 
             # ---- v29 paired-aug NtXent: forward a SECOND augmented view --
             # Train-only path. View 2 also uses the SAME text path inputs
@@ -1819,21 +1886,22 @@ def main(args: Config):
             # under paired-aug NtXent.
             out_view2 = None
             if v29_aug_cached:
-                out_view2 = model(
-                    pixel_values=None,
-                    part_input_ids=None,
-                    part_attention_mask=None,
-                    return_routing=True,
-                    cached_visual_tokens_raw=batch['cached_visual_tokens_aug1'].to(args.device),
-                    cached_visual_global=batch['cached_visual_global_aug1'].to(args.device),
-                    cached_text_part_raw=cached_tp,
-                    cached_has_text=cached_ht,
-                    cached_text_tokens=cached_tt,
-                    cached_text_token_mask=cached_ttm,
-                    cached_text_foil_raw=cached_tf,
-                    cached_text_foil_valid=cached_tfv,
-                    compute_text_foil=False,
-                )
+                with _dw_writer(model, _dw_active and train, batch['cached_visual_tokens_aug1'].to(args.device), batch['cached_visual_global_aug1'].to(args.device)):
+                    out_view2 = model(
+                        pixel_values=None,
+                        part_input_ids=None,
+                        part_attention_mask=None,
+                        return_routing=True,
+                        cached_visual_tokens_raw=batch['cached_visual_tokens_aug1'].to(args.device),
+                        cached_visual_global=batch['cached_visual_global_aug1'].to(args.device),
+                        cached_text_part_raw=cached_tp,
+                        cached_has_text=cached_ht,
+                        cached_text_tokens=cached_tt,
+                        cached_text_token_mask=cached_ttm,
+                        cached_text_foil_raw=cached_tf,
+                        cached_text_foil_valid=cached_tfv,
+                        compute_text_foil=False,
+                    )
             elif v29_aug_live and ('img_tr2' in batch):
                 pix_v2 = batch['img_tr2'].to(args.device)
                 out_view2 = model(

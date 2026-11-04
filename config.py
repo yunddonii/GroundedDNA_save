@@ -981,6 +981,12 @@ class Config():
         siglip2_arg.add_argument('--codebook_ema_decay', dest='codebook_ema_decay',
             type=float, default=0.99,
             help='EMA decay for codebook update (only used when codebook_update=ema).')
+        siglip2_arg.add_argument('--ema_writer', dest='ema_writer',
+            type=str, default='caption', choices=['caption', 'notext'],
+            help="(2026-11-01, DW) statistics input of the LOCAL slots' EMA codebook update. 'caption' (default) = the "
+                 "caption-routed training tokens, exactly as before. 'notext' = a no-grad caption-free prepass of the same "
+                 "view before each caption-routed training forward supplies the local slots' tokens at the same update "
+                 "point; the global slot, the teacher's read and every loss are unchanged.")
         siglip2_arg.add_argument('--codebook_ema_eps', dest='codebook_ema_eps',
             type=float, default=1e-5,
             help='Laplace-smoothed denominator for EMA codebook normalization.')
