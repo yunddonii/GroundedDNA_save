@@ -1,0 +1,3 @@
+flickr25k V6fK64apG0PSL_N9 42 /home/yschoi/GroundedDNA/result/261026+flickr25k_setting1_td1_flickr_V6fK64apG0PSL_N9_s42+bs+64+e+60+proj_lr+0.001
+flickr25k V6fK64apG0PSL_N9 43 /home/yschoi/GroundedDNA/result/261026+flickr25k_setting1_td1_flickr_V6fK64apG0PSL_N9_s43+bs+64+e+60+proj_lr+0.001
+flickr25k V6fK64apG0PSL_N9 44 /home/yschoi/GroundedDNA/result/261026+flickr25k_setting1_td1_flickr_V6fK64apG0PSL_N9_s44+bs+64+e+60+proj_lr+0.001

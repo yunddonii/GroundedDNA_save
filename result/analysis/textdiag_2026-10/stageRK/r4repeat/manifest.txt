@@ -1,0 +1,8 @@
+# R4-REPEAT manifest (2026-11-03; review_macro_r4_repeat_20261103 section 3): dataset seed parent_epoch_dir
+# seed 42 is NOT re-run: its R0 / R4 outputs in stageRK/out are reused unmodified.
+coco 43 /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco 44 /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+nus 43 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+nus 44 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k 43 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k 44 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009

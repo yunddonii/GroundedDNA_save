@@ -1,0 +1,73 @@
+# PEV seed-42 pins (2026-11-03 18:14 KST; directive_sib_pev_20261103 section 2). Written before any launch; nothing launched by the implementer.
+Launch (NOT run): tmux_run.sh pev_s42 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePEV/run_pev.sh <fresh_init|trained_parent_reference> <gpu> [<gpu>...]  (tau source must be chosen explicitly; see CRITIQUE.md)
+Cells (cmds/): parents' exact commands + new tag + pev_entry.py --pev mean|lse; COCO e044, NUS / Flickr e009 final epochs; compact (slim) final / best saves via stageCK/compact_save.
+## calibration (calib/, fresh-init rule = tau_p / tau_c; trained_parent_reference_only = the CRITIQUE alternative)
+stagePEV/calib/pev_calib_Flickr25k.json fresh tau_p 0.001159 tau_c 0.001196 | parent-ref tau_p 0.149744 tau_c 0.317254 | ids {'opt': '572726af98c3169c', 'A': '63cbda7fcb281f36', 'B': '4272a70cd242f74b', 'val': '75a9088d2e519bbc'} rows_sha 292e80762e78fa9a
+stagePEV/calib/pev_calib_MSCOCO.json fresh tau_p 0.001183 tau_c 0.001234 | parent-ref tau_p 0.149371 tau_c 0.487643 | ids {'opt': '997e61d449bd72ae', 'A': 'a9ec949ad0620afb', 'B': 'f8b0d1705ce09395', 'val': 'bd6011995f5ff572'} rows_sha 7ab398ec1c8c3fd5
+stagePEV/calib/pev_calib_NUSWIDE.json fresh tau_p 0.001078 tau_c 0.001273 | parent-ref tau_p 0.113991 tau_c 0.366633 | ids {'opt': '1fbd6e7ccd0227da', 'A': '4814b756eb784362', 'B': '8624df5b4b806057', 'val': '9627cff4f47082f6'} rows_sha 5132018773897a29
+## source sha256
+02c60ab33754408500f25f5d73aafdbb155dcd4d1cca8a0757886f3df578ff45  stagePEV/pev_entry.py
+6bf56e3c1cbb52df6af7447c0f18804b80acc5ed579e1e138592e1f86b8ad1e3  stagePEV/pev_quant.py
+5f06779a0836548bccc346c09d257cf13cf86591783f39e862687725d650dad8  stagePEV/pev_ctx.py
+e585c5c5126b3d78b8a360a62498e56931def9511702f299f1cedae08987391c  stagePEV/make_overlay.py
+5cf62fbc1a1ca6547ce2da8d45a617147a92813f9db088d97d0a2cf28dbea042  stagePEV/overlay/model_siglip2.py
+1c48c706815225dd3dc70156d157309ecc091f67d3f7ef97f7c733c0327ab42f  stagePEV/pev_calib.py
+cf6ce81b28a43a479806ee8ad4af1dcd46f1ce4826919179a7969e65a4f6b687  stagePEV/smoke_pev.py
+68fffffed3ac16064dff9231df32d1b0363fe5cfd8d55a17cdedd50b25b90d72  stagePEV/pev_codes.py
+6478f9c2aebf9cdceab40da1053e093f12b1ae4094ca0f2d9f76343c4e2231f6  stagePEV/compact_equiv.py
+2c488c87f3d4c09ddc45d1f461dacd8b73e2f69606c1d9103c9a7c8e99ad6d38  stagePEV/make_cmds.py
+a3bc0167ddba7d36af485fc9191d71f4d498932769414f576fd91a7e5510da51  stagePEV/run_pev.sh
+a5715c813e5bcfd963d4c8e98ad0e9e5d0c32abe5183abdb19527dbb1dd3593a  stagePEV/summarize_pev.py
+d40a2b85446960a215351d4af3a9e8f598955582ef61fda9e168fd6db8dd81f7  stageCK/compact_save.py
+758184946fae0e7cd592eaa67bc889e3e3a3be7c94f996c862867e7e63944ce4  stageIA/view_diag.py
+23ad5fd601a38c390c8b19b6579aec4f22e38a9b25febf9764a3e35a7ee4da30  stageGD/global_dna.py
+9db8dffb57b37e519aa74d471ea8fff77ce6d1d62c7d5fb704811b2b885f5213  stageRA/summarize_rcd.py
+8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb  stageRA/postbio_score.py
+bb1dc68e320d06d3ccbbb7e031403d76b83f5630087b2c4db7d2c972c3ae6d76  stageRA/collision_decomp.py
+58a5cf40535278f908b9843469b131696e7cc3db982cbf148565dda7411f2b99  stageRA/codon_distance_sharing.py
+b0c4af1b88ed90499a9542d3964793554ebfe15e9babacf9755c33fffa3f00b2  stagePD/offline_mideval.py
+3e84849e009465cdb79ea15efa1f443845d8dd0f23e23d160fd36699204c613d  stagePD/codon_word_decoding.py
+4faf827171f2c02b07785e7cf67f38e50ec40f1c36167498796956fb561586f9  stageL/run_queue_main.sh
+6084153384d059f612535ebb0980f23836f825d45cb15c3a1675172ebe970a89  /home/yschoi/gdna_textdiag/model_siglip2.py
+4e45dd47c5d2692a24647754b156b6acb909a3c88fdd5b345f37685178912609  /home/yschoi/gdna_textdiag/models/semantic_router.py
+cc99c367d7715161bace6c71ed8e531a548bc240e8286809dd7a711b54cc1b99  /home/yschoi/gdna_textdiag/loss_siglip2.py
+1f6bb1a02d432bb78a9615d4fd1c6ecdec26b47982bf168f8f7de8c33610bb7c  /home/yschoi/gdna_textdiag/train_siglip2.py
+5616b8af37e9c674c22221caeddc2b7dc01857b328eb905b4f0ee4fdf451a0a2  /home/yschoi/gdna_textdiag/config.py
+fa7545908664502a5a4f20fe8d3441b42d5f441653d1310dc4fbf08c1bb14e27  /home/yschoi/gdna_textdiag/dataloaders.py
+cf7d920597751bfacb6755df4889082b6be1821751ba1888c60de0702ac303ee  /home/yschoi/gdna_textdiag/extraction_siglip2.py
+72b4d24de0175b3c3c9b72f44c1040681c59134c9443c3762e770400adf505a0  /home/yschoi/gdna_textdiag/evaluation_siglip2.py
+2978cfa5dec71d68ab8fd6a8e643b98f9bffc640e95d9eff70fda03ea766b14d  stagePEV/calib/pev_calib_Flickr25k.json
+469b8e09fd45205d33287b77e3fed05ab5d465b6dd1f605155baed0f0c16c0b8  stagePEV/calib/pev_calib_MSCOCO.json
+eb70f0f7b20385773714bb1597297f22be011756e111db4c449f0e1d0ff28366  stagePEV/calib/pev_calib_NUSWIDE.json
+## commands
+87e86aa73f7fae23 stagePEV/cmds/td1_coco_V6c1fK64apG0PSLT10W15PEVL_N44_s42.cmd
+311df41318df1f22 stagePEV/cmds/td1_coco_V6c1fK64apG0PSLT10W15PEVM_N44_s42.cmd
+ccd5ab75dc8fa9db stagePEV/cmds/td1_flickr_V6fK64apG0PSPEVL_N9_s42.cmd
+861b87a5734fdee2 stagePEV/cmds/td1_flickr_V6fK64apG0PSPEVM_N9_s42.cmd
+b701637f9bfe668e stagePEV/cmds/td1_nus_V6fK64apG0PSPEVL_N9_s42.cmd
+b5d70a2436691d3c stagePEV/cmds/td1_nus_V6fK64apG0PSPEVM_N9_s42.cmd
+## smoke (stagePEV/smoke)
+default-off parity: Flickr 1 epoch through pev_entry --pev off == parent log.csv epoch-0 row, 54 / 54 columns (and every loss column at e1)
+unit smoke (final sources, trained Flickr parent, 32 rows): MEAN k* == old argmin 0 / 288 mismatches, final codes == --pev off 100%; synthetic same-mean pair: MEAN (0, 0), LSE (1, 0); one EMA write per training image call; repeat / singleton == batch; global index / codeword / semantic tokens == off; 15 nt BIOG valid 1.0; text-code KL == manual pi recomputation
+1-epoch Flickr from scratch: fresh-init taus MEAN loss 4.85 / 4.90 (tck 5.1 / 4.4), LSE loss 79.9 / 60.4 (tck 1464 / 1097: numerical failure); parent-reference taus MEAN 4.61 / 4.46, LSE 5.01 / 4.51
+compact save: slim final reload == full reload deployment outputs (stagePEV/smoke/compact_equiv_flickr.json; 657 MB -> 58 MB)
+
+## pre-launch amendment (2026-11-03 18:38 KST; decision_pev_temperature_20261103)
+Temperature source: trained_parent_reference (same rule, same <=256 opt-train half-A rows, the fixed trained CURRENT parent state; one frozen tau_p / tau_c per dataset, identical for MEAN / LSE; a feasibility correction made after the train-only fresh-init smoke saturated; no grid). Loader / scorer env: PEV_TAU_SOURCE=trained_parent_reference + pev_entry.py --pev <mode> (exported by run_pev.sh to training and scoring).
+Parents used for the scale: stageV6 selected parents (COCO T10W15 N44 e044, NUS / Flickr base N9 e009, seed 42) as recorded in calib/*.json 'parent'.
+stagePEV/calib/pev_calib_Flickr25k.json tau_p 0.149744 tau_c 0.317254 parent /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 rows_sha 292e80762e78fa9a file_sha 2978cfa5dec71d68
+stagePEV/calib/pev_calib_MSCOCO.json tau_p 0.149371 tau_c 0.487643 parent /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044 rows_sha 7ab398ec1c8c3fd5 file_sha 469b8e09fd45205d
+stagePEV/calib/pev_calib_NUSWIDE.json tau_p 0.113991 tau_c 0.366633 parent /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 rows_sha 5132018773897a29 file_sha eb70f0f7b2038577
+Low-mass guard (pev_quant.py): columns with 0 < sum_j P < 1e-6 (and zero) take the legacy path in both arms (centered-L2 score of the legacy shrunken pooled token -> legacy nearest-mean index; support alpha -> mu = that pooled token). Toy stagePEV/lowmass_toy.py -> smoke/lowmass_toy.json PASS; unit smoke re-run for mean / lse (smoke/lowmassfix_smoke_pev_*.json): identical to the pre-fix smoke on every scalar; 6_text_outputs_equal False as before (documented: text quantization after the image EMA write).
+Updated sha256:
+83b1d4992b76acd4d7e08cf90783038280315b142d3a24462f424d93650fa1c3  stagePEV/pev_quant.py
+c27e86746f48d8be8d97db3f55ae549cd1325d6fc47a78a0a15a682779c19a9f  stagePEV/lowmass_toy.py
+a3bc0167ddba7d36af485fc9191d71f4d498932769414f576fd91a7e5510da51  stagePEV/run_pev.sh
+02c60ab33754408500f25f5d73aafdbb155dcd4d1cca8a0757886f3df578ff45  stagePEV/pev_entry.py
+a5715c813e5bcfd963d4c8e98ad0e9e5d0c32abe5183abdb19527dbb1dd3593a  stagePEV/summarize_pev.py
+cf6ce81b28a43a479806ee8ad4af1dcd46f1ce4826919179a7969e65a4f6b687  stagePEV/smoke_pev.py
+Launch: tmux_run.sh pev_s42 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePEV/run_pev.sh trained_parent_reference 4 5   (GPUs 4, 5 idle; SIB r2 on 0-3; 3 cells per GPU in sequence)
+Expected: ~70-75 min training + ~20 min scoring -> summary ~20:25 KST; disk ~1.8 GB of 12 GB free.
+## post-run (2026-11-03 19:44 KST)
+run: tmux pev_s42 rc=0, 3951 s, end 2026-11-03 19:44:23; trained 6/6; scored 30/30 + codes; 0 scorer logs without PEV image calls
+SUMMARY sha256 4149c3b4336545ab; summarize_pev.py a5715c813e5bcfd9

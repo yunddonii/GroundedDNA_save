@@ -1,0 +1,1 @@
+z_flickr_pss_s44|/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PSS_N9_s44+bs+64+e+60+proj_lr+0.001|model_state_dict.pth| --modes T,D

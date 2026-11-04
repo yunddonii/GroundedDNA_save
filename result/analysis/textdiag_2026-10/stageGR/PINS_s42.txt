@@ -1,0 +1,44 @@
+# GR seed-42 pins (2026-11-03 15:48 KST; directive_global_residual_20261103.txt). Written before launch; the tree is not edited while the run is live.
+## fixed setting
+R: y = (g - mu_g)/s_A, s_A = sqrt(mean ||g - mu_g||^2 / 768), X = phi(s) - mu_phi (phi = 4 x 64 local-codon one-hots), (X'X/n + .001 I) W = X'Y/n (float64 solve); fit on opt_train half A, views clean + aug0 + aug1, each view with its own final local codons; frozen + saved before heads.
+Arms: G input y; GR input r = y - XW (no re-normalisation). H 768-128 GELU-64, last layer 0, same init (seed 42), same batches, independent Adam 1e-4 wd 0; logit = H + .01 onehot(p_g), infeasible masked; masked softmax temp 1, STE on global 3 nt; full 15-nt NT-Xent tau .3; batch 64, 200 steps, last step.
+Gate per dataset and arm vs CURRENT (unchanged): half-B dmAP > 0, dU/N > 0, pair collision down, own rel >= -.05 every axis, dS4 >= 0, validity 1.0 / 15; 3/3 = expansion REVIEW only (no automatic 43/44).
+Expected time: train ~5 min per dataset (3 GPUs in parallel), scoring ~10 min (27 CPU jobs, -P 18); total ~20 min.
+## split ids (RC-P outputs; asserted equal at load)
+coco {'opt': '997e61d449bd72ae', 'A': 'a9ec949ad0620afb', 'B': 'f8b0d1705ce09395', 'val': 'bd6011995f5ff572'}
+nus {'opt': '1fbd6e7ccd0227da', 'A': '4814b756eb784362', 'B': '8624df5b4b806057', 'val': '9627cff4f47082f6'}
+flickr25k {'opt': '572726af98c3169c', 'A': '63cbda7fcb281f36', 'B': '4272a70cd242f74b', 'val': '75a9088d2e519bbc'}
+## source sha256
+cecb745f174d70a7cebdfd02a15cf7e874366305e45586e17cd08df51faf4310  stageGR/gr.py
+1e295834eec433ec2a49d4b48d80bb9c7d51e1375a98a6699fbe3212b07d89e1  stageGR/eval_gr.py
+1b1e4ec442d2e546dc9c6e04f44e8605b8b402ffc9997e630469ace854c5340a  stageGR/gr_score.py
+eabfa9d8dcf0a346b411fffe1a2ff5cea70ccd37de7e5ef6d15e1f75d91b5d76  stageGR/run_gr.sh
+c2a081ce9b30afe619d58d3150c25a653b81f9127f14e5c82ab50332b57f0bf4  stageGR/summarize_gr.py
+23ad5fd601a38c390c8b19b6579aec4f22e38a9b25febf9764a3e35a7ee4da30  stageGD/global_dna.py
+c306a8f55434cddcd4d3e416aeb592561c8751e20a04644424f81bd16288b195  stageGD/eval_gd.py
+9db8dffb57b37e519aa74d471ea8fff77ce6d1d62c7d5fb704811b2b885f5213  stageRA/summarize_rcd.py
+8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb  stageRA/postbio_score.py
+bb1dc68e320d06d3ccbbb7e031403d76b83f5630087b2c4db7d2c972c3ae6d76  stageRA/collision_decomp.py
+58a5cf40535278f908b9843469b131696e7cc3db982cbf148565dda7411f2b99  stageRA/codon_distance_sharing.py
+b0c4af1b88ed90499a9542d3964793554ebfe15e9babacf9755c33fffa3f00b2  stagePD/offline_mideval.py
+3e84849e009465cdb79ea15efa1f443845d8dd0f23e23d160fd36699204c613d  stagePD/codon_word_decoding.py
+6084153384d059f612535ebb0980f23836f825d45cb15c3a1675172ebe970a89  /home/yschoi/gdna_textdiag/model_siglip2.py
+cc99c367d7715161bace6c71ed8e531a548bc240e8286809dd7a711b54cc1b99  /home/yschoi/gdna_textdiag/loss_siglip2.py
+fa7545908664502a5a4f20fe8d3441b42d5f441653d1310dc4fbf08c1bb14e27  /home/yschoi/gdna_textdiag/dataloaders.py
+cf7d920597751bfacb6755df4889082b6be1821751ba1888c60de0702ac303ee  /home/yschoi/gdna_textdiag/extraction_siglip2.py
+72b4d24de0175b3c3c9b72f44c1040681c59134c9443c3762e770400adf505a0  /home/yschoi/gdna_textdiag/evaluation_siglip2.py
+1f6bb1a02d432bb78a9615d4fd1c6ecdec26b47982bf168f8f7de8c33610bb7c  /home/yschoi/gdna_textdiag/train_siglip2.py
+5616b8af37e9c674c22221caeddc2b7dc01857b328eb905b4f0ee4fdf451a0a2  /home/yschoi/gdna_textdiag/config.py
+d523a9a2ee11c976c85a3c0a6fcbd682fd2652053dbff793433bdf30d74b0a59  /home/yschoi/gdna_textdiag/dna_utils/bio_constraints.py
+a490b42fdae96bdc01636a17ed42927daf7578802fa52715a192a81d4b1e6e16  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/slot_aware_projection.py
+## parent checkpoints
+27c73d2c5e83774c4bee81a807563f64dd2cb24c2aacdd7838cf688f5f8a71d1  /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth
+13704ca9d82576643e2b77ac079df9c0cd642a1650436430209a83183a02b144  /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth
+e911ce8587b75855e7bd6217c90bf6f5b1380c7deb2fccbc7a56ae51a4630ac0  /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth
+## command
+tmux_run.sh gr_s42 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGR/run_gr.sh all
+## smoke (20 steps, stageGR/smoke): step-0 identity batch + singleton 2 arms x 3 datasets; local 12 nt exact; parent state unchanged; only H grads (finite); validity 1.0 / 15; BIOG identity; fit rows in half A; heads identical init; eval with init heads == CURRENT (all controls); offline_mideval through gr_score with init GR heads == CURRENT exactly.
+## post-run summary source (2026-11-03 16:01 KST; gr_source_review_20261103.txt completion guard; re-summary of existing artifacts only, no rerun)
+4a3d94b25573b15f70ba3f15164c2171d4943beb515db264c14922ddd3c979cc  stageGR/summarize_gr.py
+launch summarizer c2a081ce kept as source/summarize_gr_launch_c2a081ce.py in the bundle; its outputs kept as stageGR/SUMMARY_GR_s42_launch_summarizer_c2a081ce.md / .json (same criteria and verdicts as the guarded one on 6 / 6 dataset-arms).
+run: tmux gr_s42 rc=0, 694 s, end 2026-11-03 16:00:25; trained 3 of 3; scored 27 of 27; 24 scorer logs, 0 without a clean patch line.

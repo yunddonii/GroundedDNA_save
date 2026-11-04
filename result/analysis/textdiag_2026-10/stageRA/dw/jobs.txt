@@ -1,0 +1,12 @@
+coco_DW_s42 /home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15DW_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044 mideval
+coco_DW_s42 /home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15DW_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044 decoding
+coco_DW_s42 /home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15DW_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044 near
+coco_DW_s42 /home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15DW_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044 collision
+nus_DW_s42 /home/yschoi/GroundedDNA/result/261101+nuswide_setting1_td1_nus_V6fK64apG0PSDW_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 mideval
+nus_DW_s42 /home/yschoi/GroundedDNA/result/261101+nuswide_setting1_td1_nus_V6fK64apG0PSDW_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 decoding
+nus_DW_s42 /home/yschoi/GroundedDNA/result/261101+nuswide_setting1_td1_nus_V6fK64apG0PSDW_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 near
+nus_DW_s42 /home/yschoi/GroundedDNA/result/261101+nuswide_setting1_td1_nus_V6fK64apG0PSDW_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 collision
+flickr25k_DW_s42 /home/yschoi/GroundedDNA/result/261101+flickr25k_setting1_td1_flickr_V6fK64apG0PSDW_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 mideval
+flickr25k_DW_s42 /home/yschoi/GroundedDNA/result/261101+flickr25k_setting1_td1_flickr_V6fK64apG0PSDW_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 decoding
+flickr25k_DW_s42 /home/yschoi/GroundedDNA/result/261101+flickr25k_setting1_td1_flickr_V6fK64apG0PSDW_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 near
+flickr25k_DW_s42 /home/yschoi/GroundedDNA/result/261101+flickr25k_setting1_td1_flickr_V6fK64apG0PSDW_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 collision

@@ -1,0 +1,12 @@
+coco mideval
+coco decoding
+coco near
+coco collision
+nus mideval
+nus decoding
+nus near
+nus collision
+flickr25k mideval
+flickr25k decoding
+flickr25k near
+flickr25k collision

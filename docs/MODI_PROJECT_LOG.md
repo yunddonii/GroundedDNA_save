@@ -20,6 +20,1058 @@ analysis / 🔴 reverted or negative); tables over prose for numbers; each model
 
 ---
 
+## 2026-11-04 [no training; 24 CPU scorer jobs; COCO seeds 42-44] FIXED-K16 × existing W .05 (the user's tuning question: R4K16 held fixed, one different existing hyperparameter varied, λ_wasserstein .05 vs CURRENT .15, using the already trained COCO W .05 parents): on its own W .05 parent R4K16 meets the U/N gain (+.0103), S4 (+.0019) and action AP that it missed at W .15, but still fails own lift (slot 2 −5.8 %, scene −5.4 %) and slot-2 decoding AP (−.0067). Against the original CURRENT it fails retrieval (−.0209) and several semantic axes because the W .05 parent itself is weaker. Not a COCO rescue
+
+**Status:** 🔴 negative (not rescued); interaction recorded as an observation.
+- Authorization: decision_fixed_k16_existing_w_20261104. It followed tuning_scope_corrected_review_20261104: the user's question is to keep an improvement fixed and tune a different existing h. The earlier K8 → K16 change was an improvement-setting change, not this test.
+- Pre-registration: `stageRK/fixed_w05/PREREGISTRATION.md` (166f4e59), written before any command. Pins: `stageRK/fixed_w05/PINS.txt`. Summary: `stageRK/fixed_w05/SUMMARY_FIXED_K16_W05.md`.
+
+**What ran.**
+- Preflight passed. The three W .05 COCO opt-train parents (`261022+…V6c1fK64apG0PS_N44_s42-44`, e044) exist.
+  - Their args differ from CURRENT only in λ_w, tag / paths, and 8 later default-off flags. Each of those flags passed a G1 byte-identical reproduction of this command (2 epochs).
+  - run_identity, cache, rows and scorer contract are identical; the scorer pins are unchanged.
+- `stageRK/fixed_w05/run_w05.sh all` (tmux w05_all, 17:53:10–17:58:33, rc 0) ran 12 R0 and 12 R4K16 calls through the pinned `stageRK/k16/rk_score_k16.py` (b29e0200).
+  - Fresh R0 vs the stored W .05 readouts: max |diff| 0 (parity gate). The parity harness was shown to fail on missing and on mismatched inputs first.
+  - Controls 24 / 24: UOT control 0, mask 0, lift ≤ 1.4e-9, empty clusters 0 / 144,000 per scorer.
+
+**Result (COCO, final global-first BIOG, means of 3 seed-paired deltas; n = 3, selection-informed, no significance claim).**
+
+| comparison | mAP | BIOG U/N | pair (down) | S4 | own rel (primary / slot 2 / action / scene) | decoding AP Δ | near rel | guards | gain |
+|---|---|---|---|---|---|---|---|---|---|
+| D15 = K16 − R0 at W .15 (recorded) | −.0016 | +.0093 | −9.4e-5 (3/3) | −.0074 | −0.5 / −4.3 / −0.1 / −5.7 % | −.0025 / −.0054 / −.0059 / −.0042 | +0.8 / −2.0 / −1.4 / −0.7 % | FAIL | ✗ |
+| (a) D05 = K16 − R0 at W .05 | +.0001 | +.0103 | −8.7e-5 (3/3) | +.0019 | +2.0 / −5.8 / +5.9 / −5.4 % | +.0012 / −.0067 / −.0028 / −.0040 | +4.0 / +1.1 / +7.4 / −0.9 % | FAIL (own slot 2, scene; AP slot 2) | ✓ |
+| R0(W .05) − CURRENT | −.0210 | +.0319 | −3.1e-4 (3/3) | −.0080 | −7.7 / −24.0 / −8.2 / −2.5 % | −.0018 / −.0037 / −.0058 / −.0142 | −12.7 / −10.7 / −15.9 / +2.9 % | — | — |
+| (b) K16(W .05) − CURRENT | −.0209 | +.0423 | −4.0e-4 (3/3) | −.0062 | −5.9 / −28.1 / −4.6 / −7.6 % | −.0005 / −.0104 / −.0086 / −.0183 | −9.3 / −9.7 / −10.3 / +2.0 % | FAIL | ✓ |
+
+- Interaction D05 − D15 (means): mAP +.0017, BIOG U/N +.0011, S4 +.0093 (per seed +.0004 / +.0295 / −.0020).
+- At the lower W, R4K16's own effect clears 3 of its 6 COCO misses: the U/N gain, S4 and action AP.
+- At the same time, the slot-2 own lift (−4.3 → −5.8 %) and slot-2 AP (−.0054 → −.0067) get worse, and the scene own lift stays just past −5 %.
+- The final-candidate reading (b) fails because the W .05 parent is itself −.021 mAP and −24 % slot-2 own lift below CURRENT. A relative gain on a weaker parent is not a rescue.
+
+**Reading and limits.**
+- One alternative value of one existing h, on COCO only. Flickr's K16 gain miss and the other cells are untouched, so R4K16 is still not a three-dataset candidate.
+- The interaction varies by seed. This result neither establishes that tuning works in general nor shows that other existing h values are futile.
+- No W .30 training, other dataset, threshold change or test read follows from this entry. CURRENT is unchanged.
+
+---
+
+## 2026-11-04 [no training; 36 CPU scorer jobs; seeds 42-44] R4K16-3S (the fixed R4 with K = 16, deploy-only; all nine CURRENT parents): pair collision falls on 9 / 9 seed-dataset pairs and every control is clean, but COCO fails the guard (S4 −.0074; scene own lift −5.7 %; decoding AP slot 2 −.0054, action −.0059) and Flickr misses the prospective gain (U/N +.0090 < +.010). NUS passes the guards and the gain on the 3-seed means (individual seeds still miss). Verdict FAIL (guards 2 / 3); retired
+
+**Status:** 🔴 negative screen.
+- Authorization: decision_k16_bounded_screen_20261104, after the owner's critical tuning review. FNE alpha and THH stay held.
+- Pins: `stageRK/k16/PINS.txt`. Summary: `stageRK/k16/SUMMARY_RK_K16.md`. Bundle: `textdiag_stageRK_router_screen_20261102/k16`.
+
+**What ran.**
+- `stageRK/k16/rk_score_k16.py`, run on the 9 CURRENT parents of `manifest.txt` (COCO T10W15 N44 e044, NUS / Flickr base N9 e009, seeds 42-44).
+  - The only algorithm change vs the reviewed R4 (`rk_score.py` b91efe73) is K 8 -> 16.
+  - A separate, diagnostics-only diff (`DIAG_DIFF.txt`) adds:
+    - finite checks that raise on P0, Ppre, Pn, the cluster plan before empty-row zeroing, the final plan and the control scalars
+    - a positive routing mass required for every image
+    - empty / occupied cluster counts and the empty-row mass
+- All nine K16 results are new; there is no K8 or seed-42 reuse.
+- Checks:
+  - K8 parity of the diagnostics copy: the recorded R4 mideval is reproduced on 8 / 8 numeric fields (flickr s43).
+  - One real K16 smoke first.
+  - 36 / 36 logs: UOT control ≤ 1e-5, mask / lift ≤ 1e-6, 29,832 finite checks passed.
+  - Empty clusters 0 of 3.74 M cluster slots; empty-row mass 0; minimum image routing mass .770.
+  - Run 15:52:57 -> 15:59:11, CPU only.
+
+| 3-seed paired mean (SD) vs own CURRENT | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| mAP Δ | −.0016 (.0013) | −.0010 (.0005) | −.0008 (.0007) |
+| BIOG U/N Δ | +.0093 (.0037) | +.0147 (.0023) | +.0090 (.0011) |
+| pair collision Δ (down on 9 / 9 seeds) | −9.4e-5 | −6.2e-5 | −1.2e-4 |
+| S4 Δ (per seed 42 / 43 / 44) | −.0074 (+.011 / −.018 / −.014) | +.0004 (+.009 / +.003 / −.011) | +.0058 (+.004 / +.003 / +.011) |
+| own-lift rel (primary / slot 2 / action / scene) | −0.5 / −4.3 / −0.1 / −5.7 % | −2.0 / −1.3 / −0.1 / −0.7 % | +0.2 / +0.5 / −0.8 / −0.8 % |
+| decoding AP Δ | −.0025 / −.0054 / −.0059 / −.0042 | −.0032 / −.0023 / −.0026 / −.0012 | +.0018 / +.0022 / −.0017 / +.0002 |
+| near rel | +0.8 / −2.0 / −1.4 / −0.7 % | −0.0 / −1.7 / +3.5 / −1.4 % | +0.5 / +0.0 / +0.5 / +0.8 % |
+| guard | FAIL (S4, own scene, AP slot 2 / action) | PASS | PASS |
+| prospective gain (mean U/N ≥ +.010 and mean pair < 0) | ✗ (U/N +.0093) | ✓ | ✗ (U/N +.0090) |
+
+**Reading.**
+- The screen fails: COCO misses the semantic guards and the U/N bar; Flickr passes the guards but misses the prospective U/N bar. Under the common-model rule there is no candidate.
+- NUS meets the guards and the gain on the 3-seed MEANS: U/N +.0147, pair down 3 / 3. This is a scoped positive result of a K change inside R4 (an improvement-setting change): the K8 mean semantic failure becomes a mean pass with the prospective gain at K16. It is not a test of the user's tuning question (keep the improvement fixed, tune a different existing hyperparameter); that question is not yet evaluated (correction 2026-11-04 17:39 KST, tuning_scope_corrected_review_20261104). It is selection-informed on reused validation, with no significance claim, and does not close the decoding-reliability, weak-action, composition or retrieval-floor gaps.
+  - S4 +.0004 is near-zero preservation, not an established semantic gain.
+  - Individual seeds still miss: seed 42 decoding AP primary −.0081 / slot 2 −.0056 and slot-2 near −5.5 %; seed 43 action AP −.0058; seed 44 S4 −.0109. This is not all-seed semantic protection.
+- Flickr passes the mean semantic guards; it fails only the U/N bar (+.0090), which is not a semantic collapse. Seed 42 action AP −.0059 is an individual miss.
+- Against the K8 R4-REPEAT means (context only, not a control):
+  - The diversity gain shrinks on all three datasets: U/N +.0093 / +.0147 / +.0090 vs +.0143 / +.0290 / +.0158.
+  - The COCO / NUS semantic losses shrink: S4 −.0074 / +.0004 vs −.0194 / −.0182. COCO / NUS mAP losses also shrink (−.0016 / −.0010 vs −.0038 / −.0024).
+  - Flickr's positive S4 gain shrinks (+.0083 -> +.0058), and its mAP loss grows slightly (−.0005 -> −.0008).
+  - Two K values give a bounded comparison, not a monotone trend or an optimum.
+- Dataset-specific numeric hyperparameters are allowed by the existing policy; the failure is of the fixed K16 screen. No qualifying COCO cluster setting has been shown, and no dataset-wise rescue or grid is opened.
+- COCO's semantic loss (scene own lift, slot-2 / action decoding AP) persists at K16 while its diversity gain shrinks below the bar.
+- Unrelated collisions: P(coll | no shared label) falls on 9 / 9 seed-dataset pairs. P(no shared label | coll) falls on 8 / 9 and rises on Flickr seed 43 (.0327 -> .0344). The two denominators differ.
+- Retired. No K12 / K32, no threshold / top-p change, no trained router, no combination or extra seed. CURRENT unchanged.
+- Corrected 16:18 KST per decision_k16_completed_20261104. The first version said "both directions are smaller at K16" and "NUS alone meets everything". The K8 comparison is now separated by direction and dataset, and the NUS pass is stated on means, with the individual-seed misses listed.
+
+---
+
+## 2026-11-03 [3 cells, seed 42, from scratch] Addendum FNE-LEO (local lexical-element-overlap negative exclusion in the per-slot pre-VQ instance NT-Xent): fails the screen guard on 3 / 3 datasets — each misses the near P(share | d = 1) protection on the action axis (−42 / −48 / −7 %). NUS and Flickr gain slot semantics and diversity (S4 +.280 / +.183, U/N +.079 / +.045, pair collision −23 / −30 %), but NUS loses retrieval (−.012). COCO loses retrieval (−.021), S4 (−.039) and slot-2 meaning, and its pair collision rises. No expansion
+
+**Status:** 🔴 negative screen.
+- Authorization: decision_fne_leo_screen_20261103. The launch source review (review_fne_launch_20261103) gave core PASS.
+- Pins: `stageFNE/PINS_s42.txt`. Summary: `stageFNE/SUMMARY_FNE_s42.md`; the runner's earlier `SUMMARY_FNE_s42.PROVISIONAL.md` is superseded. Bundle: `textdiag_stageFNE_leo_20261103`.
+- No pinned source edited; worktree HEAD 56f239d3.
+
+**The one change.**
+- Model: CURRENT, i.e. the selected recipe per dataset (COCO T10W15 N44, NUS base N9, Flickr base N9). Each run is paired with the existing CURRENT seed-42 outputs; no new control run.
+- Change: in the local slots (m >= 1) of the per-slot pre-VQ instance NT-Xent, in-batch negatives whose axis-m caption shares a filtered lexical element are removed from the denominator (logit -1e9).
+  - The mask is symmetric and covers both views.
+  - The positive, the self entry and the global slot are never masked.
+- Unchanged: dynamic tau, cross-entropy normalization (an anchor with every negative removed would contribute exactly 0), all other losses, the router, VQ / EMA, augmentations and the sampler. No attraction term.
+- Relation: frozen per-row element incidence over all own opt-train rows.
+  - Rules: the existing A3 v6 element rules, imported unchanged.
+  - Generic words: max_df .20 on all opt rows. Dropped: COCO 'man'; NUS 'sky'; Flickr 'sky', 'indoor', 'daylight', 'backdrop'.
+  - The predicate is computed exactly per batch, with no RNG.
+  - The action axis uses content-word overlap, which can be a shared object noun; it is not verified same action.
+
+**Checks and resources.**
+- P1-P3 on a real batch of each dataset all passed:
+  - S = 0 is bitwise equal to the pinned loss and gradients.
+  - On a nonempty mask: exact masked locations, untouched retained / positive / global logits, symmetric two-view expansion, the independent reference loss matches, the loss effect is nonzero, the derivative is zero at excluded logits, and all-masked rows give exactly 0 loss.
+  - The Rows wrapper gives identical batches and RNG state.
+- P5: 5 / 5 mutants detected.
+- P4: flag-off vs the pinned trainer gives an identical log.csv.
+- P6: the 1-epoch smoke did not evaluate (eval_every 5); P6b with --eval_every 1 confirmed evaluation runs, with the cell commands unchanged.
+- Cells: launched 22:03:53, runner rc 0 at 22:48:10. fne_stats covers epochs 0..44 / 0..9 / 0..9 at exactly 140 / 147 / 70 calls per axis per epoch.
+- Peak own disk footprint 1.34 GB; /home free never below 6.1 GB; the external monitor never alerted.
+- The summary's completeness checks (epochs, calls, cell rc, collision denominators, statistic ranges) were added after the runner exited. They are pinned, and regenerating from the same outputs changed no number.
+
+| seed 42, CURRENT -> FNE-LEO | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| mAP@R (val -> full opt DB, BIOG) | .6260 -> .6050 (−.0211) | .6929 -> .6806 (−.0122) | .7425 -> .7477 (+.0052) |
+| U/N tuple / RAW / BIOG Δ | +.048 / +.023 / +.017 | +.135 / +.080 / +.079 | +.051 / +.037 / +.045 |
+| pair collision (BIOG) | 1.47e-3 -> 1.74e-3 (+19 %) | 1.34e-3 -> 1.02e-3 (−23 %) | 1.96e-3 -> 1.36e-3 (−30 %) |
+| P(coll given no shared label) / P(no shared label given coll) | 9.9e-5 -> 1.25e-4 / .044 -> .047 | 1.99e-4 -> 1.61e-4 / .079 -> .084 | 1.50e-4 -> 1.11e-4 / .035 -> .037 |
+| S4 Δ | −.0387 | +.2801 | +.1831 |
+| own-lift rel (primary / slot 2 / action / scene) | −2.5 / −42.2 / +51.4 / +21.0 % | +50.8 / +14.8 / +8.7 / +28.1 % | +0.9 / +28.8 / +20.4 / +4.5 % |
+| decoding AP Δ | +.001 / −.030 / −.035 / +.028 | +.020 / −.002 / −.005 / +.028 | −.004 / +.054 / +.012 / +.000 |
+| near P(share given d = 1) rel | −3.2 / −5.6 / −41.6 / +15.2 % | +3.0 / −20.2 / −47.6 / +4.4 % | +18.0 / +11.3 / −7.1 / +2.5 % |
+| realized masked share of negatives, last epoch (min retained per anchor; all-masked anchors 0 everywhere) | .039 / .023 / .017 / .078 (≥ 80) | .022 / .138 / .024 / .096 (≥ 70) | .029 / .083 / .019 / .040 (≥ 90) |
+| guard | FAIL (mAP, S4, own, AP, near) | FAIL (mAP, near) | FAIL (near: action −7.1 %) |
+| collision improvement (U/N up AND pair down) | no (pair up) | yes | yes |
+
+Slot 2 is the other-object axis on COCO and the condition axis on NUS / Flickr. The NUS action decoding AP Δ is −.0049, inside the −.005 tolerance.
+
+**Reading.**
+- No dataset passes, so FNE-LEO is not a common-model candidate. No rescue: no change to the cutoff, axes or tau; no seeds 43 / 44, random-exclusion control or combination.
+- Flickr misses one protection only, action near −7.1 %. On Flickr retrieval, diversity, S4 and own lift improved. The all-axis decoding-AP protection passed, with primary −.0040, condition +.0536, action +.0121 and scene +.0002. (Corrected 23:18 KST per decision_fne_completed_20261103. The first version said decoding AP "all moved in the favourable direction"; in fact primary AP fell, though within the −.005 tolerance.)
+- NUS has the largest gains: S4 +.28, own lift up on every axis, decoding AP within tolerance, U/N +.079, pair −23 %. These come with a retrieval loss past the guard (−.012) and near losses on condition (−20 %) and action (−48 %).
+- COCO moves the other way: retrieval −.021, S4 −.039, and the slot-2 axis loses own lift (−42 %) and decoding AP (−.030). Action and scene own lift rise while action decoding AP (−.035) and near (−42 %) fall. U/N rises but pair collision also rises, so this is not a collision improvement.
+- The action-axis near protection fails on all three datasets. The action predicate is content-word overlap that can match on a shared object noun. Whether the loss comes from that proxy is not tested here.
+- Interpretation limits:
+  - The semantic endpoints use the same lexical vocabulary as the predicate. The relation was fitted on opt-train rows only and evaluated on held-out images, so the S4 / own-lift gains show generalization within the lexical target. They are not independent visual truth and not unseen-combination generalization.
+  - Selection versus simply fewer negatives is not isolated.
+  - The text-DNA term's false negatives and augmentation mismatch are untouched.
+  - One seed; no significance. The lower masked training loss is descriptive only.
+- Partial positives to keep in mind, without any claim of a trade-off law: NUS / Flickr semantic and diversity gains; Flickr retrieval +.005.
+- CURRENT unchanged.
+
+---
+
+## 2026-11-03 [no training; 30 CPU scorer jobs; seeds 43 / 44 added to 42] R4-REPEAT (the fixed deploy-only K8 cluster UOT + CURRENT top-p on the existing seed-43 / 44 parents): the diversity gain repeats on every seed and dataset (U/N +.011 … +.040, pair collision down 9 / 9), retrieval stays within −.008 on 9 / 9, but slot semantics do not hold on COCO / NUS (3-seed mean S4 −.019 / −.018; slot-2 and scene own lift −8 to −9 % on COCO; decoding AP below the −.005 tolerance on COCO / NUS); Flickr passes the general screen and the AP / near protection on the 3-seed means (not on every seed: decoding AP misses −.005 at seed 42 action −.0120 and seed 43 scene −.0096). Pooled verdict: general screen 1 / 3 datasets; no adoption
+
+**Status:** 🟡 diagnostic repetition (supervision review_macro_r4_repeat_20261103; selection-informed, motivated by the seed-42 near-threshold result, so not an independent confirmation). The seed-42 FAIL (SUMMARY_RK_R4_s42.md) is preserved. Pins: `stageRK/r4repeat/PINS.txt`; summary `stageRK/r4repeat/SUMMARY_RK_R4_REPEAT.md`; bundle `textdiag_stageRK_router_screen_20261102/r4repeat`.
+
+**What ran.** `stageRK/rk_score.py --mode R4` unchanged (per-image spherical k-means K = 8, 20 iterations, membership-count mass, the CURRENT UOT and adaptive top-p, lift), on the seed-43 / 44 parents of COCO T10W15 N44 e044, NUS / Flickr base N9 e009 (manifest), full opt_train DB, final global-first BIOG, the existing scorers; seed-42 outputs reused unmodified. Controls: 24 / 24 R4 logs with the patch fired and mask / lift-order / UOT controls ≤ 1e-5; R0 wrapper mideval equals the recorded mAP / unique on all 6 parents.
+
+| 3-seed paired mean (SD) vs own parent | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| mAP Δ | −.0038 (.0015) | −.0024 (.0002) | −.0005 (.0007) |
+| U/N Δ | +.0143 (.0036) | +.0290 (.0058) | +.0158 (.0027) |
+| pair collision Δ (all 9 seeds down) | −1e-4 | −1.3e-4 | −1.5e-4 |
+| S4 Δ | −.0194 (.0250) | −.0182 (.0296) | +.0083 (.0072) |
+| own-lift rel (primary / slot 2 / action / scene) | −0.2 / −8.4 / +5.2 / −9.1 % | −5.1 / −2.6 / +2.5 / −3.6 % | +1.0 / −0.5 / +0.5 / −1.3 % |
+| decoding AP Δ per axis | −.005 / −.008 / −.004 / −.006 | −.005 / −.010 / −.005 / −.006 | +.003 / +.002 / −.002 / −.004 |
+| near P(share\|d=1) rel | −0.7 / −1.8 / +2.0 / −1.7 % | −2.2 / −2.7 / +3.9 / −1.5 % | −0.3 / 0 / +1.3 / +0.3 % |
+| general screen (mAP ≥ −.008, U/N ≥ −.05, S4 ≥ 0, own ≥ −5 %) | FAIL (S4, own) | FAIL (S4, own) | PASS |
+| collision signal (U/N up and pair down) | yes, 3 / 3 seeds | yes, 3 / 3 | yes, 3 / 3 |
+| AP / near protection on the means (AP ≥ −.005, near ≥ −5 %) | FAIL (AP) | FAIL (AP) | PASS (mean; per seed AP misses at s42 action −.0120 and s43 scene −.0096, only s44 meets every axis) |
+| new seeds 43 / 44 only, general | FAIL | FAIL | PASS |
+
+Per-seed S4 Δ: COCO +.007 / −.022 / −.043; NUS +.003 / −.005 / −.052; Flickr +.002 / +.016 / +.007. The seed-42 S4 gains were the favourable end of the seed spread on COCO / NUS.
+
+**Reading.**
+- The deploy-only diversity effect is robust: U/N up and pair collision down on all 9 seed-dataset pairs, with retrieval within −.004 on average. Tuple → RAW → BIOG U/N rises at every stage.
+- The semantic cost is also real: on COCO and NUS, S4 falls on 2 of 3 seeds, the mean slot-2 / scene own lift falls 8–9 % (COCO) and primary / scene own lift falls 5.8–8.3 % on NUS seeds 43 / 44, and the mean decoding AP misses the −.005 tolerance on 3 / 4 axes on COCO and on 2 / 4 on NUS (slot 2 −.0103, scene −.0057). Flickr passes on the 3-seed means but not on every seed: decoding AP misses the tolerance at seed 42 action (−.0120) and seed 43 scene (−.0096); only seed 44 meets every per-axis AP tolerance.
+- NUS: the original seed-42 failure (slot-2 own lift −5.44 %) does not replicate as a 3-seed mean (slot 2 −2.6 %, within the guard). Additional seeds reveal S4 and other-axis losses (S4 −.0182, primary own lift −5.1 %), so the whole recipe still fails; slot-2 decoding AP −.0103 remains a separate loss. This repetition cannot establish whether the original axis-specific value was noise.
+- Under the common-model rule a Flickr-only pass is not a candidate. No adoption, extra seeds, alternative K, trained-router restart (RG8 / RGS8 stay closed) or combination follows.
+
+**Correction (2026-11-03 20:49 KST, decision_r4_repeat_completed_20261103; wording only, no rerun, verdicts unchanged).** (1) Flickr: the pass is on the 3-seed means; the first version said "on 3 / 3 seeds" and "Only Flickr keeps every semantic reading", but per-seed decoding AP misses at s42 action and s43 scene. (2) NUS: the first version said the repetition "settles" that the seed-42 slot-2 −5.44 % "was not noise around a pass"; the 3-seed slot-2 mean is −2.6 % and passes, and the failure comes from S4 and primary own lift. (3) COCO scene near rel mean is −1.7 %, not −2.3 %. (4) NUS mean decoding AP misses the tolerance on 2 / 4 axes, not "most". The R4 retirement and the CURRENT selection are unchanged.
+
+---
+
+## 2026-11-03 [6 cells, seed 42, from scratch] Addendum PEV (patch evidence before codeword selection; MEAN vs LSE aggregation of centered-L2 patch–codeword scores): both arms fail the screen guard on 3 / 3 datasets. MEAN (a hard-forward identity to CURRENT with a different gradient path) is worse than CURRENT everywhere (mAP −.035 / −.023 / −.015, S4 −.40 / −.20 / −.16, U/N down). LSE beats MEAN on COCO / NUS (S4 +.16 / +.18, U/N +.14 / +.19) and is the closest arm on NUS (mAP −.006, U/N +.071, pair ×0.62, S4 −.017), but collapses on Flickr (mAP −.075, S4 −.37); no expansion
+
+**Status:** 🔴 negative screen (supervision directive_sib_pev_20261103 section 2, relaying the user's approval). Implemented by a sub-agent of this session in `stagePEV/` (no pinned file edited; I verified the key artifacts). Two changes were made before launch:
+- Temperatures: decision_pev_temperature_20261103 replaced the directive's fresh-init calibration with the same rule on the trained CURRENT parent. The fresh-init rule gave τ ≈ .001, ×106–395 below the trained scale, and the 1-epoch fresh-init smoke saturated (LSE loss 80, KL 1464). This was a feasibility correction made after the train-only smoke, with one constant pair per dataset for both arms and no grid.
+- Low-mass legacy fallback added for both arms (plan mass < 1e-6).
+Pins: `stagePEV/PINS_s42.txt` (+ pre-launch amendment); `stagePEV/CRITIQUE.md`.
+
+**Change (vs the selected parents; same commands, seed, epochs; through `stagePEV/pev_entry.py --pev mean|lse`, `PEV_TAU_SOURCE=trained_parent_reference`).** For the four local slots of the image quantizer call:
+- Weights: alpha = plan column / mass.
+- Scores: centered-L2 patch–codeword s = (2 v·C − ||C||²) / D.
+- Aggregation: MEAN e = Σ alpha s; LSE e = τ_p logsumexp(log alpha + s / τ_p).
+- Selection: k* = argmax e; pi = softmax(e / τ_c); STE through pi; the hard forward is one codeword.
+- Updates: EMA and commitment on the selected evidence mu; text-code KL and usage read pi.
+- Unchanged: global slot, text path, plan.
+- Temperatures τ_p / τ_c: COCO .149 / .488, NUS .114 / .367, Flickr .150 / .317.
+
+**Checks.**
+- Off parity: 54 / 54 columns.
+- MEAN index == legacy nearest-mean (0 / 288 mismatches); MEAN final codes == off.
+- The synthetic same-mean / different-patch-set case separates MEAN and LSE.
+- One EMA write per image call; repeat and singleton == batch; BIOG 1.0 / 15; slim reload equivalent.
+- Low-mass toy PASS.
+- Real run: tmux `pev_s42` rc 0, 18:38:32 → 19:44:23; trained 6 / 6, all scorers + view diagnostics + codes; every scorer log shows PEV image calls.
+
+| reading (seed 42, full DB, final BIOG); MEAN / LSE | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R Δ vs CURRENT (.6260 / .6929 / .7425) | −.0352 / −.0186 | −.0227 / −.0061 | −.0152 / −.0748 |
+| U/N Δ (CURRENT .464 / .548 / .536) | −.186 / −.049 | −.116 / +.071 | −.070 / −.050 |
+| pair collision (CURRENT 1.47 / 1.34 / 1.96 e-3) | 3.62 / 3.39 e-3 | 1.76 / .82 e-3 | 2.44 / 1.66 e-3 |
+| parent same-tuple pairs split / newly merged tuple pairs | .41 / .49 split; 91k / 74k merged | .50 / .72; 48k / 15k | .53 / .82; 11k / 3.4k |
+| S4 Δ (CURRENT .594 / .700 / .447) | −.405 / −.248 | −.200 / −.017 | −.157 / −.370 |
+| own-lift rel per axis | −37…−47 % / −10, +1, +32, +4 % | −20…−30 % / +0, −21, −24, −26 % | −36, −2, −9, −14 % / −42…−79 % |
+| codon-only decoding AP | lower on 4 / 4 (both) | lower on 4 / 4 (both) | lower on 4 / 4 (both) |
+| aug0–aug1 5-tuple agreement (CURRENT .44 / .34 / .37) | .55 / .26 | .36 / .20 | .48 / .23 |
+| run-mean support / assignment entropy | 5.15 / 3.17 vs 1.43 / 1.76 | 4.79 / 3.85 vs 1.90 / 2.77 | 5.20 / 4.01 vs 3.33 / 3.27 |
+| guard | FAIL / FAIL | FAIL / FAIL (LSE: S4, own) | FAIL / FAIL |
+| collision metrics improved (U/N up and pair down) | no / no | no / yes | no / no |
+
+**Reading.** Screen guard 0 / 3 for PEV-MEAN and for PEV-LSE; no useful collision claim; seeds 43 / 44 not run.
+- **MEAN vs CURRENT** (not a pure aggregation contrast). MEAN picks exactly the legacy codeword for the same inputs, but its STE gradient flows through pi into the patch values and plan. Trained that way, it is worse than CURRENT on every guard reading on every dataset. The changed gradient path / soft assignment alone costs retrieval, uniqueness and slot specificity.
+- **LSE vs MEAN** (the matched aggregation contrast: same wiring and temperatures). LSE splits more of the parent's same-tuple pairs and creates fewer new merges on all three datasets.
+  - On COCO / NUS it also beats MEAN in mAP (+.017 / +.017), U/N (+.14 / +.19) and S4 (+.16 / +.18).
+  - On Flickr it collapses: mAP −.06 and S4 −.21 vs MEAN.
+  - So the nonlinear (max-like) evidence aggregation helps separation where it is stable, but not consistently.
+- **The closest arm** is NUS LSE: mAP −.006 (within the −.008 guard), U/N +.071, pair collision 1.34 → .82 e-3 (collision metrics improved). It fails on S4 (−.017) and on own lift for three axes (−21 to −26 %).
+- Flickr LSE: tuple U/N .633 → .670, but RAW .558 → .534 and BIOG .536 → .486. The tuple diversity gain is not retained downstream (RAW already loses it, so the projection is not isolated as the cause); its pair collision is lower even though U/N is lower — both reported.
+- This screen rejects the fixed recipes, not patch-first quantization in general or the OT-bottleneck hypothesis; the SIB screen does not refute the user's semantic false-negative / augmentation-preservation critiques or IB in general (decision_sib_pev_completed_20261103).
+- **Limits.** The temperatures are borrowed from the trained CURRENT scale (train-only), with a warm early phase while the codebook grows. Seed 42 only. Soft-loss changes are not read as final-DNA gains. Nothing adopted; working selection unchanged; no test / refit / terminal change.
+
+---
+
+## 2026-11-03 [6 cells, seed 42, from scratch; revision r2] Addendum SIB (semantic-neighbourhood conditional-IB surrogate; SIB0 beta 0 / SIB beta .1): replacing the local instance NT-Xent and the diagonal text-DNA NT-Xent with pseudo-caption-graph multi-positive objectives raises U/N on all three datasets (+.018 to +.232 across both arms) and retrieval on NUS / Flickr (+.004 to +.028) but drops it on COCO (−.06). S4 falls on every dataset; own lift and decoding AP fall on most axes (some individual own-lift / near readings improve); in this multi-change package augmentation agreement falls (5-tuple .34–.44 → .06–.15). Screen guard 0 / 3 for both arms; the beta effect is inconsistent across datasets; no expansion
+
+**Status:** 🔴 negative screen (supervision directive_sib_pev_20261103 section 1, relaying the user's approval). r1 (stopped) was invalid. The exhaustive check found actual negative-mask differences between the running median rule / renormalised runtime and the directed F_right rule / fit space (up to 94,922 pairs on NUS action). Identical-caption pairs marked negative: measured 0. r2 is the implementation repair (`stageSIB/INVALID_r1_manifest.txt`, `stageSIB/r2/PINS_s42.txt`). Supervision reviews: decision_ia_completed_sib_review_20261103, review_sib_r2_pev_launch_20261103 (r2 source PASS).
+
+**Change (vs the selected parents; same commands, seed, epochs, caches; through `stageSIB/r2/sib_entry.py`).**
+- Graph (opt rows only), per local axis:
+  - float32 unit whitened caption features, stored and read unchanged at runtime;
+  - qcos = round(float64 dot, 1e-7); F_right = empirical right CDF over <= 100000 seed-42 pairs;
+  - positive = reciprocal top-8 (stable tie break) AND F_right >= .995; negative F_right <= .5; else unknown.
+- Loss (the original lambda_cibhash_ntxent and lambda_text_hash_ntxent are zeroed in the base criterion; every other term unchanged):
+  - (lambda_cib / 5) global visual-token NT-Xent between caption-free aug0 / aug1 forwards (no EMA);
+  - (lambda_cib · 4 / 5) local graph multi-positive on the clean pre-VQ local tokens;
+  - lambda_text_hash × symmetric image-text multi-positive on the RAW 64-codon distributions (√-dot / .1);
+  - beta × R / log 2, with R = pair JS of the live codon distributions on trusted edges.
+- Sampler: half of each batch = trusted-edge endpoints (equal quotas over axes with unused edges, each edge at most once per epoch), the rest a running fill; clean main forward (EMA once). UOT teacher / student kept.
+
+**Checks.**
+- Default-off parity of the overlay: 54 / 54 columns × 2 epochs.
+- Unit tests:
+  - q64 / JS / masked gradients / sampler;
+  - tie example knots [0,1,1,1] → cos 1 not negative;
+  - relation == direct right-CDF on 20 batches × 4 axes; identical-caption pairs never negative.
+- Model smoke: EMA / revival +1 / +0, routing text + student plan, beta components equal (total diff .1 R), eval repeat identical, BIOG 1.0 / 15.
+- Real run: tmux `sib_r2_s42` rc 0, 18:29:46 → 19:34:08; trained 6 / 6, scored 24 / 24 + 6 view diagnostics. The summarizer has completion guards (graph coverage, decoding / near, view, R / entropy, CURRENT inputs).
+
+Graph coverage (rows with ≥ 1 trusted edge), primary / slot 2 / action / scene:
+- COCO .64 / .22 / .05 / .35; NUS .77 / .03 / .12 / .30; Flickr .87 / .006 / .06 / .09.
+- Flickr condition (83 edges) leaves the compression mechanism effectively untested on that axis. Identical-caption coverage is an arbitrary subset by tie order.
+
+| reading (seed 42, full DB, final BIOG); SIB0 / SIB(β .1) | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R (CURRENT .6260 / .6929 / .7425) | −.0620 / −.0612 | +.0072 / +.0041 | +.0279 / +.0275 |
+| U/N (CURRENT .464 / .548 / .536) | +.092 / +.063 | +.232 / +.171 | +.052 / +.018 |
+| pair collision (CURRENT 1.47 / 1.34 / 1.96 e-3) | 1.48 / 1.75 e-3 | .17 / .30 e-3 | 1.96 / 1.69 e-3 |
+| largest bucket (CURRENT 105 / 212 / 72) | 160 / 134 | 43 / 57 | 119 / 100 |
+| S4 (CURRENT .594 / .700 / .447) | −.257 / −.271 | −.102 / −.022 | −.102 / −.282 |
+| worst own-lift rel | −38 % / −27 % | −37 % / −21 % | −48 % / −69 % |
+| codon-only decoding AP | lower on 4 / 4 axes (both arms) | lower on 4 / 4 (both arms) | SIB0 lower on 3 / 4 (slot 2 +.002); SIB lower on 4 / 4 |
+| aug0–aug1 5-tuple / local-12 BIOG agreement (CURRENT .44 / .48, .34 / .40, .37 / .43) | .15 / .23, .15 / .29 | .06 / .11, .06 / .16 | .15 / .29, .13 / .29 |
+| last-epoch R (β 0 / β .1); q entropy (of 4.16) | .053 / .038; 1.4–1.8 | .159 / .087; 2.0–2.7 | .105 / .073; 1.6–2.4 |
+| guard | FAIL / FAIL (mAP, S4, own) | FAIL / FAIL (S4, own) | FAIL / FAIL (S4, own) |
+| collision metrics improved (U/N up and pair down) | no / no | yes / yes | yes (pair −.003e-3) / yes |
+
+**Reading.** Screen guard 0 / 3 for SIB0 and for SIB; no useful collision claim (it needs the guard); seeds 43 / 44 not run.
+- The objective package (graph positives replacing instance / diagonal targets) spreads the codes: U/N rises everywhere, NUS buckets split (largest 212 → 43), and retrieval improves on Flickr (+.028) and NUS (+.004 to +.007). On COCO, U/N rises while pair collision and the largest bucket worsen, so U/N alone is not a collision solution.
+- But COCO retrieval falls by .06, and slot specificity (S4, own lift, decoding AP) falls on every dataset. This is the trade the guard forbids.
+- Augmentation agreement falls in this package (5-tuple .34–.44 → .06–.15). The CURRENT comparison changes the clean input, the graph objectives, the sampler and the EMA schedule together, so removing the local augmented positives was not isolated as the cause. Because augmentations can change axis content, view agreement is descriptive, not an extra invariance gate (narrowed 2026-11-03, decision_sib_pev_completed_20261103).
+- β effect (SIB − SIB0, the matched control): mAP ≈ 0 (−.003 to +.001), U/N lower (−.03 to −.06). S4 is inconsistent: COCO −.014, NUS +.080, Flickr −.180. The R term lowered R as intended but did not give a consistent semantic gain.
+- Limits: R is a conditional-IB surrogate on RAW soft codons under pseudo-caption edges (not the true semantic I(X;C|S), not final-BIOG MI). The global visual-token NT-Xent is a retrieval surrogate, not full-DNA sufficiency. Lower soft losses are not read as final-DNA improvement.
+- Nothing adopted; working selection unchanged; no test / refit / terminal change. r1 runs are kept unused (manifest).
+
+---
+
+## 2026-11-03 [사용자 문제 제기·코드 감사 완료] 의미 축에 맞지 않는 증강·instance contrastive 가정과 정보 병목의 역할 재정의
+
+**Status:** 🟡 완료된 분석 기록. 사용자가 제기한 문제와 후속 코드 검증에서 확인한 설계상 원인을 기록한다. 새 모델의 성능 향상이나 최종 원인별 기여율을 입증한 기록은 아니다. 포트폴리오에서는 **사용자의 문제 정의·설계 판단**과 **후속 코드 감사·실험의 확인 범위**를 구분해 사용한다.
+
+**추가 범위.** 기존 10-05 설계 기록의 instance 목표·pre-VQ 적용 위치, 10-07의 duplicate-caption false negative, 10-28 R2 진단과 가설 철회, 11-01 충돌 분해, 11-03 IA·GR·수정된 FN 수치는 이미 기록되어 있다. 여기에는 빠져 있던 사용자 문제 제기의 맥락, 의미 보존 조건, 목적함수의 충돌을 설명하는 수식과 설계 원칙만 추가한다. 기존 결과표를 다시 만들거나 진행 중인 실험을 성공 사례로 기록하지 않는다.
+
+### 1. 사용자 지적: 같은 원본의 augmented view라도 해당 의미 축의 positive는 아닐 수 있다
+
+**문제 제기.** 사용자는 두 증강에서 코돈이 달라지는 현상을 보고, 단순히 출력 일치율을 높이기 전에 “색처럼 slot을 설명하는 요소가 augmentation으로 바뀐다면 그 두 view를 positive로 둘 수 있는가?”를 점검하도록 요청했다. 이는 증강 강도의 조정에 앞서 **무엇에 대한 불변성을 학습해야 하는가**를 다시 정의한 지적이다.
+
+**코드로 확인한 원인.** 현재 cache의 두 증강은 아래 변환을 포함하지만, 기존 local instance NT-Xent는 같은 이미지 ID의 두 view를 각 local slot에서 positive로 연결한다. 해당 slot의 객체·조건이 두 view에 모두 남아 있는지 확인하는 visibility/meaning-preservation mask는 없다. 같은 이미지의 축별 caption도 재사용하므로, crop에서 증거가 사라져도 원본 caption의 목표가 그대로 주어질 수 있다.
+
+| 실제 변환 | 의미 보존 가정이 깨질 수 있는 경우 |
+|---|---|
+| RandomResizedCrop, 면적 비율 .5–1.0 | 주·보조 객체, 행동의 상대 객체, 장면 문맥이나 하늘이 crop 밖으로 사라짐 |
+| HorizontalFlip, 확률 .5 | 좌우 관계, 진행 방향 등 방향성 요소가 바뀜. 일반적인 객체 종류까지 항상 바뀌는 것은 아님 |
+| ColorJitter(.4, .4, .4, .1), 적용 확률 .8 | 색·밝기·조명 및 시간대/하늘 상태를 판단하는 시각적 단서가 변함 |
+| Grayscale, 확률 .2 | 색 정보가 제거되어 색에 의존하는 조건 구별이 어려워짐 |
+
+근거: [`extract_clip_features.py`](../extract_clip_features.py)의 `_build_aug_transform`, [`train_siglip2.py`](../train_siglip2.py)의 cached paired-view 전달, [`loss_siglip2.py`](../loss_siglip2.py)의 `_loss_cibhash_visual_per_codebook`. Clean cache는 deterministic resize·normalization 경로다. 증강 두 view는 cache 생성 때 만들어 저장되며 학습 forward마다 새로 추첨되는 것이 아니다. 기존 IA 항목의 동일 입력 재실행 진단은 결정론적 출력을 확인했으므로, 증강 간 코돈 차이를 곧바로 무작위 decoder의 증거로 해석할 수 없다.
+
+**확인된 설계 결론.** 축 m에서 positive 불변성을 요구하려면 관측 가능한 요소 S_m이 보존되어야 한다: `S_m(T1(x)) = S_m(T2(x))`. 객체 종류는 같아도 색이 바뀐 경우, 객체 축과 색 관련 축의 positive 판정은 달라질 수 있다. 보존 여부가 불명확한 쌍은 그 축의 positive에서 제외할 수 있으며, 곧바로 negative로 바꾸는 것도 정당화되지 않는다. Clean 이미지–해당 축 텍스트, 또는 같은 요소를 가진 서로 다른 clean 이미지의 관계도 positive의 출처가 될 수 있다. [InfoMin](https://proceedings.neurips.cc/paper/2020/file/4c2e5eaae9152079b9e95845750bb9ab-Paper.pdf)의 task-relevant information 보존 원칙과 부합한다.
+
+**입증 범위.** 실제 변환과 무조건적 positive 연결은 확인했다. 각 변환이 의미를 바꾼 이미지의 비율, 그리고 그것이 관측된 코돈 불일치·검색 손실의 몇 %를 설명하는지는 아직 측정하지 않았다. “모든 증강은 잘못됐다” 또는 “증강만 고치면 충돌이 해결된다”는 결론은 아니다.
+
+### 2. 사용자 지적: instance NT-Xent의 negative 정의가 같은 요소의 local codeword 공유 목표와 충돌한다
+
+**문제 제기.** 사용자는 “비슷한 객체를 가진 다른 이미지는 해당 codon에서는 공유되어야 하는데, 현재 손실은 이들을 negative로 밀어낸다”는 점을 정보이론 관점에서 지적했다. 연구 목표는 각 local slot이 이미지 ID를 독립적으로 식별하는 것이 아니라, 그 slot의 요소를 보존하고 같은 요소끼리 표현을 공유하게 하는 것이다.
+
+**코드·수식으로 확인한 원인.** 기존 선택 recipe의 `cibhash_local_target=instance`에서는 같은 원본의 다른 view 하나만 positive다. 다른 이미지의 같은-slot 표현은 요소가 같아도 negative 분모에 들어간다. 캡션 유사도에 따른 dynamic temperature는 가중 강도를 바꾸지만, 이를 positive로 바꾸거나 분모에서 제거하지 않는다. 슬롯별 NT-Xent를 다음과 같이 쓰면:
+
+\[
+L_i^m=-\log\frac{\exp(s_{ip}^m/\tau_{ip}^m)}{\sum_{a\ne i}\exp(s_{ia}^m/\tau_{ia}^m)},\qquad
+\frac{\partial L_i^m}{\partial s_{ij}^m}=\frac{P_{ij}^m}{\tau_{ij}^m}>0\quad(j\text{는 negative}).
+\]
+
+여기서 s는 시각 표현의 cosine, p는 같은 이미지의 다른 view, P는 분모 softmax 확률이며, 캡션으로 정한 temperature를 고정한 편미분이다. 따라서 동일 요소를 가진 다른 이미지 j도 **해당 슬롯 표현의 유사도를 낮추는 방향의 손실 압력**을 받는다. 두 이미지의 주 객체가 모두 개여도 이 항은 같은 개의 의미를 공유하도록 묶어 주지 않는다. 이것이 사용자가 지적한 semantic sharing과 instance discrimination 사이의 목적 충돌이다.
+
+적용 위치는 정확히 구분한다. 주 CIBHash NT-Xent는 hard codeword ID나 최종 DNA가 아니라 **VQ 전 `semantic_visual_tokens` 계열**에 걸린다. 따라서 확인된 사실은 “codebook에 들어갈 표현 공간에서 같은 요소를 밀어내는 항이 존재한다”는 것이다. 서로 멀어진 token도 같은 Voronoi 영역 안에 있으면 같은 codeword를 받을 수 있으므로, 이를 “같은 요소의 동일 codeword 배정이 불가능하다”로 확대할 수 없다. 별도의 local text–DNA diagonal contrastive도 동일 이미지의 캡션만 positive로 두는 경로이므로, 의미적 positive 재정의는 두 항을 함께 점검해야 한다. 코드 근거는 `_loss_cibhash_visual_per_codebook`, `forward`의 `_cibhash_pair`와 text–DNA 대조학습 경로다.
+
+**정보이론적 재정의.** local 코돈 C_m에는 축 요소 S_m을 예측하는 정보를 남기되, 같은 요소 내에서 불필요한 이미지별 차이는 줄이는 것이 목표다. 개념적으로는 `I(C_m; S_m)` 보존과 `I(C_m; X | S_m)` 제한을 구분한다. 전체 DNA D는 검색에 필요한 이미지 차이를 보존해야 하므로 local 공유와 전체 코드 구별을 동시에 평가한다. 모든 코돈에서 instance를 밀어내거나, 전체 코드의 정보를 무조건 줄이는 것은 이 역할 분리를 직접 표현하지 못한다. 이 식은 설계 목표이지 현재 모델에서 실제 의미 MI를 측정했다는 주장은 아니다.
+
+**수정 원칙과 근거.** 같은 축의 텍스트 관계를 이용한 cross-image multi-positive와 불확실한 쌍의 제외를 검토한다. 유사도 [0,1] 값은 affinity이며, 보정 없이 “같은 요소일 확률”로 해석하지 않는다. X-CLR의 caption similarity graph와 DUH-EG의 text-guided hashing은 관련 선례다. [X-CLR](https://arxiv.org/abs/2407.18134), [DUH-EG](https://proceedings.mlr.press/v267/song25h.html). 새 목표를 추가하면서 기존의 반대되는 local instance 항을 그대로 남기는지까지 확인해야 한다.
+
+**입증 범위.** 목적함수 수준의 충돌은 확인됐다. 수정된 FN 진단과 한계는 위 IA 항목을 참조한다. 이것이 전체 DNA 충돌이나 약한 행동 축의 주원인이라는 인과적 결론은 아직 없다. 특히 10-28 R2에서 철회한 “NT-Xent 때문에 모든 slot이 공통 전역 요약만 담는다”는 설명을 되살리지 않는다. 기존 local instance 삭제·dense soft-target 시도의 실패도 여전히 유효하며, 단순 삭제가 해결책으로 검증된 것은 아니다.
+
+### 3. 사용자 문제 제기로 명확해진 추가 설계·검증 원칙
+
+- **의도한 local 공유와 불필요한 전체 DNA 충돌을 구분한다.** 사용자의 “비슷한 요소는 같은 부분 코드, 전체 이미지는 필요한 만큼 구별”이라는 목표에 따라, 한 slot의 같은 codeword/codon은 성공일 수 있지만 서로 구별해야 할 이미지의 5-codeword tuple 전체 일치는 별도 문제다. 기존 11-01 충돌 분해 결과는 재기록하지 않는다. 그 결과를 이용해 확인한 제약은, 추가 시각 정보 없이 동일 tuple만 받는 결정론적 후단 함수는 이미 합쳐진 두 입력을 분리할 수 없다는 것이다. codeword→codon 매핑·BIOG projection만 바꿔 앞단 정보 손실을 복원할 수 있다고 가정하지 않는다.
+- **손실 이름보다 적용 tensor·positive 정의·KL의 두 분포를 확인한다.** 사용자의 “DNA에 NT-Xent와 KL을 적용해야 하지 않는가?”라는 질문은 실제 경로 감사로 이어졌다. NT-Xent를 DNA로 옮기는 것만으로 IB 압축 항이 생기지는 않는다. 두 augmented view의 일관성 KL, text→codeword 분포 증류 KL, 의미 조건부 정보 압축은 목적과 입력 분포가 다르다. 현 `visual_token` 분기는 별도 bit-KL 옵션 없이 CIBHash KL을 0으로 반환하므로 lambda만 올려 의도한 항이 활성화됐다고 가정해서도 안 된다. 반면 “과거 DNA NT-Xent 실패는 KL을 껐기 때문”이라는 원인은 대응 대조 실험으로 입증되지 않았으므로 확인된 원인 목록에 넣지 않는다.
+- **축 간 경쟁을 없애도 의미적 분리는 자동으로 생기지 않는다.** 사용자는 독립 attention 제안에 대해 각 slot이 유사해질 위험을 먼저 제기했다. 기존 IA 완료 기록은 이 위험을 무시할 수 없음을 보여 주는 구체적 사례다: 해당 구성에서 높은 view 일치율과 함께 slot-specificity·다양성이 악화됐다. 따라서 reader 독립성, 증강 안정성, 의미적 구별력을 서로 다른 조건으로 평가한다. 다만 해당 결과는 여러 변경을 포함한 IA 구성의 결과이며 “OT 제거 자체가 원인” 또는 “독립 attention은 항상 실패”를 입증하지 않는다.
+
+**포트폴리오에 사용할 수 있는 기여 서술.** “해석 가능한 조합적 코드라는 목표를 기준으로 기존 instance contrastive 학습의 positive/negative와 augmentation 가정을 재검토했다. 같은 요소를 가진 다른 이미지를 밀어내는 목적함수상의 충돌과, 증강이 의미 축의 증거를 바꿀 수 있는 무조건적 positive 연결을 코드·수식으로 확인했다. 이를 바탕으로 local 의미 공유와 전체 코드 구별의 역할을 분리하고, 최종 코드에서 의미·검색·충돌을 함께 검증하도록 문제를 재정의했다.” 성능 향상과 인과적 기여율은 후속 대조 실험으로 따로 입증해야 한다. 감독 코드 감사에서 발견한 FN 집계 오류나 SIB CDF 동률 처리 오류는 사용자가 직접 발견한 항목으로 귀속하지 않는다.
+
+---
+
+## 2026-11-03 [3 cells, seed 42, from scratch] Addendum IA (independent attention reader: frozen CLIP dense keys, one image-only 512-d query in training and deployment, adapter values, patch-direction softmax tau .01, no UOT / top-p / plan / Wasserstein loss): codes become much more augmentation-stable but far less diverse and less slot-specific — U/N −.160 / −.252 / −.087, pair collision ×2.2 / ×2.4 / ×1.4, S4 −.30 / −.36 / −.20, retrieval −.005 / −.008 / −.010; screen guard 0 / 3; no expansion
+
+**Status:** 🔴 negative screen (supervision directive_independent_attention_20261103.txt relaying the user's "독립 attention을 먼저 시도해보자"; tau changed once to .01 by decision_ia_tau_launch_20261103 after a pre-training check, see below). Pins: `stageIA/PINS_s42.txt` (launch sources, split ids, commands; post-run summarizer appended).
+
+**Change (one structure package, from scratch; the parents' exact commands otherwise).**
+- Keys: K = frozen CLIP visual_projection(post_layernorm(dense half)), 512, under no_grad (`--routing_space clip_dense`).
+- Query: FreeAnchorRouter(512, 4) on K.detach(), image-only, used for EVERY training and deployment forward; not detached, so the main loss reaches it. Captions are targets only: anchor distillation to the raw CLIP 512 captions (lambda 1, has_text rows).
+- Values: visual_adapter(residual half), 768. A = softmax over patches of <Q/|Q|, K/|K|> / tau, z_m = sum_n A[m, n] V_n. Each axis reads independently (no axis normalisation), padding mask only.
+- Removed with the reader: UOT, adaptive top-p, lambda_plan_distill (1 → 0), lambda_wasserstein (.15 → 0). lambda_cibhash_kl stays 0; every other loss weight unchanged.
+- Implementation: `stageIA/ia_reader.py` + `ia_entry.py --ia 1 --` (no pinned source edited). The IA mode is not in args.txt: every load must go through the entry (loading without it silently runs Sinkhorn and gives different codes — measured).
+
+**Pre-training temperature check (before the 3 cells).** With the directive's tau .1, the reader was nearly uniform: CLIP dense keys within an image have mean pairwise cos .82, so cos(q, k_n) varies little over patches (sd .03, max−min .12). On 32 train rows, effective patches out of 196: caption target 185, 1-epoch student 186, fresh student 178. At tau .01 (1 / CLIP logit scale 100; a reference scale, not a proven optimum): 70 / 78 / 37. Changed once to .01 for all datasets / train / eval; no grid.
+
+**Checks.**
+- Default-off parity: the Flickr parent command through `ia_entry --ia 0` for 1 epoch == the parent's epoch-0 log.csv row (54 / 54 columns).
+- smoke_ia (a)–(e) true at tau .1 and .01:
+  - repeat and singleton == batch;
+  - per-axis weights sum to 1, and other axes are unchanged when one query is perturbed;
+  - the plan is identical with captions present / shuffled / absent;
+  - finite non-zero gradients on query and values; dense keys no_grad; the caption target is attached;
+  - 5 × 64 codewords, valid 15 nt.
+- Real run: tmux `ia_s42` rc 0, 17:17:49 → 17:54:37; trained 3 / 3; 12 / 12 scorers + 3 / 3 view diagnostics; every scorer log shows reader calls.
+- Completion summarizer (bf7099ec): finite validity, CURRENT + IA view diagnostics present with the same-input repeat identical, "collision metrics improved" separated from a guard-passing claim. Same verdicts as the launch summarizer.
+
+| reading (seed 42, full opt_train DB, final BIOG) | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R CURRENT → IA | .6260 → .6210 (−.0051) | .6929 → .6846 (−.0082) | .7425 → .7329 (−.0096) |
+| U/N | .464 → .304 (−.160) | .548 → .297 (−.252) | .536 → .449 (−.087) |
+| pair collision | 1.47e-3 → 3.30e-3 | 1.34e-3 → 3.24e-3 | 1.96e-3 → 2.82e-3 |
+| singleton fraction / largest bucket | .351 / 105 → .210 / 140 | .435 / 212 → .202 / 135 | .428 / 72 → .331 / 100 |
+| S4 | .594 → .295 | .700 → .339 | .447 → .245 |
+| own lift rel per axis (primary / slot 2 / action / scene) | −48 / −37 / +26 / −38 % | −33 / −36 / −36 / −13 % | −43 / +1 / −8 / −9 % |
+| codon-only decoding AP | lower on 4 / 4 axes | lower on 4 / 4 | lower on 4 / 4 |
+| aug0–aug1 agreement 5-tuple / local-12 BIOG / BIOG-15 (256 fixed half-A rows) | .44 / .48 / .46 → .72 / .82 / .75 | .34 / .40 / .37 → .61 / .73 / .63 | .37 / .43 / .40 → .53 / .63 / .56 |
+| IA attention over the run: effective patches / max weight | 108.9 / .032 | 107.2 / .030 | 109.6 / .031 |
+| guard (mAP ≥ −.008, U/N ≥ −.05, S4 ≥ 0, own ≥ −5 %, validity) | FAIL (U/N, S4, own) | FAIL (all but validity) | FAIL (all but validity) |
+
+**Reading.** Screen guard 0 / 3; collision metrics did not improve anywhere; seeds 43 / 44 not run.
+- The single image-only reader made the codes far more stable across the two augmentations, but much less diverse and much less slot-specific. Over training each axis read ~108 of 196 patches (max weight ≈ .03), i.e. broad, overlapping regions. The higher view agreement occurs together with many fewer distinct codes, so it is not an independent gain.
+- Scope (directive): this is the effect of the whole package (dense keys + one image-only reader + dropping the OT / plan losses it no longer needs). It is not the causal effect of removing OT. A matched UOT control on the same Q / K / V was not run.
+- Nothing adopted; working selection unchanged; no test / refit / terminal change.
+
+**Side diagnostics (no training, same day).**
+- View mismatch, CURRENT (`stageIA/view_diag.py`, 256 fixed half-A rows; adopted by supervision as conditional evidence):
+  - re-running the same cached input gives identical tokens / codewords / RAW / BIOG;
+  - per-slot codeword agreement between aug0 and aug1 is .70–.92;
+  - the codeword disagreement rate is highest in the lowest min-VQ-margin tercile, and the middle tercile also contributes;
+  - no case of the same codeword with a different RAW codon;
+  - the global-first BIOG creates global-codon disagreements on 33–43 / 256 rows (net of removals: 37 / 43 / 31);
+  - the causal shares (crop content vs boundary sensitivity) were not measured.
+- False-negative mass, CURRENT (`stageFN/fn_mass.py` 3251eef7; v1 ab872acb withdrawn: it averaged mass and count over different anchor populations, giving ×1.8–5.6). Matched population = all covered anchor views (2 per image, 1024 images):
+  - same-element negatives are 1.8–13.8 % of negatives by count and 4.5–23.4 % of the dynamic-tau negative softmax mass (×1.6–2.8);
+  - P(same codon | same element) .11–.35 vs .02–.05 for pairs with no shared element.
+  This is a descriptive similarity of same-element pairs only. It is not causal gradient attribution, not a main-bottleneck claim and not ground-truth equivalence; the elements come from the training pseudo-captions (caption-supervised).
+
+---
+
+## 2026-11-03 [6 heads, seed 42; 200 steps each] Addendum GR (global residual): a global-codon head that reads only the part of the pre-VQ global feature NOT explained by the four final local codons (GR) separates far more collisions than the matched head on the whole feature (G) — pair collision ÷2.9 / ÷2.9 / ÷1.6, 72 / 72 / 53 % of the parent's same-tuple pairs split — but loses retrieval on all three datasets (−.049 / −.029 / −.029; GR − G −.037 / −.034 / −.027) and its global codon agrees across two augmentations of the same image far less often (.56 / .53 / .67 vs CURRENT .77 / .69 / .76); G moves retrieval −.012 / +.005 / −.003; seed-42 gate GR 0 / 3, G 0 / 3; no expansion
+
+**Status:** 🔴 negative screen (supervision directive_global_residual_20261103.txt, relaying the user's explicit approval "네 의미 코돈이 설명하지 못한 차이를 global 코돈이 맡게 하기 — 바로 실험해보자"; the 11-02 residual HOLD lifted for this screen only). The fixed setting was written in the directive before any run. Pins: `stageGR/PINS_s42.txt` (launch sources, split ids, parent checkpoints, R formula, command; post-run summarizer hash appended). Source review: gr_source_review_20261103.txt (core implementation PASS; summary-only completion guard requested and applied).
+
+**Change (parent + one stage, two matched arms).** Parents: COCO T10W15 N44 e044, NUS / Flickr v6 base N9 e009, seed 42; every parent parameter, EMA and buffer frozen.
+- Per image-only view: parent RAW → global-first BIOG p = (p_g, s); s = the parent's FINAL local 12 nt, kept exactly. g = parent pre-VQ global token quantizer_input[:, 0].
+- R (fit once on opt_train half A, views clean + aug0 + aug1, each view paired with its own final local codons; saved before any head): phi(s) = 4 × 64 local-codon one-hots; y = (g − mu_g) / s_A with s_A = sqrt(mean ||g − mu_g||² / 768); X = phi − mu_phi; (X'X/n + .001 I) W = X'Y/n (float64).
+- G input = y; GR input = r = y − XW (same s_A, no re-normalisation). Neither arm receives s, codeword ids or image ids as features.
+- H (both arms): 768 → 128 → GELU → 64, last layer zero, identical init; logit = .01·1[g = p_g] + H, infeasible codons masked → step 0 == CURRENT; final = [codon(argmax), s].
+- Training: both arms in one process on the same batches, independent Adam 1e-4, wd 0; masked softmax (T 1) STE on the global 3 nt, local constant; `_loss_ntxent_dna` on the full 15 nt, tau .3, 200 steps, batch 64, half A, last step. No KL.
+
+**Tools.** `stageGR/gr.py`, `eval_gr.py` (CURRENT / G / GR in one CPU run), `gr_score.py` (unchanged scorers, one arm on), `run_gr.sh` (tmux `gr_s42`, 15:48–16:00, rc 0), `summarize_gr.py` → `SUMMARY_GR_s42.md`. Bundle: `/home/yschoi/GroundedDNA/result/analysis/textdiag_stageGR_global_residual_20261103` (R + heads ~3 MB per dataset, summaries, eval JSONs, logs, sources). stageDGH untouched.
+
+**Checks.**
+- Smoke (20 steps, 3 datasets): step 0 == CURRENT (batch and singleton) for both arms; local 12 nt exact; parent state unchanged, no parent gradient; only H gets finite gradients (step 1: last layer only); validity 1.0 / 15; BIOG re-apply identity; R and H fit rows in half A; identical head init; singleton == batch after training.
+- Identity controls: eval_gr with the initial heads gives G == GR == CURRENT exactly (RC-P values reproduced); offline_mideval through gr_score with the initial GR head == CURRENT exactly.
+- Real run: trained 3 / 3, scored 27 / 27, 24 scorer logs all clean (patch calls > 0, local mismatches 0, BIOG re-apply changes 0).
+- Completion guard (summarizer 4a3d94b2, re-summary of existing artifacts only): eval controls 13 / 13, training controls 15 / 15, every gate input present and finite on 3 / 3 datasets. The launch summarizer (c2a081ce) gave identical criteria and verdicts on 6 / 6 dataset-arms.
+
+| reading (seed 42, DB = half B) | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R CURRENT | .5887 | .6470 | .7417 |
+| Δ G / Δ GR | −.0115 / −.0486 | +.0051 / −.0290 | −.0025 / −.0291 |
+| final-DNA U/N CURRENT → G / GR | .547 → .566 / .695 | .623 → .589 / .696 | .612 → .622 / .623 |
+| pair collision CURRENT → G / GR | 1.43e-3 → 1.35e-3 / .47e-3 | 1.50e-3 → 1.53e-3 / .52e-3 | 1.92e-3 → 1.66e-3 / 1.20e-3 |
+| largest bucket CURRENT → G / GR | 55 → 50 / 27 | 123 → 123 / 50 | 36 → 35 / 22 |
+| rows whose global codon changed G / GR | .842 / .962 | .833 / .945 | .727 / .920 |
+| parent same-5-tuple pairs separated G / GR | .180 / .721 of 12,404 | .222 / .721 of 8,569 | .270 / .526 of 3,133 |
+| CURRENT same-DNA pairs separated / new collision pairs, G | .194 of 14,486 / 2,023 | .216 of 16,735 / 3,985 | .295 of 4,865 / 780 |
+| same, GR | .719 / 666 | .735 / 1,350 | .527 / 736 |
+| aug0–aug1 global-prefix agreement CURRENT / G / GR | .766 / .784 / .559 | .687 / .752 / .534 | .756 / .768 / .674 |
+| aug0–aug1 full 15-nt agreement CURRENT / G / GR | .479 / .454 / .349 | .382 / .379 / .286 | .452 / .424 / .405 |
+| S4 / own lift / P(share \| d = 1) | identical | identical | identical |
+| decoding AP | identical | identical | identical except GR primary .408 → .409 |
+| gate G | FAIL (mAP) | FAIL (U, pair) | FAIL (mAP) |
+| gate GR | FAIL (mAP) | FAIL (mAP) | FAIL (mAP) |
+
+R technical diagnostics (fixed before heads; not used for any choice): R² half A .515 / .426 / .384, out-of-fit half B .487 / .407 / .328; |r| / |y| .68 / .75 / .78; aug0–aug1 cosine on half B y .94 / .92 / .93 vs r .81 / .81 / .85; the final local 12 nt is equal across the two augmentations on only .51 / .42 / .49 of half-B rows. Training-log hard loss, first 20 → last 20 steps (different batches; log only): G 2.928 → 2.935, 3.107 → 3.141, 3.040 → 3.062; GR 2.934 → 3.035, 3.119 → 3.230, 3.056 → 3.161.
+
+**Reading.** Seed-42 gate GR 0 / 3, G 0 / 3 → the expansion-review condition is not met; seeds 43 / 44 not run. Supervision decision_gr_completed_20261103: fixed G200 / GR200 retired, no 43 / 44, no further KL / shuffled-c / scale / step grid; working selection unchanged.
+- GR − G (the residual intervention as defined): retrieval −.037 / −.034 / −.027 on 3 / 3; U/N +.129 / +.108 / +.001; pair collision lower on 3 / 3. Under the same head, budget and batches, reading y − XW(c) instead of y makes the global codon split many more images apart and makes the code worse for retrieval.
+- Collision reduction co-occurs with reduced augmentation agreement, consistent with an instability hypothesis (narrowed 2026-11-03, decision_gr_completed_20261103). GR's global prefix agrees across aug0 / aug1 on .53–.67 of half-B rows, vs .69–.77 for CURRENT and .75–.78 for G. The local suffix differs between views on about half the rows, so XW differs between views, and the residual is less view-consistent than the whole feature (cos .81–.85 vs .92–.94). The separated pairs are different-image clean-DB pairs; same-image augmentation disagreement is a different population. How much of the pair splitting or of the retrieval loss this explains was NOT measured. Not every diversity reading improves: Flickr GR singleton fraction −.008.
+- Positive mechanism signal kept (supervision): the residual input splits the parent's same-tuple pairs (.721 / .721 / .526) far more than the matched G head (.180 / .222 / .270). The trade is retrieval on 3 / 3. Higher uniqueness alone is not evidence of useful information. This is a negative adoption result for the fixed G200 / GR200 arms, not a proof that residual representations or DNA NT-Xent cannot work.
+- G alone is close to CURRENT: retrieval within −.012 / +.005, unique / pair mixed, prefix view agreement slightly up.
+- Scope (supervision): a GR − G difference describes the head on y − XW(c), including the suffix-dependent shift and the changed input geometry. It is not evidence about "independent new information". A smaller residual norm changes the optimisation geometry; no proportional-update claim. No shuffled-c or normalisation arm is authorised or run.
+- Reference only (different input and scale, not a matched control): DGH (head on [unnormalised z0 ; onehot(s)]) moved retrieval −.015 / +.020 / +.010.
+- Semantic readings are unchanged by construction (local fixed), except the noted +.001 decoding AP. Whole-DNA composition / generalisation readings are not claimed unchanged.
+- Nothing adopted; working selection unchanged; no test, terminal, refit or pin change; no checkpoint deleted.
+
+---
+
+## 2026-11-03 [6 cells, seeds 42–44] Addendum P5W: on the SELECTED recipe (COCO T10W15 N44, Flickr N9) the axis-permutation control FOLLOWS on 3 / 3 seeds — under the joint four-axis permutation the primary-object code meaning moves to slot 4 (R[slot4, primary] +1.11 / +.95 / +.95 and +.70 / +.68 / +.88), and the slot-2 axis moves to slot 1; with the reused NUS N9, all three selected models now have the interventional P5 evidence; COCO action is the one axis that does not follow (descriptive)
+
+**Status:** 🟢 evidence for the paper claim on position meaning (supervision decision_rgs8_completed_p5w_20261103.txt §3; protocol fixed before any cell, reply 01:49). Not a new model candidate; not a fix for unique / retrieval / weak axes / composition.
+
+**Cells.** The selected parents' exact commands (stageV6/cmds_lam/td1_coco_V6c1fK64apG0PSLT10W15_N44_s*, stageV6/cmds_v6f/td1_flickr_V6fK64apG0PS_N9_s*) with only the tag changed and `--text_slot_permutation 1,2,3,0` appended. This is the same form as the earlier P arms. From scratch on the pinned tree, plain trainer.
+
+**Scoring.**
+- `stagePD/slot_axis_matrix.py` under `stageRA/postbio_score.py --mode BIOG` with the P15B arguments and canonical reference axes, on the 6 permuted finals and the 6 selected parents (exact selectors).
+- NUS N9 reused from P15B.
+- `stageP5W/run_p5w.sh` (tmux `p5w`, 01:49–02:35) and `summarize_p5w.py` (sha256 947a13c6…, with the NUS T .15 fix and the parent-matrix guard from p5w_source_review) → `stageRA/SUMMARY_P5W.md`.
+- Bundle: `/home/yschoi/GroundedDNA/result/analysis/textdiag_stageP5W_permutation_20261103`.
+- Checks: 6 / 6 trained; 12 / 12 matrices, all finite; BIOG fired in every log.
+
+| P15B rule (unchanged) | R[slot4, primary] | R[slot1, primary] | T | primary | slot-2 axis move |
+|---|---|---|---|---|---|
+| COCO T10W15 N44 | +1.113 / +.945 / +.951 | −.509 / −.262 / −.127 | .18 | FOLLOWS 3 / 3 | yes |
+| Flickr N9 | +.704 / +.676 / +.881 | −.997 / −.759 / −.864 | .10 | FOLLOWS 3 / 3 | yes |
+| NUS N9 (reused P15B) | +.772 / +.441 / +.787 | −.767 / −.673 / −.783 | .15 | FOLLOWS 3 / 3 | yes |
+
+**Descriptive four-axis reading** (not a predeclared rule; R at the axis's new slot vs its original slot, all seeds):
+- COCO: primary, other object and scene move (scene at slot 3 +.648 / +.871 / +.593). Action does not move (slot 2 −.005 / −.654 / −.266); the selected parent's own action R is also near zero (+.054 / +.302 / +.028).
+- Flickr: all four axes move (scene weakest: +.595 / +.113 / +.380).
+- NUS: all four axes move.
+
+**Reading** (supervision decision_p5w_completed_20261103: adopted as position-meaning evidence; working model unchanged).
+- Under the joint four-axis permutation (1,2,3,0), the primary-object and slot-2 code meanings follow the caption assignment on 3 / 3 seeds for every selected model. This is interventional evidence that these position meanings come from the axis caption supervision.
+- The intervention moved all four axes together. It does not show that the axes are independent, that every axis can be moved freely, or that compositions generalise.
+- R is a log ratio of own-slot to other-slot sharing, not a probability or an AP. "3 / 3" is the predeclared seed rule, not a significance test.
+- COCO action does not follow (slot 2 −.005 / −.654 / −.266) and stays unresolved.
+- The scene, Flickr and NUS other-axis moves are descriptive auxiliary observations.
+
+Resource note: 18 GB free after the run. The older best-copy pruning was denied by the permission classifier and awaits the user.
+
+---
+
+## 2026-11-03 [3 cells, seed 42, from scratch] Addendum RGS8 (fine-patch caption teacher + K8 region router for the image-only student and deployment only): the reported final saved non-student tensors equal the parent's, damage is much smaller than RG8, but retrieval (−.0057 / −.0032 / −.0017) and S4 (−.049 / −.018 / −.010) still fall — seed-42 gate 0 / 3; the K8 region family is closed
+
+**Status:** 🔴 negative (supervision decision_rg8_completed_rgs8_20261103.txt: the last single region-placement comparison; gate = decision_r4_rg8 §4, fixed before any cell).
+
+**Change.** The parents' exact commands (from scratch, seed 42, COCO T10W15 N44, NUS / Flickr N9), run through `stageRGS8/rgs8_entry.py --student_regions 8`.
+- The entry loads `stageRGS8/overlay/model_siglip2.py`: the pinned model_siglip2.py (amend21 6084153384d0…) plus 4 hunks giving an explicit router role at the three SemanticSinkhornRouter call sites (main call "teacher" if route_with_text else "image_only"; student distillation "student"; grounding "ground").
+- The entry installs a role dispatch: student / image_only → the unchanged RG8 region forward; teacher / ground → the original patch forward; no role → error.
+- No loss, weight or detach changed. The pinned sources are untouched.
+
+**Checks.**
+- `tests/test_rgs8_dispatch.py` plus the region kernel tests: 15 pass.
+- Default-off through the overlay / entry: the parent's epoch-0 log row reproduced bit-exactly (54 / 54).
+- RGS8 1 epoch vs default-off: only the 5 free_router.* keys of 1,255 differ; quantizer / EMA identical. Role counts: teacher 140, student 140, image_only 8 (validation only; the recipe has no caption-free training forward).
+- Scorer path verified on the smoke checkpoint.
+- **Final-epoch check:** parent vs RGS8 slim checkpoints (61 keys; keys_in_one_only 0 / 0 / 0) differ only in the 5 free_router.* keys on all three datasets; quantizer / EMA 5 / 5 identical. Scope (supervision 11-03): the reported final SAVED non-student tensors are identical; identity of every intermediate step, optimizer state or unsaved buffers is not shown. The student is trained as before: its K8 premask fits the existing fine-patch teacher postmask (plan KL) plus the anchor cosine.
+
+| parent → RGS8 (full opt_train DB, final BIOG) | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R | .6260 → .6203 (−.0057) | .6929 → .6897 (−.0032) | .7425 → .7408 (−.0017) |
+| U/N | .4637 → .4671 (+.0034) | .5484 → .5720 (+.0236) | .5364 → .5398 (+.0033) |
+| pair collision | 1.466e-3 → 1.423e-3 | 1.335e-3 → 1.201e-3 | 1.959e-3 → 1.972e-3 |
+| S4 | .594 → .545 | .700 → .682 | .447 → .438 |
+| own lift rel (primary / slot 2 / action / scene) | −11 / −8 / +4 / −10 % | −3 / −7 / +7 / −2 % | −3 / −1 / −1 / −6 % |
+| decoding AP Δ | −.016 / −.021 / −.013 / −.008 | −.011 / −.017 / −.006 / −.006 | +.001 / −.001 / −.017 / −.005 |
+| near P(share \| d = 1) rel | −3 / 0 / −1 / −2 % | −1 / −7 / +2 / −3 % | +1 / −1 / −2 / −2 % |
+| gate | FAIL | FAIL | FAIL |
+| auxiliary RGS8 − R4: mAP / U/N / S4 | −.0002 / −.014 / −.055 | −.0007 / −.012 / −.021 | −.0009 / −.014 / −.011 |
+
+**Reading.** Gate 0 / 3; by the predeclared rule the K8 region-placement family is closed (no seeds 43 / 44, no K / threshold / loss / mixing search).
+- Keeping the fine-patch teacher removes most of RG8's loss: S4 −.05 / −.02 / −.01 vs −.12 / −.19 / −.10. Unique rises on all three datasets. Retrieval and S4 still fall everywhere.
+- Since only the saved student tensors differ from the parent, RGS8 vs R4 isolates the student (within that scope). The region-distilled student is worse than the parent's patch student used with region deployment (U/N −.012 to −.014, S4 −.011 to −.055; retrieval about equal).
+- Nothing adopted; working selection, terminal pins and official-test scope unchanged. RGS8 runs load only through the entry (`stageRGS8/rgs8_entry.py --student_regions 8`).
+
+---
+
+## 2026-11-03 [3 cells, seed 42, from scratch] Addendum RG8 (region-unit routing K = 8 + the current top-p at every router call): the no-fit R4 gain does NOT survive training — S4 falls .10–.19 on all three datasets, retrieval −.0135 / −.0020 / −.0087, unique −.045 / −.054 / +.012; seed-42 gate 0 / 3; seeds 43 / 44 not run
+
+**Status:** 🔴 negative (supervision decision_r4_rg8_20261102.txt; gate fixed there before any cell; executed under the user's standing order to act on an audit approval).
+
+**Change (parent command + one change).** Parents' exact commands (COCO T10W15 N44, NUS / Flickr base N9, seed 42, from scratch); only change = routing_regions 8.
+- Region rule: per-image deterministic spherical k-means (K 8, 20 iterations) on the routing keys, membership under no_grad. Region key = mean of member keys (with gradient). Count / N mass; the router's own `_log_sinkhorn` with the same cost / ε / λ / iterations.
+- Adaptive top-p on the region rows (actual row mass); premask and postmask lifted to patches. `ot_cost` = Σ lifted postmask P × original patch-anchor cost.
+- Applied at every SemanticSinkhornRouter call: caption teacher, student distillation, deployment.
+- Implementation: `stageRG8/region_router.py` (a complete forward) installed on the router class by `stageRG8/rg8_entry.py --routing_regions 8 -- train_siglip2.py <parent args>`. The pinned sources were left untouched; amend21 and the terminal pins still hold.
+- **Caveat:** routing_regions is not in args.txt / checkpoints. Load RG8 runs only through the entry wrapper.
+
+**Checks.**
+- `tests/test_region_router.py` 13 pass: identity-membership fixture == patch router to 1e-10; mask / lift order; gradients incl. through the plan; original-cost ot_cost; refusals; install / restore; empty regions.
+- Sandboxed mutants 5 / 6 killed; the survivor (empty-region zeroing) is unreachable by design.
+- Control parity: the default-off path through the wrapper reproduces each parent's epoch-0 log.csv row bit-exactly on 3 / 3 datasets (54 / 54 columns). args.txt differs only in tag / paths / date / stop plus later-added keys at no-op defaults. So the parents are the same-budget from-scratch controls (epoch-0 parity, not a whole-trajectory proof).
+- RG8 smoke (Flickr, 1 epoch): 288 region calls, finite losses.
+- Real cells: 3 / 3 trained, 4 scorers 3 / 3 each, every scorer log shows region calls; no non-finite training value.
+
+| parent → RG8 (full opt_train DB, final BIOG) | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R | .6260 → .6125 (−.0135) | .6929 → .6909 (−.0020) | .7425 → .7338 (−.0087) |
+| U/N | .4637 → .4184 (−.0452) | .5484 → .4948 (−.0535) | .5364 → .5489 (+.0124) |
+| pair collision | 1.466e-3 → 2.078e-3 | 1.335e-3 → 1.400e-3 | 1.959e-3 → 1.954e-3 |
+| tuple U_K/N | .510 → .469 | .621 → .554 | .633 → .626 |
+| S4 | .594 → .473 | .700 → .507 | .447 → .343 |
+| own lift rel (primary / slot 2 / action / scene) | −12 / −42 / +6 / +9 % | −10 / −11 / −10 / −2 % | −26 / +1 / +6 / 0 % |
+| codon-only decoding AP Δ | +.000 / −.010 / −.038 / +.008 | −.018 / −.019 / −.025 / −.011 | +.004 / −.013 / +.003 / −.019 |
+| near P(share \| d = 1) rel | −5 / −15 / −21 / +12 % | +1 / +4 / +73 / −26 % | −2 / +8 / −18 / +9 % |
+| validity / length | 1.0 / 15 | 1.0 / 15 | 1.0 / 15 |
+| gate | FAIL | FAIL | FAIL (U and pair pass) |
+
+**Reading.** Gate 0 / 3 → no expansion, no grid.
+- The no-fit R4 diversity gain came from a VQ trained on the fine patch plan. Training with region units throughout loses slot specificity everywhere and loses retrieval.
+- Mechanism (hypothesis, not measured): region units coarsen the caption teacher's slot plans, so the per-slot caption terms act on shared region tokens. (Corrected 11-03: the earlier "one dominant region of ≈ 110–130 patches" was the K4 screen figure; K8's screen figures were 73 / 67 / 79, and neither measures the trained RG8 distribution. Not established as the sole cause.)
+- Train-deploy plan agreement rose slightly (COCO .445 → .497) without code-meaning gains.
+- Nothing adopted; working selection, terminal pins and official-test scope unchanged.
+
+---
+
+## 2026-11-02 [no training; seed 42; 16 scoring jobs] Router screen R4 (K = 8 region units + the CURRENT adaptive top-p): without retraining, unique (+.018 / +.036 / +.017), tuple U_K and pair collision improve over R0 on all three datasets with S4 at parity (+.007 / +.003 / +.002) and higher COCO object grounding, but retrieval falls (−.0055 / −.0025 / −.0008)
+
+**Status:** 🟡 diagnostic (supervision decision_rk_completed_r4_20261102.txt). R4 = R3 + the CURRENT confidence-adaptive top-p applied to the cluster plan rows (actual row mass; the same max-probability signal, min / max, keep rule and row-mass restoration as models/semantic_router.py 4e), then lifted. R3 and R4 differ only by the mask. Tool `stageRK/rk_score.py` (mode R4 added; R0–R3 code unchanged, frozen copy `rk_score_r0r3_frozen.py`), `run_rk4.sh` (tmux `rk_r4`, 22:41–22:43), `summarize_rk.py --r4` → `SUMMARY_RK_R4_s42.md`; bundle as R0–R3.
+
+**Controls.**
+- The mask function on the original N-patch premask reproduces the CURRENT routing_matrix exactly (0.0 on 13 / 13 logs).
+- Mask-then-lift vs lift-then-mask ≤ 1.4e-9; UOT re-implementation vs premask ≤ 1.1e-8.
+- The R0 wrapper reproduces the recorded BIOG mAP@R / unique exactly on 3 / 3.
+- The runner's grep demanded exact zeros for all three, stricter than the code's declared thresholds (1e-6 / 1e-5), and printed rc 1 on rounding-level values. Not re-run.
+
+| R4 − R0 (R4 − R3) | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R | −.0055 (−.0027) | −.0025 (+.0039) | −.0008 (+.0011) |
+| U/N | +.018 (+.041) | +.036 (+.089) | +.017 (+.053) |
+| tuple U_K/N | +.018 (+.045) | +.031 (+.088) | +.015 (+.056) |
+| pair collision (e-3) | 1.47 → 1.34 | 1.33 → 1.19 | 1.96 → 1.80 |
+| S4 | +.007 (+.059) | +.003 (+.136) | +.002 (+.059) |
+| own lift vs R0 (primary / slot 2 / action / scene) | 0 / −1 / +5 / −5 % | +1 / −5 / +8 / +3 % | −1 / −1 / 0 / −1 % |
+| codon-only decoding AP vs R0 | −.003 / +.001 / −.009 / −.006 | −.007 / −.018 / −.003 / .000 | +.006 / .000 / −.012 / −.001 |
+| validity / length | 1.0 / 15 | 1.0 / 15 | 1.0 / 15 |
+
+COCO grounding (R0 / R3 / R4): slot-1 primary-object mass ratio 1.91 / 1.75 / 2.03; slot overlap .50 / .64 / .49; slot-token cosine .77 / .85 / .75; slots per patch 2.89 / 4 / 2.85.
+
+**Reading.** One seed; no training; the VQ was trained under R0.
+- With the top-p kept, per-image K = 8 region units raise diversity and lower collisions on every dataset without lowering S4. This is the first router arm today with that pattern.
+- Retrieval falls on all three, so the GD / DGH screen gate would fail on retrieval. Weak spots: NUS slot-2 decoding AP −.018; COCO / Flickr action AP −.009 / −.012; COCO scene own lift −5 %.
+- RG8 training design sent to supervision, not started. A from-scratch run with the parents' exact commands is compared with the existing parents, which are the bit-exact same-budget R0 control (no warm-start support exists). One router flag, applied at every call site (teacher, student distillation, deployment); gate unchanged; implementation 3–4 h, training ≈ 40 min (COCO dominates).
+
+---
+
+## 2026-11-02 [no training; seed 42; 40 scoring jobs] Router screen R0–R3: removing the post-plan top-p (R1) or aggregating patches into per-image k-means regions before the same UOT (R2 K = 4, R3 K = 8) lowers S4, unique and object grounding and raises pair collision on all three datasets; K = 4 costs the most in retrieval / S4 (one region holds 109–128 of 196 patches); K = 8 ≈ no mask, with a mixed signal vs R1 (U/N up, pair down, action own lift up; retrieval and action AP down) — see the R4 entry for K = 8 with the top-p restored
+
+**Status:** 🟡 diagnostic (supervision router_cbm_review_20261102.txt, after the user's questions on OT + top-p, image-wise k-means → text OT and concept bottlenecks). Tool `stageRK/rk_score.py` (deployment router plan replaced; unchanged scorers), `run_rk.sh` (tmux `rk_screen`, 22:23–22:28), `summarize_rk.py` → `SUMMARY_RK_s42.md`. Bundle: `/home/yschoi/GroundedDNA/result/analysis/textdiag_stageRK_router_screen_20261102`. Nothing fitted, so the standard validation protocol applies (DB = opt_train).
+
+**Arms.**
+- R0: current router (UOT + confidence-adaptive top-p).
+- R1: routing_matrix_premask, the same UOT plan with no post-plan mask. Every other mask is asserted off on every call.
+- R2 / R3: per-image spherical k-means on the routing keys (K 4 / 8, deterministic init, 20 iterations), then the router's own `_log_sinkhorn` with the same cost / ε / λ and membership-count mass, lifted to patches; no mask.
+
+**Controls.**
+- R0 through the wrapper reproduces the recorded BIOG mAP@R / unique exactly.
+- The re-implemented UOT on all patches equals the premask plan on every call (max |diff| 0.0).
+- 40 / 40 jobs; every R1–R3 log shows a fired patch.
+
+| reading | COCO T10W15 R0 / R1 / R2 / R3 | NUS R0 / R1 / R2 / R3 | Flickr R0 / R1 / R2 / R3 |
+|---|---|---|---|
+| val mAP@R (BIOG) | .6260 / −.0011 / −.0081 / −.0028 | .6929 / −.0037 / −.0109 / −.0064 | .7425 / −.0016 / −.0039 / −.0018 |
+| U/N | .464 / −.034 / −.020 / −.023 | .548 / −.065 / −.059 / −.054 | .536 / −.040 / −.049 / −.036 |
+| pair collision (e-3) | 1.47 / 1.74 / 1.64 / 1.64 | 1.33 / 1.70 / 1.71 / 1.66 | 1.96 / 2.44 / 2.56 / 2.41 |
+| S4 | .594 / −.078 / −.123 / −.052 | .700 / −.120 / −.299 / −.134 | .447 / −.059 / −.088 / −.058 |
+| own lift vs R0 (primary / slot 2 / action / scene) | R1 −21/−8/+8/−7 %; R2 −33/−15/+17/−20 %; R3 −20/−7/+15/−12 % | R1 −19/−12/−7/−10 %; R2 −27/−33/−29/−18 %; R3 −22/−14/−4/−12 % | R1 −6/−3/−2/−6 %; R2 −9/−5/0/−11 %; R3 −6/−4/−1/−6 % |
+| plan argmax == R0 | 1 / 1 / .571 / .681 | 1 / 1 / .589 / .725 | 1 / 1 / .553 / .698 |
+| largest region (patches of 196), R2 / R3 | 109 / 73 | 111 / 67 | 128 / 79 |
+
+COCO grounding (router_probe, deployment, GT maps, 1,000 held-out rows), R0 / R1 / R2 / R3:
+- slot-1 primary-object mass ratio: 1.91 / 1.67 / 1.58 / 1.75.
+- slot overlap (histogram intersection): .50 / .65 / .67 / .64.
+- slot-token cosine: .77 / .86 / .86 / .85.
+- slots per patch: 2.89 / 4 / 4 / 4.
+
+**Reading.** One seed; the VQ was trained under R0, so a no-fit screen is not a verdict on a retrained reader.
+- In the trained model the post-plan top-p separates the slots rather than limiting them (not shown for retrained structures).
+- K = 4 regions are one dominant region plus small ones, not four role regions; vs R1 they still raise U/N on COCO / NUS (+.013 / +.005) but cost more retrieval, S4 and decoding. The cluster UOT is not an exact reduction of the patch UOT (the lift adds −Σ Q log n_c to the entropy), so R2–R4 are cluster-unit comparisons.
+- K = 8 is close to the no-mask plan.
+- The only direction-of-interest signal: COCO action own lift rises when support broadens (+8 / +17 / +15 %), but NUS action falls, so it is dataset-dependent. A per-axis rule is excluded by the 10-29 user decision.
+- Critique sent to supervision. The review's per-reader normalisation without a shared budget is key-softmax cross-attention, whose recorded failure here is codebook collapse (v146a/b 94–98 % dead; slot-softmax router 69 % dead). Today's R1 shows slot overlap rising as soon as sparsity is removed.
+- The first version of this entry said RG8 had no positive signal; R3 removed the top-p that RG8 keeps, so that did not test RG8 (corrected after supervision review; R4 entry above). Nothing adopted; no test, terminal or pin change.
+
+---
+
+## 2026-11-02 [3 cells, seed 42; 200 steps each] Addendum DGH (direct global head): reading the pre-VQ global token and the parent's final local 12 nt, a new head that picks a feasible global codon moves the global codon on 72–85 % of images and lowers pair collision on all three datasets, but retrieval goes −.015 / +.020 / +.010 and unique +.024 / −.018 / +.034 — seed-42 gate 1 / 3 (Flickr only); seeds 43 / 44 not run
+
+**Status:** 🔴 negative screen (supervision directive_dgh_20261102.txt after the user's request to have the 21:47 design comparison audited; executed under the user's standing order to act on an audit approval). Fixed setting written in the directive before any command; not changed after results.
+
+**Change (parent + one stage).** Parents: COCO T10W15 N44 e044, NUS / Flickr v6 base N9 e009, seed 42; every parent parameter, EMA and buffer frozen.
+- Per image-only view: parent RAW → global-first BIOG p = (p_g, s); s = the parent's FINAL BIOG local 12 nt, kept exactly.
+- Feasible set: F(s) = {g : [g, s] valid}. The parent prefix is always in F (asserted).
+- Head H: [z0 = parent quantizer_input[:, 0] (768) ; onehot(s) (48)] → 128 → GELU → 64, last layer zero.
+- Logits: logit = .01·1[g = p_g] + H, infeasible codons masked. Step 0 == CURRENT exactly.
+- Final code = [codon(argmax), s].
+- Training (only H): masked softmax (T 1) × codon table → global soft marginals, STE; local 12 nt constant. `_loss_ntxent_dna` on the full 15 nt, tau .3, 200 steps, batch 64, Adam 1e-4, wd 0, half A.
+- The parent stays in deployment (suffix, prior, z0). The new path bypasses the global VQ and codon head; it does not remove them.
+
+**Tools.** `stageDGH/dgh.py`, `eval_dgh.py`, `dgh_score.py` (unchanged scorers with the deployment patch), `run_dgh.sh` (tmux `dgh_all`), `summarize_dgh.py` → `SUMMARY_DGH_s42.md`. Bundle: `/home/yschoi/GroundedDNA/result/analysis/textdiag_stageDGH_direct_global_head_20261102`.
+
+**Checks.**
+- Smoke (Flickr s42, 15 steps):
+  - step 0 == CURRENT final BIOG (batch and singleton);
+  - |F| 42.8 (7–63), parent prefix included; validity 1.0 / 15; BIOG re-apply identity;
+  - only H trains (step-1 last-layer gradient .010; hidden 0, as expected); parent state unchanged;
+  - local 12 nt == parent final; hard similarity == 1 − Hamming/15; fit rows ⊂ A.
+- Input scale recorded before results: |z0| 9.40 ± .98, |onehot(s)| 3.46.
+- Zero-H identity controls: eval_dgh DGH == CURRENT (RC-P values reproduced). The unchanged offline_mideval through dgh_score + postbio reproduces the recorded BIOG mAP@R / unique exactly.
+- Real cells: every scorer log clean (patch calls > 0, local mismatches 0, BIOG re-apply changes 0); eval controls true on 3 / 3.
+
+| reading (CURRENT → DGH, seed 42, DB = half B) | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R | .5887 → .5735 (−.0152) | .6470 → .6666 (+.0196) | .7417 → .7521 (+.0104) |
+| val mAP@R, DB = all opt_train (reference) | −.0168 | +.0204 | +.0098 |
+| final-DNA U/N | .547 → .571 (+.024) | .623 → .606 (−.018) | .612 → .646 (+.034) |
+| pair collision | 1.43e-3 → 1.28e-3 | 1.50e-3 → 1.08e-3 | 1.92e-3 → 1.63e-3 |
+| largest bucket / singleton fraction Δ | 55 → 50 / +.025 | 123 → 76 / −.026 | 36 → 36 / +.034 |
+| rows whose global codon changed | .838 | .849 | .725 |
+| parent same-5-tuple pairs separated (diagnostic) | .247 of 12,404 | .386 of 8,569 | .284 of 3,133 |
+| CURRENT exact-collision pairs separated / new collision pairs | .250 of 14,486 / 2,071 | .458 of 16,735 / 2,942 | .292 of 4,865 / 683 |
+| S4 / own lift / decoding AP / P(share \| d = 1) | identical | identical | identical |
+| gate | FAIL (mAP) | FAIL (U) | PASS |
+
+**Reading.** Seed-42 gate 1 / 3 → no expansion. Per the directive, no further grid of the global instance-NT-Xent family.
+- Bypassing the global VQ / head changes far more than GD200 did: 72–85 % of global codons vs 8–29 % of codewords. Retrieval moves by ±.01–.02 instead of ±.001, and pair collision falls everywhere.
+- The direction of retrieval and unique is dataset-dependent: COCO trades retrieval for unique; NUS gains retrieval and breaks its largest buckets but merges more small ones; Flickr improves both.
+- The global 3 nt can separate a quarter to two-fifths of the parent's same-tuple pairs when it reads continuous features, while creating new collisions.
+- Semantic readings are identical by construction (local fixed). Scope (supervision 22:2x): only the measured local per-position readings (S4, own lift, decoding AP, near sharing) are invariant; whole-DNA composition / generalisation readings are not claimed unchanged, since the global prefix and the retrieval geometry change.
+- run_dgh.sh also ran the legacy collision_decomp; its U_K / U_RAW decomposition does not apply to the H path (the parent 5-tuple no longer determines the code) and is excluded from the evidence. The summary uses only eval_dgh's final-DNA U / pair and the parent-tuple split.
+- The online loss log did not fall (first vs last 20 steps, different batches); this is a training-log reading only.
+- Nothing adopted; working selection unchanged; no test, terminal or pin change.
+
+---
+
+## 2026-11-02 [no training; seed 42; ~30 s per dataset] GD-MECHANISM: on a fixed paired-view bank the GLOBAL-DNA stage lowered its own objective only on NUS (−.004 / −.008) and raised it on Flickr (+.027 / +.022); enumerating all 64 global codewords on one batch shows the conditional room is a few hundredths of a nat on 17–27 % of rows, mostly by copying the other view's codon, and never moves the local BIOG — neither the finite-64 expectation nor a direct global head is recommended
+
+**Status:** 🟡 diagnostic (supervision decision_gd_s42_and_mechanism_20261102.txt; one run, no grid). Tool `stageGD/gd_mechanism.py` → `SUMMARY_GD_MECH.md`; bundle `/home/yschoi/GroundedDNA/result/analysis/textdiag_stageGD_global_dna_20261102/mech`. Bank = first 512 rows of opt_train half A (the GD fit half) and of half B, fixed batches of 64, cached aug0 / aug1, final global-first BIOG, full-DNA NT-Xent tau .3 on hard codes. B was not used by the GD fit; the parent saw both halves. Descriptive, seed 42 only.
+
+| CURRENT → GD200 | COCO T10W15 A / B | NUS A / B | Flickr A / B |
+|---|---|---|---|
+| NT-Xent (fixed bank) | 2.908 → 2.916 (+.008) / 2.959 → 2.941 (−.018) | 3.106 → 3.102 (−.004) / 3.047 → 3.039 (−.008) | 3.049 → 3.076 (+.027) / 3.028 → 3.049 (+.022) |
+| global codon view agreement | .789 → .773 / .729 → .768 | .666 → .676 / .682 → .701 | .750 → .709 / .756 → .725 |
+| global codeword / codon entropy (bits, both views) | 5.84 / 5.54 → 5.82 / 5.52 | 5.85 / 5.61 → 5.82 / 5.58 | 5.83 / 5.29 → 5.64 / 5.08 |
+| global codeword changed on bank A | .066 | .109 | .289 |
+
+Enumeration (CURRENT, first A batch, local RAW and head fixed, 64 candidates × 64 rows, BIOG on each): current index reproduces the current BIOG 64 / 64 on 3 / 3; head-distinct codons 58 / 55 / 45; distinct final DNA per row 41.7 / 44.8 / 28.6 (min 7); validity 1.0; projection moved a local base on 6 / 11 / 17 % of candidates but the local BIOG differs from CURRENT on only .2 / .9 / 1.4 %, and on 0 % of best candidates. Conditional row cost (others fixed): gap mean −.029 / −.068 / −.039 nats, median 0, rows improvable > 1e-3 17 / 25 / 27 %, > .1 9 / 19 / 16 %; best candidate's global codon equals the positive view's on .88 / .89 / .88 (current .80 / .72 / .73). Projection 64 × 64: 3–6 s CPU.
+
+**Reading.** (1) The 200-step stage was not a consistent descent of the objective it trained, measured on a fixed bank (down on NUS, up on Flickr, mixed on COCO). (2) With the local 12 nt fixed, the global 3 nt can lower the row-conditional cost by only a few hundredths of a nat on a quarter of the rows, and the gain is view consistency rather than separation; the best choice never changes the local BIOG. (3) Verdict sent to supervision: neither the finite-64 conditional-expectation training nor a direct global head on the fixed local prefix is worth opening this week — the first optimises a measured, small room with no link to retrieval or unique; the second buys a guarantee the pipeline already gives for free and adds a deployment path. The global 3-nt branch has no measured room under an instance-contrastive objective; the collision bottleneck (80–91 % whole-tuple) is on the local side. Nothing adopted, nothing running.
+
+---
+
+## 2026-11-02 [3 cells, seed 42; 200 steps each] Addendum GLOBAL-DNA: training only the global branch (global_adapter + codon_heads[0]) with the full-DNA NT-Xent on the final global-first DNA, local path frozen, does NOT pass its seed-42 expansion gate (1 / 3) — retrieval on the unfitted half moves +.00003 / +.00095 / −.00026, unique moves +.001 / −.002 / +.017, semantic readings unchanged; the training loss did not fall; seeds 43 / 44 not run
+
+**Status:** 🔴 negative screen (supervision decision_global_dna_stage_20261102.txt, relaying the user's 11-02 instruction "다른 접근방식 / 빠른 시일 내 목표 성능 / 계속 진행"; fixed setting written there before any command). Not a refutation of every global-branch training.
+
+**Change (parent + one stage).** Parents: COCO T10W15 N44 e044, NUS / Flickr v6 base N9 e009, seed 42. Trained parameters: `global_adapter`, `codon_heads.0` (395,012 values). Frozen: everything else, including every codebook / EMA buffer. The model stays in eval mode, so the quantizer EMA and revival do not run (model_siglip2.py:1221).
+- Objective: `DNACodonHashLoss._loss_ntxent_dna` (tau .3), called directly. Input: two cached paired augmented views (aug0 / aug1), deployment forward with no caption.
+- Code used in the loss: the global-first BIOG 15-nt code. Explicit STE on the global codon (onehot − sg(c0) + c0); the local positions are constant one-hots.
+- Optimiser and budget: Adam 1e-4, wd 0, batch 64, 200 steps. Last step only; no grid; nothing changed after a result.
+- Fit rows: opt_train half A (the RC-P halves, ids hash-equal). Evaluation: validation queries → DB = half B. Half B is out of fit for this stage only; the parent was trained on both halves.
+
+**Tools.** `stageGD/global_dna.py` (train + smoke), `eval_gd.py` (half-B / full-DB retrieval and collision vs the same CURRENT), `run_gd.sh` (tmux `gd_all`), `summarize_gd.py` → `stageGD/SUMMARY_GD_s42.md`. Candidate checkpoints: `/home/yschoi/GroundedDNA/result/analysis/textdiag_stageGD_global_dna_20261102/ckpt` (167 MB). Semantic readings use the existing scorers: offline_mideval and codon_word_decoding under postbio BIOG, codon_distance_sharing, collision_decomp.
+
+**Checks (all pass).**
+- Smoke (Flickr s42, 15 steps):
+  - step-0 RAW / BIOG equal the CPU extraction on 256 rows: 1.000 / 1.000;
+  - gradient only on the trained parameters;
+  - frozen state byte-identical; probe local RAW / codewords unchanged;
+  - hard similarity == 1 − Hamming/15; BIOG valid 1.000, 15 nt;
+  - batch-independent; views differ on 100 % of rows; fit rows ⊂ half A.
+- Evaluation identity control (candidate = parent): CURRENT half-B mAP@R / U / pair and DB-all mAP@R reproduce the RC-P output exactly. The change counts are 0.
+- Real cells: frozen state unchanged on 3 / 3, fit rows ⊂ half A, training 0.52–0.55 s/step, 3 / 3 trained, 5 scorers 3 / 3 each.
+- Summary bug fixed before reading: the first summary looked for the COCO T10W15 CURRENT near output in the wrong directory and reported COCO incomplete. The scores were not re-run.
+
+| reading (CURRENT → GD, seed 42) | COCO T10W15 | NUS | Flickr |
+|---|---|---|---|
+| val mAP@R, DB = half B | .58866 → .58869 (+.00003) | .64704 → .64799 (+.00095) | .74169 → .74143 (−.00026) |
+| val mAP@R, DB = all opt_train (incl. fit half; reference) | −.00042 | +.00112 | −.00053 |
+| BIOG U/N, half B | .547 → .548 (+.0011) | .623 → .621 (−.0021) | .612 → .629 (+.0169) |
+| BIOG pair collision, half B | 1.431e-3 → 1.412e-3 | 1.499e-3 → 1.495e-3 | 1.923e-3 → 1.844e-3 |
+| tuple U_K/N, half B / tuple pair | +.0004 / 1.225e-3 → 1.229e-3 | −.0015 / 7.68e-4 → 7.76e-4 | +.0147 / 1.238e-3 → 1.178e-3 |
+| rows changed, half B: global codeword / local RAW / local BIOG | .084 / 0 / 0 | .109 / 0 / .002 | .290 / 0 / .003 |
+| S4 | .594 → .594 (+.0000) | .700 → .700 (+.0001) | .447 → .446 (−.0012) |
+| own lift relative change per axis | 0 / 0 / 0 / 0 | 0 / 0 / +.1 % / 0 | +.1 % / −.5 % / 0 / 0 |
+| codon-only decoding AP per axis | unchanged | ±.001 | ±.001 |
+| validity / length | 1.0 / 15 | 1.0 / 15 | 1.0 / 15 |
+| training loss, mean of first 20 → last 20 steps | 2.917 → 2.925 | 3.092 → 3.121 | 3.032 → 3.071 |
+| gate (Δ mAP > 0, U up, pair down, own ≥ −5 %, ΔS4 ≥ 0, validity) | PASS | FAIL (U) | FAIL (mAP, S4) |
+
+**Reading.** Seed-42 gate 1 / 3 → seeds 43 / 44 not run.
+- The stage moved the global codeword of 8–29 % of the DB images. Every local code stayed the same; the BIOG local bases changed on ≤ .3 % of rows.
+- Retrieval stayed within ±.001 on every dataset.
+- Flickr gained unique codes (+.017 U/N, tuple U_K +.015) with a slight retrieval and S4 loss. NUS lost unique (−.002).
+- The online training loss, averaged over the first 20 and the last 20 steps (different batches and augmentations), did not fall. This does not show that the hard objective could not be lowered (corrected 21:38 per supervision; see the GD-MECHANISM entry for a same-bank reading). The gradient reached the assignment (8–29 % of global codewords changed). Candidate causes, none tested: the frozen 64-codeword codebook, the 3-of-15 positions the global controls, the LR, and a mismatch between the instance objective and the goal.
+- On COCO, the one "pass" is a Δ of +.00003.
+- These numbers do not show that a longer, larger or differently parameterised global stage would fail. No such setting was run. Nothing adopted; the working selection is unchanged. No test access, no terminal or pin change.
+
+---
+
+## 2026-11-02 [CPU only, no training; 9 working parents + 3 identity controls] Addendum RCP-R0: recentring the local codewords on deployment tokens with the caption-routed (teacher) membership does NOT bring the deployment assignment closer to the teacher's — agreement (seed means) falls on 11 of 12 dataset-slots, pre-registered R0 gate FAIL (0 / 3); retrieval rises on the unfitted half (+.013 / +.015 / +.018) together with more merging (U/N −.014 … −.052, more codewords per codon), the same pattern as RC-D
+
+**Status:** 🔴 negative (pre-registered gate). Prereg `stageV6/PREREGISTRATION.md` "Addendum RCP-R0" (2026-11-02 13:46:34 KST, before any code or
+number); design `docs/research_supervision_20261031/design_rcp_20261102.txt` r1 (9f81b035...); supervision review_rcp_design_20261102 (continue_validation)
+and review_rcp_implementation_20261102 (PASS after two summary fixes), within the user-delegated supervision scope. Code (new, analysis only; rcd.py and
+core untouched): `stageRA/rcp.py` 9ac10972 (selftest 6 / 6; sandbox mutants self-membership / moving target / empty cell caught 3 / 3),
+`stageRA/run_rcp_r0.sh` 52f8ac31, `stageRA/summarize_rcp_r0.py` d61c4cec (synthetic 10 / 10; mutants without fin() / without the report check caught).
+Precheck tmux `rcp_precheck` rc 0 (376 s): identity codes == CURRENT 3 / 3, collapsed-centre negative changes the codes 3 / 3, CURRENT with DB = all
+opt_train == the existing BIOG offline_mideval value 3 / 3. R0 tmux `rcp_r0` rc 0 (887 s, 14:11:17-14:26:04 KST; 9 of 9 outputs; [rcp] line in every
+log; required report values complete) → `stageRA/SUMMARY_RCP_R0.md` (+ `summary_rcp_r0.json`). Validation only, seeds 42-44, descriptive, no test.
+
+**Delta (post hoc, frozen parent):** parent + one euclidean mean step of the local codewords: new centre k = mean of the deployment tokens (eval, no
+captions, plain view; quantizer_input) of opt_train half-A rows whose caption-routed index (train mode, captions, plain view) on the ORIGINAL codebook
+C0 is k; empty cell keeps C0[k]; global slot and codon-head weights unchanged, codons re-computed from the moved centres. Measured on half B against the
+FIXED target k_T0(B) on C0 (half-B captions build only that target). RC-D ref = the same step with the deployment tokens' own C0 index (no gate).
+Parents: COCO T10W15 N44 e044, NUS base N9 e009, Flickr base N9 e009. Not an independent generalisation test (the model trained on A and B).
+
+| dataset | agreement with teacher target, slots 1-4: CURRENT / RC-P / RC-D ref | val mAP@R, DB = half B: CURRENT → RC-P (per seed Δ) / RC-D ref | U/N half B: CURRENT / RC-P / RC-D | pair collision half B | codons changed (RC-P) | codewords per codon, used: CURRENT → RC-P |
+|---|---|---|---|---|---|---|
+| COCO T10W15 | .674 .552 .571 .719 / .677 .540 .561 .711 / .669 .536 .550 .701 | .5782 → .5914 (+.0106 / +.0188 / +.0103) / .5915 | .541 / .490 / .491 | 1.57e-3 → 2.48e-3 | .25 / .36 / .41 / .29 | 1.26 1.29 1.66 1.28 → 1.40 1.48 1.77 1.49 |
+| NUS base | .709 .634 .585 .719 / .697 .619 .578 .702 / .692 .613 .574 .703 | .6460 → .6612 (+.0143 / +.0148 / +.0163) / .6567 | .618 / .566 / .585 | 1.22e-3 → 1.37e-3 | .26 / .46 / .47 / .31 | 1.42 1.80 1.58 1.50 → 1.52 1.96 1.87 1.70 |
+| Flickr base | .743 .640 .634 .726 / .708 .602 .610 .690 / .710 .609 .606 .691 | .7380 → .7557 (+.0193 / +.0158 / +.0179) / .7506 | .629 / .615 / .607 | 1.93e-3 → 2.05e-3 | .29 / .47 / .45 / .32 | 1.45 1.98 1.75 1.63 → 1.64 2.40 2.03 1.70 |
+
+Teacher support on half A: no empty and no single-member teacher cell was observed on any slot (cells with < 5 members only on Flickr slot 3, 0.3 on
+average); this does not rule out sampling noise or group geometry (wording narrowed per supervision decision_rcp_completed_20261102).
+
+**Reading.** (1) The mechanism did not appear. Class means of the deployment tokens per teacher cell did not make the deployment assignment reproduce
+the teacher index: the seed-mean agreement fell on 11 of 12 dataset-slots (COCO slot 1 +.003 the only rise; not 11 of 12 individual seeds) and by about as much as with RC-D's self membership. So
+fixing the membership to the caption-routed index during the fit is not enough to carry it into the deployment codes; the reading that motivated RC-P
+(RC-D's losses come from the deployment tokens re-deciding membership) is not supported by this endpoint. S4, own lift, decoding and near-codon
+readings were not measured (R1 not run), so nothing is said about them. (2) Retrieval on the unfitted half rose on 9 / 9 checkpoints (+.010 … +.019),
+more than RC-D on NUS (+.015 vs +.011) and Flickr (+.018 vs +.013), equal on COCO — and again together with merging: U/N down (−.051 / −.052 / −.014),
+pair collisions up, more codewords per codon, and a quarter to a half of the codewords change codon. This is one more attempt in which a retrieval gain
+co-occurs with merging (RC-D, G6c, DW, now RC-P; an observation, not a causal claim). (3) The numbers fit the failure hypothesis written in the design
+(the means of overlapping deployment-token groups move toward each other), but overlap was not measured directly.
+**Decision (by rule):** this fixed candidate ends at this cost; R1 and the training analogue DW-P are not run. Not a refutation of the EMA or the
+teacher-membership family. Scope note: the Tp forward can update the text-prototype buffer, which these parents do not use at inference; no claim that all
+model state was frozen / restored.
+
+## 2026-11-02 [record of 2026-11-01 results; 3 cells + existing outputs] Addendum CTLW and the bidirectional absolute rates: the COCO working recipe T10W15 beats a Wasserstein-matched OFF system control on every BIOG reading (retrieval +.0965, S4 +.572, codon-only AP +.086 … +.135, U/N +.241) and passes P1-P4 on 3 / 3 seeds; on all three working recipes, element-sharing pairs land on the same or a distance-1 codon more often than under OFF (P(d<=1 | share) .35-.53 vs .19-.33), but only for about a third to a half of them
+
+**Status:** 🟢 recorded (pre-registered addendum CTLW, before any command; supervision directive_coco_working_controls / review_ctlw_post / decision_ctlw_completed
+/ decision_bidirectional_completed, within the user-delegated scope). Cells: the existing validation OFF commands with only the tag and lambda_wasserstein
+.05 → .15 (stageV6/cmds_ctlw; all 10 startup validators passed), seeds 42-44 rc 0 (1,963 / 2,018 / 2,104 s), launched 2026-11-01 19:47; scoring
+`stageRA/run_ctlw_post.sh` rc 0 at 20:25:38 (every scorer 3 / 3; label nMI 6 runs; BIOG applied in every log; amend21 held) → `stageRA/SUMMARY_CTLW.md`
+(sha256 b3e6be7e...; `summarize_ctlw.py` c14fadae with P-input / report completeness checks). Bidirectional rates: `stageRA/summarize_bidir.py` run by the
+supervision session on existing near outputs (no re-extraction) → `stageRA/SUMMARY_BIDIRECTIONAL_WORKING.md` (sha256 0fe74c7a...; inputs missing: none).
+OFF-W15 is a SYSTEM control: no text supervision, no caption-taught student router / distillation, axis_center anchors, s2cap cache, no per-slot
+whitening — not "the same architecture minus text". Validation, seeds 42-44, descriptive, no test.
+
+| COCO reading (BIOG) | T10W15 (ON) | OFF-W15 | ON − OFF |
+|---|---|---|---|
+| val mAP@R (per seed Δ) | .6145 | .5180 | +.0965 (+.107 / +.090 / +.092) |
+| U/N; pair collision | .459; 1.58e-3 | .218; 5.42e-3 | +.241 |
+| S4 | .563 | −.009 | +.572 |
+| codon-only AP primary / other / action / scene | .562 / .664 / .575 / .601 | .453 / .578 / .477 / .466 | +.109 / +.086 / +.098 / +.135 |
+| lift at d = 1 | 1.88 / 1.35 / 1.88 / 1.92 | 1.14 / 1.30 / 1.41 / 1.17 | |
+P1-P4 (P15B definitions, 3 / 3 each): P1 PASS; P2 PASS (S_obj − OFF +.725 / +.679 / +.737 >= .18); P3 PASS; P4 PASS (label nMI ON − OFF +.054 / +.047 /
++.063). P5 not run. OFF validity 1.000 / 15 nt (ON validity not recorded in the earlier outputs).
+
+| P(d<=1 | share) = P(d=0 | share) + P(d=1 | share), all pairs | primary | slot 2 | action | scene |
+|---|---|---|---|---|
+| COCO T10W15 / OFF-W15 | .470 / .320 | .371 / .305 | .526 / .334 | .440 / .320 |
+| NUS base / OFF | .495 / .326 | .403 / .192 | .487 / .295 | .470 / .281 |
+| Flickr base / OFF | .473 / .258 | .433 / .217 | .473 / .301 | .350 / .257 |
+
+**Reading.** (1) The gap "no OFF matched to the COCO working recipe and no P1-P4 for it" is closed at system-control scope: same-BIOG retrieval, codon
+decoding, slot specificity and diversity all exceed OFF-W15; this is not a single-factor text effect, and the higher U/N than OFF does not solve the
+working model's own unique gap (no validation-DB baseline comparator). (2) The bidirectional table adds absolute rates, not a second independent test:
+lift_d = P(share|d)/P(share) = P(d|share)/P(d) is one Bayes identity. 12 / 12 axes have higher P(d<=1|share) than OFF, also in the global-codeword-differs
+stratum, but only 35-53 % of element-sharing pairs are at distance <= 1; many sit at distance 2-3. (3) Kept limits: NUS action at d = 1 is below OFF
+(P(d1|share) .169 vs .193, P(share|d1) .033 vs .037, lift 1.36 vs 1.53), so PB-NEAR's NUS action failure stands; COCO primary / scene P(d0|share)
+(.202 / .183) are below OFF (.218 / .221) while their lift is far higher — OFF's codes merge heavily (P(d=0) .13-.16 vs .035-.036 for ON on primary / scene; .035-.072 over all four ON axes, action .072), so absolute
+P(d|share) comparisons across ON / OFF must be read with the base rates; global_differs strata are model-specific conditional populations; pair counts
+are not independent samples. Working selection unchanged; the overall contribution remains unmet / unproven where listed in macro_status.
+
+---
+
+## 2026-11-01 [3 cells] Addendum DW (seed-42 screen): writing the local codebook EMA from caption-free tokens during training does NOT pass its cost gate — COCO T10W15 gains retrieval (+.0115) but loses diversity (U/N −.076) and S4 (−.046), NUS loses retrieval (−.010), S4 (−.075) and own lift on every axis, Flickr gains retrieval (+.013) with S4 unchanged but its primary axis falls −7 %; the remaining 6 cells are not run
+
+**Status:** 🔴 seed-42 gate failed (pre-registered addendum DW, written before any code or number; supervision review_dw_design / review_dw_implementation
+/ review_dw_post 2026-11-01, within the user-delegated scope). Code (worktree, uncommitted, default off = bit-identical): `--ema_writer {caption,
+notext}`; quantizer one-shot `_ema_local_input` + `_dw_local_statistics` (local slots' EMA input and assignment from a no-grad caption-free prepass of
+the same view at the teacher's original update point; global slot, teacher read, losses, text-VQ timing, write count, decay and revival schedule
+unchanged); trainer `_validate_ema_writer_args`, `_dw_local_tokens`, `_dw_writer`. Checks: tests/test_ema_writer.py 15 passed; 3 sandbox mutants
+caught; 25 related test files 679 passed; real Flickr smokes (flag off: epoch-0 train_* identical to the base run in all 21 columns; flag on: finite,
+path active); pin amend21 (`stageV6/SOURCE_DIGESTS_amend21.txt`, sha d8bd3b71...). Cells (tmux dw_coco42 / dw_nus42 / dw_flickr42, rc 0, 2,664 / 651 /
+341 s), scoring `stageRA/run_dw_post.sh` (rc 0; every scorer 3 / 3; amend21 still held) → `stageRA/SUMMARY_DW_S42.md` (`summarize_dw.py`, core gate
+separated from required-report completeness; report complete, DW validity 1.000 / 15 nt). Validation, seed 42 only vs the same-seed parent.
+
+| dataset (parent) | Δ val mAP@R | Δ U/N (pair collision) | Δ S4 | own lift rel. change primary / slot 2 / action / scene | Δ decoding AP per axis | lift at d = 1 parent → DW |
+|---|---|---|---|---|---|---|
+| COCO (T10W15) | +.0115 | −.076 (1.47e-3 → 2.86e-3) | −.046 | +8.5 / −9.9 / +45.8 / +14.3 % | +.008 / −.012 / −.014 / +.007 | 1.89/1.52/2.03/1.81 → 2.13/1.50/1.63/1.90 |
+| NUS (base) | −.0102 | −.029 (1.33e-3 → 1.20e-3) | −.075 | −7.3 / −4.8 / −13.0 / −12.2 % | +.017 / −.009 / −.019 / −.005 | 2.01/1.76/1.09/2.33 → 2.57/1.61/2.21/1.72 |
+| Flickr (base) | +.0130 | −.006 (1.96e-3 → 1.97e-3) | +.001 | −7.1 / +8.1 / +1.8 / +5.0 % | +.002 / +.018 / −.003 / −.019 | 1.83/1.44/1.88/1.46 → 2.20/1.54/1.56/1.67 |
+
+**Reading (pre-registered).** Base conditions hold on no dataset (COCO unique, NUS retrieval and three axes, Flickr primary axis); ΔS4 >= 0 with a real
+gain on 1 of 3 (Flickr) → FAIL; seeds 43-44 are not run (cost stop; one seed is not a general refutation). Descriptively, the training-time writer
+change repeats the post-hoc RC-D pattern on COCO (retrieval up, more merging, S4 down). On NUS retrieval, S4, U/N and the own lift of all four axes
+fall, while primary decoding AP (+.017), pair collision (down), coverage and the near-codon lift of primary / action improve. Flickr raises retrieval
+(+.013) with S4 +.001 at a small diversity cost (U/N −.006, pair collision slightly up), with primary own −7.1 % and scene decoding −.019. The EMA write source is therefore not a lever that
+improves the three datasets together in this recipe. The DW writer used caption-free TRAIN-mode tokens of the augmented views; whether they
+reduced the offset / quantisation error with respect to the eval-mode plain-view deployment tokens was not measured, so this is not a result of
+"matching the deployment distribution and still failing". Kept: Flickr S4 +.001 and NUS pair collision down (with U/N down); COCO action own +45.8 %
+with action decoding −.014 and lift at d = 1 2.03 → 1.63. One seed: not a general refutation of EMA or co-adaptation. The flag stays in the code
+(default off). Nothing else follows automatically.
+
+---
+
+## 2026-11-01 [no training] Addendum RCD: re-centring the local codewords once on deployment-path tokens raises global-first retrieval on every checkpoint (COCO +.029, COCO T10W15 +.014, NUS +.009, Flickr +.014; 12 / 12 seeds positive) but lowers S4 everywhere (−.039 / −.047 / −.016 / −.013), lowers unique and raises pair collision — not eligible on any dataset; codon-only decoding unchanged (−.006 … +.003)
+
+**Status:** 🔴 guard not met on any group (pre-registered addendum RCD, written before any number; disclosed that it was chosen after the half-DB EMA
+results). Tool `stageRA/rcd.py` (build: all opt_train images through the deployment path, one euclidean assignment to the original codebook, one mean
+update per local cell, empty keeps; score: patched quantizer with the fixed centres, the model's codon heads, global-first projection), runner
+`run_rcd.sh` (tmux `rcd` rc 0: fits 15 / 15, jobs 54 / 54, every scorer 12 / 12, COCO T10W15 CURRENT near-codon 3 / 3, patch applied in every log;
+positive control: identity centres reproduce the existing base BIOG val mAP@R and unique exactly on s42 of all three datasets), summary
+`summarize_rcd.py` (finite / missing handling per supervision, synthetic checks 6 / 6 + mutant) → `stageRA/SUMMARY_RCD.md`. Validation, seed-paired.
+
+| group | Δ val mAP@R (per seed) | Δ S4 | Δ unique (pair collision) | own lift rel. change primary / slot 2 / action / scene | Δ decoding AP (mean) | lift at d = 1 per axis CURRENT → RC-D | guard |
+|---|---|---|---|---|---|---|---|
+| COCO base | +.0289 (+.031 / +.038 / +.018) | −.039 | −.058 (1.26e-3 → 2.12e-3) | +19 / +14 / +64 / +6 % | −.000 | 1.64/1.21/1.56/1.98 → 1.97/1.41/1.80/2.17 | ✗ (S4, unique) |
+| COCO T10W15 | +.0143 (+.013 / +.017 / +.012) | −.047 | −.046 (1.58e-3 → 2.31e-3) | +12 / −12 / +48 / +17 % | −.006 | 1.88/1.35/1.88/1.92 → 1.92/1.55/1.76/1.95 | ✗ (S4, own slot 2) |
+| NUS base | +.0093 (+.001 / +.014 / +.012) | −.016 | −.029 (1.13e-3 → 1.24e-3) | +6 / +3 / −1 / +3 % | −.001 | 2.10/1.63/1.36/2.02 → 2.01/1.60/1.73/2.05 | ✗ (S4) |
+| Flickr base | +.0140 (+.021 / +.009 / +.012) | −.013 | −.029 (1.86e-3 → 2.06e-3) | +5 / −4 / −5 / −7 % | +.003 | 2.12/1.65/1.74/1.59 → 2.05/1.66/1.75/1.70 | ✗ (S4, own action / scene) |
+
+Validity of the RC-D global-first DNA on the DB rows 1.000, 15 nt (CURRENT validity was not recorded in the earlier outputs). Coverage and the
+shuffled-codon control are unchanged (SUMMARY_RCD.md).
+
+**Reading (pre-registered).** No group is eligible: S4 falls in all four, unique falls (COCO base beyond −.05) and pair collision rises in all four; a
+collision-improvement claim is not supported. Retrieval recovers in all four (Δ mAP > 0). Re-centring the codewords on deployment tokens therefore
+merges more images into shared codes: the own-slot lift rises on most axes (COCO action +48-64 %, NUS action near-codon lift 1.36 → 1.73) but the
+other-slot sharing rises more, so exact-match slot specificity falls, while codon-only decoding stays where it was. As a post-hoc step it trades
+diversity and S4 for retrieval; it says nothing about what an EMA written from the deployment path DURING training would do (not tested). Nothing
+follows automatically (no training, grid, test access, HQT restart or final adoption).
+
+---
+
+## 2026-11-01 [no training] EMA codebook diagnosis (user request) + diagnostics A / B: the EMA codewords sit at the caption-routed TRAINING tokens, the deployment tokens are displaced from them, and re-fitting the centres to deployment tokens on one half of the training images raises retrieval on the other half on 9 / 9 checkpoints (+.024 / +.011 / +.013); exact-code collisions cost little retrieval (oracle reorder ±.01, image-feature reorder +.002-.003)
+
+**Status:** 🟡 diagnostics (pre-registered note "EMA codebook diagnosis" + one disclosed metric deviation; supervision decision_g6c_collision_nus_20261101.txt
+items 4-5). Source facts: EMA decay .99; the EMA is written only by the caption-routed training forwards on augmented views; the caption-free training
+forwards set `_ema_skip_once` (train_siglip2.py:1881, :1905); deployment = student routing on the plain view. Tools `stageRA/ema_diag.py`
+(`run_emadiag.sh`, 9 / 9; control CURRENT full-DB == BIOG offline_mideval 9 / 9; rerun after the offset fix reproduced retrieval / agreement exactly),
+`collision_cost.py` (`run_collcost.sh`, 12 / 12, stable == scorer 12 / 12, synthetic self-test), `g6c_split.py` (`run_g6csplit.sh`, 9 / 9; one row per
+image, folds disjoint). Summaries `stageRA/SUMMARY_EMADIAG.md`, `SUMMARY_COLLCOST.md`, `SUMMARY_G6CSPLIT.md`. Validation, seed means; no test.
+
+| reading (COCO / NUS / Flickr) | value |
+|---|---|
+| relative quantisation error, training path Ta → deployment D (slot mean) | .487 → .563; .475 → .501; .450 → .466 |
+| centre offset / pooled spread, Ta vs D (noise floor ≈ .08 / .08 / .12) | .09 vs .27-.36; .19 vs .27-.32; .22 vs .27-.30 |
+| codeword agreement Ta-D / Tp-D / Ta-Tp | .53-.65 / .55-.68 / .88-.90; .54-.66 / .58-.72 / .82-.84; .57-.68 / .63-.75 / .77-.82 |
+| recentre on Ta tokens, Δ val mAP@R (DB = unfitted half) | +.0003 / −.0007 / −.0011 |
+| recentre on D tokens, Δ val mAP@R (DB = unfitted half; per seed all positive) | +.0241 / +.0107 / +.0127 |
+| A: exact-code group reorder, oracle + / − ; image feature | +.010 / −.010, +.002; +.010 / −.011, +.002; +.008 / −.008, +.002 |
+| A: all equal-distance ties, oracle + / − ; image feature | +.057 / −.051, +.022; +.052 / −.050, +.016; +.044 / −.041, +.011 |
+| B: G6c HQ / HQ0 centres, Δ on the opposite half (both folds) | +.030-.033 / +.022-.024; +.013 / +.007-.011; +.010-.012 / +.009-.010 |
+
+**Reading.** (1) RC-Ta's mean retrieval change is small (COCO seeds up to +.0037 / −.0053) and Ta's relative offset is smaller than D's; the EMA is written from
+the caption-routed, augmented training path; deployment tokens have higher relative error and offset and are assigned differently on a third to
+almost half of the images. That the routing is the main reason is a hypothesis (Ta-Tp agreement .77-.90 vs Tp-D .55-.75, but Tp-D also changes
+train / eval mode); the .08 / .08 / .12 reference scale is an assumption, not a validated noise floor. (2) Centres fitted to deployment tokens help
+retrieval on images not used for the fit, on every checkpoint; the G6c refit gains also persist on the opposite half (18 / 18 positive). This shows
+that fitting the centres to the deployment input is useful; it does not prove the EMA algorithm itself unsuitable, and the base model has seen both
+halves in training. Interpretability of the recentred codes (decoding / own lift / S4 / near-codon) is not measured. (3) Re-ordering exact-code groups at their
+current rank positions moves retrieval little (an upper bound for that re-ordering, not for a new collision-free code); the larger room inside all
+equal-distance ties is not a causal decomposition of losses. Nothing started.
+
+---
+
+## 2026-11-01 [no training] Collision decomposition and NUS retrieval diagnosis: 80-91 % of the duplicate DNA already exists as identical 5-codeword tuples (codon-head merging 7-17 %, projection 2-3 %), and 91-97 % of colliding pairs share a dataset label; NUS loses half of its retrieval gap to the anchor recipe inside the v6 run (epoch 4 -> 9), and the projection costs the same at every checkpoint
+
+**Status:** 🟡 diagnostics (supervision collision_review_20261101.txt and directions_20261101.txt item 3, relaying the user's 11-01 requests; metric
+definitions and scope pre-registered before any number). Tools `stageRA/collision_decomp.py` (validation DB = opt_train rows, the offline_mideval split;
+encode_split codeword indices + RAW codes; BIOG = batch_global_first), runners `run_collision.sh` (12 / 12; control U_B / N == existing BIOG unique and
+U_K >= U_R >= U_B on all 12) and `run_collision_g6c.sh` (18 / 18 G6c fits under the patched quantizer; control vs G6c BIOG unique passed), summary
+`summarize_collision.py` → `stageRA/SUMMARY_COLLISION.md`; NUS: `run_nusdiag.sh` (15 / 15) → `stageRA/SUMMARY_NUSDIAG.md`. Validation, seed means. No test.
+
+| dataset | setting | N | U_K / U_R / U_B (÷ N) | lost codes: tuple / codon head / projection | pair collision (BIOG) | largest bucket | colliding pairs sharing no label (random pairs) |
+|---|---|---|---|---|---|---|---|
+| COCO | v6 base | 9,000 | .546 / .504 / .491 | .89 / .08 / .03 | 1.26e-3 | 94 | .034 (.648) |
+| COCO | T10W15 | 9,000 | .505 / .467 / .459 | .91 / .07 / .02 | 1.58e-3 | 106 | .044 |
+| NUS | v6 base | 9,450 | .612 / .562 / .546 | .86 / .11 / .03 | 1.13e-3 | 133 | .089 (.530) |
+| Flickr | v6 base | 4,500 | .647 / .574 / .560 | .80 / .17 / .03 | 1.86e-3 | 79 | .039 (.459) |
+| COCO / NUS / Flickr | G6c HQ (frozen tokens) | | .502 / .443 / .435; .622 / .543 / .527; .671 / .568 / .553 | .88/.10/.01; .80/.17/.03; .74/.23/.03 | 2.63e-3; 1.18e-3; 1.84e-3 | 138; 116; 81 | |
+
+NUS (BIOG val mAP@R, same queries / DB / relevance / R / bits; current offline_mideval reproduces every logged RAW value): B0 N4 .7183 → v6 e004 .7061
+→ v6 e009 .6930; RAW → BIOG −.0072 / −.0100 / −.0092.
+
+**Reading.** (1) Unique is lost mainly before the codon head: images already share all five codewords. A hard codeword→codon bijection could at most
+lift U / N to U_K / N (+.055 / +.066 / +.087) and G7's offline one-to-one maps cost retrieval; not proposed. (2) Colliding pairs are mostly label-
+consistent (3-9 % share no label vs 46-65 % of random pairs), so most duplicates join relevant images; how much retrieval the ties cost is not measured.
+(3) The G6c refit that raised retrieval made more tuples on NUS / Flickr but merged more in the codon head and lowered U_B. (4) NUS: the projection is
+not where retrieval is lost; half of the B0 → v6 final gap arises inside the v6 run between epochs 4 and 9 (while S4 rises); the cross-recipe half is
+not separable (54 differing arguments; the v6 epoch-4 checkpoint is mid-anneal). No baseline validation-DB comparator exists (not measured). Nothing started.
+
+---
+
+## 2026-11-01 [offline diagnostic, no network retraining] Addendum G6c: the HQ r1.1 metric does NOT pass its gate — codon-only decoding rises by only +.006 / +.013 / +.007 (bar +.02) — so the HQ path ends; outside every rule, re-estimating the codeword centres on the training tokens raised global-first val retrieval on all three datasets (HQ +.037 / +.016 / +.014; HQ0 +.026 / +.010 / +.013), a gain that may be partly transductive because the validation database IS the fitting set
+
+**Status:** 🔴 gate failed (pre-registered addendum G6c + HQT, written before any command; supervision directions_20261101.txt relaying the user's
+11-01 instruction). Tool `stageRA/g6c_hq.py` (metric per design r1.1; quantizer input captured by a hook; anchors = model._local_raw_to_anchor_tokens
+on frozen CLIP features of bare vocabulary words; patched quantizer forward returns the fitted centres, the model's own codon heads make the codons,
+codebook_distances left unchanged; then postbio BIOG), runner `run_g6c.sh` (tmux `g6c` rc 0: fits 18 / 18, scored 54 / 54, patch applied in every HQ
+log; control: CURRENT through the wrapper reproduces the existing base BIOG val mAP@R and unique exactly on seed 42 of all three datasets), summary
+`summarize_g6c.py` → `stageRA/SUMMARY_G6C.md`. v6 base finals, validation, per-dataset means over seeds 42-44. Descriptive, no test.
+
+| dataset | variant | Δ val mAP@R (BIOG) | Δ decoding AP (mean) | HQ − HQ0 decoding | own lift primary / slot 2 / action / scene (CURRENT) | S4 (CURRENT) | unique (CURRENT) | codewords per codon |
+|---|---|---|---|---|---|---|---|---|
+| COCO | HQ | +.0372 | +.006 | +.015 | 7.52 / 4.36 / 7.07 / 5.96 (5.28 / 3.37 / 3.70 / 4.97) | .519 (.555) | .435 (.491) | 1.43 / 1.52 / 1.70 / 1.55 |
+| | HQ0 | +.0256 | −.009 | | 6.09 / 3.61 / 5.06 / 5.38 | .429 | .380 | 1.47 / 1.47 / 1.78 / 1.63 |
+| NUS | HQ | +.0155 | +.013 | +.016 | 7.87 / 3.32 / 8.28 / 5.70 (6.71 / 3.28 / 7.84 / 5.34) | .742 (.722) | .527 (.546) | 1.47 / 2.13 / 1.87 / 1.62 |
+| | HQ0 | +.0104 | −.003 | | 7.11 / 3.05 / 7.98 / 5.19 | .675 | .488 | 1.50 / 1.93 / 1.76 / 1.64 |
+| Flickr | HQ | +.0140 | +.007 | +.006 | 5.72 / 2.40 / 4.97 / 3.46 (5.41 / 2.39 / 4.97 / 3.50) | .478 (.480) | .553 (.560) | 1.74 / 2.37 / 1.90 / 1.77 |
+| | HQ0 | +.0134 | +.001 | | 5.44 / 2.19 / 4.85 / 3.33 | .463 | .524 | 1.75 / 2.49 / 1.86 / 1.72 |
+
+CURRENT codewords per codon (seed 42): COCO 1.28 / 1.36 / 1.78 / 1.28, NUS 1.42 / 1.78 / 1.73 / 1.56, Flickr 1.41 / 1.94 / 1.67 / 1.51. Fit diagnostics
+(SUMMARY_G6C.md): no fallback (64 active codewords on every slot), 60-64 cells used at the end, a few empty-cell steps.
+
+**Reading (pre-registered).** 0 of 3 datasets meet all three conditions; the decoding bar (+.02) fails everywhere (HQ - HQ0 ≥ +.01 on COCO / NUS) →
+the HQ r1.1 path ends; no new loss, alpha grid, MAJ / BIJ or cutoff change follows from this. This is a failure of this limited diagnostic, not proof
+that every trained hybrid quantiser is impossible.
+**Observed outside every rule (not a pass, not a candidate yet).** Re-estimating the codeword centres (10 mean-update steps on the opt_train tokens) and
+letting the trained codon heads re-code them raised global-first val retrieval on all three datasets, most of it already without the word block (HQ0),
+with own lift up on most axes but more codewords per codon (merging) and lower unique on COCO / NUS. Caveat: in this validation protocol the retrieval
+database is the opt_train set — the same images the centres were fitted on — so part of the gain may be transductive and need not hold for an official
+database of unseen images. A non-transductive check (fit on one half of opt_train, use the other half as the database) would be needed before treating
+it as a deployable post-training step; nothing was started.
+
+---
+
+## 2026-10-31 [36 cells] Addendum LAMD (per-dataset loss weights; user 10-31: common = architecture / training method / loss ON-OFF, weights per dataset): MS-COCO selects text .10 / Wasserstein .15 (val mAP@R on the global-first DNA +.021, S4 +.008, every axis up); NUS-WIDE and Flickr25K keep their base weights — no candidate passes the screen; doubling text_hash_ntxent (THH) raises retrieval on all three datasets (+.008 / +.003 / +.006) but costs one axis on NUS (action −6 %) and Flickr (primary −9 %)
+
+**Status:** 🟢 COCO weights changed to T10W15 (selection rule pre-registered as addendum LAMD + note, before any LAMD number; the LAM points were seen
+before the rule was written — disclosed); NUS / Flickr unchanged. Chain `run_vlamd_chain.sh` (pin amend20; three 5-epoch smokes passed 20:54:37; 36 cells
+in 12 queues, all rc 0), scoring `post_vlamd.sh` (finiteness 36 / 36; gstrat, slot, decoding, BIOG decoding, post-bio BIO / BIOG, BIOG val mAP@R 36 / 36;
+BIOG applied in every log; LAM BIOG val mAP@R 27 / 27 via `run_mideval_biog_lam.sh`; summary rc 0 at 22:55:44) → `stageV6/SUMMARY_LAMD.md`
+(`summarize_lamd.py`, finite-input rule checked on synthetic data). Arms (one weight change vs each dataset's v6 base, seeds 42-44): CBH / CBL =
+λ_cibhash_ntxent ×1.5 / ×2/3; THH = λ_text_hash_ntxent ×2; TMH = λ_xmodal_commit and λ_text_code_kl ×2; plus the three LAM grid points.
+Validation, seed-paired, final checkpoints; descriptive, no test.
+
+| dataset | candidate | own Δ% primary / slot 2 / action / scene | ΔS4 BIOG | val mAP@R BIOG (Δ) | Δ unique | eligible |
+|---|---|---|---|---|---|---|
+| COCO (base .5935) | **T10W15 (selected)** | +15.3 / +32.9 / +15.3 / +1.7 | +.008 | .6145 (+.0210) | −.036 | ✓ |
+| | THH | +20.7 / +42.4 / +16.9 / +1.4 | +.035 | .6016 (+.0081) | +.010 | ✓ |
+| | CBL | +23.5 / +17.6 / +3.5 / +1.5 | +.013 | .5909 (−.0025) | +.030 | ✓ |
+| | CBH / TMH / T05W05 / T05W15 | — | −.044 / −.077 / −.049 / −.156 | +.0143 / −.0121 / +.0097 / +.0116 | | ✗ |
+| NUS (base .6930) | THH | +1.3 / −3.6 / **−6.4** / +7.7 | −.016 | .6957 (+.0027) | −.011 | ✗ |
+| | T10W05 | +23.5 / **−11.7** / **−7.6** / +12.0 | +.074 | .6963 (+.0033) | +.019 | ✗ |
+| | others (CBH, CBL, TMH, T05W05, T10W15) | action −12 … −35 % | | −.0021 … −.0143 | | ✗ |
+| Flickr (base .7382) | THH | **−8.7** / +8.2 / +4.2 / −1.4 | +.029 | .7439 (+.0056) | +.020 | ✗ |
+| | T10W05 | **−7.2** / +16.8 / +4.3 / −0.3 | +.055 | .7424 (+.0042) | +.070 | ✗ |
+| | others (CBH, CBL, TMH, T05W05, T10W15) | | | −.0009 … −.0125 | | ✗ |
+
+**Reading.** (1) Pre-registered selection: COCO → T10W15 (highest BIOG val mAP@R among eligible ∪ {base}; no other eligible candidate within .003);
+NUS and Flickr → base weights (no eligible candidate). (2) Per-dataset loss weights give at most +.003 … +.006 BIOG val mAP@R on NUS / Flickr, and every
+such gain costs one axis beyond −5 %; the cibhash weight in either direction and the meaning-side text pair (TMH) lower retrieval on both. (3) Doubling
+text_hash_ntxent is the only change that raises retrieval on all three datasets; it fails the screen on NUS / Flickr by one axis each. (4) A
+validation gain is not converted into the official-test floor (best 30-bit baseline + .01), which is checked only on the official test of a final
+setting. No second-stage combination was started.
+
+**Record of the closed weight search (supervision decision_lamd_20261031.txt).** Fixed comparator = each dataset's v6 base. Selected working weights
+(provisional, not a final model): COCO T10W15 (text trio .10, Wasserstein .15), NUS base, Flickr base. T10W15 was a LAM point observed before the
+LAMD rule. THH is kept as comparison material only (COCO: S4 +.035, RAW unique +.010, slot cos −.047); the .003 tie rule is not changed after the fact.
+No further grid, no T10W15 + THH and no HQ combination started.
+**Selected COCO T10W15 on the global-first DNA (existing outputs only; seeds 42-44 means, base → T10W15).** Codon-only decoding AP per axis
+primary / other / action / scene .560 / .660 / .569 / .587 → .562 / .664 / .575 / .601 (mean .594 → .601). Exact-codon own lift 5.28 / 3.37 / 3.70 / 4.97
+→ 5.77 / 4.46 / 4.14 / 5.09 (+9 / +32 / +12 / +2 %; the screen column above is on RAW codes: +15 / +33 / +15 / +2 %); S4 .555 → .563. BIOG val mAP@R
+.5935 → .6145. Diversity on the global-first DNA (val split, offline_mideval unique) .491 → .459 (−.032); RAW unique −.036; deployed slot-token cosine
++.031 (slots more alike). Near-codon sharing: not measured for the LAM / LAMD runs.
+
+---
+
+## 2026-10-31 [offline diagnostic, no network retraining] Addendum G6b: re-quantising the frozen tokens in a VISUAL space keeps retrieval on all three datasets, and an equal-weight visual + word-score space with one-to-one codons (hyb BIJ) keeps retrieval while raising codon decoding on MS-COCO and NUS-WIDE (+.043 / +.051 AP) but not on Flickr25K (retrieval −.031); the visual-space and word-space joint interventions (partition + codon table + projection) gave different retrieval results — no single cause is established
+
+**Status:** 🟡 diagnostic (pre-registered addendum G6b + reading note, both before any number). Tool `stageRA/requant2.py` (= requant.py + `--space`),
+runner `run_requant2.sh` (tmux `requant2`: fits 18 of 18, scored 108 of 108, re-quantisation applied in every log; rc 1 only because the written control
+failed — see below), summary `stageRA/summarize_g6b.py` → `SUMMARY_G6B.md`. v6 base finals, 3 datasets × seeds 42-44, global-first DNA, validation.
+**Control:** the written form (k-means centres bit-identical to G6) FAILED (accepted by the supervision review as a substitute functional control for
+this descriptive comparison only; it does not prove identity of every assignment or of BIJ downstream): centres differ by ≤ 2.4e-7 even at G6's own thread count (run-to-run order
+of sklearn's multi-threaded reduction); scaler / ridge bit-identical, MAJ / BIJ tables identical on every slot; downstream check: requant2 word-MAJ
+val mAP@R and unique identical to G6 on all three datasets (|Δ| = 0). Deviation recorded in the pre-registration before any vis / hyb number was read.
+
+| dataset | variant | Δ val mAP@R vs CURRENT | Δ decoding AP (axis mean) | S4 (CURRENT) | unique (CURRENT) |
+|---|---|---|---|---|---|
+| COCO | word MAJ / BIJ (G6) | −.043 / −.044 | +.026 / +.057 | .596 / .599 (.555) | .497 / .830 (.491) |
+| | vis MAJ / BIJ | **+.012** / +.017 | −.015 / +.008 | .416 / .364 | .351 / .426 |
+| | hyb MAJ / **BIJ** | +.004 / **+.018** | +.013 / **+.043** | .517 / .515 | .409 / .513 |
+| NUS | word MAJ / BIJ (G6) | −.019 / −.042 | +.036 / +.076 | .932 / .952 (.722) | .642 / .934 (.546) |
+| | vis MAJ / BIJ | +.004 / −.017 | −.004 / +.019 | .637 / .379 | .462 / .544 |
+| | hyb MAJ / **BIJ** | +.006 / **−.001** | +.017 / **+.051** | .776 / .578 | .510 / .645 |
+| Flickr | word MAJ / BIJ (G6) | −.014 / −.077 | +.034 / +.067 | .662 / .756 (.480) | .769 / .985 (.560) |
+| | vis MAJ / BIJ | −.004 / −.034 | −.008 / +.015 | .399 / .301 | .507 / .610 |
+| | hyb MAJ / BIJ | **+.009** / −.031 | +.014 / +.047 | .535 / .467 | .580 / .732 |
+
+CURRENT val mAP@R (global-first): COCO .5935, NUS .6930, Flickr .7382. Per-axis own lift and decoding per axis are in SUMMARY_G6B.md.
+
+**Reading (pre-registered, narrowed).** (a) vis + MAJ stays within −.008 of CURRENT on 3 of 3 datasets: with a visual partition the re-quantisation
+procedure kept retrieval on all three datasets, while the word-space intervention (G6) did not: two joint interventions (partition + codon table +
+projection; vis is a standardised-token k-means, not the learned VQ) with different results; this does not establish that the word partition alone
+causes G6's loss. (b) hyb BIJ passes both conditions on 2 of 3 datasets (COCO, NUS); by the rule this allows PROPOSING a
+trained semantic-hybrid codebook (user decision), not adopting one; no mixing-ratio grid or training was started. Observed, not in any rule:
+(1) hyb BIJ lowers exact-match S4 on COCO (.555 → .515) and NUS (.722 → .578) while raising own lift on most axes (other-slot sharing rises too);
+(2) hyb MAJ raises retrieval on all three datasets (+.004 / +.006 / +.009) with smaller decoding gains (+.013 … +.017, below the +.02 bar);
+(3) a plain visual k-means of the standardised tokens (vis MAJ) already beats the trained EMA codebook on COCO retrieval (+.012) at a lower unique
+rate (.491 → .351) — the learned partition is not retrieval-optimal there. Frozen tokens throughout; what a network trained with such a quantiser does
+is not tested.
+
+---
+
 ## 2026-10-31 [source change, no training] Common evaluator: explicit bio-projection policy (global-first) applied; a compatibility regression in the first version found and fixed; full suite = the 43 known failures, 0 new; source pin amend20
 
 **Status:** 🟢 applied (worktree, uncommitted; commit is the user's decision). Basis: addendum PB decision (global-first projection adopted) and the
@@ -75,7 +1127,7 @@ COMP held-out classes (identical across seeds): U (every primary x scene pair un
 seen >= 5 times) 485 / 516 / 185; no element-matched element reached 3 U images. Reported only: joint primary+scene recovery (top-5) on S images, ON / OFF:
 COCO .757-.777 / .619-.680, NUS .570-.605 / .535-.568, Flickr .627-.670 / .557-.611 (all seeds ON > OFF).
 
-**Reading.** (1) The slot-role evidence of addenda W / X, including the axis-permutation control, carries over unchanged to the final DNA. N44 / N9 / N4 are training checkpoints (--stop_after_epoch), not DNA lengths (all codes are 15 nt); the Flickr P5 reading comes from the N4 permutation arm only and is not a permutation control for the final N9 checkpoint (no new arm trained). (2) This
+**Reading.** (1) The slot-role evidence of addenda W / X, including the axis-permutation control, carries over unchanged to the final DNA. N44 / N9 / N4 are training checkpoints (--stop_after_epoch), not DNA lengths (all codes are 15 nt); the Flickr P5 reading comes from the N4 permutation arm only and is not a permutation control for the final N9 checkpoint (no new arm trained). [Updated 2026-11-03 by Addendum P5W: the selected COCO T10W15 N44 and Flickr N9 now have their own permutation arms (FOLLOWS 3 / 3 each, slot-2 axis moves); NUS N9 remains this P15B reading. COCO action does not follow.] (2) This
 caption set has almost no held-out images whose primary x scene combination is absent from the training captions, so a composition claim cannot be
 tested with these captions and splits; per the pre-registration the reading is inconclusive and no threshold is lowered. Caption absence would not
 in any case mean absence from the images or from CLIP pre-training. (3) Status: evaluated, inconclusive for lack of support (not "untested", and

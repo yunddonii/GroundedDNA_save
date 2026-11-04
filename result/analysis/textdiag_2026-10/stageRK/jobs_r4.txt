@@ -1,0 +1,16 @@
+R4 coco mideval
+R4 coco decoding
+R4 coco near
+R4 coco collision
+R0 coco mideval
+R4 nus mideval
+R4 nus decoding
+R4 nus near
+R4 nus collision
+R0 nus mideval
+R4 flickr25k mideval
+R4 flickr25k decoding
+R4 flickr25k near
+R4 flickr25k collision
+R0 flickr25k mideval
+R4 coco probe

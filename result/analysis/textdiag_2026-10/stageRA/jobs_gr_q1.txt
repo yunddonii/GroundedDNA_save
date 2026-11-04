@@ -1,0 +1,2 @@
+gr_coco_off_s42|/home/yschoi/GroundedDNA/result/261016+mscoco_setting1_td1_coco_S2cK64G0OFF_N44_s42+bs+64+e+60+proj_lr+0.001|--targets coco_targets_v6c1f.npz --modes D
+gr_flickr_on_s43|/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001|--modes T,TS,TX,D

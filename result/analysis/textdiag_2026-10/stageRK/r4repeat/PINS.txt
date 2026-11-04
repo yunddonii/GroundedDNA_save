@@ -1,0 +1,49 @@
+# R4-REPEAT pins (2026-11-03 20:24 KST; review_macro_r4_repeat_20261103 section 3). No training; fixed R4; seeds 43/44 parents; seed-42 outputs reused unmodified.
+Scope: 6 cells (manifest.txt) x R4 {mideval, decoding, near, collision} = 24 scorer calls + 6 R0 wrapper mideval parity checks; CPU only, xargs -P 10 x OMP 4 (128 cores, load 0.36 at pin time). Expected ~20-30 min (seed-42 R4 screen: 16 jobs in ~5 min at -P 20); budget bound 2 h.
+Controls: every R4 log must show patched_calls > 0 and mask / lift-order / UOT-premask max abs diff <= 1e-5 (numeric tolerance, finite); R0 wrapper mideval must equal the recorded BIOG mAP@R / unique of each parent exactly. Summary: 3-seed paired means (general screen; collision signal; AP/near protection separately; INCOMPLETE on any missing / non-finite input). Seed-42 FAIL preserved.
+## manifest sha256 a86f7bbbc42ab85f
+coco 43 /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco 44 /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+nus 43 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+nus 44 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k 43 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k 44 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+## parent checkpoints
+0a125197d6a870ba50370b678a1b96fbd781be48d97148598c980f253873f234  /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth
+7f2183b4f656998547ab04951ec79f53b13313fe91439df3d0c15a099af937c4  /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth
+02751c85580be991af5df2fdb5e40faae847d1bdd7c8875a17ee27bb3f9eda8f  /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth
+c4db7e8768f9599e71e4534481fb1bc28667c677e00db6e6157e7eb66db783b9  /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth
+ba87e5b71010d65c8103b2eeada22606372e63da67ab06d94c62f6486c3c027b  /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth
+73e2ca5607449d9aaa220ba6f59d1d015014f36f9f46bdb0f4645a56e2defc35  /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth
+## source sha256
+b91efe73e5283f0f2926ec62fdc494fc2c2383b74a3fb1eb164a1cf4eaa4197c  stageRK/rk_score.py
+6136a561312b983a45ee820eeee4b5e1e9e7269cde430d2d50169a76531aeffb  stageRK/r4repeat/run_r4repeat.sh
+c5af239e5ad28e38485cc8ac83999c6d6b668ca9bbfe3f2b3f4d3f1aac44034d  stageRK/r4repeat/summarize_r4repeat.py
+9db8dffb57b37e519aa74d471ea8fff77ce6d1d62c7d5fb704811b2b885f5213  stageRA/summarize_rcd.py
+8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb  stageRA/postbio_score.py
+bb1dc68e320d06d3ccbbb7e031403d76b83f5630087b2c4db7d2c972c3ae6d76  stageRA/collision_decomp.py
+58a5cf40535278f908b9843469b131696e7cc3db982cbf148565dda7411f2b99  stageRA/codon_distance_sharing.py
+b0c4af1b88ed90499a9542d3964793554ebfe15e9babacf9755c33fffa3f00b2  stagePD/offline_mideval.py
+3e84849e009465cdb79ea15efa1f443845d8dd0f23e23d160fd36699204c613d  stagePD/codon_word_decoding.py
+6084153384d059f612535ebb0980f23836f825d45cb15c3a1675172ebe970a89  /home/yschoi/gdna_textdiag/model_siglip2.py
+4e45dd47c5d2692a24647754b156b6acb909a3c88fdd5b345f37685178912609  /home/yschoi/gdna_textdiag/models/semantic_router.py
+## reused seed-42 R4 outputs (unmodified)
+0f3777fbf7205a177958d6c5cdb4e94672705fa3cad1c98766406eb03eb53be5  stageRK/out/R4
+8e510123f4368bf9c952fdabd52af7bf41d1cdf11b0062c270e89b18d0febc02  stageRK/out/R4
+290a14f154edcc4d294ab81b0bd25bc54b055868a4c2da0224bff7dc34eb6097  stageRK/out/R4
+0b481222557777cbbc6191ad469fa479b01b3f84ed2eed4779a3a68ca3857ec1  stageRK/out/R4
+151bc56bc0ed14b5b76b779ece1edaab1de1549f6fcc22ba0a0e4051c9bdec44  stageRK/out/R4
+ab769a4a0f2cad7008336e452c7895f5b78baadf59a049dc6991e95eb14a6db9  stageRK/out/R4
+4a068b304de4cab80706683267bde4d35f420f2a80f55b1289d7748b84abc045  stageRK/out/R4
+43756e509df94c77d731f09b6a1e2c4bec4ae14e74535f77b2f5a70176d2037e  stageRK/out/R4
+10b7c6f19d02aeb834a38e23ca981722f5f3138ac869fc8827756690ee9e8f95  stageRK/out/R4
+f87ab386369df534144ee9fe834ad9dff9a431a493a8ccbd621d3e87977b178e  stageRK/out/R4
+2f65fa62a134142ead3b9adbe42efed459bba9a0775f98a6dcee7cdacaaba1be  stageRK/out/R4
+c7d3a569e166e8c794f38dbb6b5f489945607624ffa8d3501ac0b67e5665cf3f  stageRK/out/R4
+7b8b9f5f4c6bafc64236757379bda1c9260b4ae1a39d034ea79206cc7c0d4289  stageRK/out/R4
+## launch
+tmux_run.sh r4repeat bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/run_r4repeat.sh all
+## dry run: stand-in (seed-42 R4 outputs as 43/44) -> complete verdict rc 0; NaN in one mAP -> INCOMPLETE rc 1.
+## post-run (2026-11-03 20:31 KST)
+run: tmux r4repeat rc=0, 328 s, 20:24:19 -> 20:29:47; 24/24 R4 + 6/6 R0 scored; 24 R4 logs pass the numeric controls; R0 wrapper parity 6/6 exact
+SUMMARY_RK_R4_REPEAT.md sha256 414634375627399f; summarize_r4repeat.py c5af239e5ad28e38 (R4 output path fix applied before launch; dry-run noted)

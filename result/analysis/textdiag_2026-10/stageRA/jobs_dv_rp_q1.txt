@@ -1,0 +1,2 @@
+dv_rp_V6c1fK64apG0PSAe15DV_N44_s43|/home/yschoi/GroundedDNA/result/261028+mscoco_setting1_td1_coco_V6c1fK64apG0PSAe15DV_N44_s43+bs+64+e+60+proj_lr+0.001|model_state_dict.pth|--targets coco_targets_v6c1f.npz --modes T,D
+dv_rp_V6c1fK64apG0PSDV_N44_s43|/home/yschoi/GroundedDNA/result/261028+mscoco_setting1_td1_coco_V6c1fK64apG0PSDV_N44_s43+bs+64+e+60+proj_lr+0.001|model_state_dict.pth|--targets coco_targets_v6c1f.npz --modes T,D

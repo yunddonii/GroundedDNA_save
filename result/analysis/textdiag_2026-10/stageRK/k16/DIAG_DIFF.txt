@@ -1,0 +1,51 @@
+19c19
+< import json, os, runpy, sys
+---
+> import json, math, os, runpy, sys
+34c34,45
+<       "cluster_size_min": None, "cluster_size_mean_max": 0.0, "mask_ctrl_maxdiff": 0.0, "lift_order_maxdiff": 0.0}
+---
+>       "cluster_size_min": None, "cluster_size_mean_max": 0.0, "mask_ctrl_maxdiff": 0.0, "lift_order_maxdiff": 0.0,
+>       "finite_checks": 0, "final_empty_clusters": 0, "final_cluster_slots": 0, "images_with_empty": 0, "empty_row_mass_sum": 0.0, "empty_row_mass_max": 0.0,
+>       "image_mass_min": None}   # (K16 diagnostics: recorded only; no output-changing computation)
+> 
+> 
+> def _fin(name, x):
+>     """(K16 diagnostic) raise unless every element of x (tensor or scalar) is finite; counts the checks."""
+>     ok = bool(torch.isfinite(x).all()) if torch.is_tensor(x) else math.isfinite(float(x))
+>     if not ok:
+>         raise RuntimeError(f"[rk-k16] non-finite {name}")
+>     ST["finite_checks"] += 1
+>     return x
+99a111
+>         _fin("P0", P0); _fin("Ppre", Ppre)
+102c114,115
+<         ST["ctrl_maxdiff"] = max(ST["ctrl_maxdiff"], float((Pn - Ppre).abs().max()))
+---
+>         _fin("Pn", Pn)
+>         ST["ctrl_maxdiff"] = max(ST["ctrl_maxdiff"], _fin("ctrl_maxdiff", float((Pn - Ppre).abs().max())))
+108a122,125
+>             _fin("Pc_before_empty_zeroing", Pc)
+>             _em = (Pc * (cnt == 0).unsqueeze(-1).to(Pc.dtype)).sum((1, 2))                                  # [B] empty-row mass before zeroing
+>             ST["empty_row_mass_sum"] += float(_em.sum()); ST["empty_row_mass_max"] = max(ST["empty_row_mass_max"], float(_em.max()))
+>             _ne = (cnt == 0).sum(1); ST["final_empty_clusters"] += int(_ne.sum()); ST["final_cluster_slots"] += B * K; ST["images_with_empty"] += int((_ne > 0).sum())
+112c129
+<                 ST["mask_ctrl_maxdiff"] = max(ST["mask_ctrl_maxdiff"], float((topp_mask(Ppre, kw) - P0).abs().max()))
+---
+>                 ST["mask_ctrl_maxdiff"] = max(ST["mask_ctrl_maxdiff"], _fin("mask_ctrl", float((topp_mask(Ppre, kw) - P0).abs().max())))
+114c131
+<                 ST["lift_order_maxdiff"] = max(ST["lift_order_maxdiff"], float((topp_mask(lift(Pc), kw) - P).abs().max()))
+---
+>                 ST["lift_order_maxdiff"] = max(ST["lift_order_maxdiff"], _fin("lift_order", float((topp_mask(lift(Pc), kw) - P).abs().max())))
+118a136,139
+>         _fin("P", P); _im = P.sum((1, 2))
+>         if not bool((_im > 0).all()):
+>             raise RuntimeError("[rk-k16] an image has zero total routing mass")
+>         ST["image_mass_min"] = float(_im.min()) if ST["image_mass_min"] is None else min(ST["image_mass_min"], float(_im.min()))
+155c176,179
+<         "mask_ctrl_maxdiff_vs_current": ST["mask_ctrl_maxdiff"], "lift_order_maxdiff": ST["lift_order_maxdiff"]}
+---
+>         "mask_ctrl_maxdiff_vs_current": ST["mask_ctrl_maxdiff"], "lift_order_maxdiff": ST["lift_order_maxdiff"],
+>         "K": K_OF.get(MODE), "finite_checks": ST["finite_checks"], "final_empty_clusters": ST["final_empty_clusters"], "final_cluster_slots": ST["final_cluster_slots"],
+>         "images_with_empty_cluster": ST["images_with_empty"], "empty_row_mass_sum": ST["empty_row_mass_sum"], "empty_row_mass_max": ST["empty_row_mass_max"],
+>         "image_routing_mass_min": ST["image_mass_min"]}

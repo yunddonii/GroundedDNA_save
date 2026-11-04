@@ -1,0 +1,50 @@
+# SIB seed-42 pins (2026-11-03 18:08 KST; directive_sib_pev_20261103 section 1). Written before launch; the SIB files are not edited while the run is live.
+Arms: SIB0 (beta 0), SIBb01 (beta .1); COCO T10W15 N44 / NUS N9 / Flickr N9; seed 42; from scratch; parents' exact commands through sib_entry.py; final epochs e044 / e009 (pre-specified).
+Graph (sib_graph.py, opt rows only): whitened unit caption features; affinity = empirical CDF of cosine over <= 100000 seed-42 pairs; positive = reciprocal top-8 AND s >= .995; negative s <= .5; unknown excluded. Note: on non-primary axes s .995 = cos 1.000 (identical caption strings); reciprocal top-8 among identical captions follows index order (tie).
+Loss: lambda_cibhash_ntxent and lambda_text_hash_ntxent zeroed in the base criterion; + (lambda_cib/5) global aux NT-Xent (static T) + (lambda_cib*4/5) local graph multi-positive (static T) + lambda_text_hash * image-text q64 multi-positive (tau .1) + beta * R/log2.
+Sampler: half batch positive-edge endpoints, equal quotas over axes with unused edges (each edge <= once per epoch; exhausted axis -> fill), dedup, running permutation fill; batches/epoch = len(opt)//64. Clean main forward (EMA once), aux aug0/aug1 caption-free with _ema_skip_once.
+Checkpoints: final/best saved slim (stageCK/compact_save, = _slim_state_dict); epoch ckpts every 5 (unchanged); new runs' slim best copies pruned by exact path after the final epoch dir exists.
+Expected: 6 cells on GPUs 0-3 (two GPUs run COCO then Flickr): ~65-75 min; scoring ~15 min -> summary ~21:00 KST. Space ~2.3 GB.
+## graph files
+9e92e54c09a0bb3bd941b313a313772e622cfb553b3f8c5c5577f778b7037b80  stageSIB/graph/graph_coco_s42.npz
+1720a7265d1a7e40ca67186793c0de17d93c594d51792308cc7ab290848fddab  stageSIB/graph/graph_nus_s42.npz
+31ec3617feb4027a76435e01292e7b6d3d5c9b07e3644f6c8a7548de8045fa73  stageSIB/graph/graph_flickr25k_s42.npz
+## source sha256
+61cfd6ead1576c53b743f6416f2d48268896fe9742692abeba4ce72eb03ccde0  stageSIB/sib_core.py
+f6b68b37c8765c02a546e3c7acc623ae9de96b2ec828fc26f0a7738230c1027f  stageSIB/sib_entry.py
+7605bf90fc7d4d8212c87c03d656944f8a20a109d9e2376db9090a4ee6422f78  stageSIB/build_overlay.py
+755a15e16e6053155a02c664729b4d9c22fb7e86c182b94e2cdef10b03626775  stageSIB/overlay/train_siglip2.py
+90003d9d8e2c2c5e55fae2f689ba4a5b5dace0a2a326997a9d516fbbcfa562b7  stageSIB/sib_graph.py
+55077eaf8973001e46c9236a8d70bd2783d26d106186f665473a8cffc4b12f0e  stageSIB/make_cmds.py
+bc68b87d0e43c6d4a9feee505ed1a71a521ba8c365014d2bda9c25cafea88981  stageSIB/run_sib.sh
+3a44176422193ba959dd8e82617f8e5f6e79c5d93ee1ef1b32f27d7420372da7  stageSIB/summarize_sib.py
+42ffe9da52fb78a54ee3e2c6576134d90a5cfc86160911df5b9ad3446d5bb051  stageSIB/smoke_sib_unit.py
+ba3fa72c1cebf411774733d5e47778a26b3d9d0791b969d2e6f12cd519b49aaf  stageSIB/smoke_sib_model.py
+d40a2b85446960a215351d4af3a9e8f598955582ef61fda9e168fd6db8dd81f7  stageCK/compact_save.py
+758184946fae0e7cd592eaa67bc889e3e3a3be7c94f996c862867e7e63944ce4  stageIA/view_diag.py
+c2a9acc27450f4c1ec6af72f567646f842ceff2458afd1eafd39fa72816f3123  stageIA/ia_entry.py
+da7521d576d21fcd2ed9b44d3c6941df3554ce2a9df2010dbf3156f2acd74889  stageIA/ia_reader.py
+4faf827171f2c02b07785e7cf67f38e50ec40f1c36167498796956fb561586f9  stageL/run_queue_main.sh
+23ad5fd601a38c390c8b19b6579aec4f22e38a9b25febf9764a3e35a7ee4da30  stageGD/global_dna.py
+9db8dffb57b37e519aa74d471ea8fff77ce6d1d62c7d5fb704811b2b885f5213  stageRA/summarize_rcd.py
+8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb  stageRA/postbio_score.py
+bb1dc68e320d06d3ccbbb7e031403d76b83f5630087b2c4db7d2c972c3ae6d76  stageRA/collision_decomp.py
+58a5cf40535278f908b9843469b131696e7cc3db982cbf148565dda7411f2b99  stageRA/codon_distance_sharing.py
+b0c4af1b88ed90499a9542d3964793554ebfe15e9babacf9755c33fffa3f00b2  stagePD/offline_mideval.py
+3e84849e009465cdb79ea15efa1f443845d8dd0f23e23d160fd36699204c613d  stagePD/codon_word_decoding.py
+6084153384d059f612535ebb0980f23836f825d45cb15c3a1675172ebe970a89  /home/yschoi/gdna_textdiag/model_siglip2.py
+cc99c367d7715161bace6c71ed8e531a548bc240e8286809dd7a711b54cc1b99  /home/yschoi/gdna_textdiag/loss_siglip2.py
+1f6bb1a02d432bb78a9615d4fd1c6ecdec26b47982bf168f8f7de8c33610bb7c  /home/yschoi/gdna_textdiag/train_siglip2.py
+5616b8af37e9c674c22221caeddc2b7dc01857b328eb905b4f0ee4fdf451a0a2  /home/yschoi/gdna_textdiag/config.py
+fa7545908664502a5a4f20fe8d3441b42d5f441653d1310dc4fbf08c1bb14e27  /home/yschoi/gdna_textdiag/dataloaders.py
+## commands
+a68d0fb3a3862678 stageSIB/cmds/td1_coco_V6c1fK64apG0PSLT10W15SIB0_N44_s42.cmd
+422cbb980350d938 stageSIB/cmds/td1_coco_V6c1fK64apG0PSLT10W15SIBb01_N44_s42.cmd
+a8d888275cea407a stageSIB/cmds/td1_flickr_V6fK64apG0PSSIB0_N9_s42.cmd
+4731537f31abc998 stageSIB/cmds/td1_flickr_V6fK64apG0PSSIBb01_N9_s42.cmd
+f9ea36921f26ec91 stageSIB/cmds/td1_nus_V6fK64apG0PSSIB0_N9_s42.cmd
+6aa9f90c349404a7 stageSIB/cmds/td1_nus_V6fK64apG0PSSIBb01_N9_s42.cmd
+## loader: SIB runs are CURRENT-architecture models; scorers use the default pinned path (no entry). Training entry: sib_entry.py --sib b0|b01 --graph <npz> --.
+## launch
+tmux_run.sh sib_s42 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSIB/run_sib.sh all "0 1 2 3"
+## smoke: unit (flickr, coco) all true; Flickr 1-epoch off parity 54/54 cols x 2 epochs == parent; b0 / b01 1-epoch rc 0 (140 SIB steps); model smoke PASS (EMA/revival clean +1 aux +0, aux buffers unchanged, routing text + student plan, beta arms equal components, total diff = .1 R, finite grads, eval repeat identical, BIOG 1.0/15); result-path fix re-smoke rc 0 (run dir in worktree result/).

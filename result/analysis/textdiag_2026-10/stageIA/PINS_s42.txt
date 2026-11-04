@@ -1,0 +1,44 @@
+# IA seed-42 pins (2026-11-03 17:17 KST; directive_independent_attention_20261103 + decision_ia_tau_launch_20261103). Written before launch; the tree is not edited while the run is live.
+Fixed: IA reader A = softmax_n(<Q/|Q|, K/|K|> / tau), tau = .01 for all datasets / train / eval (changed once from .1 after the 32-train-row .1/.01 check and the 1-epoch smoke; no grid). K = frozen CLIP visual_projection(post_layernorm(dense)) 512 (no_grad); Q = FreeAnchorRouter(512, 4) on K.detach(), image-only, not detached (main loss reaches Q); V = visual_adapter(residual) 768; z_m = sum_n A[m, n] V_n. No UOT / top-p / axis normalisation; padding mask only. Training routes with Q only (captions = targets); anchor distillation to the raw CLIP 512 captions (lambda 1, has_text rows); lambda_plan_distill 0, lambda_wasserstein 0, lambda_cibhash_kl 0; every other loss as the parent.
+Cells: from scratch, the parents' exact commands + entry + --routing_space clip_dense + plan 0 + wasserstein 0 - top-p flags - plan_distill_target; seed 42; final epoch pre-specified COCO e044, NUS / Flickr e009. Guard: selection_policy final-BIOG screen guard; collision metrics improved = U/N up AND pair down, separate from the guard.
+Expected: training ~45-50 min (COCO N44 bottleneck; NUS / Flickr ~10 min) on 3 idle GPUs, scoring ~15 min -> summary ~18:35 KST. Space ~2.7 GB (3 runs after their own best copies are pruned).
+## split ids (RC-P outputs)
+coco {'opt': '997e61d449bd72ae', 'A': 'a9ec949ad0620afb', 'B': 'f8b0d1705ce09395', 'val': 'bd6011995f5ff572'}
+nus {'opt': '1fbd6e7ccd0227da', 'A': '4814b756eb784362', 'B': '8624df5b4b806057', 'val': '9627cff4f47082f6'}
+flickr25k {'opt': '572726af98c3169c', 'A': '63cbda7fcb281f36', 'B': '4272a70cd242f74b', 'val': '75a9088d2e519bbc'}
+## source sha256
+da7521d576d21fcd2ed9b44d3c6941df3554ce2a9df2010dbf3156f2acd74889  stageIA/ia_reader.py
+c2a9acc27450f4c1ec6af72f567646f842ceff2458afd1eafd39fa72816f3123  stageIA/ia_entry.py
+04f0177ec5a04f8911e7f21f15152145b97f1154c4c17e858cab1a3827ac52b0  stageIA/make_cmds.py
+758184946fae0e7cd592eaa67bc889e3e3a3be7c94f996c862867e7e63944ce4  stageIA/view_diag.py
+6ab2129cddb636907dc0fc45f448ec7a34df9dcdbfd11bdcf16b96db67546673  stageIA/smoke_ia.py
+4493a90a5beda669bfbba6aec258364bfef703f51a07d9fb6035009af810674e  stageIA/tau_check.py
+2541d8089e053e7273f0dca92c4791738fea71bc27a0afcc2d1a7850743d92eb  stageIA/run_ia.sh
+2018eff2a9a5c74f36f15e0e25915392739645d5e6bbd6a3d31f486b57cdde55  stageIA/summarize_ia.py
+4faf827171f2c02b07785e7cf67f38e50ec40f1c36167498796956fb561586f9  stageL/run_queue_main.sh
+23ad5fd601a38c390c8b19b6579aec4f22e38a9b25febf9764a3e35a7ee4da30  stageGD/global_dna.py
+9db8dffb57b37e519aa74d471ea8fff77ce6d1d62c7d5fb704811b2b885f5213  stageRA/summarize_rcd.py
+8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb  stageRA/postbio_score.py
+bb1dc68e320d06d3ccbbb7e031403d76b83f5630087b2c4db7d2c972c3ae6d76  stageRA/collision_decomp.py
+58a5cf40535278f908b9843469b131696e7cc3db982cbf148565dda7411f2b99  stageRA/codon_distance_sharing.py
+b0c4af1b88ed90499a9542d3964793554ebfe15e9babacf9755c33fffa3f00b2  stagePD/offline_mideval.py
+3e84849e009465cdb79ea15efa1f443845d8dd0f23e23d160fd36699204c613d  stagePD/codon_word_decoding.py
+6084153384d059f612535ebb0980f23836f825d45cb15c3a1675172ebe970a89  /home/yschoi/gdna_textdiag/model_siglip2.py
+4e45dd47c5d2692a24647754b156b6acb909a3c88fdd5b345f37685178912609  /home/yschoi/gdna_textdiag/models/semantic_router.py
+cc99c367d7715161bace6c71ed8e531a548bc240e8286809dd7a711b54cc1b99  /home/yschoi/gdna_textdiag/loss_siglip2.py
+1f6bb1a02d432bb78a9615d4fd1c6ecdec26b47982bf168f8f7de8c33610bb7c  /home/yschoi/gdna_textdiag/train_siglip2.py
+5616b8af37e9c674c22221caeddc2b7dc01857b328eb905b4f0ee4fdf451a0a2  /home/yschoi/gdna_textdiag/config.py
+fa7545908664502a5a4f20fe8d3441b42d5f441653d1310dc4fbf08c1bb14e27  /home/yschoi/gdna_textdiag/dataloaders.py
+cf7d920597751bfacb6755df4889082b6be1821751ba1888c60de0702ac303ee  /home/yschoi/gdna_textdiag/extraction_siglip2.py
+72b4d24de0175b3c3c9b72f44c1040681c59134c9443c3762e770400adf505a0  /home/yschoi/gdna_textdiag/evaluation_siglip2.py
+## commands
+6169410348cc6a4b stageIA/cmds/td1_coco_V6c1fK64apG0PSLT10IA_N44_s42.cmd
+ffd852a48df5d122 stageIA/cmds/td1_flickr_V6fK64apG0PSIA_N9_s42.cmd
+1121c43582dda9a9 stageIA/cmds/td1_nus_V6fK64apG0PSIA_N9_s42.cmd
+## launch
+tmux_run.sh ia_s42 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageIA/run_ia.sh all
+## smoke: parity --ia 0 1-epoch Flickr 54/54 log.csv cols == parent; IA 1-epoch Flickr (tau .1) rc 0; smoke_ia (a)-(e) all true at tau .1 and at tau .01 (stageIA/smoke/smoke_ia_flickr_tau01.json: effective patches 77.5 loaded / 36.5 fresh); (f) mideval through entry ran the reader; without entry the codes differ.
+## post-run summary source (2026-11-03 17:55 KST; decision_ia_tau_launch_20261103 completion fix; re-summary of existing artifacts only)
+bf7099ec66fa85ecb97ad4865c4a1d7ebd7d2510e9f478965edd9a91419997f7  stageIA/summarize_ia.py
+launch summarizer 2018eff2 outputs kept as SUMMARY_IA_s42_launch_summarizer_2018eff2.md/.json (same guard verdicts)
+run: tmux ia_s42 rc=0, 2208 s, end 2026-11-03 17:54:37; trained 3/3; scored 12/12 + viewdiag 3/3; 0 scorer logs without reader calls

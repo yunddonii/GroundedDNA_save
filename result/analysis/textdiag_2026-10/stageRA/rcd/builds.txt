@@ -1,0 +1,15 @@
+coco_base_s42 /home/yschoi/GroundedDNA/result/261022+mscoco_setting1_td1_coco_V6c1fK64apG0PS_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco_base_s43 /home/yschoi/GroundedDNA/result/261022+mscoco_setting1_td1_coco_V6c1fK64apG0PS_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco_base_s44 /home/yschoi/GroundedDNA/result/261022+mscoco_setting1_td1_coco_V6c1fK64apG0PS_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+nus_base_s42 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+nus_base_s43 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+nus_base_s44 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k_base_s42 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k_base_s43 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k_base_s44 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+coco_T10W15_s42 /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco_T10W15_s43 /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco_T10W15_s44 /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+id_coco_base_s42 /home/yschoi/GroundedDNA/result/261022+mscoco_setting1_td1_coco_V6c1fK64apG0PS_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044 --identity
+id_nus_base_s42 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 --identity
+id_flickr25k_base_s42 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 --identity

@@ -1,0 +1,4 @@
+nus_off_s43|/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s43+bs+64+e+60+proj_lr+0.001|model_state_dict.pth| --modes D --save_maps maps/nus_off_s43.npz
+flickr_off_s42|/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s42+bs+64+e+60+proj_lr+0.001|model_state_dict.pth| --modes D --save_maps maps/flickr_off_s42.npz
+flickr_off_s44|/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s44+bs+64+e+60+proj_lr+0.001|model_state_dict.pth| --modes D --save_maps maps/flickr_off_s44.npz
+coco_off_s43|/home/yschoi/GroundedDNA/result/261016+mscoco_setting1_td1_coco_S2cK64G0OFF_N44_s43+bs+64+e+60+proj_lr+0.001|model_state_dict.pth|--targets coco_targets_v6c1f.npz --modes D --save_maps maps/coco_off_s43.npz

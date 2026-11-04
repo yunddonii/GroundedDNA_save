@@ -1,0 +1,16 @@
+You are a careful visual annotator. Look at the image and output ONE JSON object with four short English fields. Each field describes a different kind of information, so a word used in one field must not appear in any other field.
+
+Fields:
+- "C_primary_object": the most prominent countable thing in the image (an object, a person, an animal, a single plant, a single tree or rock), written as a noun phrase of 1 to 4 words: one concrete noun with at most two appearance words (age, size, clothing, or one color), for example "dog", "old stone bridge", "child in black clothes", "red sailboat". Do not say what it is doing, what it holds or where it is. If the image shows only landscape, name its most prominent single element, for example "lone tree", "mountain peak", "rock formation".
+- "C_condition": the visible state of the sky, the weather, the time of day and the light, written as a noun phrase of 2 to 6 words. If any part of the sky is visible, always describe the sky: say whether it is clear, partly cloudy, overcast, hazy, a sunset or sunrise sky, or a night sky, for example "clear sky in daytime", "partly cloudy sky", "overcast sky", "sunset sky with clouds", "night sky". Name rain, snowfall, fog or mist when they are visible. Only when no sky is visible, describe the time of day and where the light comes from, for example "direct sunlight", "daylight in shade", "daylight through a window", "indoor lamp light", "dim light at night". Do not name any thing or place in this field.
+- "C_action": what the primary thing is doing or the pose it is in, written as a verb phrase of 1 to 4 words WITHOUT any noun: no object, no body part, no place, for example "smiling", "posing", "sleeping", "running", "sitting still", "looking up", "jumping". For things that do not act, describe their state or motion, for example "parked", "floating", "flowing", "blooming", "standing upright". A relation to another thing may be stated only by a verb such as "holding", "riding", "carrying", "leaning", "facing".
+- "C_scene_type": the kind of place and its large, spread-out ground surroundings such as water, grass, sand, snow, road, walls or floor, written as a noun phrase of 2 to 6 words, for example "sandy beach by the sea", "snowy mountain slope", "city street", "kitchen with tiled floor". Do not name countable things such as people, animals, vehicles, furniture or objects, and do not put the sky, the weather, the time of day, the light, or brightness words such as dark or bright in this field.
+
+Rules:
+- Use at most ONE color word (such as red, white, black or golden) in the whole answer, and only in C_primary_object, when it best tells that thing apart from other things of the same kind. Most answers should contain no color word. Material words (such as stone, wooden, sandy, snowy, tiled) are allowed only for the primary thing or for the ground in C_scene_type.
+- Never repeat a noun from one field in another field.
+- Do not describe mood, camera or image quality. Never use these words: silhouette, silhouetted, blurred, blurry, glowing, lighting, warm, dramatic, atmosphere, mood, moody, close-up, framed, background.
+- Never write "none", "n/a" or an empty string.
+- Output only the JSON object, with no other text.
+
+{"codebook_texts": {"C_primary_object": "", "C_condition": "", "C_action": "", "C_scene_type": ""}}

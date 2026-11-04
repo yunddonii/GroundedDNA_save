@@ -1246,3 +1246,194 @@ a permutation control for the final N9 checkpoint; no new arm is trained for it.
 stageV6/SOURCE_DIGESTS_amend20.txt). It differs from amend19 only in the four evaluator files of the projection-policy patch (fixed version, applied
 03:47:51) and the new test. Suite: 43 failed (the known pre-patch list, 0 new), 1875 passed, 55 skipped. Any later cell that uses the evaluator's
 policy option runs under amend20; cells already scored stay under their own pins.
+
+## Addendum LAMD (2026-10-31, written before any command of this addendum; user decision 2026-10-31: "공통 모델 = 아키텍처·학습 방법·손실 ON/OFF 통일; 손실 가중치·tau/p·레이어 수·Qwen prompt 등 하이퍼파라미터는 데이터셋별; 각 데이터셋별로 최고의 손실 가중치 조합을 찾는다"; retrieval floor = best 30-bit baseline + .01 on the official test)
+
+**Context (already recorded, official test, global-first rule for every method).** v6 base vs the best baseline (OH): NUS +.0016, Flickr +.0059 — both
+below the user's floor (+.01); MS-COCO unknown (our COCO test is sealed). Therefore the per-dataset selection is retrieval-first; interpretability may not fall.
+**Arms (one change each vs that dataset's v6 base; seeds 42-44; everything else unchanged):** CBH λ_cibhash_ntxent x1.5 (COCO 2.25, NUS 2.25, Flickr 1.5);
+CBL x2/3 (1.0, 1.0, 0.67); THH λ_text_hash_ntxent x2 (.2, .1, .1); TMH λ_xmodal_commit and λ_text_code_kl x2 (.2, .1, .1; text_hash unchanged).
+4 x 3 datasets x 3 seeds = 36 cells, tags `…L{CBH,CBL,THH,TMH}`; one real 5-epoch smoke per dataset first; pin amend20; disk >= 20 GB free.
+**Candidates per dataset:** base, the three LAM points (their numbers were already seen; this selection rule was written after seeing them — disclosed),
+and the four LAMD arms. **Eligible** = the LAM screen unchanged (all four axes own-lift mean Δ_rel >= -.05; mean ΔS4 on the global-first DNA >= 0;
+mean Δ val mAP@R (log) >= -.008; mean Δ unique >= -.05). **Selection:** every candidate (base included) is scored the same way for val mAP@R on the
+global-first DNA (stageRA/postbio_score.py --mode BIOG around stagePD/offline_mideval.py, final checkpoint); among eligible ∪ {base} the highest mean
+BIOG val mAP@R; the tie set = that candidate and every eligible candidate within .003 of it; within the tie set the largest mean ΔS4 (BIOG; base = 0).
+**Reported, not gates:** the val gain the floor would need if the test margin transferred (NUS +.0084, Flickr +.0041; val/test shifts are not
+transferable), codon-only decoding AP, slot cosine, Agreement, per-axis own lift. A second stage that combines single changes is not automatic.
+n = 3, descriptive, no test; the official test is not read.
+
+## Addendum G6b (2026-10-31, offline, no network retraining; written before any command): which part of G6 costs retrieval
+
+G6 kept the deployed router fixed (requant.py wraps forward after routing: slot tokens unchanged), so routing cannot explain differences between
+CURRENT and the re-quantised variants. G6b separates the partition from the re-quantisation / codon-inheritance procedure. Tool `stageRA/requant2.py`
+(= requant.py + a feature-space option; requant.py untouched): partition space `word` (G6; control: the refit must reproduce the G6 MAJ and BIJ tables
+exactly), `vis` (k-means on the standardised slot token, i.e. a visual partition close to the trained codebook), `hyb` (concatenation of the
+standardised token and the standardised predicted word scores, each block divided by sqrt(its width): equal weight). Codon tables MAJ / BIJ as in G6.
+v6 base finals, 3 datasets x seeds 42-44, global-first projection; scorers offline_mideval (val mAP@R), codon_word_decoding, global_stratified.
+**Readings.** (a) vis+MAJ val mAP@R >= CURRENT - .008 on 3/3 → the re-quantisation procedure is benign and G6's loss is attributed to the word-score
+partition; otherwise the procedure explains part of it. (b) hyb is a viable region iff, with MAJ or BIJ, Δ val mAP@R >= -.008 and Δ mean decoding AP
+>= +.02 on >= 2 of 3 datasets; that would justify proposing a trained semantic-hybrid codebook (user decision), not start one. n = 3, descriptive, no test.
+
+**Note to addendum G6b (2026-10-31 20:55:24 KST, before any G6b number was read; supervision review policy_amendment_lamd_g6b_20261031.txt).** Readings narrowed:
+(1) every variant is a joint intervention (partition + codon assignment + global-first projection on frozen tokens); "vis" is a standardised-token
+k-means, not the learned VQ, so a vis pass does not prove the procedure harmless or the word partition the sole cause, and a vis fail does not prove the
+procedure is the cause — each result is reported as that combined intervention. (2) MAJ is the more direct partition comparison; BIJ also changes the
+codon geometry per space. (3) hyb changes two things (adds the visual block and standardises the word block); a pass speaks only for this fixed design.
+(4) "global unchanged" holds before the projection only. (5) Units: per dataset the mean over seeds 42-44; "3/3" in reading (a) = all three datasets;
+the 2-of-3-datasets threshold in (b) is only a criterion for proposing a design, not adoption of a common final model nor evidence that weak axes are
+protected. (6) No mixing-ratio grid or training starts automatically after G6b. LAMD: no arm sets a weight to 0 (no loss is switched off).
+
+**Control deviation, addendum G6b (2026-10-31 21:22:12 KST, before any G6b vis / hyb number was read).** The written control ("refit must reproduce the G6 MAJ
+and BIJ tables exactly", checked as tables AND k-means centres bit-identical) FAILED as written: centres differ by <= 3.4e-7 (6 threads) and <= 2.4e-7
+even at G6's own 12 threads, while scaler and ridge are bit-identical (same slot tokens), iteration counts are equal and the MAJ / BIJ tables are 100 %
+identical on every slot of all three datasets. Cause: run-to-run order of sklearn's multi-threaded k-means centre reduction (not a code difference).
+Downstream check run instead (requant2 word fit, MAJ, offline_mideval, seed 42): val mAP@R and unique are identical to G6 on all three datasets
+(|Δ| = 0.0). I treat the control as passed by tables + downstream identity and report the failed written form; vis / hyb fits are single runs of a
+procedure that is reproducible only to ~1e-7 in its centres.
+
+**Note to addendum LAMD (2026-10-31 21:24:49 KST, before any LAMD cell finished; supervision review_lamd_scoring_20261031.txt).** (1) Exact ΔS4 tie inside the
+tie set: the base wins, else the first candidate in table order (already in summarize_lamd.py's header at 20:58, before any result). (2) Every required
+raw input of the base and of every candidate, per seed (four axes' own lift, S4 on the global-first DNA, log val mAP@R, unique, BIOG val mAP@R), must be
+present and finite; one missing / NaN / Inf value leaves that dataset INCOMPLETE with no choice (no candidate is dropped silently). Rules and thresholds
+unchanged.
+
+## Addendum G6c + HQT (2026-11-01 16:50:54 KST, before any command of this addendum; supervision directions_20261101.txt relaying the user's 11-01 instruction to analyse the three directions and order the next work: HQ / G6c main path, short NUS diagnosis in parallel, deploy-time hyb_MAJ not re-run)
+
+**HQ metric (design r1.1, fixed here for G6c and HQ).** Local slots m = 1..4; global slot untouched. d_m(z, k) = ||u(z) - u(c_k)||^2 / D + alpha^2 ||w(z) - w(c_k)||^2 / V_m.
+u = per-dimension standardisation with mean and population std over the slot's ACTIVE codewords; w = per-dimension standardisation (same rule) of
+s(x)_v = cos(x, a_v); std floor max(std, .01 x median std, 1e-6); statistics recomputed from the current codewords at every assignment. Anchors a_v =
+model._local_raw_to_anchor_tokens (per-slot whitening -> per-slot adapter, the caption pipeline) applied to the frozen CLIP ViT-B/16 text feature of
+each vocabulary word encoded bare, exactly as caption phrases are encoded (no template), no gradient. Vocabulary = codon_word_decoding.distinctive_vocab
+on opt_train captions (decoder's rule). alpha = 0 (HQ0) skips the word block. Active codewords: 0 -> error; 1 -> the slot falls back to euclidean
+assignment (counted). Non-finite statistics or distances -> error.
+**G6c (offline, v6 base finals, 3 datasets x seeds 42-44, frozen tokens = the quantizer's actual input captured by a hook).** Fit on opt_train rows only:
+starting from the trained codewords, a fixed 10-iteration heuristic (assign under the metric with statistics from the current centres; centre = mean of
+assigned tokens; an empty cell keeps its centre); final assignment with the last centres and their statistics. Deployment: a patched quantizer forward
+assigns every local token with the same metric to the fitted centres and returns them as the quantized tokens, so the model's own codon heads produce
+the codons; then the adopted global-first projection (postbio BIOG). Variants HQ (alpha 1) and HQ0 (alpha 0). Control: the same wrapper without the
+quantizer patch (CURRENT) must reproduce the existing base BIOG val mAP@R exactly on seed 42 of each dataset.
+**G6c gate (fixed):** pass iff on the same >= 2 of 3 datasets (per-dataset means over seeds 42-44): HQ Δ BIOG val mAP@R >= -.008, HQ Δ mean BIOG decoding
+AP >= +.02, and HQ - HQ0 mean decoding AP >= +.01. Missing / non-finite inputs -> no reading. Reported, not gates: per-axis own lift, S4, unique, codewords
+per codon (learned-head merging), fallback counts. Fail -> the HQ r1.1 path ends (no new loss, alpha grid, MAJ / BIJ or cutoff change).
+**HQT (only if G6c passes; no further approval).** HQ and HQ0 implemented as flags (default off, bit-identical), 2 arms x 3 datasets x 3 seeds on each
+dataset's v6 base recipe (COCO T10W15 kept separate); seed 42 of every dataset x arm first; seed 42 final BIOG val mAP@R < base - .03 -> seeds 43-44 of that
+arm are not run (cost stop, reported as such). Judgement on the same global-first DNA, seed-paired vs the v6 base finals, separately from the RAW screen:
+every axis own-lift mean relative change >= -.05, ΔS4 >= 0, Δ unique >= -.05, Δ val mAP@R >= -.008 (all on BIOG); mechanism (separate): mean decoding
+AP >= +.02 and HQ - HQ0 >= +.01 on >= 2 datasets. Reported: per-axis decoding, exact / near-codon sharing, retrieval, validity, merging. A pass is not
+final-model adoption. n = 3, descriptive, no test; the official test is not read.
+
+**NUS retrieval diagnosis (2026-11-01 16:56 KST, before the supplementary evaluation; supervision directions_20261101.txt item 3; descriptive, no gate).**
+Records first: B0 (approved anchor recipe, N4, K128) and the v6 base (K64) share the validation images (val rows of both caches are the same 1,050 images;
+val_split_ratio .1, seed 42) and mid-eval rule; the trainer logs give RAW val mAP@R B0 N4 .7225 / .7292 / .7247, v6 e004 .7113 / .7214 / .7157, v6 e009
+.7010 / .7056 / .7000. Supplement (only what is missing, once, existing checkpoints, no training): offline_mideval with the current code in PASS (RAW)
+and BIOG modes on B0 N4, v6 e004 and v6 e009 (seeds 42-44; v6 e009 BIOG already exists), through the G6c --current wrapper to also record codewords per
+codon. 15 jobs, estimated 30-40 min CPU. Output: one comparison table (bits, split, relevance, seeds, checkpoint, RAW / BIOG, projection, recipe changes),
+the observed loss location, and at most one bottleneck or "not distinguishable". No N4 stop, gate restore or old arm is started from this.
+
+**Collision decomposition (2026-11-01 17:03 KST, before any number; supervision collision_review_20261101.txt; descriptive, no gate).** On the
+image-only validation DB (opt_train rows; COCO 9,000 / NUS 9,450 / Flickr 4,500; same split and dataset call as offline_mideval) count U_K (5-codeword
+tuples), U_R (RAW 15-base DNA), U_B (global-first DNA, slot_aware_projection.batch_global_first, the function postbio BIOG uses);
+N - U_B = (N - U_K) + (U_K - U_R) + (U_R - U_B). Per stage: U / N, pair_collision = sum n_c (n_c - 1) / (N (N - 1)), singleton image fraction, largest
+bucket, collision rate among pairs sharing no dataset label (labels evaluation only; a no-label image is unrelated to everything). Per local slot: hard
+codewords used, RAW codons used, codewords per codon. Control: U_B / N must equal the existing BIOG offline_mideval unique of the same checkpoint. Runs:
+the 9 v6 base finals + COCO T10W15 x 3 now; G6c HQ / HQ0 fits afterwards as post-processing of completed outputs. Baseline comparison: no validation-DB
+comparator exists for the 30-bit baselines (trained on the full training set, evaluated on the official database) -> not measured. Budget 90 min CPU.
+
+**EMA codebook diagnosis (2026-11-01 17:19 KST, user request "codebook EMA 학습 방식이 적합하지 않을 수 있다는 것을 더 자세하게 분석"; before any number;
+descriptive, no gate; no training).** Source facts: EMA decay .99 (batch 64), revival every 50 steps below .01 x max usage; the EMA is written only by
+the caption-routed training forwards on augmented views (aug0 / aug1); the caption-free (student-routed) training forwards set _ema_skip_once
+(train_siglip2.py:1881, :1905); deployment = student routing on the plain view. Tool stageRA/ema_diag.py on the 9 v6 base finals, opt_train rows,
+quantizer EMA frozen, out["quantizer_input"] of three paths: Ta = train mode + captions + aug0 view (what the EMA was fitted to), Tp = train mode +
+captions + plain view, D = eval, no captions, plain view (deployment). Per local slot: relative quantisation error ||z - c(z)||^2 / mean ||z - mean z||^2,
+codeword agreement Ta-D and Tp-D, centre offset ||mean of a path's tokens assigned to k - c_k|| / within-cell RMS spread (usage-weighted).
+Recentring (one step, euclidean assignment kept, local slots, empty cell keeps c_k), fitted on a random half A of opt_train (seed 0):
+RC-Ta (centres = mean Ta tokens) and RC-D (centres = mean D tokens); global-first DNA val mAP@R with queries = the held-out val images and
+DB = half B (non-transductive) and DB = half A (transductive), CURRENT on the same DBs; control: CURRENT with DB = all opt_train reproduces the
+existing BIOG offline_mideval. Readings (descriptive): EMA tracks its own input if the Ta offset is small and RC-Ta ≈ CURRENT (|Δ| <= .003); a
+train / deploy distribution mismatch is indicated if the D offset and error exceed Ta's and RC-D on half B beats CURRENT on half B on >= 2 datasets.
+
+**Deviation, EMA codebook diagnosis (2026-11-01 17:41:58 KST, after the first run; disclosed).** The pre-registered "centre offset / within-cell RMS spread
+(usage-weighted)" is undefined for cells holding a single token (spread 0): on the deployment path (some cells hold 0-1 tokens) it produced values
+of 10^3-10^4, while the training-path values were finite. Replaced by: usage-weighted mean ||mean of the path's tokens in cell k - c_k|| divided by the
+slot's pooled within-cell RMS spread (sqrt of sum ||z - cell mean||^2 / N), plus the count of cells with < 2 tokens. Only this column changes; the
+retrieval and agreement readings are recomputed by the same code and must reproduce the first run exactly.
+
+## Addendum RCD (2026-11-01 18:07:46 KST, before any RC-D full-evaluation number; supervision decision_ab_ema_rcd_20261101.txt, within the user-delegated supervision scope; this evaluation was chosen AFTER seeing the half-DB EMA-diagnosis results, disclosed)
+
+**RC-D (fixed rule).** For each checkpoint: all opt_train images through the deployment path (eval, plain view, no captions; EMA writes and revival off);
+each local-slot token assigned ONCE to the original codebook by euclidean distance; each local centre replaced ONCE by the mean of its tokens (an empty
+cell keeps its centre). Global slot, encoder, router, codon heads, projection policy and every other weight fixed. The new centres are then fixed and
+used for all queries and database images (euclidean argmin; the codon heads re-code the new centres), followed by the global-first projection. No
+re-adaptation to queries or to any new database. Fitting on the opt_train database is training-data calibration (stated). Runs: the 9 v6 base finals
+and COCO T10W15 x 3; each compared seed-paired with its own CURRENT (T10W15 + RC-D vs T10W15).
+**Same-BIOG readings:** val mAP@R (per seed), validity (fraction valid, 15 nt), U / N and pair collision on the same DB (with U_K / U_R / U_B), codon-only
+decoding AP with coverage and the prior / shuffled controls (dictionary fitted on each variant's own opt_train BIOG codes and captions, applied to the
+held-out queries), per-axis own lift, S4, exact / near-codon sharing by base distance with absolute sharing rates (existing pair population); NUS
+action, Flickr action and COCO scene shown separately. CURRENT outputs are reused where split / IDs / scorer / projection / source are identical;
+COCO T10W15 CURRENT near-codon sharing is computed once (missing). **Guard (eligibility for later review only):** each axis own-lift seed-wise relative
+change mean >= -.05, mean ΔS4 >= 0, Δ unique >= -.05, Δ val mAP@R >= -.008; a retrieval-recovery claim also needs Δ mAP > 0; a collision-improvement
+claim needs both unique up and pair collision down. Passing does not waive decoding / near / composition failures; no final adoption, training,
+grid, test access or HQT restart follows. Budget: one batch, about 2 h CPU wall clock.
+
+## Addendum DW (2026-11-01 18:34:06 KST, before any code or number of this addendum; supervision review_dw_design_20261101.txt, within the user-delegated supervision scope; design r1 replaces design_ema_writer_20261101.txt's deferred-write order)
+
+**Change (one flag, --ema_writer {caption (default), notext}).** Before each caption-routed training forward (view 1 = aug0, view 2 = aug1), a no-grad
+caption-free prepass of the SAME view, same (train) mode and current parameters, with the quantizer's EMA write and revival counter skipped once
+(_ema_skip_once), produces the local slots' quantizer-input tokens; they are handed one-shot to the quantizer, which at the teacher's ORIGINAL EMA
+update point uses them, with their own nearest-codeword assignment (same distance mode and active mask, codebook before the update), as the
+statistics input for local slots 1-4 only. Global slot 0 keeps the teacher's input and assignment. The teacher's read (indices, quantized tokens,
+distances, losses), the order teacher-1 write -> teacher-1 text VQ -> teacher-2 read / write, decay .99, two writes per step and the revival schedule
+are unchanged; revival of local slots draws from the same caption-free tokens. The one-shot is consumed by the first quantizer call (the image VQ;
+the text VQ calls come later in the forward) and cleared on any exception. No new loss, no detach change (the student's route anchors stay detached),
+no decay / schedule change. Validator refuses notext with TD / path consistency, caption-free loss paths (text_code_kl notext, cibhash notext / both),
+concept_label_ema, share_codebook, quant_center_local, pq_slot_subspace, non-EMA codebook updates; runtime refuses it without cached features.
+Commitment is a co-adaptation OPPORTUNITY (teacher tokens pulled to centres whose statistics come from caption-free tokens), not a demonstrated
+reduction of the train / deploy gap.
+**Parents / cells.** Working selection: COCO T10W15 (N44), NUS base (N9), Flickr base (N9); from scratch with the parent's initialisation, seed and
+length; at most 9 cells: seed 42 x 3 datasets, then seeds 43-44 x 3 only through the gate below. No fine-tuning, no extra epochs.
+**Seed-42 cost gate (fixed now).** All three datasets: final BIOG Δ val mAP@R >= -.008, Δ U/N >= -.05, every axis own-lift relative change >= -.05
+(vs the same-seed parent); AND on the same >= 2 datasets: ΔS4 >= 0 and a real gain (Δ mAP > 0, or U/N up AND pair collision down). Otherwise the
+remaining 6 cells are not run (cost stop; one seed is neither a general refutation nor an adoption). Comparison with RC-D is descriptive only.
+**Final 3-seed judgement:** each axis seed-wise own-lift relative change mean >= -.05, mean ΔS4 >= 0, mean Δ U/N >= -.05, mean Δ mAP >= -.008, on all
+three datasets for a common-method claim; retrieval recovery Δ mAP > 0; collision improvement = U/N up AND pair collision down; decoding, near-codon,
+weak axes and composition reported, not waived. n <= 3, descriptive, no test.
+
+## Addendum CTLW (2026-11-01 19:47 KST, before any command of this addendum; supervision directive_coco_working_controls_20261101.txt, within the user-delegated supervision scope)
+
+**Purpose.** COCO's working recipe is T10W15; the existing matched OFF corresponds to the base weights. New system control: the existing validation OFF
+commands stagePD/cmds_l/td1_coco_S2cK64G0OFF_N44_s{42,43,44}.cmd with ONLY the tag and lambda_wasserstein .05 -> .15 changed (OFF-W15); 3 cells, N44, from
+scratch. ON = the existing T10W15 finals (not retrained). The OFF is a SYSTEM control: it removes the text supervision AND the caption-taught student
+router (no free_router / plan or anchor distillation), uses axis_center anchors, the s2cap cache (same images; captions unused) and no per-slot whitening;
+it is not "the same architecture minus text". No source change (DW stays default off; pin amend21).
+**Readings (ON vs OFF-W15, seed-paired, same validation queries / DB, global-first DNA):** val mAP@R, validity / length, U_K / U_R / U_B, U/N, pair
+collision, per-axis S4 / own lift, codon-only decoding AP with shuffled control and coverage, exact / near absolute sharing and lift. P1-P4 for T10W15
+with the addendum P15B definitions and thresholds (P1 S4 CI lower bound > 0 and >= 3 axes R > 0; P2 S_obj (primary + other) − OFF-W15 >= .18; P3
+R(slot 2) > 0 and > OFF-W15; P4 slot-2 codon label nMI mean over the 80 categories > OFF-W15; each 3 / 3 seeds). P5 not run (no permuted T10W15 arm).
+Missing / non-finite -> INCOMPLETE. Descriptive, n = 3, no test. Budget ~2 h.
+
+## Addendum RCP-R0 (2026-11-02 13:46:34 KST, before any code or number of this addendum; supervision review_rcp_design_20261102.txt "continue_validation", within the user-delegated supervision scope; design docs/research_supervision_20261031/design_rcp_20261102.txt as amended by that review)
+- Question: in RC-D (one euclidean mean step of the local codewords on deployment tokens) membership came from the deployment tokens' own argmin
+  to C0. RC-P keeps ONE thing different: membership = the caption-routed (Tp) index k_T0 = argmin(z_Tp, C0) of the same image and plain view; new
+  centre c'_k = mean of the deployment (D) tokens with k_T0 = k; empty cell keeps C0[k]. This does not separate centre position from membership as
+  independent causes (the means, Voronoi cells and codons all change together).
+- Fixed parents (no other checkpoint): COCO V6c1fK64apG0PSLT10W15_N44 e044, NUS V6fK64apG0PS_N9 e009, Flickr V6fK64apG0PS_N9 e009, seeds 42/43/44.
+- Paths: Tp = train mode, captions of opt_train rows, plain view, routing_mode "text" asserted; D = eval, no captions, plain view, deployment
+  routing asserted; quantizer frozen (update_mode frozen_for_diag: no EMA, no revival); token = quantizer_input, no normalisation; asserted:
+  vq_distance_mode euclidean, active mask all True, global gate disabled, codon_residual_gamma 0, codon_input_source quantized; the model's own Tp
+  and D local codebook_indices must equal argmin(z, C0). Global slot and codon-head weights unchanged; codons are re-computed from the moved
+  centres (a value change, not a lookup-only change); the codon table under C0 and C' comes from the head on the centre vectors.
+- Split: opt_train halves A / B = ema_diag.py's (positions of opt_train, numpy default_rng(0) permutation). Fit on half A only. Half B captions are
+  used only to build the fixed target k_T0(B) on C0; nothing from B enters the fit. Validation queries are caption-free; labels only as the existing
+  relevance. R0 is a check on DB rows excluded from the calibration fit, not an independent generalisation test (the model trained on A and B).
+- R0 gate (fixed now): per dataset, seed means over 42-44: on EACH of the 4 local slots, agreement of argmin(z_D(B), C') with k_T0(B) STRICTLY
+  above agreement of argmin(z_D(B), C0) with k_T0(B); AND val mAP@R (global-first DNA, same validation queries, DB = half B, configured R with
+  effective min(R, |B|) recorded, same tie rule) minus CURRENT >= -.008; on 3 / 3 datasets -> R0 PASS (a mechanism pre-check only). Any missing /
+  non-finite input or missing seed -> INCOMPLETE / HOLD, never PASS. RC-D fitted on the same half A is reported next to it, no gate.
+- Reported, no gate (no gate added after the results): half-B unique U/N and pair collision of the global-first codes; teacher support on A per
+  slot (cells with 0 / 1 / <5 members); fraction of codewords whose codon changes; codewords per codon among used codewords on B.
+- Controls (minimal): rcp.py selftest (synthetic: membership from the teacher labels not the self argmin; fixed target not re-assigned on C';
+  empty cell keeps C0) with sandbox mutants that must fail; identity control on one parent per dataset (s42): centres = C0 must reproduce the
+  CURRENT codes exactly, a swapped-centre negative must change them, and CURRENT with DB = all opt_train must equal the existing BIOG
+  offline_mideval value. No R1, DW-P, training or test in this addendum; R1 is decided by the supervision after the R0 summary
+  (SUMMARY_RCP_R0.md). Failure ends this fixed candidate at this cost, not the EMA or teacher-membership family.
