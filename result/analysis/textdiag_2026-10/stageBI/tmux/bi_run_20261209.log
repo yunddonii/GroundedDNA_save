@@ -1,0 +1,112 @@
+TMUX_RUN_START=2026-12-09 03:01:23  SESSION=bi_run_20261209
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBI/run_bi.sh 
+[t2sr-check] static CURB_coco_s42_e044: ok
+[t2sr-check] static CURB_coco_s43_e044: ok
+[t2sr-check] static CURB_coco_s44_e044: ok
+[t2sr-check] static BU0_coco_s42_e044: ok
+[t2sr-check] static BU0_coco_s43_e044: ok
+[t2sr-check] static BU0_coco_s44_e044: ok
+[t2sr-check] static BU0TKE_coco_s42_e044: ok
+[t2sr-check] static BU0TKE_coco_s43_e044: ok
+[t2sr-check] static BU0TKE_coco_s44_e044: ok
+[t2sr-check] static CURB_coco_s42_e059: ok
+[t2sr-check] static CURB_coco_s43_e059: ok
+[t2sr-check] static CURB_coco_s44_e059: ok
+[t2sr-check] static BU0_coco_s42_e059: ok
+[t2sr-check] static BU0_coco_s43_e059: ok
+[t2sr-check] static BU0_coco_s44_e059: ok
+[t2sr-check] static BU0TKE_coco_s42_e059: ok
+[t2sr-check] static BU0TKE_coco_s43_e059: ok
+[t2sr-check] static BU0TKE_coco_s44_e059: ok
+[t2sr-check] static CURB_nus_s42_e009: ok
+[t2sr-check] static CURB_nus_s43_e009: ok
+[t2sr-check] static CURB_nus_s44_e009: ok
+[t2sr-check] static BU0_nus_s42_e009: ok
+[t2sr-check] static BU0_nus_s43_e009: ok
+[t2sr-check] static BU0_nus_s44_e009: ok
+[t2sr-check] static BU0TKE_nus_s42_e009: ok
+[t2sr-check] static BU0TKE_nus_s43_e009: ok
+[t2sr-check] static BU0TKE_nus_s44_e009: ok
+[t2sr-check] static CURB_nus_s42_e059: ok
+[t2sr-check] static CURB_nus_s43_e059: ok
+[t2sr-check] static CURB_nus_s44_e059: ok
+[t2sr-check] static BU0_nus_s42_e059: ok
+[t2sr-check] static BU0_nus_s43_e059: ok
+[t2sr-check] static BU0_nus_s44_e059: ok
+[t2sr-check] static BU0TKE_nus_s42_e059: ok
+[t2sr-check] static BU0TKE_nus_s43_e059: ok
+[t2sr-check] static BU0TKE_nus_s44_e059: ok
+[t2sr-check] static CURB_flickr_s42_e009: ok
+[t2sr-check] static CURB_flickr_s43_e009: ok
+[t2sr-check] static CURB_flickr_s44_e009: ok
+[t2sr-check] static BU0_flickr_s42_e009: ok
+[t2sr-check] static BU0_flickr_s43_e009: ok
+[t2sr-check] static BU0_flickr_s44_e009: ok
+[t2sr-check] static BU0TKE_flickr_s42_e009: ok
+[t2sr-check] static BU0TKE_flickr_s43_e009: ok
+[t2sr-check] static BU0TKE_flickr_s44_e009: ok
+[t2sr-check] static CURB_flickr_s42_e059: ok
+[t2sr-check] static CURB_flickr_s43_e059: ok
+[t2sr-check] static CURB_flickr_s44_e059: ok
+[t2sr-check] static BU0_flickr_s42_e059: ok
+[t2sr-check] static BU0_flickr_s43_e059: ok
+[t2sr-check] static BU0_flickr_s44_e059: ok
+[t2sr-check] static BU0TKE_flickr_s42_e059: ok
+[t2sr-check] static BU0TKE_flickr_s43_e059: ok
+[t2sr-check] static BU0TKE_flickr_s44_e059: ok
+[t2sr-check] static: all 54 entries ok
+[bi] preflight ok; start 2026-12-09 03:01:45 KST
+[bi] stream coco_e44 rc=0
+[bi] stream coco_e59 rc=0
+[bi] stream nus_e9 rc=0
+[bi] stream nus_e59 rc=0
+[bi] stream flickr_e9 rc=0
+[bi] stream flickr_e59 rc=0
+[bi] nus e059 CURB_nus_s43_e059 extract 03:03:38
+[bi] nus e059 CURB_nus_s43_e059 gate pass 03:05:50
+[bi] nus e059 CURB_nus_s44_e059 extract 03:05:51
+[bi] nus e059 CURB_nus_s44_e059 gate pass 03:07:56
+[bi] nus e059 BU0_nus_s42_e059 extract 03:07:56
+[bi] nus e059 BU0_nus_s42_e059 gate pass 03:10:03
+[bi] nus e059 BU0_nus_s43_e059 extract 03:10:03
+[bi] nus e059 BU0_nus_s43_e059 gate pass 03:11:53
+[bi] nus e059 BU0_nus_s44_e059 extract 03:11:53
+[bi] nus e059 BU0_nus_s44_e059 gate pass 03:13:33
+[bi] nus e059 BU0TKE_nus_s42_e059 extract 03:13:34
+[bi] nus e059 BU0TKE_nus_s42_e059 gate pass 03:15:48
+[bi] nus e059 BU0TKE_nus_s43_e059 extract 03:15:48
+[bi] nus e059 BU0TKE_nus_s43_e059 gate pass 03:17:42
+[bi] nus e059 BU0TKE_nus_s44_e059 extract 03:17:42
+[bi] nus e059 BU0TKE_nus_s44_e059 gate pass 03:19:40
+[bi] nus F1 e059 table done 2026-12-09 03:22:21
+[bi] nus F2 e059 table done 2026-12-09 03:24:51
+[bi] nus e059 D-a complete 2026-12-09 03:40:26
+[bi] nus e009 CURB_nus_s42_e009 extract 03:01:46
+[bi] nus e009 CURB_nus_s42_e009 gate pass 03:03:32
+[bi] nus e009 CURB_nus_s43_e009 extract 03:03:33
+[bi] nus e009 CURB_nus_s43_e009 gate pass 03:05:40
+[bi] nus e009 CURB_nus_s44_e009 extract 03:05:40
+[bi] nus e009 CURB_nus_s44_e009 gate pass 03:07:55
+[bi] nus e009 BU0_nus_s42_e009 extract 03:07:55
+[bi] nus e009 BU0_nus_s42_e009 gate pass 03:09:47
+[bi] nus e009 BU0_nus_s43_e009 extract 03:09:47
+[bi] nus e009 BU0_nus_s43_e009 gate pass 03:11:35
+[bi] nus e009 BU0_nus_s44_e009 extract 03:11:35
+[bi] nus e009 BU0_nus_s44_e009 gate pass 03:13:02
+[bi] nus e009 BU0TKE_nus_s42_e009 extract 03:13:02
+[bi] nus e009 BU0TKE_nus_s42_e009 gate pass 03:14:45
+[bi] nus e009 BU0TKE_nus_s43_e009 extract 03:14:45
+[bi] nus e009 BU0TKE_nus_s43_e009 gate pass 03:16:33
+[bi] nus e009 BU0TKE_nus_s44_e009 extract 03:16:33
+[bi] nus e009 BU0TKE_nus_s44_e009 gate pass 03:18:37
+[bi] nus F1 e009 table done 2026-12-09 03:21:19
+[bi] nus F2 e009 table done 2026-12-09 03:23:48
+[bi] nus e009 D-a complete 2026-12-09 03:38:08
+[bi] post-run pins rc=0
+[tcx-cap] 486 files, total 208579666 bytes, cap 2147483648, missing 0 -> ok
+[tcx-cap] 216 files, total 746665 bytes, cap 209715200, missing 0 -> ok
+[bi] output bytes 209622382
+[bi] all done 2026-12-09 03:51:22 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=2999
+TMUX_RUN_END=2026-12-09 03:51:22

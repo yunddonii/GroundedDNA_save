@@ -1,0 +1,358 @@
+{
+ "cache_dir": "/data/yschoi/groundeddna_cache_v6prov/mscoco_clip_tokens",
+ "caption_file": "/data/yschoi/dataset/deephashing/cache/mscoco_qwen3_v5b_trainset.jsonl",
+ "visual_feature_file": "/home/yschoi/gdna_cache_dense/mscoco_pooled/clear_mean.f16.npy",
+ "val_rows": 1000,
+ "opt_rows": 9000,
+ "K": 128,
+ "probe_accuracy": {
+  "C_primary_object": {
+   "top1": 0.333,
+   "balanced": 0.2955,
+   "chance_top1": 0.018,
+   "K": 128
+  },
+  "C_secondary_object": {
+   "top1": 0.296,
+   "balanced": 0.259,
+   "chance_top1": 0.019,
+   "K": 128
+  },
+  "C_activity_or_relation": {
+   "top1": 0.289,
+   "balanced": 0.2603,
+   "chance_top1": 0.023,
+   "K": 128
+  },
+  "C_color_texture": {
+   "top1": 0.214,
+   "balanced": 0.1797,
+   "chance_top1": 0.018,
+   "K": 128
+  }
+ },
+ "oracle": {
+  "lexical": {
+   "per_axis": {
+    "C_primary_object": {
+     "pairs": 73930,
+     "lift_own": 5.198,
+     "lift_other_mean": 2.449,
+     "R": 0.7524,
+     "R_ci95": [
+      0.6869,
+      0.8317
+     ]
+    },
+    "C_secondary_object": {
+     "pairs": 27721,
+     "lift_own": 9.139,
+     "lift_other_mean": 3.656,
+     "R": 0.9163,
+     "R_ci95": [
+      0.8109,
+      1.0273
+     ]
+    },
+    "C_activity_or_relation": {
+     "pairs": 12035,
+     "lift_own": 5.418,
+     "lift_other_mean": 2.475,
+     "R": 0.7834,
+     "R_ci95": [
+      0.5652,
+      0.996
+     ]
+    },
+    "C_color_texture": {
+     "pairs": 15104,
+     "lift_own": 6.566,
+     "lift_other_mean": 2.73,
+     "R": 0.8775,
+     "R_ci95": [
+      0.6871,
+      1.0613
+     ]
+    }
+   },
+   "S": {
+    "value": 0.8324,
+    "axes": 4,
+    "positive_axes": 4,
+    "ci95": [
+     0.7505,
+     0.9142
+    ]
+   }
+  },
+  "lexical_axis_exclusive": {
+   "per_axis": {
+    "C_primary_object": {
+     "pairs": 61559,
+     "lift_own": 3.927,
+     "lift_other_mean": 1.374,
+     "R": 1.0503,
+     "R_ci95": [
+      0.9515,
+      1.1483
+     ]
+    },
+    "C_secondary_object": {
+     "pairs": 18786,
+     "lift_own": 6.398,
+     "lift_other_mean": 1.373,
+     "R": 1.5392,
+     "R_ci95": [
+      1.3478,
+      1.737
+     ]
+    },
+    "C_activity_or_relation": {
+     "pairs": 8054,
+     "lift_own": 2.634,
+     "lift_other_mean": 0.733,
+     "R": 1.2796,
+     "R_ci95": [
+      0.8643,
+      1.6603
+     ]
+    },
+    "C_color_texture": {
+     "pairs": 10983,
+     "lift_own": 5.528,
+     "lift_other_mean": 0.885,
+     "R": 1.8317,
+     "R_ci95": [
+      1.5297,
+      2.1077
+     ]
+    }
+   },
+   "S": {
+    "value": 1.4252,
+    "axes": 4,
+    "positive_axes": 4,
+    "ci95": [
+     1.2767,
+     1.5701
+    ]
+   }
+  }
+ },
+ "probe": {
+  "lexical": {
+   "per_axis": {
+    "C_primary_object": {
+     "pairs": 73930,
+     "lift_own": 2.914,
+     "lift_other_mean": 2.515,
+     "R": 0.1469,
+     "R_ci95": [
+      0.079,
+      0.2113
+     ]
+    },
+    "C_secondary_object": {
+     "pairs": 27721,
+     "lift_own": 4.726,
+     "lift_other_mean": 3.928,
+     "R": 0.185,
+     "R_ci95": [
+      0.1017,
+      0.2738
+     ]
+    },
+    "C_activity_or_relation": {
+     "pairs": 12035,
+     "lift_own": 2.43,
+     "lift_other_mean": 2.263,
+     "R": 0.0712,
+     "R_ci95": [
+      -0.076,
+      0.2196
+     ]
+    },
+    "C_color_texture": {
+     "pairs": 15104,
+     "lift_own": 3.007,
+     "lift_other_mean": 2.873,
+     "R": 0.0453,
+     "R_ci95": [
+      -0.0979,
+      0.1894
+     ]
+    }
+   },
+   "S": {
+    "value": 0.1121,
+    "axes": 4,
+    "positive_axes": 4,
+    "ci95": [
+     0.0551,
+     0.1661
+    ]
+   }
+  },
+  "lexical_axis_exclusive": {
+   "per_axis": {
+    "C_primary_object": {
+     "pairs": 61559,
+     "lift_own": 1.999,
+     "lift_other_mean": 1.736,
+     "R": 0.141,
+     "R_ci95": [
+      0.0555,
+      0.2255
+     ]
+    },
+    "C_secondary_object": {
+     "pairs": 18786,
+     "lift_own": 2.761,
+     "lift_other_mean": 2.291,
+     "R": 0.1866,
+     "R_ci95": [
+      0.0524,
+      0.3202
+     ]
+    },
+    "C_activity_or_relation": {
+     "pairs": 8054,
+     "lift_own": 1.051,
+     "lift_other_mean": 0.924,
+     "R": 0.1293,
+     "R_ci95": [
+      -0.1702,
+      0.4167
+     ]
+    },
+    "C_color_texture": {
+     "pairs": 10983,
+     "lift_own": 2.007,
+     "lift_other_mean": 1.46,
+     "R": 0.3183,
+     "R_ci95": [
+      0.0845,
+      0.5585
+     ]
+    }
+   },
+   "S": {
+    "value": 0.1938,
+    "axes": 4,
+    "positive_axes": 4,
+    "ci95": [
+     0.0858,
+     0.2987
+    ]
+   }
+  }
+ },
+ "image_kmeans": {
+  "lexical": {
+   "per_axis": {
+    "C_primary_object": {
+     "pairs": 73930,
+     "lift_own": 2.492,
+     "lift_other_mean": 2.492,
+     "R": 0.0,
+     "R_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "C_secondary_object": {
+     "pairs": 27721,
+     "lift_own": 4.091,
+     "lift_other_mean": 4.091,
+     "R": 0.0,
+     "R_ci95": [
+      -0.0,
+      0.0
+     ]
+    },
+    "C_activity_or_relation": {
+     "pairs": 12035,
+     "lift_own": 2.625,
+     "lift_other_mean": 2.625,
+     "R": 0.0,
+     "R_ci95": [
+      -0.0,
+      0.0
+     ]
+    },
+    "C_color_texture": {
+     "pairs": 15104,
+     "lift_own": 2.964,
+     "lift_other_mean": 2.964,
+     "R": 0.0,
+     "R_ci95": [
+      -0.0,
+      0.0
+     ]
+    }
+   },
+   "S": {
+    "value": 0.0,
+    "axes": 4,
+    "positive_axes": 0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  "lexical_axis_exclusive": {
+   "per_axis": {
+    "C_primary_object": {
+     "pairs": 61559,
+     "lift_own": 1.604,
+     "lift_other_mean": 1.604,
+     "R": 0.0,
+     "R_ci95": [
+      -0.0,
+      0.0
+     ]
+    },
+    "C_secondary_object": {
+     "pairs": 18786,
+     "lift_own": 2.116,
+     "lift_other_mean": 2.116,
+     "R": 0.0,
+     "R_ci95": [
+      -0.0,
+      0.0
+     ]
+    },
+    "C_activity_or_relation": {
+     "pairs": 8054,
+     "lift_own": 1.26,
+     "lift_other_mean": 1.26,
+     "R": 0.0,
+     "R_ci95": [
+      -0.0,
+      0.0
+     ]
+    },
+    "C_color_texture": {
+     "pairs": 10983,
+     "lift_own": 1.648,
+     "lift_other_mean": 1.648,
+     "R": 0.0,
+     "R_ci95": [
+      -0.0,
+      0.0
+     ]
+    }
+   },
+   "S": {
+    "value": 0.0,
+    "axes": 4,
+    "positive_axes": 1,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}

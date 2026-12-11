@@ -1,0 +1,8 @@
+precheck_compat_v22 (record written 2026-12-11 18:02:41 KST; compat output mtime 2026-12-11 18:00:38 KST): one SR v2.2 compat run through run_sandboxed.sh + sr_score_v22.py --compat on the stored stage-TW code BU0_flickr_s42 (e009), --expect = its TW sidecar legacy mAP@R; outputs in /tmp/claude-1003/s/188552557628/scratchpad/pc_tfcompat_1 (scratch)
+compat log tail:
+{"legacy_mAP_at_R": 0.7378596203430268, "R": 5000, "n_query": 500, "expect": 0.7378596203430268, "abs_diff": 0.0, "pass": true}
+sr_score_v22: sidecar /tmp/claude-1003/s/188552557628/scratchpad/pc_tfcompat_1/compat.json.contract.json
+contract check (tf_sr_check contract, mode compat, pins = current hashes of the 7 SR files):
+pass True items 15 failed []
+compat block == stage-TW compat block: True
+ALL OK

@@ -1,0 +1,15 @@
+coco mideval CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+coco decoding CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+coco near CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+coco collision CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+coco usage CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+nus mideval CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+nus decoding CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+nus near CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+nus collision CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+nus usage CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+flickr25k mideval CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+flickr25k decoding CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+flickr25k near CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+flickr25k collision CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR
+flickr25k usage CMR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CMR

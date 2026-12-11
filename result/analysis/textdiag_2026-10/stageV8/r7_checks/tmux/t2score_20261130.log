@@ -1,0 +1,174 @@
+TMUX_RUN_START=2026-11-30 06:08:48  SESSION=t2score_20261130
+TMUX_RUN_CMD=timeout --kill-after=120 21600 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/run_t2score.sh 
+[t2sr-check] static CTRLCUR_coco_s42_e044: ok
+[t2sr-check] static CTRLCPD_coco_s42_e044: ok
+[t2sr-check] static CURB_coco_s42_e044: ok
+[t2sr-check] static CURT2_coco_s42_e044: ok
+[t2sr-check] static CPDB_coco_s42_e044: ok
+[t2sr-check] static CPDT2_coco_s42_e044: ok
+[t2sr-check] static CURB_coco_s43_e044: ok
+[t2sr-check] static CURT2_coco_s43_e044: ok
+[t2sr-check] static CPDB_coco_s43_e044: ok
+[t2sr-check] static CPDT2_coco_s43_e044: ok
+[t2sr-check] static CURB_coco_s44_e044: ok
+[t2sr-check] static CURT2_coco_s44_e044: ok
+[t2sr-check] static CPDB_coco_s44_e044: ok
+[t2sr-check] static CPDT2_coco_s44_e044: ok
+[t2sr-check] static CURB_coco_s42_e059: ok
+[t2sr-check] static CURT2_coco_s42_e059: ok
+[t2sr-check] static CPDB_coco_s42_e059: ok
+[t2sr-check] static CPDT2_coco_s42_e059: ok
+[t2sr-check] static CURB_coco_s43_e059: ok
+[t2sr-check] static CURT2_coco_s43_e059: ok
+[t2sr-check] static CPDB_coco_s43_e059: ok
+[t2sr-check] static CPDT2_coco_s43_e059: ok
+[t2sr-check] static CURB_coco_s44_e059: ok
+[t2sr-check] static CURT2_coco_s44_e059: ok
+[t2sr-check] static CPDB_coco_s44_e059: ok
+[t2sr-check] static CPDT2_coco_s44_e059: ok
+[t2sr-check] static CURB_coco_s42_e019: ok
+[t2sr-check] static CURT2_coco_s42_e019: ok
+[t2sr-check] static CPDB_coco_s42_e019: ok
+[t2sr-check] static CPDT2_coco_s42_e019: ok
+[t2sr-check] static CURB_coco_s43_e019: ok
+[t2sr-check] static CURT2_coco_s43_e019: ok
+[t2sr-check] static CPDB_coco_s43_e019: ok
+[t2sr-check] static CPDT2_coco_s43_e019: ok
+[t2sr-check] static CURB_coco_s44_e019: ok
+[t2sr-check] static CURT2_coco_s44_e019: ok
+[t2sr-check] static CPDB_coco_s44_e019: ok
+[t2sr-check] static CPDT2_coco_s44_e019: ok
+[t2sr-check] static CURB_coco_s42_e004: ok
+[t2sr-check] static CURT2_coco_s42_e004: ok
+[t2sr-check] static CPDB_coco_s42_e004: ok
+[t2sr-check] static CPDT2_coco_s42_e004: ok
+[t2sr-check] static CURB_coco_s43_e004: ok
+[t2sr-check] static CURT2_coco_s43_e004: ok
+[t2sr-check] static CPDB_coco_s43_e004: ok
+[t2sr-check] static CPDT2_coco_s43_e004: ok
+[t2sr-check] static CURB_coco_s44_e004: ok
+[t2sr-check] static CURT2_coco_s44_e004: ok
+[t2sr-check] static CPDB_coco_s44_e004: ok
+[t2sr-check] static CPDT2_coco_s44_e004: ok
+[t2sr-check] static CTRLCUR_nus_s42_e009: ok
+[t2sr-check] static CTRLCPD_nus_s42_e009: ok
+[t2sr-check] static CURB_nus_s42_e009: ok
+[t2sr-check] static CURT2_nus_s42_e009: ok
+[t2sr-check] static CPDB_nus_s42_e009: ok
+[t2sr-check] static CPDT2_nus_s42_e009: ok
+[t2sr-check] static CURB_nus_s43_e009: ok
+[t2sr-check] static CURT2_nus_s43_e009: ok
+[t2sr-check] static CPDB_nus_s43_e009: ok
+[t2sr-check] static CPDT2_nus_s43_e009: ok
+[t2sr-check] static CURB_nus_s44_e009: ok
+[t2sr-check] static CURT2_nus_s44_e009: ok
+[t2sr-check] static CPDB_nus_s44_e009: ok
+[t2sr-check] static CPDT2_nus_s44_e009: ok
+[t2sr-check] static CURB_nus_s42_e059: ok
+[t2sr-check] static CURT2_nus_s42_e059: ok
+[t2sr-check] static CPDB_nus_s42_e059: ok
+[t2sr-check] static CPDT2_nus_s42_e059: ok
+[t2sr-check] static CURB_nus_s43_e059: ok
+[t2sr-check] static CURT2_nus_s43_e059: ok
+[t2sr-check] static CPDB_nus_s43_e059: ok
+[t2sr-check] static CPDT2_nus_s43_e059: ok
+[t2sr-check] static CURB_nus_s44_e059: ok
+[t2sr-check] static CURT2_nus_s44_e059: ok
+[t2sr-check] static CPDB_nus_s44_e059: ok
+[t2sr-check] static CPDT2_nus_s44_e059: ok
+[t2sr-check] static CURB_nus_s42_e004: ok
+[t2sr-check] static CURT2_nus_s42_e004: ok
+[t2sr-check] static CPDB_nus_s42_e004: ok
+[t2sr-check] static CPDT2_nus_s42_e004: ok
+[t2sr-check] static CURB_nus_s43_e004: ok
+[t2sr-check] static CURT2_nus_s43_e004: ok
+[t2sr-check] static CPDB_nus_s43_e004: ok
+[t2sr-check] static CPDT2_nus_s43_e004: ok
+[t2sr-check] static CURB_nus_s44_e004: ok
+[t2sr-check] static CURT2_nus_s44_e004: ok
+[t2sr-check] static CPDB_nus_s44_e004: ok
+[t2sr-check] static CPDT2_nus_s44_e004: ok
+[t2sr-check] static CTRLCUR_flickr_s42_e009: ok
+[t2sr-check] static CTRLCPD_flickr_s42_e009: ok
+[t2sr-check] static CURB_flickr_s42_e009: ok
+[t2sr-check] static CURT2_flickr_s42_e009: ok
+[t2sr-check] static CPDB_flickr_s42_e009: ok
+[t2sr-check] static CPDT2_flickr_s42_e009: ok
+[t2sr-check] static CURB_flickr_s43_e009: ok
+[t2sr-check] static CURT2_flickr_s43_e009: ok
+[t2sr-check] static CPDB_flickr_s43_e009: ok
+[t2sr-check] static CPDT2_flickr_s43_e009: ok
+[t2sr-check] static CURB_flickr_s44_e009: ok
+[t2sr-check] static CURT2_flickr_s44_e009: ok
+[t2sr-check] static CPDB_flickr_s44_e009: ok
+[t2sr-check] static CPDT2_flickr_s44_e009: ok
+[t2sr-check] static CURB_flickr_s42_e059: ok
+[t2sr-check] static CURT2_flickr_s42_e059: ok
+[t2sr-check] static CPDB_flickr_s42_e059: ok
+[t2sr-check] static CPDT2_flickr_s42_e059: ok
+[t2sr-check] static CURB_flickr_s43_e059: ok
+[t2sr-check] static CURT2_flickr_s43_e059: ok
+[t2sr-check] static CPDB_flickr_s43_e059: ok
+[t2sr-check] static CPDT2_flickr_s43_e059: ok
+[t2sr-check] static CURB_flickr_s44_e059: ok
+[t2sr-check] static CURT2_flickr_s44_e059: ok
+[t2sr-check] static CPDB_flickr_s44_e059: ok
+[t2sr-check] static CPDT2_flickr_s44_e059: ok
+[t2sr-check] static CURB_flickr_s42_e004: ok
+[t2sr-check] static CURT2_flickr_s42_e004: ok
+[t2sr-check] static CPDB_flickr_s42_e004: ok
+[t2sr-check] static CPDT2_flickr_s42_e004: ok
+[t2sr-check] static CURB_flickr_s43_e004: ok
+[t2sr-check] static CURT2_flickr_s43_e004: ok
+[t2sr-check] static CPDB_flickr_s43_e004: ok
+[t2sr-check] static CPDT2_flickr_s43_e004: ok
+[t2sr-check] static CURB_flickr_s44_e004: ok
+[t2sr-check] static CURT2_flickr_s44_e004: ok
+[t2sr-check] static CPDB_flickr_s44_e004: ok
+[t2sr-check] static CPDT2_flickr_s44_e004: ok
+[t2sr-check] static: all 126 entries ok
+[t2score] preflight ok; start 2026-11-30 06:09:23 KST
+[t2score] stream coco_CUR rc=0
+[t2score] stream coco_CPD rc=0
+[t2score] stream nus_CUR rc=0
+[t2score] stream nus_CPD rc=0
+[t2score] stream flickr_CUR rc=0
+[t2score] stream flickr_CPD rc=0
+[t2score] nus CUR CURT2_nus_s44_e009 extract 06:20:32
+[t2score] nus CUR CURT2_nus_s44_e009 gate pass 06:22:16
+[t2score] nus CUR pass e009 complete 2026-11-30 06:24:56
+[t2score] nus CUR CURB_nus_s42_e059 extract 06:24:57
+[t2score] nus CUR CURB_nus_s42_e059 gate pass 06:26:43
+[t2score] nus CUR CURT2_nus_s42_e059 extract 06:26:44
+[t2score] nus CUR CURT2_nus_s42_e059 gate pass 06:28:30
+[t2score] nus CUR CURB_nus_s43_e059 extract 06:28:30
+[t2score] nus CUR CURB_nus_s43_e059 gate pass 06:30:27
+[t2score] nus CUR CURT2_nus_s43_e059 extract 06:30:28
+[t2score] nus CUR CURT2_nus_s43_e059 gate pass 06:32:08
+[t2score] nus CUR CURB_nus_s44_e059 extract 06:32:08
+[t2score] nus CUR CURB_nus_s44_e059 gate pass 06:34:06
+[t2score] nus CUR CURT2_nus_s44_e059 extract 06:34:06
+[t2score] nus CUR CURT2_nus_s44_e059 gate pass 06:36:20
+[t2score] nus CUR pass e059 complete 2026-11-30 06:39:52
+[t2score] nus CUR CURB_nus_s42_e004 extract 06:39:52
+[t2score] nus CUR CURB_nus_s42_e004 gate pass 06:42:13
+[t2score] nus CUR CURT2_nus_s42_e004 extract 06:42:14
+[t2score] nus CUR CURT2_nus_s42_e004 gate pass 06:44:04
+[t2score] nus CUR CURB_nus_s43_e004 extract 06:44:04
+[t2score] nus CUR CURB_nus_s43_e004 gate pass 06:45:41
+[t2score] nus CUR CURT2_nus_s43_e004 extract 06:45:41
+[t2score] nus CUR CURT2_nus_s43_e004 gate pass 06:47:14
+[t2score] nus CUR CURB_nus_s44_e004 extract 06:47:14
+[t2score] nus CUR CURB_nus_s44_e004 gate pass 06:49:01
+[t2score] nus CUR CURT2_nus_s44_e004 extract 06:49:01
+[t2score] nus CUR CURT2_nus_s44_e004 gate pass 06:50:42
+[t2score] nus CUR pass e004 complete 2026-11-30 06:53:37
+[t2score] nus CUR D-a complete 2026-11-30 07:13:45
+[t2score] post-run pins rc=0
+[tcx-cap] 990 files, total 491076626 bytes, cap 2147483648, missing 0 -> ok
+[tcx-cap] 288 files, total 994846 bytes, cap 209715200, missing 0 -> ok
+[t2score] output bytes 492547474
+[t2score] all done 2026-11-30 07:48:53 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=6005
+TMUX_RUN_END=2026-11-30 07:48:53

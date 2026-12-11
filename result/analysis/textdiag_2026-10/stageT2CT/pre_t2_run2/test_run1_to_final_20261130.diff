@@ -1,0 +1,14 @@
+544a545,548
+>     # (battery run 1: 'ambiguous / changed-base entry read further' were undetected) an ambiguous run-dir set or a changed base is NOT
+>     # read further: only the 5 entry items exist; a readable entry has all 36 (27 when the args stage itself raised)
+>     n = {"base_changed": 5, "two_main": 5, "also_in_worktree": 5, "none": 5, "rc1": 36, "no_route": 36, "traceback": 36, "missing_args": 27}[case]
+>     assert len(g["entries"]["flickr_s43"]["checks"]) == n, sorted(g["entries"]["flickr_s43"]["checks"])
+652c656,657
+< @pytest.mark.parametrize("case", ["base_file_changed", "base_file_missing", "base_stop_44", "base_value", "base_absent_key", "base_log_short"])
+---
+> @pytest.mark.parametrize("case", ["base_file_changed", "base_file_missing", "base_stop_44", "base_value", "base_absent_key", "base_log_short",
+>                                   "base_tag"])
+671a677,679
+>         elif case == "base_tag":                                       # (battery run 1: 'base tag check off' was undetected)
+>             _set_arg(args, "tag", [C.tag("flickr", C.ARMS[syn["arm"]]["base"], 44)])
+>             want = ["base args: tag line names the base tag"]

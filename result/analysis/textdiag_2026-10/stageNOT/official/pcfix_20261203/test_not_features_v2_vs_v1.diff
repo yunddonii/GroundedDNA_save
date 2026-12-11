@@ -1,0 +1,67 @@
+--- v1_preserved/test_not_features_v1_9422915d.py	2026-12-03 16:51:32.495150186 +0900
++++ tests/test_not_features.py	2026-12-03 23:21:42.817408446 +0900
+@@ -1,7 +1,8 @@
+ """(2026-12-03, NOT official) Tests of not_features.py on SYNTHETIC fixtures (tiny PNG images, synthetic setting1 lists and cache under
+ tmp). The CLIP backbone is replaced by a FAKE deterministic backend (tf, glob_fn) here: these tests check the gate logic and the output
+ layout; the real feature definition is checked by the in-run positive control (and test_real_backend_wiring checks the wiring).
+-Covers: PC pass; PC FAIL on one perturbed cache row (exit 1, pass false); official refuses without a passing PC, with another dataset's PC,
++Covers: PC pass; PC FAIL on one perturbed cache row (exit 1, pass false); v2: pc_check refuses a nonfinite reference / extracted row /
++computed statistic with a stated reason, and a NaN cache row fails the PC and blocks official; official refuses without a passing PC, with another dataset's PC,
+ with a PC from another tool version; official layout (query then database, unique relpaths, CachedFeatureDataset of the frozen off_dev
+ tree reads it, features equal the backend's); existing output refused; relpath guard.
+ Run: PYTHONDONTWRITEBYTECODE=1 python -B -m pytest -p no:cacheprovider --basetemp <scratch> official/tests/test_not_features.py
+@@ -82,6 +83,54 @@
+     with pytest.raises(SystemExit, match="no passing feature positive control"):
+         official(fx, fx["tmp"] / "pc.json", fx["tmp"] / "feat")
+     assert not (fx["tmp"] / "feat").exists()
++
++
++def _pair(rows=2):
++    g = np.random.default_rng(3).standard_normal((rows, 512)).astype(np.float16)
++    return g, g.copy()
++
++
++def test_pc_check_finite_equal_passes():
++    g, r = _pair()
++    c = F.pc_check(g, r)
++    assert c["pass"] is True and c["fail_reason"] is None and all(c["finite"].values())
++    assert c["max_abs"] == 0.0 and c["n_rows_over_abs"] == 0 and c["n_rows_under_cos"] == 0
++
++
++@pytest.mark.parametrize("bad", [np.nan, np.inf, -np.inf])
++def test_pc_check_refuses_nonfinite_reference(bad):
++    g, r = _pair(); r[1, 7] = bad
++    c = F.pc_check(g, r)
++    assert c["pass"] is False and c["finite"]["reference"] is False and c["finite"]["got"] is True
++    assert "nonfinite reference" in c["fail_reason"]
++
++
++@pytest.mark.parametrize("bad", [np.nan, np.inf])
++def test_pc_check_refuses_nonfinite_got(bad):
++    g, r = _pair(); g[0, 3] = bad
++    c = F.pc_check(g, r)
++    assert c["pass"] is False and c["finite"]["got"] is False and "nonfinite got" in c["fail_reason"]
++
++
++def test_pc_check_refuses_nonfinite_statistics_from_finite_inputs():
++    # finite float32 inputs whose difference / norm overflow: the statistics, not the inputs, are nonfinite
++    g = np.full((2, 512), 3e38, dtype=np.float32); r = -g
++    assert np.isfinite(g).all() and np.isfinite(r).all()
++    c = F.pc_check(g, r)
++    assert c["pass"] is False and c["finite"]["got"] and c["finite"]["reference"]
++    assert c["finite"]["row_max_abs"] is False and "nonfinite row_max_abs" in c["fail_reason"]
++
++
++def test_pc_nan_cache_row_fails_closed_and_official_refuses(fx):
++    # the whole path: one NaN in a sampled cache row -> mode_pc exit 1, pass false with the reason, official refuses
++    vg = np.load(os.path.join(fx["cache"], "visual_global.f16.npy")); vg[4, 10] = np.float16(np.nan)
++    np.save(os.path.join(fx["cache"], "visual_global.f16.npy"), vg)
++    assert pc(fx, fx["tmp"] / "pc.json", rows=20) == 1
++    r = json.load(open(fx["tmp"] / "pc.json"))
++    assert r["pass"] is False and r["check"]["finite"]["reference"] is False and "nonfinite reference" in r["check"]["fail_reason"]
++    with pytest.raises(SystemExit, match="no passing feature positive control"):
++        official(fx, fx["tmp"] / "pc.json", fx["tmp"] / "feat")
++    assert not (fx["tmp"] / "feat").exists()
+ 
+ 
+ def test_pc_missing_cache_row_fails(fx):

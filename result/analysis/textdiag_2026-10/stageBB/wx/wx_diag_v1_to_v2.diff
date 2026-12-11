@@ -1,0 +1,175 @@
+52a53,55
+> _SHA_MEMO = {}
+> 
+> 
+53a57,59
+>     key = (p, os.stat(p).st_size, os.stat(p).st_mtime_ns) if os.path.isfile(p) else None
+>     if key in _SHA_MEMO:
+>         return _SHA_MEMO[key]
+57a64,65
+>     if key is not None:
+>         _SHA_MEMO[key] = h.hexdigest()
+197c205
+< # ------------------------------------------------------------------ real run
+---
+> # ------------------------------------------------------------------ real run (v2: supervision 78e8d221 X1-X3)
+258a267,274
+>     ht = np.load(os.path.join(cache, "has_text.bool.npy"))
+>     if len(rows) != int(entry["n_opt_rows"]) or not bool(ht[rows].all()):
+>         raise RuntimeError(f"opt rows {len(rows)} (expected {entry['n_opt_rows']}) / has_text on all opt rows: {bool(ht[rows].all())}")
+>     eff = {k: str(getattr(args, k, None)) for k in ("siglip2_feature_cache_dir", "text_whiten_npz", "text_whiten_gamma", "text_whiten_eps",
+>                                                      "text_whiten_per_slot", "text_embed_transform", "clip_text_suffix", "train_clip_text_blocks",
+>                                                      "clip_vision_suffix", "train_clip_vision_blocks", "random_seed", "val_split_ratio")}
+>     if eff["siglip2_feature_cache_dir"].rstrip("/") != entry["cache"] or eff["text_whiten_npz"] != entry["whiten_npz"]:
+>         raise RuntimeError(f"effective args do not name the manifest cache / whitening: {eff}")
+274c290,296
+<     res["part_b"] = part_b(WD, args, model, entry, W, S_all, U_all)
+---
+>     res["effective_args"] = eff
+>     res["masks"] = {"rows": "every opt_train cache row (whitening fit population; has_text true on all of them, checked)",
+>                     "zero_norm": "slot vectors with zero norm are excluded from cosines and counted (A5); none are expected",
+>                     "anchors_pairwise": "rows with any zero-norm slot anchor are skipped (count in anchors.skipped_rows)"}
+>     res["anchors"]["skipped_rows"] = {"adapter_live": int(np.sum(~(np.linalg.norm(al, axis=2) > 0).all(axis=1))),
+>                                       "adapter_cache": int(np.sum(~(np.linalg.norm(ac, axis=2) > 0).all(axis=1)))}
+>     res["part_b"] = part_b(WD, args, model, entry, W, S_all, U_all, rows)
+279c301,359
+< def part_b(WD, args, model, entry, W, S_all, U_all):
+---
+> def install_capture(m):
+>     """(v2, supervision 78e8d221 X1) the live view-1 caption features become a diagnostic LEAF with the same values
+>     (out.detach().requires_grad_(True)); the whitening call whose input IS that leaf is captured. Works for a frozen suffix (CTRL)
+>     and a trainable one (VTB2): the measured derivatives d total / d x and d total / d y do not depend on what is upstream of x.
+>     Forward values, the cache target and the view-2 detached override are unchanged (view 2 passes an override: no leaf)."""
+>     st = {"leaf": None, "cap": [], "live_calls": 0, "whiten_calls": 0}
+>     orig_live, orig_wh = m._clip_text_live_features, m._whiten_slots
+> 
+>     def live(raw, prefix, mask, eos, override, _o=orig_live, _st=st):
+>         out = _o(raw, prefix, mask, eos, override)
+>         if override is None:
+>             _st["live_calls"] += 1
+>             leaf = out.detach().requires_grad_(True)
+>             _st["leaf"] = leaf
+>             return leaf
+>         return out
+> 
+>     def wh(x, slot_offset=0, _o=orig_wh, _st=st):
+>         y = _o(x, slot_offset)
+>         _st["whiten_calls"] += 1
+>         if _st["leaf"] is not None and x is _st["leaf"]:
+>             _st["cap"].append((x, y, slot_offset))
+>         return y
+>     m._clip_text_live_features = live
+>     m._whiten_slots = wh
+>     return st
+> 
+> 
+> def check_capture(st, n_cols=5):
+>     """exactly one live (view-1) call and one captured whitening call on that leaf, n_cols columns at offset 0."""
+>     if st["live_calls"] != 1:
+>         return f"{st['live_calls']} live caption calls (expected 1: view 1 only)"
+>     if len(st["cap"]) != 1:
+>         return f"{len(st['cap'])} whitening calls on the live leaf (expected 1)"
+>     x, y, off = st["cap"][0]
+>     if off != 0 or x.shape[1] != n_cols or y.shape != x.shape:
+>         return f"captured call shape {tuple(x.shape)} offset {off} (expected {n_cols} columns at offset 0)"
+>     return None
+> 
+> 
+> def state_digest(m):
+>     h = {}
+>     for k, v in list(m.state_dict().items()):
+>         if torch.is_tensor(v):
+>             h[k] = hashlib.sha256(v.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+>     return h
+> 
+> 
+> def rows_check(tr, cache_rows_expected, n_expected):
+>     """(v2 X2) Part B's split (WD.build_trainset) mapped to cache rows must be the same population as Part A's opt_train_rows."""
+>     _, opt = tr
+>     fc = np.asarray(getattr(tr[0], "_feat_cache_rows"))
+>     got = np.sort(fc[np.asarray(opt)])
+>     exp = np.sort(np.asarray(cache_rows_expected))
+>     return {"part_b_opt_rows": int(len(got)), "part_a_opt_rows": int(len(exp)), "expected": int(n_expected),
+>             "same_population": bool(len(got) == len(exp) == n_expected and np.array_equal(got, exp))}
+> 
+> 
+> def part_b(WD, args, model, entry, W, S_all, U_all, cache_rows):
+280a361,363
+>     rc = rows_check((tr, opt), cache_rows, entry["n_opt_rows"])
+>     if not rc["same_population"]:
+>         raise RuntimeError(f"Part B split is not Part A's opt_train population: {rc}")
+285,286c368,370
+<     slots = {str(m): {"gx2": 0.0, "gy2": 0.0, "vjp_err_max": 0.0, "gx": [], "gy": []} for m in range(1, 5)}
+<     calls_per_batch = []
+---
+>     master0 = state_digest(model)
+>     slots = {str(m): {"vjp_err_max": 0.0, "gx": [], "gy": []} for m in range(1, 5)}
+>     calls, changed_buffers = [], set()
+294,302c378,379
+<         cap = []
+<         orig = m_._whiten_slots
+< 
+<         def wrapped(x, slot_offset=0, _orig=orig, _cap=cap):
+<             y = _orig(x, slot_offset)
+<             if x.requires_grad:
+<                 _cap.append((x, y, slot_offset))
+<             return y
+<         m_._whiten_slots = wrapped
+---
+>         b0 = {k: v.detach().clone() for k, v in m_.named_buffers()}
+>         st = install_capture(m_)
+313,316c390,394
+<         calls_per_batch.append(len(cap))
+<         if len(cap) != 1 or cap[0][2] != 0 or cap[0][0].shape[1] != 5:
+<             raise RuntimeError(f"batch {b}: expected one live whitening call with 5 columns at offset 0, got {[(c[0].shape, c[2]) for c in cap]}")
+<         x, y, _ = cap[0]
+---
+>         why = check_capture(st)
+>         calls.append({"live_calls": st["live_calls"], "captured": len(st["cap"]), "whiten_calls": st["whiten_calls"]})
+>         if why:
+>             raise RuntimeError(f"batch {b}: {why}")
+>         x, y, _ = st["cap"][0]
+319a398,400
+>         for k, v in m_.named_buffers():
+>             if k in b0 and not torch.equal(b0[k], v.detach()):
+>                 changed_buffers.add(k)
+328,329c409,419
+<     out = {"rows": int(len(rows)), "row_seed": ROW_SEED, "batches": N_BATCH, "batch": BATCH, "live_whitening_calls_per_batch": calls_per_batch,
+<            "vjp_tol": VJP_TOL, "slots": {}}
+---
+>         del m_, crit, out1, out2, ld, total
+>     master1 = state_digest(model)
+>     if master0 != master1:
+>         raise RuntimeError("the master model's parameters / buffers changed during Part B")
+>     gamma = float(getattr(args, "text_whiten_gamma", 0.25)); eps = float(getattr(args, "text_whiten_eps", 1e-5))
+>     out = {"rows": int(len(rows)), "row_seed": ROW_SEED, "batches": N_BATCH, "batch": BATCH, "rows_check": rc,
+>            "live_whitening_calls_per_batch": [c["captured"] for c in calls], "calls": calls, "vjp_tol": VJP_TOL,
+>            "state_policy": {"master_unchanged": True, "per_batch_copy_buffers_changed": sorted(changed_buffers),
+>                             "note": "a fresh deep copy per batch (E-T2 policy); its disposable buffers may change during the train-mode "
+>                                     "forward + criterion; the master model and every checkpoint are never changed; no optimizer, no refit"},
+>            "slots": {}}
+336,337c426,430
+<         out["slots"][str(m)] = {"vjp_err_max": s["vjp_err_max"], **gain,
+<                                 "W_gain_range_context": float(np.max((S_all[m] + 1e-5) ** -0.25) / np.min((S_all[m] + 1e-5) ** -0.25))}
+---
+>         f = (S_all[m].astype(np.float64) + eps) ** -gamma
+>         out["slots"][str(m)] = {"rows": int(len(GX)), "vjp_err_max": s["vjp_err_max"], **gain,
+>                                 "W_eigen_gain_bounds": {"min": float(f.min()), "max": float(f.max()), "max_over_min": float(f.max() / f.min()),
+>                                                         "gamma": gamma, "eps": eps,
+>                                                         "note": "eigen-direction bounds of the fixed W; not a measured task-gradient gain"}}
+340d432
+< 
+363,365c455,463
+<         for k in ("checkpoint", "runtime", "args", "whiten_npz", "text_part", "text_prefix_l10", "text_prefix_mask", "text_prefix_eos", "opt_rows"):
+<             if sha256(e[k]) != e[f"{k}_sha256"]:
+<                 p.append(f"{k} bytes differ from the manifest")
+---
+>         for k in ("checkpoint", "runtime", "args", "config", "whiten_npz", "text_part", "text_prefix_l10", "text_prefix_mask", "text_prefix_eos", "opt_rows"):
+>             if not os.path.isfile(e[k]) or sha256(e[k]) != e[f"{k}_sha256"]:
+>                 p.append(f"{k} missing or bytes differ from the manifest")
+>         rs = e.get("read_set") or {}
+>         if not rs:
+>             p.append("no read set")
+>         for path, h in rs.items():
+>             if not os.path.isfile(path) or sha256(path) != h:
+>                 p.append(f"read-set file missing or changed: {path}")

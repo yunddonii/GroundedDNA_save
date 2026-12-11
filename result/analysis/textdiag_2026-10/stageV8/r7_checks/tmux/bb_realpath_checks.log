@@ -1,0 +1,25 @@
+TMUX_RUN_START=2026-11-25 08:06:37  SESSION=bb_realpath_checks
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/realpath_runs.sh 
+[realpath] control start 08:06:43
+[realpath] control rc=0 6s
+[realpath] equiv start 08:06:49
+[realpath] equiv rc=0 29s
+[realpath] neg_cpd start 08:07:18
+[realpath] neg_cpd rc=1 5s
+[realpath] neg_vb2 start 08:07:23
+[realpath] neg_vb2 rc=1 6s
+[realpath] restore start 08:07:29
+[realpath] restore rc=0 20s
+[realpath] neg_fz start 08:07:49
+[realpath] neg_fz rc=1 20s
+{'step': 'control', 'rc': 0, 'seconds': 6, 'expect': 'rc0', 'met': True, 'failed_checks': None}
+{'step': 'equiv', 'rc': 0, 'seconds': 29, 'expect': 'pass', 'met': True, 'failed_checks': []}
+{'step': 'neg_cpd', 'rc': 1, 'seconds': 5, 'expect': 'identity_refused', 'met': True, 'failed_checks': ['identity: control_manifest.json present', 'identity stage passed (no forward run)']}
+{'step': 'neg_vb2', 'rc': 1, 'seconds': 6, 'expect': 'identity_refused', 'met': True, 'failed_checks': ['identity: manifest source = this FZ checkpoint (path, sha, args sha, runtime sidecar sha)', 'identity: control keeps a byte copy of the FZ sidecar', 'identity: control checkpoint / sidecar = manifest, sidecar names its own file and the FZ source', 'identity: args differ only in clip_vision_suffix True->False and the four cache paths pfx10->donor', 'identity: control = FZ minus exactly the suffix tensors; every other tensor equal', 'identity: FZ suffix tensors equal the verified pretrained blocks 10-11', 'identity stage passed (no forward run)']}
+{'step': 'restore', 'rc': 0, 'seconds': 20, 'expect': 'pass', 'met': True, 'failed_checks': []}
+{'step': 'neg_fz', 'rc': 1, 'seconds': 20, 'expect': 'only:trained suffix differs from the verified pretrained blocks', 'met': True, 'failed_checks': ['trained suffix differs from the verified pretrained blocks']}
+ALL EXPECTATIONS MET
+realpath_runs rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=92
+TMUX_RUN_END=2026-11-25 08:08:09

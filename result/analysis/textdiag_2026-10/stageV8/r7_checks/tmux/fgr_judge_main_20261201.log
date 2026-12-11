@@ -1,0 +1,13 @@
+TMUX_RUN_START=2026-12-01 21:29:03  SESSION=fgr_judge_main_20261201
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/run_judge_main.sh 
+shard 0 rc=0 21:41:12
+shard 1 rc=0 21:41:14
+shard 2 rc=0 21:41:14
+shard 3 rc=0 21:41:14
+shard 4 rc=0 21:41:14
+shard 5 rc=0 21:41:14
+52668 records
+done 21:41:49
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=766
+TMUX_RUN_END=2026-12-01 21:41:49

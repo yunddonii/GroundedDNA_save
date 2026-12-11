@@ -1,0 +1,116 @@
+1c1,7
+< """TCX verdict (PREREGISTRATION_TCX.md §5 + AMEND1 A2-A4 + package v2 §7). Reads the tcx_table JSONs and the D-a collision JSONs only;
+---
+> """T2CT verdict for ONE family (PREREGISTRATION_T2CT §5: TCX §5 + AMEND1 A2-A4 inherited, TC -> the T2 arm, BASE -> its own base;
+> CURRENT and CPD are judged separately, never pooled). Copy of stageTCX/score/tcx_verdict.py with (a) the arm names and the table file
+> prefix as parameters (with TC / BASE / TCX_TABLE it reproduces the TCX verdict items exactly) and (b) the (나′) near items from the
+> table rows N (required with --require_near): B1′ #axes with up3(near E1) >= h; B2′ no axis with down3(near E1) (NA -> NOT
+> ESTABLISHED); C1′ no axis with up3(near U1) (NA -> NOT ESTABLISHED); (나′) = B1′ B2′ C1′ C2 C3 C4. Diff: t2_verdict_vs_tcx.diff.
+> Original header follows.
+> TCX verdict (PREREGISTRATION_TCX.md §5 + AMEND1 A2-A4 + package v2 §7). Reads the tcx_table JSONs and the D-a collision JSONs only;
+21c27
+< Usage: tcx_verdict.py --tables DIR --da DIR --out OUT.json"""
+---
+> Usage: t2_verdict.py --tables DIR --da DIR --t2 NAME --base NAME --prefix TABLE_PREFIX [--require_near] --out OUT.json"""
+38,39c44,45
+< def table(tdir, ds, ep):
+<     return json.load(open(os.path.join(tdir, f"TCX_TABLE_{ds}_e{ep:03d}.json")))
+---
+> def table(tdir, ds, ep, prefix="TCX_TABLE"):
+>     return json.load(open(os.path.join(tdir, f"{prefix}_{ds}_e{ep:03d}.json")))
+60,61c66,67
+< def judge(tdir, ddir, ds, ep):
+<     t = table(tdir, ds, ep)
+---
+> def judge(tdir, ddir, ds, ep, t2="TC", base="BASE", prefix="TCX_TABLE", require_near=False):
+>     t = table(tdir, ds, ep, prefix)
+70a77,84
+>     near = rows.get("N")
+>     if require_near and not near:
+>         raise KeyError(f"{ds} e{ep:03d}: near rows N missing")
+>     if near:
+>         for k in axes:
+>             per_axis[k]["near_E1"] = diffs({"P": near}, k, "E1")
+>             per_axis[k]["near_U1"] = diffs({"P": near}, k, "U1")
+>             per_axis[k]["near_precision"] = diffs({"P": near}, k, "precision")
+81c95
+<     for arm in ("TC", "BASE"):
+---
+>     for arm in (t2, base):
+91c105
+<         mt, mb = sum(maps["TC"]) / 3, sum(maps["BASE"]) / 3
+---
+>         mt, mb = sum(maps[t2]) / 3, sum(maps[base]) / 3
+96c110
+<     cc = {arm: [collision(ddir, ds, ep, arm, s) for s in SEEDS] for arm in ("TC", "BASE")}
+---
+>     cc = {arm: [collision(ddir, ds, ep, arm, s) for s in SEEDS] for arm in (t2, base)}
+100c114
+<         st, sb = sum(c for c, _ in cc["TC"]), sum(c for c, _ in cc["BASE"])
+---
+>         st, sb = sum(c for c, _ in cc[t2]), sum(c for c, _ in cc[base])
+108,110c122,132
+<     return {"dataset": ds, "epoch": ep, "h": h, "n_axes_E1_up3": n_e1, "n_axes_precision_up3": n_pr, "items": it,
+<             "na_pass": na_ok, "ga_pass": ga_ok, "mAP": {"TC": maps["TC"], "BASE": maps["BASE"], "mean_TC": mt, "mean_BASE": mb},
+<             "collision": {"TC": cc["TC"], "BASE": cc["BASE"], "ratio_of_sums": ratio}, "per_axis": per_axis}
+---
+>     res = {"dataset": ds, "epoch": ep, "h": h, "n_axes_E1_up3": n_e1, "n_axes_precision_up3": n_pr, "items": it,
+>            "na_pass": na_ok, "ga_pass": ga_ok, "mAP": {t2: maps[t2], base: maps[base], f"mean_{t2}": mt, f"mean_{base}": mb},
+>            "collision": {t2: cc[t2], base: cc[base], "ratio_of_sums": ratio}, "per_axis": per_axis}
+>     if near:
+>         n_ne1 = sum(up3(per_axis[k]["near_E1"]) for k in axes)
+>         it["B1n"] = n_ne1 >= h
+>         it["B2n"] = NE if any(None in per_axis[k]["near_E1"] for k in axes) else not any(down3(per_axis[k]["near_E1"]) for k in axes)
+>         it["C1n"] = NE if any(None in per_axis[k]["near_U1"] for k in axes) else not any(up3(per_axis[k]["near_U1"]) for k in axes)
+>         res["n_axes_near_E1_up3"] = n_ne1
+>         res["nap_pass"] = all(it[k] is True for k in ("B1n", "B2n", "C1n", "C2", "C3", "C4"))
+>     return res
+126a149,154
+> def near_label(nap, na):
+>     if not nap:
+>         return "근접 공유 조건 미충족"
+>     return "근접 공유 조건 충족" + ("" if na else ", 정확 공유 개선 조건 미충족")
+> 
+> 
+130a159,162
+>     ap.add_argument("--t2", default="TC")
+>     ap.add_argument("--base", default="BASE")
+>     ap.add_argument("--prefix", default="TCX_TABLE")
+>     ap.add_argument("--require_near", action="store_true")
+133c165
+<         print(f"[tcx-verdict] {a.out} exists; refusing", file=sys.stderr)
+---
+>         print(f"[t2-verdict] {a.out} exists; refusing", file=sys.stderr)
+137,138c169,171
+<         res["judged"][which] = {d: judge(a.tables, a.da, d, epf(d)) for d in JUDGED}
+<         res["reported_flickr"][which] = judge(a.tables, a.da, "flickr", epf("flickr"))
+---
+>         kw = dict(t2=a.t2, base=a.base, prefix=a.prefix, require_near=a.require_near)
+>         res["judged"][which] = {d: judge(a.tables, a.da, d, epf(d), **kw) for d in JUDGED}
+>         res["reported_flickr"][which] = judge(a.tables, a.da, "flickr", epf("flickr"), **kw)
+141a175,179
+>         if a.require_near:
+>             nap = all(res["judged"][which][d]["nap_pass"] for d in JUDGED)
+>             res["judged"][which]["_verdict"].update(nap_pass=nap, near_label=near_label(nap, na),
+>                                                     failed_items={d: sorted(k for k, v in res["judged"][which][d]["items"].items() if v is not True)
+>                                                                   for d in JUDGED})
+143a182,184
+>     if a.require_near:
+>         res["combination"]["nap"] = combo(vp["nap_pass"], vl["nap_pass"])
+>     res["arms"] = {"t2": a.t2, "base": a.base, "table_prefix": a.prefix}
+147c188
+<     L = ["# TCX verdict (pre-registered screen)", "", f"- P: {vp['label']}  (나 {vp['na_pass']}, 가 {vp['ga_pass']})",
+---
+>     L = [f"# T2CT verdict {a.t2} vs {a.base} (pre-registered screen)", "", f"- P: {vp['label']}  (나 {vp['na_pass']}, 가 {vp['ga_pass']})",
+149c190,193
+<          f"- P / L 조합 (가): {res['combination']['ga']}", "", "| endpoint | dataset | B1 | B2 | A1 | C1 | C2 | C3 | C4 | 나 | 가 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+---
+>          f"- P / L 조합 (가): {res['combination']['ga']}"]
+>     if a.require_near:
+>         L += [f"- P (나′): {vp['near_label']} / L (나′): {vl['near_label']} / P·L 조합 (나′): {res['combination']['nap']}"]
+>     L += ["", "| endpoint | dataset | B1 | B2 | A1 | C1 | C2 | C3 | C4 | B1′ | B2′ | C1′ | 나 | 가 | 나′ |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+155c199,200
+<                      " | ".join(str(i[k]) for k in ("B1", "B2", "A1", "C1", "C2", "C3", "C4")) + f" | {r['na_pass']} | {r['ga_pass']} |")
+---
+>                      " | ".join(str(i.get(k, '-')) for k in ("B1", "B2", "A1", "C1", "C2", "C3", "C4", "B1n", "B2n", "C1n")) +
+>                      f" | {r['na_pass']} | {r['ga_pass']} | {r.get('nap_pass', '-')} |")

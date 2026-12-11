@@ -1,0 +1,128 @@
+--- native_score_v2_ce6e1a36.py.superseded	2026-12-03 01:25:08.136069111 +0900
++++ native_score.py	2026-12-03 02:32:06.932787875 +0900
+@@ -24,6 +24,12 @@
+ Comparisons: each cell vs CURRENT s42 and CPD s42 (paired query bootstrap B 2000 as ndb_score, descriptive only, no ranking
+ claim); reproduction anchor: E* / raw value vs the 2026-09-11 seed-42 stage-1 records (other cache files; descriptive).
+ Panels are reported separately: U0-FD (DNA24-15, PRIMO-15 diagnostic) and S (Koike, ground-truth train labels).
++v3 (2026-12-03, Amendment 2 = NATIVE_AMEND2.md b00688ab): ONE fixed, exact recovery mapping (RECOVERY_MAP below), not a
++latest-wins / success-wins rule. For bee2018:MSCOCO the original attempt in full/lane5 must be exactly the preserved
++timeout record (jsonl rc 124 with null selection / audit / best epoch, lane-status rc ["124"], its lane passing the normal
++lane checks incl. exec_manifest_end=OK); it is reported as superseded_attempts and never scored. The cell is then judged on
++exactly one record in the pinned recovery root, through every unchanged check. Any other record of the cell, a changed
++original, or a missing original / replacement -> refused. All other cells: unchanged (exactly one record).
+ Positive controls (any failure -> exit 3, only OUT.FAILED.json): CURRENT / CPD stored codes through the same functions
+ reproduce the SRB-DNA / NF-DNA tie mAP@R, COL_TIES statistics, CS s@10 and SRB A-layer records.
+ 
+@@ -56,6 +62,15 @@
+ EXPECTED = [f"{m}:{d}" for m, _, _ in METHODS for d in DATASETS]
+ ANCHOR_ROOT = ("/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/"
+                "03_main_baselines_native_dna_15base")
++RECOVERY_MAP = {   # Amendment 2 (supervision groundeddna-31): the only exception; pinned here and in NATIVE_SCORING_MANIFEST
++    "bee2018:MSCOCO": {
++        "old_root": "/home/yschoi/gdna_native_runs/full/lane5",
++        "new_root": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203",
++        "old_record": {"cell": "bee2018:MSCOCO", "rc": 124, "selection_json": None, "selection_audit": None, "best_epoch": None},
++        "old_status_rc": ["124"],
++        "amendment": "stageNDB/NATIVE_AMEND2.md sha256 b00688ab596b5dd60405052f840c052181e27f2dee5bb6f34033f2babe37bef1",
++    },
++}
+ CURRENT_NOTE = ("CURRENT s42 = our final BIOG 15-nt codes; label-free (unsupervised w.r.t. target labels) but TRAINED WITH "
+                 "Qwen caption text through the text path; the native baselines saw no captions")
+ PRIMO_NOTE = ("PRIMO-15 = the official 80-nt NUPACK-calibrated yield predictor used frozen at 15 nt (length-transfer "
+@@ -76,15 +91,49 @@
+     return f
+ 
+ 
+-def classify(records, lanes):
++def resolve_recovery(cell, recs, spec, lane_status_sha):
++    """Amendment 2: (replacement record, superseded entry) or (None, refusal reason). Exact, no preference rule."""
++    old_root, new_root = os.path.realpath(spec["old_root"]), os.path.realpath(spec["new_root"])
++    old = [r for r in recs if r["lane"] == old_root]
++    new = [r for r in recs if r["lane"] == new_root]
++    other = sorted({r["lane"] for r in recs} - {old_root, new_root})
++    if other:
++        return None, f"recovery mapping: record(s) outside the pinned old / new roots: {other}"
++    if len(old) != 1:
++        return None, f"recovery mapping: {len(old)} records in the old root (exactly 1 preserved original required)"
++    if len(new) != 1:
++        return None, f"recovery mapping: {len(new)} records in the new root (exactly 1 replacement required)"
++    o = old[0]
++    if o["rec"] != spec["old_record"]:
++        return None, f"recovery mapping: original record {o['rec']!r} != pinned {spec['old_record']!r}"
++    if o["status_rc"] != spec["old_status_rc"]:
++        return None, f"recovery mapping: original lane-status rc {o['status_rc']} != pinned {spec['old_status_rc']}"
++    if not o["lane_eligible"]:
++        return None, f"recovery mapping: original lane fails the normal lane checks: {o['lane_reason']}"
++    return new[0], {"cell": cell, "lane": old_root, "record": o["rec"], "status_rc": o["status_rc"],
++                    "lane_status_sha256": lane_status_sha.get(old_root), "replacement_root": new_root,
++                    "amendment": spec["amendment"], "scored": False,
++                    "note": "preserved original attempt (timeout rc 124, no selection); superseded by the pinned recovery"}
++
++
++def classify(records, lanes, recovery_map=None):
++    """recovery_map: None = the pinned RECOVERY_MAP (always, in main / fig3n); a dict only in the synthetic checks."""
++    recovery_map = RECOVERY_MAP if recovery_map is None else recovery_map
+     status_lines = {}
+     for ln in lanes:
+         if os.path.isfile(ln["status"]):
+             status_lines[ln["root"]] = open(ln["status"]).read().splitlines()
++    lane_status_sha = {ln["root"]: ln.get("status_sha256") for ln in lanes}
+     accepted, refused = {}, {}
+     for cell, recs in records.items():
+         if cell not in EXPECTED:
+             refused[cell] = "not an expected native cell id"; continue
++        superseded = []
++        if cell in recovery_map:
++            replacement, info = resolve_recovery(cell, recs, recovery_map[cell], lane_status_sha)
++            if replacement is None:
++                refused[cell] = info; continue
++            recs, superseded = [replacement], [info]
+         if len(recs) != 1:
+             refused[cell] = f"{len(recs)} records across lanes (ambiguous)"; continue
+         r = recs[0]; rec = r["rec"]
+@@ -105,7 +154,8 @@
+         miss = [k for k, p in files.items() if not os.path.isfile(p)]
+         if miss:
+             refused[cell] = f"code files missing: {miss}"; continue
+-        accepted[cell] = {"lane": r["lane"], "selection_json": sel, "files": files, "method": method, "dataset": dataset}
++        accepted[cell] = {"lane": r["lane"], "selection_json": sel, "files": files, "method": method, "dataset": dataset,
++                          "superseded_attempts": superseded}
+     missing = [c for c in EXPECTED if c not in records]
+     return accepted, refused, missing
+ 
+@@ -267,7 +317,8 @@
+                 rows[cell]["anchor_20260911"] = None if anc is None else dict(
+                     anc, same_best_epoch=anc["best_epoch"] == rows[cell]["best_epoch"],
+                     val_raw_diff=rows[cell]["raw_selection_stable_sort_mAP_at_R"] - anc["val_raw"])
+-                cells_out[cell] = {"lane": c["lane"], "selection_json": {"path": c["selection_json"],
++                cells_out[cell] = {"lane": c["lane"], "superseded_attempts": c["superseded_attempts"],
++                                   "selection_json": {"path": c["selection_json"],
+                                                                          "sha256": NS.sha(c["selection_json"])},
+                                    "files": {k: {"path": p, "sha256": NS.sha(p)} for k, p in c["files"].items()}}
+             except Exception as e:  # an unreadable cell is refused and listed, never silently skipped
+@@ -311,6 +362,11 @@
+            "bootstrap": {"B": NS.B, "rng": f"numpy default_rng({NS.BOOT_SEED}) per comparison", "interval": "percentile 95 %, unadjusted"},
+            "lanes": lanes, "expected_cells": EXPECTED, "accepted_cells": sorted(rows), "refused_cells": refused,
+            "missing_cells": missing, "cells": cells_out, "rows": rows, "koike2026_sensitivity_rows": sens,
++           "superseded_attempts": [s for c in accepted.values() for s in c["superseded_attempts"]],
++           "attempt_summary": {"expected_cells": len(EXPECTED), "unique_cells_accepted": len(rows),
++                               "attempts_recorded": sum(len(v) for k, v in records.items() if k in EXPECTED),
++                               "preserved_timeouts": sum(len(c["superseded_attempts"]) for c in accepted.values())},
++           "recovery_map": RECOVERY_MAP,
+            "ours_rows": ours_rows, "inputs": inputs, "comparisons_vs_ours": comp, "seconds": round(time.time() - t0, 1)}
+     if problems:
+         json.dump(out, open(a.out_prefix + ".FAILED.json", "x"), indent=1, default=float)
+@@ -331,7 +387,12 @@
+          f"- {o['notes']['CURRENT']}.", f"- {o['notes']['PRIMO']}.", f"- koike2026: {o['notes']['koike2026']}.",
+          f"- {o['notes']['metrics']}.", "",
+          f"Accepted {len(o['accepted_cells'])}/{len(o['expected_cells'])}; refused {len(o['refused_cells'])}; "
+-         f"missing {len(o['missing_cells'])}.", ""]
++         f"missing {len(o['missing_cells'])}.", "",
++         f"Attempts: {o['attempt_summary']['unique_cells_accepted']} unique cells accepted from "
++         f"{o['attempt_summary']['attempts_recorded']} recorded attempts; {o['attempt_summary']['preserved_timeouts']} preserved "
++         f"timeout(s), superseded and not scored (Amendment 2): " +
++         ("; ".join(f"{s['cell']} in {s['lane']} (rc {s['record']['rc']}) -> replacement from {s['replacement_root']}"
++                    for s in o["superseded_attempts"]) or "none") + ".", ""]
+     for panel, desc in PANELS.items():
+         L += [f"## Panel {panel} ({desc})", "",
+               "| dataset | method | E* | RAW sel. AP@R | GF tie mAP@R | n_q | P(d10=0) | distinct gallery | edits/code q,g | GF - CURRENT [95 % CI] |",

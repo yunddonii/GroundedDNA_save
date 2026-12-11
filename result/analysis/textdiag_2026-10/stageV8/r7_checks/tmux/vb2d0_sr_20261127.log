@@ -1,0 +1,62 @@
+TMUX_RUN_START=2026-11-27 20:05:28  SESSION=vb2d0_sr_20261127
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/vb2d0_score/sr/run_vb2d0_sr.sh 
+[vb2d0-sr-check] static CTRL_coco_s42_e044: ok
+[vb2d0-sr-check] static FZ_coco_s42_e044: ok
+[vb2d0-sr-check] static VB2_coco_s42_e044: ok
+[vb2d0-sr-check] static VB2D0_coco_s42_e044: ok
+[vb2d0-sr-check] static FZ_nus_s42_e009: ok
+[vb2d0-sr-check] static VB2_nus_s42_e009: ok
+[vb2d0-sr-check] static VB2D0_nus_s42_e009: ok
+[vb2d0-sr-check] static FZ_flickr_s42_e009: ok
+[vb2d0-sr-check] static VB2_flickr_s42_e009: ok
+[vb2d0-sr-check] static VB2D0_flickr_s42_e009: ok
+[vb2d0-sr-check] static: all 10 entries ok
+[vb2d0-sr] preflight ok; start 2026-11-27 20:05:46 KST
+[vb2d0-sr-check] CTRL_coco_s42_e044: identity ok
+[vb2d0-sr] 1/10 CTRL_coco_s42_e044 extract 20:05:46 timeout 7200s threads 8
+[vb2d0-sr] 1/10 CTRL_coco_s42_e044 done 20:07:32 gate pass
+[vb2d0-sr-check] FZ_coco_s42_e044: identity ok
+[vb2d0-sr] 2/10 FZ_coco_s42_e044 extract 20:07:33 timeout 7200s threads 8
+[vb2d0-sr] 2/10 FZ_coco_s42_e044 done 20:12:56 gate pass
+[vb2d0-sr-check] VB2_coco_s42_e044: identity ok
+[vb2d0-sr] 3/10 VB2_coco_s42_e044 extract 20:12:56 timeout 7200s threads 8
+[vb2d0-sr] 3/10 VB2_coco_s42_e044 done 20:18:24 gate pass
+[vb2d0-sr-check] VB2D0_coco_s42_e044: identity ok
+[vb2d0-sr] 4/10 VB2D0_coco_s42_e044 extract 20:18:24 timeout 7200s threads 8
+[vb2d0-sr] 4/10 VB2D0_coco_s42_e044 done 20:23:54 gate pass
+[vb2d0-sr-check] FZ_nus_s42_e009: identity ok
+[vb2d0-sr] 5/10 FZ_nus_s42_e009 extract 20:23:54 timeout 7200s threads 8
+[vb2d0-sr] 5/10 FZ_nus_s42_e009 done 20:29:39 gate pass
+[vb2d0-sr-check] VB2_nus_s42_e009: identity ok
+[vb2d0-sr] 6/10 VB2_nus_s42_e009 extract 20:29:39 timeout 7200s threads 8
+[vb2d0-sr] 6/10 VB2_nus_s42_e009 done 20:34:53 gate pass
+[vb2d0-sr-check] VB2D0_nus_s42_e009: identity ok
+[vb2d0-sr] 7/10 VB2D0_nus_s42_e009 extract 20:34:54 timeout 7200s threads 8
+[vb2d0-sr] 7/10 VB2D0_nus_s42_e009 done 20:40:02 gate pass
+[vb2d0-sr-check] FZ_flickr_s42_e009: identity ok
+[vb2d0-sr] 8/10 FZ_flickr_s42_e009 extract 20:40:02 timeout 3600s threads 8
+[vb2d0-sr] 8/10 FZ_flickr_s42_e009 done 20:42:48 gate pass
+[vb2d0-sr-check] VB2_flickr_s42_e009: identity ok
+[vb2d0-sr] 9/10 VB2_flickr_s42_e009 extract 20:42:48 timeout 3600s threads 8
+[vb2d0-sr] 9/10 VB2_flickr_s42_e009 done 20:45:37 gate pass
+[vb2d0-sr-check] VB2D0_flickr_s42_e009: identity ok
+[vb2d0-sr] 10/10 VB2D0_flickr_s42_e009 extract 20:45:37 timeout 3600s threads 8
+[vb2d0-sr] 10/10 VB2D0_flickr_s42_e009 done 20:48:18 gate pass
+[vb2d0-sr] score coco_VB2D0_vs_VB2 start 20:48:18 timeout 2400s
+[vb2d0-sr] score coco VB2 rc=0 117s
+[vb2d0-sr] score coco_VB2D0_vs_FZ start 20:50:15 timeout 2400s
+[vb2d0-sr] score coco FZ rc=0 112s
+[vb2d0-sr] score nus_VB2D0_vs_VB2 start 20:52:07 timeout 2400s
+[vb2d0-sr] score nus VB2 rc=0 49s
+[vb2d0-sr] score nus_VB2D0_vs_FZ start 20:52:56 timeout 2400s
+[vb2d0-sr] score nus FZ rc=0 48s
+[vb2d0-sr] score flickr_VB2D0_vs_VB2 start 20:53:44 timeout 2400s
+[vb2d0-sr] score flickr VB2 rc=0 20s
+[vb2d0-sr] score flickr_VB2D0_vs_FZ start 20:54:04 timeout 2400s
+[vb2d0-sr] score flickr FZ rc=0 20s
+[vb2d0-sr] post-run pins rc=0
+[vb2d0-sr] output bytes 39483923
+[vb2d0-sr] all done 2026-11-27 20:54:40 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=2952
+TMUX_RUN_END=2026-11-27 20:54:40

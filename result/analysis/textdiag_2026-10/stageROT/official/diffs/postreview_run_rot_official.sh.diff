@@ -1,0 +1,38 @@
+--- verification/submitted_67195461/run_rot_official.sh	2026-12-03 11:24:38.194762045 +0900
++++ run_rot_official.sh	2026-12-03 12:08:24.954839095 +0900
+@@ -1,17 +1,23 @@
+ #!/usr/bin/env bash
+ # (2026-12-03) ROT official stage runner: copy of stageCPDT/run_cpdt_official.sh (diff run_rot_official_vs_cpdt.diff). PREPARED; runs only
+-# after the supervision release of this exact file, its manifest and PIN (a NEW release; the CPDT permits are consumed). Phases run in
++# after the supervision release (a NEW release; the CPDT permits are consumed) and the refit's terminal success. Phases run in
+ # order, each once (its output must be absent), each starts with the entry gate (manifest sha + every listed file rehashed + PINS_ROT
+ # verify) and requires the previous phase's <phase>_ok.json. No retry, no overwrite; the first failure stops the chain with its rc.
++# ACCESS BOUNDARY (post-review 2): the gate rehashes the bytes of official artefacts bound in the manifest (the six setting1 test.txt /
++# database.txt lists, stored CPDT / stageT official codes and records) -- official access even though no value is parsed. So 'plan',
++# like 'all', belongs to the released sequence: rot_verify.py manifest -> rot_verify.py static -> MAN_SHA substitution -> plan -> one 'all'.
++# Identity chain (acyclic): PINS_ROT.txt (sources, frozen before any manifest; this runner is NOT in it) <- manifest (binds the PIN sha)
++# <- this runner (binds MAN_SHA) <- the prelaunch record (binds this runner's final sha).
+ #   run_rot_official.sh all "G1 G2 G3"   static -> ctrl (G1 NUS, G2 Flickr) -> encode (G1 COCO, G2 NUS, G3 Flickr; P and L in one process
+ #                                        per dataset) -> score (CPU) -> compare (CPU) -> interp (embed on G1, SR x 3 and CS on CPU) -> table
+-#   run_rot_official.sh plan             read-only: resolve and print every argument (no child, no official data; hashes the manifest files)
++#   run_rot_official.sh plan             no child: resolve and print every argument; its gate + static rehash the manifest files, which
++#                                        include official lists / stored official codes = official access (released sequence only)
+ # rc: 2 usage, 3 gate / PIN / static, 4 output exists, 6 disk, 7 GPU, 8 output cap, 20 ctrl, 21 encode, 22 score, 23 compare, 25 embed,
+ #     26 SR, 27 CS, 28 interp gate, 24 table. The script exits with the failing phase's code (0 only when everything passed).
+ set -u
+ T=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageROT/official; ST=$T/../../stageT; WT=/home/yschoi/gdna_textdiag
+ PY=/home/yschoi/.conda/envs/dna_hashing/bin/python; MAN=$T/out/official_manifest.json
+-MAN_SHA=__FILL__
++MAN_SHA=__FILL__   # substituted only in the released sequence, after 'rot_verify.py manifest' and 'rot_verify.py static'; the runner then refuses no more
+ OFF=$T/out/official; KA=120; CAP_MIB=3072
+ EV="env -u PYTHONPATH GDNA_NUM_SEMANTIC_PARTS=5 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1"
+ cd $WT || exit 90
+@@ -73,7 +79,7 @@
+     --out $OFF/interp/cs_coco.json > $OFF/logs/cs_coco.log 2>&1 || { echo "[rot] CS failed"; exit 27; }
+   $PY -I $T/rot_verify.py interp $MAN $MAN_SHA > $OFF/logs/interp_verify.log 2>&1 || { echo "[rot] interp verify FAILED"; exit 28; }; cap interp; echo "[rot] interp OK $(date '+%F %T')"; }
+ table() { gate table; [ -f $OFF/interp_ok.json ] || exit 24; $EV $PY -I $T/rot_table.py > $OFF/logs/table.log 2>&1 || { echo "[rot] table failed"; exit 24; }; echo "[rot] table OK $(date '+%F %T')"; }
+-plan() {  # read-only: resolve and print every argument the phases would use (no child, no official data)
++plan() {  # no child: resolve and print every argument the phases would use; the gate / static rehash official bytes (released sequence only)
+   gate plan; $PY -I $T/rot_verify.py static $MAN $MAN_SHA || exit 3
+   for k in nuswide flickr25k; do echo "ctrl $k: $(mf "print([r['endpoint'] for r in m['controls']['$k'] if r['seed'] == 42][0])")"; done
+   for k in mscoco nuswide flickr25k; do

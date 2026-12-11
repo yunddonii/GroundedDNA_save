@@ -1,0 +1,115 @@
+1,3c1,4
+< """TW SR manifest builder (PREREGISTRATION_TW.md section 3.3; derived from stageBI/bi_manifest.py: same entry record, same identity rules).
+< Every checkpoint sha is computed from the file's BYTES; the run's runtime sidecar must name the same sha, epoch and run / checkpoint. In
+< addition the entry's args.txt window (routing_adaptive_topp_min / _max) must be the arm's window and full_range must be False.
+---
+> """TF SR manifest builder (PREREGISTRATION_TF.md section 2.2 / 5; derived from stageTW/sr/tw_sr_manifest.py, diff kept in
+> tf_sr_manifest_vs_tw.diff: same entry record, same identity rules). Every checkpoint sha is computed from the file's BYTES; the run's
+> runtime sidecar must name the same sha, epoch and run / checkpoint; the entry's args.txt window (routing_adaptive_topp_min / _max) must be
+> the arm's window (gen_tf.py WINDOW / ARM_WINDOW, imported, single source) and full_range must be False (BU0: absent allowed).
+5c6
+< Entries, in run order (36 = 3 datasets x 2 endpoints x 2 arms x 3 seeds):
+---
+> Entries, in run order (54 = 3 datasets x 2 endpoints x 3 arms x 3 seeds):
+7,11c8,15
+<     BU0_<ds>_s<s>_e<ep>     s = 42, 43, 44  reference stored_code_gate = the stageBI scoring's stored BU0 code of the same run / endpoint
+<                                             (arrays bitwise, legacy mAP@R within 1e-9); a failure stops the (dataset, endpoint) stream
+<     BU0TW_<ds>_s<s>_e<ep>   s = 42, 43, 44  reference new_run (stageTW BU0TW run, args codon_input_mix top1)
+< Output codes: out/codes/<ds>/e<ep>/<ARM>_<ds>_s<seed>.npz (under stageTW/sr). One family: F3 = BU0TW vs BU0.
+< Usage: tw_sr_manifest.py --out tw_sr_manifest.json   (refuses to overwrite)"""
+---
+>     BU0_<ds>_s<s>_e<ep>      s = 42, 43, 44  reference stored_code_gate = the stage-TW SR BU0 code of the same run / endpoint (itself
+>                                              bridged bitwise to stageBI); arrays bitwise, legacy mAP@R within 1e-9; a failure stops the
+>                                              (dataset, endpoint) stream
+>     BU0TFS_<ds>_s<s>_e<ep>   s = 42, 43, 44  reference new_run (stage-TF sparser run, args codon_input_mix top1)
+>     BU0TFD_<ds>_s<s>_e<ep>   s = 42, 43, 44  reference new_run (stage-TF denser run, args codon_input_mix top1)
+> Output codes: out/codes/<ds>/e<ep>/<ARM>_<ds>_s<seed>.npz (under stageTF/sr). Scoring: one v2.2 call per (dataset, endpoint, seed) with
+> the three codes and baseline BU0 (families FS = BU0TFS vs BU0, FD = BU0TFD vs BU0, read from the same output).
+> Usage: tf_sr_manifest.py --out tf_sr_manifest.json   (refuses to overwrite)"""
+13a18
+> import importlib.util
+23c28
+< BICODES = os.path.join(TD, "stageBI", "out", "codes")
+---
+> TWCODES = os.path.join(TD, "stageTW", "sr", "out", "codes")
+30,33c35,40
+< ARMS = (("BU0", "BU0", "top1"), ("BU0TW", "BU0TW", "top1"))
+< FAMILIES = {"F3": ("BU0TW", "BU0")}
+< WINDOW = {"BU0": {"coco": ("0.6", "0.95"), "nus": ("0.4", "0.8"), "flickr": ("0.6", "0.95")},
+<           "BU0TW": {"coco": ("0.4", "0.8"), "nus": ("0.3", "0.7"), "flickr": ("0.4", "0.8")}}
+---
+> _spec = importlib.util.spec_from_file_location("gen_tf_for_tf_sr", os.path.join(os.path.dirname(HERE), "gen_tf.py"))
+> G = importlib.util.module_from_spec(_spec)
+> _spec.loader.exec_module(G)
+> ARMS = (("BU0", "BU0", "top1"),) + tuple((a, a, "top1") for a in G.ARMS)
+> FAMILIES = {"FS": ("BU0TFS", "BU0"), "FD": ("BU0TFD", "BU0")}
+> WINDOW = {"BU0": dict(G.WINDOW), **{a: dict(G.ARM_WINDOW[a]) for a in G.ARMS}}
+50c57
+<     raise SystemExit(f"[tw-sr-manifest] no run folder in {path}")
+---
+>     raise SystemExit(f"[tf-sr-manifest] no run folder in {path}")
+57c64
+<         raise SystemExit(f"[tw-sr-manifest] {tag}: {len(m)} run dirs")
+---
+>         raise SystemExit(f"[tf-sr-manifest] {tag}: {len(m)} run dirs")
+76c83
+<         raise SystemExit(f"[tw-sr-manifest] {ds} {arm} s{seed} e{ep}: runtime sidecar sha != file bytes")
+---
+>         raise SystemExit(f"[tf-sr-manifest] {ds} {arm} s{seed} e{ep}: runtime sidecar sha != file bytes")
+78c85
+<         raise SystemExit(f"[tw-sr-manifest] {ds} {arm} s{seed} e{ep}: runtime epoch {rt.get('checkpoint_epoch_zero_based')}")
+---
+>         raise SystemExit(f"[tf-sr-manifest] {ds} {arm} s{seed} e{ep}: runtime epoch {rt.get('checkpoint_epoch_zero_based')}")
+80c87
+<         raise SystemExit(f"[tw-sr-manifest] {ds} {arm} s{seed} e{ep}: runtime record names another run / checkpoint")
+---
+>         raise SystemExit(f"[tf-sr-manifest] {ds} {arm} s{seed} e{ep}: runtime record names another run / checkpoint")
+84c91
+<         raise SystemExit(f"[tw-sr-manifest] {ds} {arm} s{seed} e{ep}: args codon_input_mix {got!r}, expected {mix!r}")
+---
+>         raise SystemExit(f"[tf-sr-manifest] {ds} {arm} s{seed} e{ep}: args codon_input_mix {got!r}, expected {mix!r}")
+87,88c94,95
+<     if win != WINDOW[arm][ds] or not (fr == "False" or (arm == "BU0" and fr is None)):
+<         raise SystemExit(f"[tw-sr-manifest] {ds} {arm} s{seed} e{ep}: args window {win} / full_range {fr!r}, expected {WINDOW[arm][ds]} / False (BU0: absent allowed)")
+---
+>     if win != tuple(WINDOW[arm][ds]) or not (fr == "False" or (arm == "BU0" and fr is None)):
+>         raise SystemExit(f"[tf-sr-manifest] {ds} {arm} s{seed} e{ep}: args window {win} / full_range {fr!r}, expected {WINDOW[arm][ds]} / False (BU0: absent allowed)")
+92c99
+<             "args": args, "args_sha256": sha(args), "mix_expected": mix,
+---
+>             "args": args, "args_sha256": sha(args), "mix_expected": mix, "window_expected": list(WINDOW[arm][ds]),
+102c109
+<         raise SystemExit(f"[tw-sr-manifest] {what}: stored code / sidecar / checkpoint identity mismatch")
+---
+>         raise SystemExit(f"[tf-sr-manifest] {what}: stored code / sidecar / checkpoint identity mismatch")
+105c112
+<             "source": "stageBI scoring 2026-12-09 (BU0 code, bridge)"}
+---
+>             "source": "stage-TW SR scoring 2026-12-10 (BU0 code; bridged bitwise to the stageBI stored code there)"}
+108c115
+< def build(result=RESULT, out_codes=OUT_CODES, bicodes=BICODES):
+---
+> def build(result=RESULT, out_codes=OUT_CODES, twcodes=TWCODES):
+117c124
+<                         c = os.path.join(bicodes, ds, f"e{ep:03d}", f"BU0_{ds}_s{s}.npz")
+---
+>                         c = os.path.join(twcodes, ds, f"e{ep:03d}", f"BU0_{ds}_s{s}.npz")
+122,125c129,133
+<     assert len(entries) == 36, len(entries)
+<     return {"schema": "tw_sr_manifest/1", "epochs": {k: list(v) for k, v in EPOCHS.items()}, "primary": PRIMARY, "families": FAMILIES,
+<             "purpose": "SR scoring of the TW window arm: F3 BU0TW vs BU0, 3 datasets x 3 seeds, P + e059 (never pooled); "
+<                        "BU0 gated against the stageBI stored codes (bridge) before BU0TW in each (dataset, endpoint) stream",
+---
+>     assert len(entries) == 54, len(entries)
+>     return {"schema": "tf_sr_manifest/1", "epochs": {k: list(v) for k, v in EPOCHS.items()}, "primary": PRIMARY, "families": FAMILIES,
+>             "windows": WINDOW,
+>             "purpose": "SR v2.2 scoring of the TF window arms: FS BU0TFS vs BU0 and FD BU0TFD vs BU0, 3 datasets x 3 seeds, P + e059 "
+>                        "(never pooled); BU0 gated against the stage-TW stored codes (bridge) before the arms in each (dataset, endpoint) stream",
+134c142
+<         print(f"[tw-sr-manifest] {a.out} exists; refusing to overwrite", file=sys.stderr)
+---
+>         print(f"[tf-sr-manifest] {a.out} exists; refusing to overwrite", file=sys.stderr)
+140c148
+<     print(f"[tw-sr-manifest] {len(m['entries'])} entries -> {a.out} sha256 {sha(a.out)}")
+---
+>     print(f"[tf-sr-manifest] {len(m['entries'])} entries -> {a.out} sha256 {sha(a.out)}")

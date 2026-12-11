@@ -1,0 +1,11 @@
+TMUX_RUN_START=2026-12-02 22:55:41  SESSION=ax7b_nuswide_20261202
+TMUX_RUN_CMD=env CUDA_VISIBLE_DEVICES=1 HF_HUB_OFFLINE=1 timeout 3600 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/tools/qwen3_axes_v7b.py --dataset nuswide --split pilot --pilot_n 500 --out_dir /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot_v7b 
+nuswide pilot: 500 images, shard 0/1 500, remaining 500, prompt a8802f072522
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 729/750 [00:00<00:00, 7285.87it/s]Loading weights: 100%|██████████| 750/750 [00:00<00:00, 7357.72it/s]
+  [200/500] 95s 2.11 img/s retried=0 still_bad=0
+  [400/500] 190s 2.10 img/s retried=0 still_bad=0
+  [500/500] 241s 2.07 img/s retried=0 still_bad=0
+DONE -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot_v7b/nuswide_axes_v7b_pilot.shard0of1.jsonl
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=337
+TMUX_RUN_END=2026-12-02 23:01:18

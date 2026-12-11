@@ -1,0 +1,67 @@
+1c1,7
+< """Stage BB decay-0 contrast (VB2D0): checker v2 = recovery of the failed smoke (2026-11-27; supervision fa18c088 F1 + F2).
+---
+> """Stage BB decay-0 contrast (VB2D0): checker v3 = recovery of the failed smoke (2026-11-27; supervision fa18c088 F1 + F2).
+> (v3, 2026-11-27 17:4x, supervision review of package 0f02e20a; check_vb2d0_v2.py 6add58c9 stays unchanged and is not used by runner v3)
+>   (1) --recover-smoke stops right after the preflight unless the preflight check set is non-empty and every value is literal True:
+>       the result is printed, rc 1, only attempt.json exists; smoke_checks_v2 (V1 checks, checkpoint load) is never called.
+>   (2) the exact completion check set = the 5 preflight labels + the 28 recorded [PASS] labels + the F1 args label + the recheck label,
+>       computed from the failed smoke tmux log (not from smoke_ok_v2). The writer requires it before writing; resolve refuses an
+>       all-True subset, an unexpected label or a renamed label.
+160a167,182
+> PRE_LABELS = (
+>     "failure identity: status rc=1 / 306 s / end 16:44:03; one [FAIL] = the args line; its details = exactly the three D-b keys; 28 [PASS]",
+>     "output link: cells / cell log (GPU, CMD = current command, rc 0) / times / 5 jobs rc 0 / decoder call / scorer outputs name this run / no v1 smoke_ok / checkpoint = sidecar",
+>     f"PIN v1 {PINS_V1_SHA[:8]} ({N_PINS_V1}) unchanged now; pre and post smoke logs = its {N_PINS_V1} OK lines",
+>     "recovery inputs (frozen list) = the required files, all unchanged",
+>     f"F1 args: no problem; filled = the three D-b keys ({[k for k, _ in DB_DEFAULTS]})")
+> CONSIST_LABEL = "recheck = the original check set (the 28 recorded [PASS] labels + the args label)"
+> 
+> 
+> def expected_checks(passes):
+>     """(v3 (2)) the exact completion check set, from the recorded [PASS] labels of the failed smoke log."""
+>     return set(PRE_LABELS) | set(passes) | {f"{TAG} {ARGS_LABEL}", CONSIST_LABEL}
+> 
+> 
+> def all_literal_true(ok):
+>     return isinstance(ok, dict) and bool(ok) and all(v is True for v in ok.values())
+337c359
+<     ok["failure identity: status rc=1 / 306 s / end 16:44:03; one [FAIL] = the args line; its details = exactly the three D-b keys; 28 [PASS]"] = not fi
+---
+>     ok[PRE_LABELS[0]] = not fi
+340c362
+<     ok["output link: cells / cell log (GPU, CMD = current command, rc 0) / times / 5 jobs rc 0 / decoder call / scorer outputs name this run / no v1 smoke_ok / checkpoint = sidecar"] = not ol
+---
+>     ok[PRE_LABELS[1]] = not ol
+342c364
+<     ok[f"PIN v1 {PINS_V1_SHA[:8]} ({N_PINS_V1}) unchanged now; pre and post smoke logs = its {N_PINS_V1} OK lines"] = not pc
+---
+>     ok[PRE_LABELS[2]] = not pc
+344c366
+<     ok["recovery inputs (frozen list) = the required files, all unchanged"] = not ic
+---
+>     ok[PRE_LABELS[3]] = not ic
+346c368
+<     ok[f"F1 args: no problem; filled = the three D-b keys ({filled})"] = not ap and filled == [k for k, _ in DB_DEFAULTS]
+---
+>     ok[PRE_LABELS[4]] = not ap and filled == [k for k, _ in DB_DEFAULTS]
+390a413,416
+>     if not all_literal_true(ok):                                             # (v3 (1)) stop before any checkpoint load
+>         CB.show(ok) if isinstance(ok, dict) else print(f"preflight returned {ok!r}")
+>         print("recovery FAILED at the preflight; the smoke checks were not run; nothing but attempt.json written")
+>         return 1
+394c420
+<     ok["recheck = the original check set (the 28 recorded [PASS] labels + the args label)"] = back == set(passes) | {f"{TAG} {V1_ARGS_LABEL}"}
+---
+>     ok[CONSIST_LABEL] = back == set(passes) | {f"{TAG} {V1_ARGS_LABEL}"}
+395a422,424
+>     if set(ok) != expected_checks(passes):                                   # (v3 (2)) writer side
+>         print(f"the check set is not the exact completion set (missing {sorted(expected_checks(passes) - set(ok))[:3]}, unexpected {sorted(set(ok) - expected_checks(passes))[:3]})")
+>         good = False
+470c499
+<     fi, _ = failure_identity(paths["status"], paths["tmux_log"], exp)
+---
+>     fi, passes = failure_identity(paths["status"], paths["tmux_log"], exp)
+471a501,502
+>     if isinstance(c, dict) and set(c) != expected_checks(passes):            # (v3 (2)) consumer side, computed from the log
+>         probs.append(f"check set is not the exact completion set (missing {sorted(expected_checks(passes) - set(c))[:3]}, unexpected {sorted(set(c) - expected_checks(passes))[:3]})")

@@ -1,0 +1,6 @@
+flickr25k /home/yschoi/GroundedDNA/result/261027+flickr25k_setting1_td1_flickr_V6fK64apG0PSL2_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 student
+flickr25k /home/yschoi/GroundedDNA/result/261027+flickr25k_setting1_td1_flickr_V6fK64apG0PSL2_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 student
+flickr25k /home/yschoi/GroundedDNA/result/261027+flickr25k_setting1_td1_flickr_V6fK64apG0PSL2_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 student
+flickr25k /home/yschoi/GroundedDNA/result/261027+flickr25k_setting1_td1_flickr_V6fK64apG0PSL2_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 student
+flickr25k /home/yschoi/GroundedDNA/result/261027+flickr25k_setting1_td1_flickr_V6fK64apG0PSL2_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 student
+flickr25k /home/yschoi/GroundedDNA/result/261027+flickr25k_setting1_td1_flickr_V6fK64apG0PSL2_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 student

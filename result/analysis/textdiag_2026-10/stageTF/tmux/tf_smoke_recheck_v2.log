@@ -1,0 +1,16 @@
+TMUX_RUN_START=2026-12-11 20:04:45  SESSION=tf_smoke_recheck_v2
+TMUX_RUN_CMD=bash -c timeout\ --kill-after=60\ 7200\ bash\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/smoke_recheck_v2.sh 
+[rechk] start 2026-12-11 20:04:46 KST; script 329ae92ef3ec6d8b361f68717abee9a0db1d368c3898fbec5302b24157b8df1a
+[rechk] original evidence unchanged
+[rechk] original PIN: 884 paths, differing ['check_tf.py', 'make_pins_tf.sh', 'run_tf.sh'], missing 0, cmds 20, pass True
+[rechk] current PIN 59d0ce533d5cc1e2adcdcfb036fbb8936e9100c381fb7cb687c0223e2b61f8fd verified; checker 20b4e79aa0f818a3171c84b9b8e959c651cef1fa03cd2c7aa80be7cc06f9c587
+[PASS] td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42
+[PASS] td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42
+PASS /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/out/smoke_recheck_v2/smoke_check.json
+[rechk] caps ok: 58262289 58262269 bytes (cap 2147483648 each)
+[rechk] original evidence unchanged
+{"version": "tf_smoke_ok_v2", "pass": true, "new_pins_sha256": "59d0ce533d5cc1e2adcdcfb036fbb8936e9100c381fb7cb687c0223e2b61f8fd", "checker_sha256": "20b4e79aa0f818a3171c84b9b8e959c651cef1fa03cd2c7aa80be7cc06f9c587", "recheck_check_sha256": "478be90e568b958d438de0643891f2913da0928547855f58eb81e4677eeccd43"}
+[rechk] ok 2026-12-11 20:05:26 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/out/smoke_recheck_v2/SMOKE_OK_v2.json (f311d6fc16f7b9b95c15bf47564ef187da7693b54690299ed6f062c0046ee6c6)
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=41
+TMUX_RUN_END=2026-12-11 20:05:26

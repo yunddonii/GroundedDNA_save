@@ -1,0 +1,24 @@
+TMUX_RUN_START=2026-12-10 19:21:08  SESSION=tw_probe_bu0_20261210
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/probe/run_probe_bu0.sh 
+ok flickr s42 e009 19:21:30
+ok nus s42 e009 19:21:32
+ok coco s42 e044 19:21:39
+ok flickr s42 e059 19:21:46
+ok nus s42 e059 19:21:55
+ok coco s42 e059 19:22:01
+ok flickr s43 e009 19:22:02
+ok nus s43 e009 19:22:18
+ok flickr s43 e059 19:22:19
+ok coco s43 e044 19:22:24
+ok flickr s44 e009 19:22:36
+ok nus s43 e059 19:22:41
+ok coco s43 e059 19:22:48
+ok flickr s44 e059 19:22:52
+ok nus s44 e009 19:23:04
+ok coco s44 e044 19:23:09
+ok nus s44 e059 19:23:26
+ok coco s44 e059 19:23:31
+json files: 18 of 18
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=143
+TMUX_RUN_END=2026-12-10 19:23:31

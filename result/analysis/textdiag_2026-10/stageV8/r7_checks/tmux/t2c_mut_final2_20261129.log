@@ -1,0 +1,23 @@
+TMUX_RUN_START=2026-11-29 05:45:05  SESSION=t2c_mut_final2_20261129
+TMUX_RUN_CMD=env -u PYTHONPATH timeout -k 60 3600 /home/yschoi/.conda/envs/dna_hashing/bin/python -I run_t2c_mutants.py final /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/mutants_t2c_final.json 
+baseline 0 25 passed in 24.15s
+DETECTED fewer than two active refused 1 1 failed, 24 passed in 21.99s ['test_top2_stable_ties_inactive_and_sqrt']
+DETECTED Euclidean d2 (sqrt) 1 1 failed, 24 passed in 30.54s ['test_top2_stable_ties_inactive_and_sqrt']
+DETECTED W weight numerator d2 1 1 failed, 24 passed in 29.70s ['test_weights_w_and_e']
+DETECTED W weight zero-distance fallback 1 1 1 failed, 24 passed in 25.87s ['test_weights_w_and_e']
+DETECTED random excludes k1 1 2 failed, 23 passed in 22.17s ['test_random_k_excludes_k1_active_only_deterministic_and_label_free', 'test_batch_rules_gates_and_rules']
+DETECTED random seed has SIDE 1 1 failed, 24 passed in 22.16s ['test_random_k_excludes_k1_active_only_deterministic_and_label_free']
+DETECTED gate k1 = assigned index 1 1 failed, 24 passed in 27.54s ['test_batch_rules_gate_failures']
+DETECTED gate K1 raw = hooked raw 1 1 failed, 24 passed in 22.01s ['test_batch_rules_gate_failures']
+DETECTED gate STE token 1 1 failed, 24 passed in 30.80s ['test_batch_rules_gate_failures']
+DETECTED linearity measured 1 1 failed, 24 passed in 31.47s ['test_batch_rules_gate_failures']
+DETECTED global slot copied 1 1 failed, 24 passed in 36.93s ['test_batch_rules_gates_and_rules']
+NOT_APPLIED W mixes with the 2nd codeword
+DETECTED near = Hamming <= 1 1 1 failed, 24 passed in 30.59s ['test_scorer_replay_identity_rules_pass_and_zero_deltas']
+DETECTED precision denominator 1 1 failed, 24 passed in 23.62s ['test_pair_counts_and_stats']
+DETECTED U1 denominator 1 1 failed, 24 passed in 25.76s ['test_pair_counts_and_stats']
+DETECTED gate BIOG(K1) = SR dna 1 1 failed, 24 passed in 28.31s ['test_scorer_replay_k1_gate_catches_a_changed_gallery_code']
+Terminated
+TMUX_RUN_RC=143
+TMUX_RUN_SECONDS=456
+TMUX_RUN_END=2026-11-29 05:52:41

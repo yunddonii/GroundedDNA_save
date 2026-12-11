@@ -1,0 +1,140 @@
+1c1,10
+< """TCX SR checks (no model code; adapted from stageSR/tcrtsr/tcrtsr_check.py, diff in tcxsr_check_vs_tcrtsr.diff): dataset-aware
+---
+> """T2CT SR checks (no model code). Copy of stageTCX/score/tcxsr_check.py with four changes (diff: t2sr_check_vs_tcxsr.diff):
+> (1) schema t2sr_manifest/1;
+> (2) a second stored-code reference kind, stored_code_gate (CPDB = the G-reuse bridge to the TCX scoring codes), is identity-checked,
+>     pinned and GATED exactly like the attempt-2 CTRL kind (arrays bitwise, legacy mAP@R within 1e-9);
+> (3) entry / static: the entry args.txt value of codon_input_mix must equal the manifest's mix_expected (top2_weighted for the T2
+>     arms, top1 for CURB, absent for the old CTRL runs and the TCX BASE runs);
+> (4) verify: an entry with report_compare (CURB at P) also compares its arrays with the attempt-2 CURRENT code of the same seed and
+>     REPORTS the result; it is never a gate item.
+> Original header follows.
+> TCX SR checks (no model code; adapted from stageSR/tcrtsr/tcrtsr_check.py, diff in tcxsr_check_vs_tcrtsr.diff): dataset-aware
+29c38,39
+< SCHEMA = "tcxsr_manifest/1"
+---
+> SCHEMA = "t2sr_manifest/1"
+> STORED = ("attempt2_code_gate", "stored_code_gate")
+32c42
+< class TCXSRError(RuntimeError):
+---
+> class T2SRError(RuntimeError):
+54c64
+<         raise TCXSRError("manifest sha256 differs from the fixed value")
+---
+>         raise T2SRError("manifest sha256 differs from the fixed value")
+57c67
+<         raise TCXSRError("manifest schema / entries invalid")
+---
+>         raise T2SRError("manifest schema / entries invalid")
+64c74
+<         raise TCXSRError(f"{e.get('name')}: invalid epoch {ep!r}")
+---
+>         raise T2SRError(f"{e.get('name')}: invalid epoch {ep!r}")
+67a78,85
+> def arg_value(p, key):
+>     for line in open(p):
+>         m = re.match(r"^([A-Za-z0-9_]+)-", line.rstrip("\n"))
+>         if m and m.group(1) == key:
+>             return line.rstrip("\n")[len(key):].lstrip("-")
+>     return None
+> 
+> 
+82a101,102
+>     if "mix_expected" not in e or arg_value(e["args"], "codon_input_mix") != e["mix_expected"]:
+>         bad.append(f"args codon_input_mix is not the expected {e.get('mix_expected')!r}")
+84c104
+<     if ref.get("kind") == "attempt2_code_gate":
+---
+>     if ref.get("kind") in STORED:
+86c106
+<             bad.append("CTRL attempt-2 reference changed")
+---
+>             bad.append(f"stored reference ({ref.get('kind')}) changed")
+88a109,111
+>     rc = e.get("report_compare")
+>     if rc is not None and sha(rc["code"]) != rc["code_sha256"]:
+>         bad.append("report-only comparison code changed")
+101c124
+<                 raise TCXSRError(f"two different PIN hashes for {p}")
+---
+>                 raise T2SRError(f"two different PIN hashes for {p}")
+114c137
+<         except (OSError, ValueError, KeyError, TCXSRError) as ex:
+---
+>         except (OSError, ValueError, KeyError, T2SRError) as ex:
+127c150
+<         if ref.get("kind") == "attempt2_code_gate":
+---
+>         if ref.get("kind") in STORED:
+130c153,156
+<                     bad.append(f"CTRL {path_k}: PIN sha differs from the manifest")
+---
+>                     bad.append(f"stored reference {path_k}: PIN sha differs from the manifest")
+>         rc = e.get("report_compare")
+>         if rc is not None and pins.get(rc.get("code")) != rc.get("code_sha256"):
+>             bad.append("report-only comparison code: PIN sha differs from the manifest")
+156c182
+< def verify(e, side, comp, pinned, new_arrays=None, ref_arrays=None):
+---
+> def verify(e, side, comp, pinned, new_arrays=None, ref_arrays=None, report_arrays=None):
+177c203
+<     if ref.get("kind") == "attempt2_code_gate":
+---
+>     if ref.get("kind") in STORED:
+179,181c205,208
+<         gate["ctrl_arrays_equal_attempt2"] = ok
+<         gate["ctrl_legacy_equal_attempt2"] = v_leg is not None and abs(v_leg - ref["legacy_mAP_at_R"]) <= TOL
+<         report["ctrl_arrays"] = why
+---
+>         gate["stored_arrays_equal"] = ok
+>         gate["stored_legacy_equal"] = v_leg is not None and abs(v_leg - ref["legacy_mAP_at_R"]) <= TOL
+>         report["stored_kind"] = ref["kind"]
+>         report["stored_arrays"] = why
+183a211,213
+>     if e.get("report_compare") is not None:
+>         ok, why = arrays_equal(new_arrays or {}, report_arrays or {}) if new_arrays is not None and report_arrays is not None else (False, "arrays not given")
+>         report["report_only_vs_attempt2_current"] = {"equal": ok, "detail": why}
+198c228
+<                 print(f"[tcxsr-check] static {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
+---
+>                 print(f"[t2sr-check] static {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
+200c230
+<                 print(f"[tcxsr-check] static: {len(bad)} of {len(res)} entries refused; nothing may run", file=sys.stderr)
+---
+>                 print(f"[t2sr-check] static: {len(bad)} of {len(res)} entries refused; nothing may run", file=sys.stderr)
+202c232
+<             print(f"[tcxsr-check] static: all {len(res)} entries ok")
+---
+>             print(f"[t2sr-check] static: all {len(res)} entries ok")
+209c239
+<                 print(f"[tcxsr-check] {e['name']}: refused: {bad}", file=sys.stderr)
+---
+>                 print(f"[t2sr-check] {e['name']}: refused: {bad}", file=sys.stderr)
+211c241
+<             print(f"[tcxsr-check] {e['name']}: identity ok")
+---
+>             print(f"[t2sr-check] {e['name']}: identity ok")
+217,220c247,254
+<             new_a = ref_a = None
+<             if (e.get("reference") or {}).get("kind") == "attempt2_code_gate":
+<                 new_a, ref_a = npz_arrays(e["out_npz"]), npz_arrays(e["reference"]["code"])
+<             res = verify(e, json.load(open(side_p)), json.load(open(comp_p)), pinned, new_a, ref_a)
+---
+>             new_a = ref_a = rep_a = None
+>             if (e.get("reference") or {}).get("kind") in STORED or e.get("report_compare") is not None:
+>                 new_a = npz_arrays(e["out_npz"])
+>             if (e.get("reference") or {}).get("kind") in STORED:
+>                 ref_a = npz_arrays(e["reference"]["code"])
+>             if e.get("report_compare") is not None:
+>                 rep_a = npz_arrays(e["report_compare"]["code"])
+>             res = verify(e, json.load(open(side_p)), json.load(open(comp_p)), pinned, new_a, ref_a, rep_a)
+225,227c259,261
+<         raise TCXSRError(f"unknown command {cmd!r}")
+<     except (TCXSRError, OSError, ValueError, KeyError, IndexError) as ex:
+<         print(f"[tcxsr-check] refused: {type(ex).__name__}: {ex}", file=sys.stderr)
+---
+>         raise T2SRError(f"unknown command {cmd!r}")
+>     except (T2SRError, OSError, ValueError, KeyError, IndexError) as ex:
+>         print(f"[t2sr-check] refused: {type(ex).__name__}: {ex}", file=sys.stderr)

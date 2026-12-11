@@ -1,0 +1,8 @@
+near (near_rescore_attempt2_20261125) rc=0 0 s
+FAKE_CHECK
+check-smoke (near_rescore_attempt2_20261125) rc=0
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+RuntimeError: fake manifest writer failure
+RECOVERY_MANIFEST writer rc=1
+near_fix rescore FZ rc=1

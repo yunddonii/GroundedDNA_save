@@ -1,0 +1,769 @@
+{
+ "pins": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PINS_CPD.txt",
+ "lines": 126,
+ "counts": {
+  "changed by the D-b apply (= POST_APPLY)": 4,
+  "changed, not imported by the trainer (named)": 3,
+  "same": 119
+ },
+ "refused": [],
+ "named_but_unchanged": [],
+ "rows": [
+  {
+   "path": "/home/yschoi/gdna_textdiag/model_siglip2.py",
+   "pinned": "8a641e9254c7f3e89774230de16350698318a611b9212f231fe6c55da8f10751",
+   "current": "2888eaec950a4ff31844adeb428e81367cb4922bf716df365a8ec407df22b89f",
+   "status": "changed by the D-b apply (= POST_APPLY)"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/loss_siglip2.py",
+   "pinned": "edb8498ff90a7f4d497ee8a0b5004067c4cd238b2cd46b0eba5d929c81ffc5fa",
+   "current": "edb8498ff90a7f4d497ee8a0b5004067c4cd238b2cd46b0eba5d929c81ffc5fa",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/train_siglip2.py",
+   "pinned": "72379617f45a225a04c80744dd95552f7a65f24b755f095218a96836ed3ac4be",
+   "current": "d17215b1626e3eab78ce26de71eaff6e82d981cffcaf82d8f86b532377d7bdec",
+   "status": "changed by the D-b apply (= POST_APPLY)"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/config.py",
+   "pinned": "30ca78e126dc99a555b0ce99f036ebb94f94627d5b8d8de0a94fe9431518aab6",
+   "current": "6a13146ff5de631b319e53e51991475419d9577a67afc11c2c5e4f8329f79793",
+   "status": "changed by the D-b apply (= POST_APPLY)"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/models/semantic_router.py",
+   "pinned": "728ac11ea40ec1ef09e0c28ba654820f1b195d26d8e1bc9f89b1762553279bde",
+   "current": "728ac11ea40ec1ef09e0c28ba654820f1b195d26d8e1bc9f89b1762553279bde",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/dataloaders.py",
+   "pinned": "fa7545908664502a5a4f20fe8d3441b42d5f441653d1310dc4fbf08c1bb14e27",
+   "current": "bcea1dd52efc38ba0fc62089e14bf1f1aaa6ad97de25985524dc03e70b1bce6b",
+   "status": "changed by the D-b apply (= POST_APPLY)"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_cibhash_visual_token_stage.py",
+   "pinned": "abc468f055a0e8818778855dd74a7f32628e92432762bd63d8b15a1d5e350b93",
+   "current": "abc468f055a0e8818778855dd74a7f32628e92432762bd63d8b15a1d5e350b93",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_caption_relation.py",
+   "pinned": "ca808c9354794e55ddc0d0c2b0c6cfc7e418c2e723a87c888ab5c3552b5b7a29",
+   "current": "ca808c9354794e55ddc0d0c2b0c6cfc7e418c2e723a87c888ab5c3552b5b7a29",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/dna_utils/caption_relation.py",
+   "pinned": "6bbeb458350f5b10410641b883472a55d5b83f081d1242fdc2f7ff74fae67e48",
+   "current": "6bbeb458350f5b10410641b883472a55d5b83f081d1242fdc2f7ff74fae67e48",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_codon_bihalf.py",
+   "pinned": "0bb3780a369139efca11b7b583113ccd224bf4544287e57c6dc9cf576a7d7dca",
+   "current": "0bb3780a369139efca11b7b583113ccd224bf4544287e57c6dc9cf576a7d7dca",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_caption_relation_exclude.py",
+   "pinned": "f7f35ed85395c1bed1c5880e308efbe58feec4f730c4a708bb4e16eea9df2056",
+   "current": "f7f35ed85395c1bed1c5880e308efbe58feec4f730c4a708bb4e16eea9df2056",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_rla_local_off.py",
+   "pinned": "23d31b87a5f583e73b82df59ff039ab5bf595a2aea756dc8f44415146df1325f",
+   "current": "23d31b87a5f583e73b82df59ff039ab5bf595a2aea756dc8f44415146df1325f",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_cibhash_slot_norm.py",
+   "pinned": "05bc1a7107799a77ae70e7740af885da5de9694936cf283008b870a72da2ba7c",
+   "current": "05bc1a7107799a77ae70e7740af885da5de9694936cf283008b870a72da2ba7c",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION_R3_BHC.md",
+   "pinned": "9af7c4c8d8eece1b025d0ff76e89ac1616f387453465b9008caaeb3bbebfd581",
+   "current": "9af7c4c8d8eece1b025d0ff76e89ac1616f387453465b9008caaeb3bbebfd581",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION_R3_COMBO.md",
+   "pinned": "98f6163d518df410d2c4e851e59dc08cfd4aa7be0e1c64074215db4ab5e4c4da",
+   "current": "98f6163d518df410d2c4e851e59dc08cfd4aa7be0e1c64074215db4ab5e4c4da",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION_R3_RLO.md",
+   "pinned": "f2722cc1b4c8a48da1f3aef0c95438d29d3735d31eada491060d57c9f4e930c2",
+   "current": "f2722cc1b4c8a48da1f3aef0c95438d29d3735d31eada491060d57c9f4e930c2",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_codon_relation.py",
+   "pinned": "8e3cb3ca5c29ea550fd0d70c1ad52ed98ffd24a6664b5749bb739e37db549510",
+   "current": "8e3cb3ca5c29ea550fd0d70c1ad52ed98ffd24a6664b5749bb739e37db549510",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION_R4_CIR.md",
+   "pinned": "b8e96b4011de376915bcb9fb46d0cec1a3827547ebd38533ecc4a6c4f16a8a6c",
+   "current": "b8e96b4011de376915bcb9fb46d0cec1a3827547ebd38533ecc4a6c4f16a8a6c",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_text_hash_clean.py",
+   "pinned": "ee00d47f3cefeefa9b55b7360e1474dde264b43c93525d90d5b1bb6a0c7d539d",
+   "current": "ee00d47f3cefeefa9b55b7360e1474dde264b43c93525d90d5b1bb6a0c7d539d",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION_R5_TXDS.md",
+   "pinned": "90cb7cc5bc5de27b5780f6ace06f2fe5fe7dc0e28e22e1714d748168ad3ebfbc",
+   "current": "90cb7cc5bc5de27b5780f6ace06f2fe5fe7dc0e28e22e1714d748168ad3ebfbc",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_routing_dustbin.py",
+   "pinned": "fc2e3e672bd8e593422b1014b6b3985e76551d49422b3b40224e301fa9b468a9",
+   "current": "fc2e3e672bd8e593422b1014b6b3985e76551d49422b3b40224e301fa9b468a9",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_null_stats.py",
+   "pinned": "08f54162b560edf18cad5f7fdd626e60ba9d38d7e8f75a32befc66938a5c1a77",
+   "current": "08f54162b560edf18cad5f7fdd626e60ba9d38d7e8f75a32befc66938a5c1a77",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION_R6_NULL.md",
+   "pinned": "9dd694c213e5ebc40e3649e2cc3e5d755ba99ddf2e7fe92796c8dad4a3f35d79",
+   "current": "9dd694c213e5ebc40e3649e2cc3e5d755ba99ddf2e7fe92796c8dad4a3f35d79",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/DESIGN_R6_NULL_GLOBAL.md",
+   "pinned": "1f390c15f3544807fa1692061b2d6e9dc6450df654a3a597377c594e04773d4b",
+   "current": "1f390c15f3544807fa1692061b2d6e9dc6450df654a3a597377c594e04773d4b",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/null_stats.py",
+   "pinned": "7b592afd6b5c1c6700f218a9715fcf0f1e791b7f261bd2ac10777cab3238a51a",
+   "current": "7b592afd6b5c1c6700f218a9715fcf0f1e791b7f261bd2ac10777cab3238a51a",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/run_null_stats.sh",
+   "pinned": "15585145426d1fa853c3b971dffe6b25332144aceac4d9a3986660d8cac3c986",
+   "current": "15585145426d1fa853c3b971dffe6b25332144aceac4d9a3986660d8cac3c986",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/compare_combo.py",
+   "pinned": "c709bbeb167d3f4c230b1c962d888f1b484dff0dd7e7e03ca796813f39c30493",
+   "current": "c709bbeb167d3f4c230b1c962d888f1b484dff0dd7e7e03ca796813f39c30493",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_routing_pool_hard.py",
+   "pinned": "d800bcba2b8fef9c7bb55aacb2fced15cbf18c8784136eb2e4e334ce0aabf683",
+   "current": "d800bcba2b8fef9c7bb55aacb2fced15cbf18c8784136eb2e4e334ce0aabf683",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_slot_recon.py",
+   "pinned": "204e7147bf81fe178745142cfb96a19875333f0e4282f978e08a5de6be6db42e",
+   "current": "204e7147bf81fe178745142cfb96a19875333f0e4282f978e08a5de6be6db42e",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/DESIGN_R7_HARDPOOL_SLOTDEC.md",
+   "pinned": "8bead70712f417b8c5536ea3282ef63106c05b061c9fb2d19c7dbf8c98f4e17d",
+   "current": "8bead70712f417b8c5536ea3282ef63106c05b061c9fb2d19c7dbf8c98f4e17d",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/slot_redundancy.py",
+   "pinned": "c117cfc48cbfd87457de5223425b6361c46b2598ea95e73a29eaedd2a0a7592c",
+   "current": "c117cfc48cbfd87457de5223425b6361c46b2598ea95e73a29eaedd2a0a7592c",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/run_slot_redundancy.sh",
+   "pinned": "2e52d5cc73d3289c40c4be1c581164737bf41ae1754854571f2a49956c132565",
+   "current": "2e52d5cc73d3289c40c4be1c581164737bf41ae1754854571f2a49956c132565",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/storage_entry_r7.py",
+   "pinned": "f031d32b5c37a65e28c2fc97a9c4c893aec4ffb3c4c00049c0a4edd6cdc2ce33",
+   "current": "f031d32b5c37a65e28c2fc97a9c4c893aec4ffb3c4c00049c0a4edd6cdc2ce33",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/fixture_checkers.py",
+   "pinned": "ef69d76d88e63d32b479d62600877790e22646cc7b419461564ca2605c813a06",
+   "current": "ef69d76d88e63d32b479d62600877790e22646cc7b419461564ca2605c813a06",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/fixture_mutants.py",
+   "pinned": "ef5d1f42e19b324d07da1c6d5b8cec3f2768c72925166d4b1ea7e7328a0ac75d",
+   "current": "ef5d1f42e19b324d07da1c6d5b8cec3f2768c72925166d4b1ea7e7328a0ac75d",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/battery.py",
+   "pinned": "82bf00f1fe4b5d802da40db8dbdf041baf7a5aa7a8dd8dbe62b23b1360bc48ed",
+   "current": "82bf00f1fe4b5d802da40db8dbdf041baf7a5aa7a8dd8dbe62b23b1360bc48ed",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/tests/test_pool_hard_slot_recon.py",
+   "pinned": "5ddcf1e4ebbd5709f407f94aa1ffc132b61c5a8d8a027c3664fdec55cccdc41f",
+   "current": "5ddcf1e4ebbd5709f407f94aa1ffc132b61c5a8d8a027c3664fdec55cccdc41f",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION_R8_HPSD.md",
+   "pinned": "5c170194081a691944003afd6632c0e6bdcfd70c899d2cfe1999aae2b958650f",
+   "current": "5c170194081a691944003afd6632c0e6bdcfd70c899d2cfe1999aae2b958650f",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/battery_r8.py",
+   "pinned": "1ce77996bbc9f062f8eeab5e1476b082d09faa3408d2f56eb7a6079c102c9ff8",
+   "current": "1ce77996bbc9f062f8eeab5e1476b082d09faa3408d2f56eb7a6079c102c9ff8",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCM/relation/pcm_rel_coco.npz",
+   "pinned": "6630a992ed900cbd770a909b1990edca5400bb4440124fd4d81f29d7611ca4a2",
+   "current": "6630a992ed900cbd770a909b1990edca5400bb4440124fd4d81f29d7611ca4a2",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCM/relation/pcm_rel_coco.json",
+   "pinned": "62733b76f0365ef78080a16d2371da1b3616ad290e4131f5f5ef1836e2253125",
+   "current": "62733b76f0365ef78080a16d2371da1b3616ad290e4131f5f5ef1836e2253125",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCM/relation/pcm_rel_nus.npz",
+   "pinned": "66e147857bbb3f87c56bbf66c0ebf674a53a8e820a6ed99df1270a5599122f28",
+   "current": "66e147857bbb3f87c56bbf66c0ebf674a53a8e820a6ed99df1270a5599122f28",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCM/relation/pcm_rel_nus.json",
+   "pinned": "29c40376da12a803fda526df58ec99f097dcddcf342df33dafc1e4f86d9b243a",
+   "current": "29c40376da12a803fda526df58ec99f097dcddcf342df33dafc1e4f86d9b243a",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCM/relation/pcm_rel_flickr25k.npz",
+   "pinned": "d7c0e485db736e48c1196e29cd434c919940d7c2ddc69b09cc91d0b16f777a00",
+   "current": "d7c0e485db736e48c1196e29cd434c919940d7c2ddc69b09cc91d0b16f777a00",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCM/relation/pcm_rel_flickr25k.json",
+   "pinned": "2075e9ca0e9b41383f5d34c0e6aa2537dd403e754b2a190ed8c3cbdacf6f4dcb",
+   "current": "2075e9ca0e9b41383f5d34c0e6aa2537dd403e754b2a190ed8c3cbdacf6f4dcb",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV6/fixed_sgp_lr05/storage_entry.py",
+   "pinned": "36c33712bf47f9d710004a96a98f844fb40cb0321048b27a859649b80bfa0aab",
+   "current": "36c33712bf47f9d710004a96a98f844fb40cb0321048b27a859649b80bfa0aab",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV6/cmds_lam/td1_coco_V6c1fK64apG0PSLT10W15_N44_s42.cmd",
+   "pinned": "c232ed64cc0724fda542108bc7415ba0951b084f18e8f73db77c72332ce0b683",
+   "current": "c232ed64cc0724fda542108bc7415ba0951b084f18e8f73db77c72332ce0b683",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV6/cmds_v6f/td1_nus_V6fK64apG0PS_N9_s42.cmd",
+   "pinned": "b6e2b68a99ee2a89560b0ec0b7c8e8040e66bc302c97cf4954fc01bd5bc90016",
+   "current": "b6e2b68a99ee2a89560b0ec0b7c8e8040e66bc302c97cf4954fc01bd5bc90016",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV6/cmds_v6f/td1_flickr_V6fK64apG0PS_N9_s42.cmd",
+   "pinned": "28a148dbb8cadad1ced9af683f2a43185386387c90b8c47269a33e936af74a6d",
+   "current": "28a148dbb8cadad1ced9af683f2a43185386387c90b8c47269a33e936af74a6d",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio_score.py",
+   "pinned": "8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb",
+   "current": "8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePD/codon_word_decoding.py",
+   "pinned": "3e84849e009465cdb79ea15efa1f443845d8dd0f23e23d160fd36699204c613d",
+   "current": "3e84849e009465cdb79ea15efa1f443845d8dd0f23e23d160fd36699204c613d",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePD/offline_mideval.py",
+   "pinned": "b0c4af1b88ed90499a9542d3964793554ebfe15e9babacf9755c33fffa3f00b2",
+   "current": "b0c4af1b88ed90499a9542d3964793554ebfe15e9babacf9755c33fffa3f00b2",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/codon_distance_sharing.py",
+   "pinned": "58a5cf40535278f908b9843469b131696e7cc3db982cbf148565dda7411f2b99",
+   "current": "58a5cf40535278f908b9843469b131696e7cc3db982cbf148565dda7411f2b99",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/collision_decomp.py",
+   "pinned": "bb1dc68e320d06d3ccbbb7e031403d76b83f5630087b2c4db7d2c972c3ae6d76",
+   "current": "bb1dc68e320d06d3ccbbb7e031403d76b83f5630087b2c4db7d2c972c3ae6d76",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/precheck/global_stratified.py",
+   "pinned": "ed32a8b0d3e3c4f32a83bb8719140f46d34c768da60628dfc1d64074d19d6f32",
+   "current": "ed32a8b0d3e3c4f32a83bb8719140f46d34c768da60628dfc1d64074d19d6f32",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/u2_usage.py",
+   "pinned": "05240e2db2d4e60d6818c8e48f1343330c5e57d830d885b5a0f3daf542505b82",
+   "current": "05240e2db2d4e60d6818c8e48f1343330c5e57d830d885b5a0f3daf542505b82",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/summarize_u2.py",
+   "pinned": "858ca305e18468c71e58bb8ffbcf8108d728515461294de4a136c48059c8d2b8",
+   "current": "858ca305e18468c71e58bb8ffbcf8108d728515461294de4a136c48059c8d2b8",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/summarize_u2v3.py",
+   "pinned": "f59320e018037aa4b06dc0a9d40443ec9b54f2e5d5d5ebc7ed16105055095396",
+   "current": "f59320e018037aa4b06dc0a9d40443ec9b54f2e5d5d5ebc7ed16105055095396",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/summarize_u2v4.py",
+   "pinned": "1c149df290ccae8631a920c3ba45883d1dd6742259853f16eff445ddb72e30b2",
+   "current": "1c149df290ccae8631a920c3ba45883d1dd6742259853f16eff445ddb72e30b2",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/check_u2v4.py",
+   "pinned": "ae70025fea6f89b9a05a2699fb5f965fb3128f3ed02d71f64638184e43171e29",
+   "current": "ae70025fea6f89b9a05a2699fb5f965fb3128f3ed02d71f64638184e43171e29",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/PREREGISTRATION_U2.md",
+   "pinned": "a80ac5088ce2da9cc2f99e68a90c190b89064b24559756221b1912d36772b7b7",
+   "current": "a80ac5088ce2da9cc2f99e68a90c190b89064b24559756221b1912d36772b7b7",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/summary_u2.json",
+   "pinned": "aa31c3f398e97412b5f33c9a9b04c661562f1cdb562abb52b5abf88185abf929",
+   "current": "aa31c3f398e97412b5f33c9a9b04c661562f1cdb562abb52b5abf88185abf929",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/gen_step.py",
+   "pinned": "b613cf977145cd8627ed08121b589782dc85c211f815f2c5821bdb9ec2345f49",
+   "current": "353c335c34c64c29b8ea7ea7e07ee26233b0dda165d26abefecfdfd8480ac7ff",
+   "status": "changed, not imported by the trainer (named)"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/compare_step.py",
+   "pinned": "8fb65206eaab4c63fb162dcd26d212b3643f50534a8004be7d7a256054a8c7b6",
+   "current": "a7597f17730aea731ea939ec5f440a332a73768cf61814af3401d2c0485ae81a",
+   "status": "changed, not imported by the trainer (named)"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/run_step.sh",
+   "pinned": "750b05d124dfda83af7a6ff53f871efe1b80c86f6a224142e1db40cf25a3c4ff",
+   "current": "750b05d124dfda83af7a6ff53f871efe1b80c86f6a224142e1db40cf25a3c4ff",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/check_step.py",
+   "pinned": "6b19c6f1c8852f639240c044c8f104ef20ff4f82a0c318e79cf20087df77660d",
+   "current": "8bf1b1258f53f581f871f710b0654c45cce926abde2848c8438ba4957b7c9980",
+   "status": "changed, not imported by the trainer (named)"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION.md",
+   "pinned": "f2fda0b823d3ead3973af8e89db2533e017bf7f8accea6f78fd03646c2606429",
+   "current": "f2fda0b823d3ead3973af8e89db2533e017bf7f8accea6f78fd03646c2606429",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/PREREGISTRATION_AMEND1.md",
+   "pinned": "569367448f9df2745423933d97db5b7e2d909eb5bc4b10c96681104eb64d3bcd",
+   "current": "569367448f9df2745423933d97db5b7e2d909eb5bc4b10c96681104eb64d3bcd",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/cmds/td1_flickr_V6fK64apG0PSCPDSMK_s42.cmd",
+   "pinned": "84434f160495124d9ad1a423416bcb10cd601d436fcd9261136ed608fcef73c0",
+   "current": "84434f160495124d9ad1a423416bcb10cd601d436fcd9261136ed608fcef73c0",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/cmds/td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42.cmd",
+   "pinned": "b250aac192834e6e3a4549be1ac8acbec3d02ec389bfeca7bf514b397a09900e",
+   "current": "b250aac192834e6e3a4549be1ac8acbec3d02ec389bfeca7bf514b397a09900e",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/cmds/td1_flickr_V6fK64apG0PSCPD_N9_s42.cmd",
+   "pinned": "c1e9c13fd28ebce42c687c946098bee950422f018c6d8656bd32b8e19215e11f",
+   "current": "c1e9c13fd28ebce42c687c946098bee950422f018c6d8656bd32b8e19215e11f",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/cmds/td1_nus_V6fK64apG0PSCPD_N9_s42.cmd",
+   "pinned": "440bb7ace13a4299e7282130b0c3b3a38beb168d13715071cf0dbd1bf9ffc5e6",
+   "current": "440bb7ace13a4299e7282130b0c3b3a38beb168d13715071cf0dbd1bf9ffc5e6",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/coco_T10W15_s42.json",
+   "pinned": "26d7c9924a6d732b71e032fd5f8837e424f3cd0d715c606f522eb4bf21e678db",
+   "current": "26d7c9924a6d732b71e032fd5f8837e424f3cd0d715c606f522eb4bf21e678db",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/coco_T10W15_s43.json",
+   "pinned": "a397f78cde4b466510a25b4abfe7276b0050911d81d095f93181c191da0893b6",
+   "current": "a397f78cde4b466510a25b4abfe7276b0050911d81d095f93181c191da0893b6",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/coco_T10W15_s44.json",
+   "pinned": "4d178f752fbc94e0f1061faeabf4f6fd7ea03a84e723c4f538a455446f1d1ad5",
+   "current": "4d178f752fbc94e0f1061faeabf4f6fd7ea03a84e723c4f538a455446f1d1ad5",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/flickr25k_base_s42.json",
+   "pinned": "cda802960eb64d5758aebbe5de66927710c1209e51aefa23185d32f4fab8e436",
+   "current": "cda802960eb64d5758aebbe5de66927710c1209e51aefa23185d32f4fab8e436",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/flickr25k_base_s43.json",
+   "pinned": "26c49a41782c3d44aedc03d14bd353bee079e7382fac9877c0f6ed788a8f0a9c",
+   "current": "26c49a41782c3d44aedc03d14bd353bee079e7382fac9877c0f6ed788a8f0a9c",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/flickr25k_base_s44.json",
+   "pinned": "6e010d2955afa58bc829ad096219c4d0fec25aea7e827276168626ead9a89b25",
+   "current": "6e010d2955afa58bc829ad096219c4d0fec25aea7e827276168626ead9a89b25",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/nus_base_s42.json",
+   "pinned": "04c7711f830cf471640393ed48f6a13dd06886bcaf023c17b995b6c2770b0d5a",
+   "current": "04c7711f830cf471640393ed48f6a13dd06886bcaf023c17b995b6c2770b0d5a",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/nus_base_s43.json",
+   "pinned": "6abbcca9f00f88c3bd48897fcfc58f551e60bb592ea8a84335914d58f77861f3",
+   "current": "6abbcca9f00f88c3bd48897fcfc58f551e60bb592ea8a84335914d58f77861f3",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/collision/nus_base_s44.json",
+   "pinned": "d178f51c159d927b4a3547f7946e613a0980dce7fa7d69254ee4bcc81b892436",
+   "current": "d178f51c159d927b4a3547f7946e613a0980dce7fa7d69254ee4bcc81b892436",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/coco_T10W15_s42.json",
+   "pinned": "1f5e32fac3d1950d91f452a9bff1effe4e4ee92cc699776ef86012b2f95ea774",
+   "current": "1f5e32fac3d1950d91f452a9bff1effe4e4ee92cc699776ef86012b2f95ea774",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/coco_T10W15_s43.json",
+   "pinned": "aa84d71689db0a3e1874c623dcfa46dcc15249d8c51bf3850fbc4bc58ffb308b",
+   "current": "aa84d71689db0a3e1874c623dcfa46dcc15249d8c51bf3850fbc4bc58ffb308b",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/coco_T10W15_s44.json",
+   "pinned": "72b0a6dfdcf59717f45236c949a5824a8471b1c05aeab4e1d8ef84216efc87c0",
+   "current": "72b0a6dfdcf59717f45236c949a5824a8471b1c05aeab4e1d8ef84216efc87c0",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/flickr25k_base_s42.json",
+   "pinned": "3cf4041e2cc132387b04c864871cfc4481cc798039a744e750f4dec0c59857db",
+   "current": "3cf4041e2cc132387b04c864871cfc4481cc798039a744e750f4dec0c59857db",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/flickr25k_base_s43.json",
+   "pinned": "9ac02cd0e1705e76c7990d48fbf94fb7408de0579e01f591e02880bb662296b0",
+   "current": "9ac02cd0e1705e76c7990d48fbf94fb7408de0579e01f591e02880bb662296b0",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/flickr25k_base_s44.json",
+   "pinned": "c03b9252029011771fd7ef1b8fe3651ca0eee44b3115d0252132178663863aad",
+   "current": "c03b9252029011771fd7ef1b8fe3651ca0eee44b3115d0252132178663863aad",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/nus_base_s42.json",
+   "pinned": "33864d12e3daf6d477bec9b802c29f3f4c729f269ee8230f4b4d1dfb5a4ddc5c",
+   "current": "33864d12e3daf6d477bec9b802c29f3f4c729f269ee8230f4b4d1dfb5a4ddc5c",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/nus_base_s43.json",
+   "pinned": "060b19dfc1be873baa8d5c2cc7cfd5fa0bce656e0fd335695f3e224e7780c565",
+   "current": "060b19dfc1be873baa8d5c2cc7cfd5fa0bce656e0fd335695f3e224e7780c565",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/decoding/nus_base_s44.json",
+   "pinned": "d4d8c84a7065e88b9c095a9c5d0cd321c128821138e262fb662a74505f2ac0fc",
+   "current": "d4d8c84a7065e88b9c095a9c5d0cd321c128821138e262fb662a74505f2ac0fc",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/coco_T10W15_s42.json",
+   "pinned": "79d3bd29051d36fa479971c3bc81d9f00a6759cfb42108145ff648a67a1f0fe5",
+   "current": "79d3bd29051d36fa479971c3bc81d9f00a6759cfb42108145ff648a67a1f0fe5",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/coco_T10W15_s43.json",
+   "pinned": "12322cba394828fb805beb9f840e2ac6f67435a924baedc586e519ac6dbf10c2",
+   "current": "12322cba394828fb805beb9f840e2ac6f67435a924baedc586e519ac6dbf10c2",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/coco_T10W15_s44.json",
+   "pinned": "c5bc131d61176de153fd3e7a7f7bcf38dc430caef02d003442dfcb22705105a4",
+   "current": "c5bc131d61176de153fd3e7a7f7bcf38dc430caef02d003442dfcb22705105a4",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/flickr25k_base_s42.json",
+   "pinned": "3cc77a9122c782f7ec9e86bd8a38c405ca5bdbe2efa42a4a9b435c97e46d3036",
+   "current": "3cc77a9122c782f7ec9e86bd8a38c405ca5bdbe2efa42a4a9b435c97e46d3036",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/flickr25k_base_s43.json",
+   "pinned": "c43d5ecd61fcb6a635cd0a10532e4bb9f30f6d52e67f10adeed481b4dcfb879c",
+   "current": "c43d5ecd61fcb6a635cd0a10532e4bb9f30f6d52e67f10adeed481b4dcfb879c",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/flickr25k_base_s44.json",
+   "pinned": "055c776bee8823ffcf1d8a941dfc317fc4c326929ca7bf4623404d289c18daf6",
+   "current": "055c776bee8823ffcf1d8a941dfc317fc4c326929ca7bf4623404d289c18daf6",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/nus_base_s42.json",
+   "pinned": "897a1f4efd9421bb5041a1454bff211c8e93a7abf1ff5432c6060b5092720142",
+   "current": "897a1f4efd9421bb5041a1454bff211c8e93a7abf1ff5432c6060b5092720142",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/nus_base_s43.json",
+   "pinned": "b8e5c81653f5c530f321eda1df527c2be56b2201299cf8daeedc8aaa617dfd27",
+   "current": "b8e5c81653f5c530f321eda1df527c2be56b2201299cf8daeedc8aaa617dfd27",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/nus_base_s44.json",
+   "pinned": "2ebb5e08d1db1d2ae60640f9a6396276a2999610ddf629912694d03989a20ba3",
+   "current": "2ebb5e08d1db1d2ae60640f9a6396276a2999610ddf629912694d03989a20ba3",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/coco_T10W15_s42.json",
+   "pinned": "802e5db741c4b8fbeca62cbe30c6cbb6217eb21938900f611a7e5e7a236d63d2",
+   "current": "802e5db741c4b8fbeca62cbe30c6cbb6217eb21938900f611a7e5e7a236d63d2",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/coco_T10W15_s43.json",
+   "pinned": "a7524311e2a591776ab6881571aba8a394ca4fde60d90859f1e5ae8f9e5ac41d",
+   "current": "a7524311e2a591776ab6881571aba8a394ca4fde60d90859f1e5ae8f9e5ac41d",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/coco_T10W15_s44.json",
+   "pinned": "c7c47f6d715c7e7cddebeaa91ab2159987e07e80fcf80a51527301cd4bb49019",
+   "current": "c7c47f6d715c7e7cddebeaa91ab2159987e07e80fcf80a51527301cd4bb49019",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/flickr25k_base_s42.json",
+   "pinned": "4ce198e37775bb84bb99cfbf4de40d809021790a357dbdfd74f99096f6d02f55",
+   "current": "4ce198e37775bb84bb99cfbf4de40d809021790a357dbdfd74f99096f6d02f55",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/flickr25k_base_s43.json",
+   "pinned": "569642c0b660ce30bce498b9773a2a67ecb4a000b35e25105d999433c5c9510e",
+   "current": "569642c0b660ce30bce498b9773a2a67ecb4a000b35e25105d999433c5c9510e",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/flickr25k_base_s44.json",
+   "pinned": "0241579924afeae6d966d034ca234c5498191f951288095cffce66a7de7b6d93",
+   "current": "0241579924afeae6d966d034ca234c5498191f951288095cffce66a7de7b6d93",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/coco_T10W15_s42.json",
+   "pinned": "bac35a206e4229472216a6c8c66ccb46f7c6d10fed836fe428d0f5a73c6d6b7e",
+   "current": "bac35a206e4229472216a6c8c66ccb46f7c6d10fed836fe428d0f5a73c6d6b7e",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/coco_T10W15_s43.json",
+   "pinned": "3c4d0d6ca004bb61085e202ec06b62c5131e195f6cf570cd59d29c17107d0a52",
+   "current": "3c4d0d6ca004bb61085e202ec06b62c5131e195f6cf570cd59d29c17107d0a52",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/coco_T10W15_s44.json",
+   "pinned": "2e3283820b66e6544eb5aa631fabe6465f909048fcafde5c8cf4531f3b466be9",
+   "current": "2e3283820b66e6544eb5aa631fabe6465f909048fcafde5c8cf4531f3b466be9",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/flickr25k_base_s42.json",
+   "pinned": "d08087ca7389095480c0b1d599d9e924d504afd6bffd8b5f4376b9e58561eb38",
+   "current": "d08087ca7389095480c0b1d599d9e924d504afd6bffd8b5f4376b9e58561eb38",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/flickr25k_base_s43.json",
+   "pinned": "2ba5940e96554553e4162b922f090270317abea6b427ebb8e2b8a547780b7aa3",
+   "current": "2ba5940e96554553e4162b922f090270317abea6b427ebb8e2b8a547780b7aa3",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/flickr25k_base_s44.json",
+   "pinned": "b9ab86bb1b0fdad5eef64e9a36d8032641016756f2b120b860308da399b6dae6",
+   "current": "b9ab86bb1b0fdad5eef64e9a36d8032641016756f2b120b860308da399b6dae6",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/nus_base_s42.json",
+   "pinned": "12c94ae65c97fdbed93fe21887943f6c8e902ae30ab71e979a6b7dccdadd630c",
+   "current": "12c94ae65c97fdbed93fe21887943f6c8e902ae30ab71e979a6b7dccdadd630c",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/nus_base_s43.json",
+   "pinned": "44566f76c844620feb144404da9985292cf8e3f2cad32a29d1ffd8f218243a6d",
+   "current": "44566f76c844620feb144404da9985292cf8e3f2cad32a29d1ffd8f218243a6d",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/gstrat/nus_base_s44.json",
+   "pinned": "19654a91a32d8ddb582c657d2597e5aba5f519a5c69497ebfe5010a42720035b",
+   "current": "19654a91a32d8ddb582c657d2597e5aba5f519a5c69497ebfe5010a42720035b",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/nus_base_s42.json",
+   "pinned": "e011c95f9085a1360a35bde02b408275adbbbe1da571b565ce25348b40d742e5",
+   "current": "e011c95f9085a1360a35bde02b408275adbbbe1da571b565ce25348b40d742e5",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/nus_base_s43.json",
+   "pinned": "82ffd7ca105c81746cea688411538826b07a15294554b96fa994403b0cbaf4e6",
+   "current": "82ffd7ca105c81746cea688411538826b07a15294554b96fa994403b0cbaf4e6",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/near/nus_base_s44.json",
+   "pinned": "5dcc3c1b10c140baa6197c6be4b4194bbdbcb83a2d5cfa37e723c696dcdb075e",
+   "current": "5dcc3c1b10c140baa6197c6be4b4194bbdbcb83a2d5cfa37e723c696dcdb075e",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/coco_T10W15_s42.json",
+   "pinned": "9c837c297a24d9d9eebe8028d2d0d8a88f23321a2e397099aa93b68f771fcbc3",
+   "current": "9c837c297a24d9d9eebe8028d2d0d8a88f23321a2e397099aa93b68f771fcbc3",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/coco_T10W15_s43.json",
+   "pinned": "97ebbf0e0153ec846b95d514b96e80a12a0470d877812736eb76cfd1f741a0b0",
+   "current": "97ebbf0e0153ec846b95d514b96e80a12a0470d877812736eb76cfd1f741a0b0",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/coco_T10W15_s44.json",
+   "pinned": "539ca59c819c673b1f7eed2bf19aca652b3f15b03c7b9ccd869469e66c4af3f8",
+   "current": "539ca59c819c673b1f7eed2bf19aca652b3f15b03c7b9ccd869469e66c4af3f8",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/flickr25k_base_s42.json",
+   "pinned": "a722e6657c60b10219d6c60909986e0307fadfe48b6df1f51d4e92cf8e28c19a",
+   "current": "a722e6657c60b10219d6c60909986e0307fadfe48b6df1f51d4e92cf8e28c19a",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/flickr25k_base_s43.json",
+   "pinned": "23dddb87fdfb0347b67597ac62e085268e22e2eed85715f74953c52f5aad528c",
+   "current": "23dddb87fdfb0347b67597ac62e085268e22e2eed85715f74953c52f5aad528c",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/flickr25k_base_s44.json",
+   "pinned": "0357bca2c5e9cb4ff260c7c852953504a68352300a1b8e8f1b28cc6a7d487f31",
+   "current": "0357bca2c5e9cb4ff260c7c852953504a68352300a1b8e8f1b28cc6a7d487f31",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/nus_base_s42.json",
+   "pinned": "f345519518e450a4e8a7fea92ffcf8a68a9da42ed849732480395d1bafa0d368",
+   "current": "f345519518e450a4e8a7fea92ffcf8a68a9da42ed849732480395d1bafa0d368",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/nus_base_s43.json",
+   "pinned": "94b0da348599274640bcf71977058ee9c81bb630254f3c4db1218c26d9ed68fe",
+   "current": "94b0da348599274640bcf71977058ee9c81bb630254f3c4db1218c26d9ed68fe",
+   "status": "same"
+  },
+  {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CURRENT/usage/nus_base_s44.json",
+   "pinned": "7f1b86680a775b32e5d16a936b44819cdaea2eb7559d51953561ce54799d236d",
+   "current": "7f1b86680a775b32e5d16a936b44819cdaea2eb7559d51953561ce54799d236d",
+   "status": "same"
+  }
+ ]
+}

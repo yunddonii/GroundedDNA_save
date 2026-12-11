@@ -1,0 +1,84 @@
+2,5c2,5
+< # (2026-11-30) CPD refit runner. Training only (train split, val_split_ratio 0, selection_mode refit); no official code, metric or label.
+< # Cell launch copied from stageTCX/run_tcx.sh cell(). Commands: stageCPDT/cmds (gen_cpdrf.py --check must pass).
+< #   run_cpdrf.sh smoke G            COCO CPD refit smoke1 (epochs 0-1) on GPU G -> check_cpdrf.py smoke
+< #   run_cpdrf.sh cells "G0 .. G5"   six queues: G0-G2 COCO s42/43/44; G3-G5 NUS s42/43/44 then Flickr s42/43/44 -> check_cpdrf.py cells
+---
+> # (2026-12-03) CURRENT COCO refit-repeat runner (copied from the stageCPDT CPD refit runner; COCO only, no added flag). Training only (train split, val_split_ratio 0, selection_mode refit); no official code, metric or label.
+> # Cell launch copied from stageTCX/run_tcx.sh cell(). Commands: stageCURT/cmds (gen_currf.py --check must pass).
+> #   run_currf.sh smoke G            COCO CURRENT refit smoke1 (epochs 0-1) on GPU G -> check_currf.py smoke
+> #   run_currf.sh cells "G0 G1 G2"   three cells: COCO s42/43/44 -> check_currf.py cells
+9c9
+< T=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCPDT
+---
+> T=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCURT
+13c13
+< case $MODE in smoke|cells) ;; *) echo "usage: run_cpdrf.sh smoke G | cells \"G0 G1 G2 G3 G4 G5\""; exit 2;; esac
+---
+> case $MODE in smoke|cells) ;; *) echo "usage: run_currf.sh smoke G | cells \"G0 G1 G2\""; exit 2;; esac
+15,22c15,22
+< floor() { local fm; fm=$(( $(df -k --output=avail /home | tail -1) / 1024 )); [ "$fm" -ge 22528 ] || { echo "[cpdrf] /home free $fm MiB < 22528"; return 1; }; }
+< gpufree() { local g u apps; apps=$(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || { echo "[cpdrf] GPU query failed"; return 1; }
+<   for g in "$@"; do u=$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i "$g") && [ -n "$u" ] || { echo "[cpdrf] GPU $g query failed"; return 1; }
+<     echo "$apps" | grep -q "$u" && { echo "[cpdrf] GPU $g busy"; return 1; }; done; return 0; }
+< gpuvalid() { local VALID g; declare -A SEEN; VALID=$(nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "[cpdrf] GPU index query failed"; return 7; }
+<   for g in "$@"; do [[ "$g" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$g" || { echo "[cpdrf] not a GPU index: $g"; return 2; }
+<     [ -z "${SEEN[$g]:-}" ] || { echo "[cpdrf] GPU $g given twice"; return 2; }; SEEN[$g]=1; done; return 0; }
+< nodir() { local t; for t in "$@"; do [ "$(ls -d $R/*_${t}+bs+* $WR/*_${t}+bs+* 2>/dev/null | wc -l)" -eq 0 ] || { echo "[cpdrf] a run dir for $t exists"; return 1; }; done; }
+---
+> floor() { local fm; fm=$(( $(df -k --output=avail /home | tail -1) / 1024 )); [ "$fm" -ge 22528 ] || { echo "[currf] /home free $fm MiB < 22528"; return 1; }; }
+> gpufree() { local g u apps; apps=$(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || { echo "[currf] GPU query failed"; return 1; }
+>   for g in "$@"; do u=$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i "$g") && [ -n "$u" ] || { echo "[currf] GPU $g query failed"; return 1; }
+>     echo "$apps" | grep -q "$u" && { echo "[currf] GPU $g busy"; return 1; }; done; return 0; }
+> gpuvalid() { local VALID g; declare -A SEEN; VALID=$(nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "[currf] GPU index query failed"; return 7; }
+>   for g in "$@"; do [[ "$g" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$g" || { echo "[currf] not a GPU index: $g"; return 2; }
+>     [ -z "${SEEN[$g]:-}" ] || { echo "[currf] GPU $g given twice"; return 2; }; SEEN[$g]=1; done; return 0; }
+> nodir() { local t; for t in "$@"; do [ "$(ls -d $R/*_${t}+bs+* $WR/*_${t}+bs+* 2>/dev/null | wc -l)" -eq 0 ] || { echo "[currf] a run dir for $t exists"; return 1; }; done; }
+26c26
+<   echo "$rc|$t" >> $ld/cells.txt; echo "[cpdrf] $t rc=$rc $(date '+%F %T')"; return "$rc"; }
+---
+>   echo "$rc|$t" >> $ld/cells.txt; echo "[currf] $t rc=$rc $(date '+%F %T')"; return "$rc"; }
+30,31c30,31
+< [ ! -e $OUT ] || { echo "[cpdrf] $OUT exists; each mode runs once"; exit 4; }
+< $PY -I $T/gen_cpdrf.py --check > /dev/null || { echo "[cpdrf] construction check failed"; exit 5; }
+---
+> [ ! -e $OUT ] || { echo "[currf] $OUT exists; each mode runs once"; exit 4; }
+> $PY -I $T/gen_currf.py --check > /dev/null || { echo "[currf] construction check failed"; exit 5; }
+34c34
+< C=td1_coco_V6c1fK64apG0PSLT10W15CPDRF; N=td1_nus_V6fK64apG0PSCPDRF; F=td1_flickr_V6fK64apG0PSCPDRF
+---
+> C=td1_coco_V6c1fK64apG0PSLT10W15RFR
+39,41c39,41
+<   echo "[cpdrf] smoke start $(date '+%F %T') GPU ${G[0]}"
+<   cell "${G[0]}" ${C}_smoke1_s42 1800 $OUT || { echo "[cpdrf] smoke cell failed"; exit 10; }
+<   $PY -I $T/check_cpdrf.py smoke $OUT || exit 11
+---
+>   echo "[currf] smoke start $(date '+%F %T') GPU ${G[0]}"
+>   cell "${G[0]}" ${C}_smoke1_s42 1800 $OUT || { echo "[currf] smoke cell failed"; exit 10; }
+>   $PY -I $T/check_currf.py smoke $OUT || exit 11
+43c43
+<   [ ${#G[@]} -eq 6 ] || { echo "give 6 GPUs"; exit 2; }
+---
+>   [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
+45,46c45,46
+<   [ -f $T/out/smoke/smoke_ok.json ] || { echo "[cpdrf] no smoke_ok"; exit 8; }
+<   ALL=(); for s in 42 43 44; do ALL+=(${C}_N44_s$s ${N}_N9_s$s ${F}_N9_s$s); done
+---
+>   [ -f $T/out/smoke/smoke_ok.json ] || { echo "[currf] no smoke_ok"; exit 8; }
+>   ALL=(); for s in 42 43 44; do ALL+=(${C}_N44_s$s); done
+48c48
+<   echo "[cpdrf] cells start $(date '+%F %T') GPUs ${G[*]}"; pids=()
+---
+>   echo "[currf] cells start $(date '+%F %T') GPUs ${G[*]}"; pids=()
+50d49
+<   queue ${G[3]} ${N}_N9_s42 ${F}_N9_s42 & pids+=($!); queue ${G[4]} ${N}_N9_s43 ${F}_N9_s43 & pids+=($!); queue ${G[5]} ${N}_N9_s44 ${F}_N9_s44 & pids+=($!)
+52,53c51,52
+<   echo "[cpdrf] cells end $(date '+%F %T') rc=$rc"; [ $rc -eq 0 ] || exit 10
+<   $PY -I $T/check_cpdrf.py cells $OUT || exit 11
+---
+>   echo "[currf] cells end $(date '+%F %T') rc=$rc"; [ $rc -eq 0 ] || exit 10
+>   $PY -I $T/check_currf.py cells $OUT || exit 11
+55c54
+< echo "[cpdrf] $MODE OK $(date '+%F %T')"
+---
+> echo "[currf] $MODE OK $(date '+%F %T')"

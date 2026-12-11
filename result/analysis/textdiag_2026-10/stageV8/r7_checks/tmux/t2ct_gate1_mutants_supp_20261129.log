@@ -1,0 +1,12 @@
+TMUX_RUN_START=2026-11-29 17:08:05  SESSION=t2ct_gate1_mutants_supp_20261129
+TMUX_RUN_CMD=/home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_gate1_mutants_supp.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/t2ct_g1mut_supp /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/mutants_gate1_supp.json 
+whole seed condition off (IGNORE + value check)      rc=1 detected=True :: 2 failed, 44 passed in 149.40s (0:02:29)
+runner ignores extraction rc (run2 gap, new test)    rc=1 detected=True :: 1 failed, 45 passed in 137.64s (0:02:17)
+whole extraction guard off (rc + outputs present)    rc=1 detected=True :: 2 failed, 44 passed in 150.90s (0:02:30)
+wrapper: command-file verification off               rc=1 detected=True :: 1 failed, 5 passed in 0.93s
+wrapper: existing-record check off                   rc=1 detected=True :: 1 failed, 5 passed in 0.98s
+wrapper: STARTED even when tmux fails                rc=1 detected=True :: 1 failed, 5 passed in 0.93s
+DETECTED 6/6
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=601
+TMUX_RUN_END=2026-11-29 17:18:06

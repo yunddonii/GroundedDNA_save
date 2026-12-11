@@ -1,0 +1,6 @@
+== base
+  e04  mAP 0.7161  S4 +0.634  cos 0.753   n [np.int64(3), np.int64(3), np.int64(3)]
+  e09  mAP 0.7022  S4 +0.723  cos 0.693   n [np.int64(3), np.int64(3), np.int64(3)]
+== PDN
+  e04  mAP 0.7132  S4 +0.550  cos 0.810   n [np.int64(3), np.int64(3), np.int64(3)]
+  e09  mAP 0.7106  S4 +0.676  cos 0.744   n [np.int64(3), np.int64(3), np.int64(3)]

@@ -1,0 +1,786 @@
+{
+ "gate": "G-reuse (CPD-B = TCX BASE N59, reused)",
+ "training_source": "PINS_TCX core five (config, dataloaders, loss, model, train) = the T2CT snapshot base byte for byte",
+ "bridge": "re-score with the new top1 extractor on the same population; q_dna / g_dna must equal tcx_sr_codes bitwise; otherwise stop that comparison and report (no substitute baseline, no extra training)",
+ "entries": [
+  {
+   "dataset": "coco",
+   "seed": 42,
+   "cpdb_tag": "td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42",
+   "endpoints": [
+    4,
+    19,
+    44,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42.cmd",
+    "sha256": "ac4386f5c7dcd3b5ac6f648ad49817ca0a6a078de1d225ed48bf03c4314118d2",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "f92b5cfde1ea1faf61e2d092c961c98e28f934bd39a29f3225056fb860325c63",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "9e7f801d46c4e9260366b13dd7e6f13bfa1e4631fdb8ca1dca6700388e0ea18e",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "7acd7530fbff61890cdc1944f30b9dae3473fc4e5fd0f786878bd906513fe135",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "31d8bba169d263ae9407567ff91e253a677dbaaadb1683bafdbbd6c7d2960a9e",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "1fb1338b19fb910ca2949843ef46033025eccc1bcb1aa1e007c07c4817e6ecc1",
+     "exists": true
+    },
+    "epoch_ckpt/e019/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019/model_state_dict.pth",
+     "sha256": "9f6b390e3950538b3c7de3e9ba07bf7e7053222c8cdd0c68a43bc8f15f176f34",
+     "exists": true
+    },
+    "epoch_ckpt/e019/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019/model_state_dict.pth.runtime.json",
+     "sha256": "68deb714b8508ef677a1b1ec60d446125b11ae54b27e030d6174f4b9126c0ce0",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+     "sha256": "00b59de13a9bc148a94d2f04a6d2d7ebc8eb64866d74aaf82f9cc6408a32aca7",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth.runtime.json",
+     "sha256": "a5383597b0f02467f199bf65903491fa6ab26ee3eb55dc7eeafeb19a9a8a76c7",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "6fbf65f15839f8221c7158c83374752e03a9924397c722734db978221d9ebc3b",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "7c0c0e4ca1c306063ae3805b7defcd97620cba978ad9436611ac1af33c68a6a3",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e004/BASE_coco_s42.npz",
+     "sha256": "4bcc38700ead6055762d7d66bf71dd2778a3ee8d130fa273e90cb158fc314876",
+     "exists": true
+    },
+    "e019": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e019/BASE_coco_s42.npz",
+     "sha256": "6ac76886199ab1e2bfb29ea5f90e639e47ff156cfa75e1e47d2d6c90c142119c",
+     "exists": true
+    },
+    "e044": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e044/BASE_coco_s42.npz",
+     "sha256": "6ef71fd1ec78048a833e1c3aac8d524eebc03a22739c31722217059f9798ec0c",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e059/BASE_coco_s42.npz",
+     "sha256": "5e3734cde1c065527ee4e4b3e68339574401d21b924483a6bc2536f1cf27da20",
+     "exists": true
+    }
+   }
+  },
+  {
+   "dataset": "coco",
+   "seed": 43,
+   "cpdb_tag": "td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43",
+   "endpoints": [
+    4,
+    19,
+    44,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43.cmd",
+    "sha256": "c7823ced7ce8f41ec5621d867aa5cffdf7311c3cdfb77548a5e635b183b9cad0",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "daf3c7ce6259b926f8d057a12c9e2ac41c9f38a5de641ed5e29183ebc096963c",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "0073b147342f25648cbbe613ac66816c0010fffc827e3258fa716bf245e1ccdb",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "761e6abbcc7358f107d858bf494921b6778b2f1f1fbfa3a0fb6d757e56c2eb3e",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "231d7f0b8905c6ca262d6cd7a0aa19f88567640c40d5eacaaa7de09a888ce9dd",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "43e73814ee7fb455573db0b3247da718b200b34ac85198618cf07f4768473c8f",
+     "exists": true
+    },
+    "epoch_ckpt/e019/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019/model_state_dict.pth",
+     "sha256": "2d4d78f299680bf076e56d4e87af87db8c50c2b003bc484e700cd998fe7c913d",
+     "exists": true
+    },
+    "epoch_ckpt/e019/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019/model_state_dict.pth.runtime.json",
+     "sha256": "f98755d725451d8c01f453b6364bb3c908ac288806ddb3665440c0cd2deb3a7f",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+     "sha256": "fb4aeaed36760b202d53800005bb3d7bde5d04f56e6c29635849d735cec721d8",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth.runtime.json",
+     "sha256": "c8c0508ffc03a5c04e64abcef3e3dfeeb26c73f26bb937084a53ac0376cd06f7",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "09b9a66f6546ce1b669805727318ee0ddaa6394106b156fadabb85fd0ef79243",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "7cdc621db6a1d491e822a5a9afb8be5032a5401ad96273dede42820382006705",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e004/BASE_coco_s43.npz",
+     "sha256": "a4a63eecd4879cef10e9c3f49399fb865335c375a28cbab26b1a6109c5f85ce4",
+     "exists": true
+    },
+    "e019": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e019/BASE_coco_s43.npz",
+     "sha256": "27ed04aca78eb2a5eb0cc2cecf32febe5c4d9c8f180b844818a3d185115e0ae2",
+     "exists": true
+    },
+    "e044": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e044/BASE_coco_s43.npz",
+     "sha256": "e8bed845425285c4654d1f6d9280423edb5950e6b4367bad3a8345a2e293582f",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e059/BASE_coco_s43.npz",
+     "sha256": "5d4804971c2aa3e6e9940d4d75c11a9368c8c0c1303229198b8e518d77199e8b",
+     "exists": true
+    }
+   }
+  },
+  {
+   "dataset": "coco",
+   "seed": 44,
+   "cpdb_tag": "td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44",
+   "endpoints": [
+    4,
+    19,
+    44,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44.cmd",
+    "sha256": "07ebeb28b3d8e1c33bb6fd4b0cef3c82db438898bd69b3329af238008febb389",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "e047e68c04c4a3cd819c332c60b5b9a3f3f26220a85053983dd9ef93bac7bbd8",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "6dbe0cdded78ccdea173c7dc4fa337b7268302541482052f8d74d32a176ffe54",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "c841d8eeab5bdcc8435ffe0f5cdfd2cd0706cd390be71b02d8a08179405da14d",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "46ecd15cf7dda8923357d446fe89c0b082d1113c0aebc3ae278e36c7de379385",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "624ea34542fc73b5de6f87cab990c48a47e2aeb674281fdd0d2f94f0ed3e1a35",
+     "exists": true
+    },
+    "epoch_ckpt/e019/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019/model_state_dict.pth",
+     "sha256": "583dcae343e2c640d8bee73d0c734f70da524236208ec1531e680a4eb17e3c24",
+     "exists": true
+    },
+    "epoch_ckpt/e019/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019/model_state_dict.pth.runtime.json",
+     "sha256": "a66406a22f365287be89c767512cb1a370ae384cd57d1f9ae7ff6085a52cd657",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+     "sha256": "4e6bced4387695c810dd2ffa67d868a5dac3cba1bd364ca79d67847c1064abbf",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth.runtime.json",
+     "sha256": "25d9bb2ce70c45f6bc51453beeb196bb12b006e930a42df7cecc54768e1df4fd",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "505599aa121fb97ed39a14a8f48a4007b19e1481163a47801e727ee6b3627b00",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "954dfcfa53c14af1d821a4f508f0727c66f2219040275a18605eca8103baf95a",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e004/BASE_coco_s44.npz",
+     "sha256": "199b7a7bcb08edd433e0d59418ebb8d2045ae8d7636aba12bb8934487a89dea3",
+     "exists": true
+    },
+    "e019": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e019/BASE_coco_s44.npz",
+     "sha256": "cb0681795fc07f42dfc395916167b815f6b8629ad6ad2d5c7db0c123d5fbfb24",
+     "exists": true
+    },
+    "e044": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e044/BASE_coco_s44.npz",
+     "sha256": "c9d983df094116b2dc99b296fc3f7760afd7703d426caaca626f95d51e160b46",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/coco/e059/BASE_coco_s44.npz",
+     "sha256": "73c29de32278fccf7e1b71b58b65d1db4948173f0008f87ae26f88bb538b9167",
+     "exists": true
+    }
+   }
+  },
+  {
+   "dataset": "nus",
+   "seed": 42,
+   "cpdb_tag": "td1_nus_V6fK64apG0PSCPDXB_N59_s42",
+   "endpoints": [
+    4,
+    9,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_nus_V6fK64apG0PSCPDXB_N59_s42.cmd",
+    "sha256": "f77e35d1366a50d201edaa7336194ff41057aed260eb4bdaa0b56e9fdc03ff74",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "a5352828f45274bd0d34d94d679e844291726218b6c6ae4d586d3ee42620f1c6",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "ecb2478d91ccbaa5854399adb1556829ed1ac832b40e44f562379749a267d8d9",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "999c2e2456f4e1075980dc73e3dae959834cb7445f9862a22bb7a1d9a47a909a",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "9bad4d7b2f2df89e9681a58e235ee85667a9449c002f47f0d2c6a66176ddfb20",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "c96b03b8dbd53f326c8bd826b2ebac34ef2c8147ffb6a878a8d267f47b606312",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "ba7081d9f37c285d70983d2461bc110bb7b2b3846a3763f3ac962113db38136d",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "4cb6bb0446edf1759878479b2a8790143119bc9983a2e1a2d9fd3e7b0a0c1ca7",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "9e837eb051ab34cb763004ec2d536cd4a4480314f63bc343428e33e02bf00f26",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "16a9c909a1a78df3b1a8d62bcd60b60127be1ce830fa9d4732a2dc4e2004bc6c",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e004/BASE_nus_s42.npz",
+     "sha256": "0d2f7818df177d98b5789f11b8162584d2430cf0e22efe607b9e5a27739aaed9",
+     "exists": true
+    },
+    "e009": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e009/BASE_nus_s42.npz",
+     "sha256": "902ba07fd58fc92195183e8c2f8d55d9a3502379deb16760aca4b7979a3a6e9c",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e059/BASE_nus_s42.npz",
+     "sha256": "f665fc0c2122cc2608d7e41c3e9d03088e8ed10cf7129a61fd0d88318402c76a",
+     "exists": true
+    }
+   }
+  },
+  {
+   "dataset": "nus",
+   "seed": 43,
+   "cpdb_tag": "td1_nus_V6fK64apG0PSCPDXB_N59_s43",
+   "endpoints": [
+    4,
+    9,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_nus_V6fK64apG0PSCPDXB_N59_s43.cmd",
+    "sha256": "913dd32537cb456863650bb21c2f9ba065c336264cd42c4a322a83bb04bf4495",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "36caef181219c3cee6f367ad851e7d958525b91890b9afa55608f005c80f3df9",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "1358b0fa7f7d5e9e2a3712277e119502d15dcd22eb41777450afda9a7e85ba38",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "3a990772be10c3dd4d498cd3e79ae384b1007fdda3176888e6c9433e5d5a2705",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "c1306ce03a760c413b98b11587eef9056fbfef9bdd3ce43357c5fe3a2573e2ad",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "85792ff42f731ef4f00501a6e7ed605c60f334aaf67fd8f3d5fedd356939705d",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "e327b81a754121f456a2d382ca04181843bbba3f509f7dddeeafb127d2551247",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "6ad8647fa688c374279959744ce43c8e17d4513b89e313663fcb913e5e7aa6ef",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "fec50d70704ed9cd39fd1a9ce98dea3b715aec87c908250c1770a9c1888a98ba",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "5ee3d69ab1034bdbf4a35180772b1b0856885439c92f15c0ff5df37c61e3caf3",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e004/BASE_nus_s43.npz",
+     "sha256": "6c63d1ef4974b35af1a5ca1999819e270c01194bbfdb3ebb7f5724a7a2d34453",
+     "exists": true
+    },
+    "e009": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e009/BASE_nus_s43.npz",
+     "sha256": "a79c2776f0cb21b3cf7269f556ddcec59de07d1040b11df21cb9a69c8e054061",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e059/BASE_nus_s43.npz",
+     "sha256": "61e3fce192f03a90b937595a5e3255fbde98f64bf0f7d0ec353da4877fccc555",
+     "exists": true
+    }
+   }
+  },
+  {
+   "dataset": "nus",
+   "seed": 44,
+   "cpdb_tag": "td1_nus_V6fK64apG0PSCPDXB_N59_s44",
+   "endpoints": [
+    4,
+    9,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_nus_V6fK64apG0PSCPDXB_N59_s44.cmd",
+    "sha256": "4f2ac4da86213e334e83def6ca3ca57e2df6cc88bcbd679318eeff7e3f2b3c29",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "45eee62016578e88d7d0847afec2ce505f5aebc80c7df047500177ee4b29e22d",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "328fe778c2ba04170660da600ee885060506b1fa1ef5f5c8eed2039effa592a8",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "fe369529e6098ae49116768ec900f137fef7c34bf63478332b6374f09a90b24f",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "3af1c9af91df786ac5cf095460adb2bc285f0a6631b185d131512e77e9732e0d",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "fc55d8af930c901136cffa247d1e64eff7aac0bfb2d6c22aaa19bfbaaadcafb3",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "2c835976a3f037b8f142186d92fddd00b4bad737c773e20d1a0eb20801b8e4f0",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "2b59b78eb0e2506212e73a17bdcafe8df9efd70e88c89381e7f4285f435d04b6",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "a89829d51c2812368f32e2e0623aca2e3e29976ea9f732435ad5e196dccc0a51",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "1a89946804977e7f5d76802fc50fe3027fc4b5b8b055084f81afeee822f95cc9",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e004/BASE_nus_s44.npz",
+     "sha256": "544ecd97a3a0a56a4fcfdde7fe636a535e575a82df3bee08d03fe216414ce275",
+     "exists": true
+    },
+    "e009": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e009/BASE_nus_s44.npz",
+     "sha256": "df759f07c0ea3b785bfa450fd7950593f8f05589c3dfc94e973882c538ed759d",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e059/BASE_nus_s44.npz",
+     "sha256": "ec7bad98b6d9c8e0ab9df443fe821f16a2c1a23a1c82d8f41cb4595ccdd62685",
+     "exists": true
+    }
+   }
+  },
+  {
+   "dataset": "flickr",
+   "seed": 42,
+   "cpdb_tag": "td1_flickr_V6fK64apG0PSCPDXB_N59_s42",
+   "endpoints": [
+    4,
+    9,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_flickr_V6fK64apG0PSCPDXB_N59_s42.cmd",
+    "sha256": "d1896b5c1396b4ca4af8ea985c29f5cfce3ba6356d453446f05250aa406b383b",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "aaa6702e02996d10855328eab33388d2123bacac78e21a522acaa8290a78894f",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "75d6e93f3d7247b6eb9e018aa056c3586c4941e7543452e873372e78bfc1b613",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "0ef10af7c5d5d6777fcad26adb2258971f923dd970eed7d3a85494c1e7289b6f",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "630c95b30f4614f52a169dcffad07dfb91dcc50a47f1308c75b322d79c1ab201",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "d04e9c47faccea4faab2deaad71f07a315c09109a4ab4b377fc6efd1653ffb3a",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "d409cd8bb07abe516d4311323bcc5ae5607a289f8ad47b3873ba8fa39e870281",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "b35559c00dd6e7b971e7921e23fe249c57f73829eedcd91ca23d4eab9980e82e",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "3f13fb08671c4e2a176770e70661cde71886ed499139ed5b3002a8006874531d",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "74dbd682544e884987d8b50f243bc339d7b3de792e7dc4d5610e60cf2aa01fa8",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e004/BASE_flickr_s42.npz",
+     "sha256": "a80f4cb496e5aed39c12fbb8636673f5e84b1c59bcf8708495a41409eff9478e",
+     "exists": true
+    },
+    "e009": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e009/BASE_flickr_s42.npz",
+     "sha256": "660c610476e168866fc70617264e07bed926966f7783380b65e8390d2529356d",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e059/BASE_flickr_s42.npz",
+     "sha256": "c224b95b457f7f33a4537ee564a74753256492f45aee089eb4c7e57a3e0001b0",
+     "exists": true
+    }
+   }
+  },
+  {
+   "dataset": "flickr",
+   "seed": 43,
+   "cpdb_tag": "td1_flickr_V6fK64apG0PSCPDXB_N59_s43",
+   "endpoints": [
+    4,
+    9,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_flickr_V6fK64apG0PSCPDXB_N59_s43.cmd",
+    "sha256": "7eaf3f5824ed7d8d8c9bdbd3e7bf843e630171c078c183161db33816cdf0a5d8",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "bfad4f14615f043a4133f4d38e5cf7d4227a68c7ec6aa58d57c9b8c117e9a88f",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "56b9847e0781876ee85442168cfa86a74bd3a8ed603a952070c337e81df59c96",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "c08825cefaa91fa09a0f0cf492d4aafca1ebc27f03936a6e9f934c059387eaab",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "8d02e1be9d24efe62f98cf045a4f06cbb1a25a0b547828aac445b21873eb96a7",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "cef6474852ab21af6fb42b599b3af0285b6b2a1e2b35cecdbc517810e954b401",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "00b477148bd7ec8d798fef843199a73423ca414b3be29533cf50c44b703c4733",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "ec5297e2cc34842a8248d5f76c95ec63d1bed124f759586b2b91e57e24cc7180",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "55846238b494dcec20913eba5dbff3f30acb6afe1ca6538a70cd5547a1b480f5",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "6bd2f204f487bfd9a8bd9df1851f927ce3698bf1836d38f7ff29faf2edacde71",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e004/BASE_flickr_s43.npz",
+     "sha256": "dee8a17f3a098684cbda51c0a354c94de8d9f5636d32ef181fd85d3a2abf1ea0",
+     "exists": true
+    },
+    "e009": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e009/BASE_flickr_s43.npz",
+     "sha256": "c717630de36ff250465644fb059ae43a6335a0c2013a05b1506620240a754df9",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e059/BASE_flickr_s43.npz",
+     "sha256": "9050e7311a215ce85da08651d988c4ae37806b7ad0f2c6c70e697e34b53446a8",
+     "exists": true
+    }
+   }
+  },
+  {
+   "dataset": "flickr",
+   "seed": 44,
+   "cpdb_tag": "td1_flickr_V6fK64apG0PSCPDXB_N59_s44",
+   "endpoints": [
+    4,
+    9,
+    59
+   ],
+   "run": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001",
+   "run_exists": true,
+   "command": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_flickr_V6fK64apG0PSCPDXB_N59_s44.cmd",
+    "sha256": "b59679107e79226c9a67d4ed9059c18ade16fcdd6601c8afcd8ae0adf876ac20",
+    "exists": true
+   },
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "47f89f1cfaca7877700ebe00599cb5f5e7ce0f5930ba84caf53ac63acfea38a4",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "6b40bb2b9c4101f0d0782e179dc39e51cf563a8f7536a4f71c80846bbe01dd34",
+     "exists": true
+    },
+    "config.pt": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/config.pt",
+     "sha256": "a693ada9a99869baeae4202aae2bdb6f96c13af4efe8c9c6e6d2b7bc01b4e91a",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth",
+     "sha256": "9303853370ece3e858d85e2b61a3d56697d2edf7eb91dee9db9dbdd840377416",
+     "exists": true
+    },
+    "epoch_ckpt/e004/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004/model_state_dict.pth.runtime.json",
+     "sha256": "899f10509eae204e529621a3ac75babe734f0bf78c6a3c6397ccf1cb246e7d93",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "341da975517d41ff907149da070db00f34c2ba0bc34a13a9750427b22d98584f",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "3ca5c59a726c8e52719d4904346fc2657ca0eb225003dfc0623e31726555441f",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "02bd3cd952aac140bf158fedeae4fb0fd34a8cc798d360a98ea5a868966add87",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "7dc0c39f8025af427c9f54d673d64f2173c4a3645a80525163dc1d188b86a297",
+     "exists": true
+    }
+   },
+   "tcx_sr_codes": {
+    "e004": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e004/BASE_flickr_s44.npz",
+     "sha256": "4b0598ea37792d83df84d80160f37cd74c552a985ff4c88478e940afd9ea4959",
+     "exists": true
+    },
+    "e009": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e009/BASE_flickr_s44.npz",
+     "sha256": "0158f18c95ab6658d4c55286c369af6262f844039542083d6fbda846d25d3b9e",
+     "exists": true
+    },
+    "e059": {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/flickr/e059/BASE_flickr_s44.npz",
+     "sha256": "63f0c4c8b85495fc402cce04c5cb24d1f5d0bd141bb1034c968841a01ce3b080",
+     "exists": true
+    }
+   }
+  }
+ ],
+ "missing": [],
+ "complete": true
+}

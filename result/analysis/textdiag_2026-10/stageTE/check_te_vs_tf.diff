@@ -1,0 +1,57 @@
+--- ../stageTF/check_tf.py	2026-12-11 19:52:42.537369334 +0900
++++ check_te.py	2026-12-12 00:00:13.439573310 +0900
+@@ -1,22 +1,16 @@
+-"""TF checker (2026-12-11; PREREGISTRATION_TF.md section 6; derived from stageTW/check_tw.py, diff kept in check_tf_vs_tw.diff). Files only,
+-no model forward, no metric verdict. Never overwrites OUT. The reference run of every entry is the BU0 run of the same dataset / seed.
+-  check_tf.py smoke --logdir out/smoke --out out/smoke/smoke_check.json
+-      The two arm smokes (BU0TFS and BU0TFD Flickr s42, stop 1): per-run items + the mechanism items.
+-  check_tf.py cells --logdir out/cells --out out/cells/cells_check.json
+-      The 18 cells (2 arms x 3 datasets x 3 seeds): per-run items, stop 59, rows 0..59, checkpoints e004..e059 with matching sidecars,
++"""TE checker (2026-12-12; PREREGISTRATION_TE.md sections 2.1 / 6; derived from stageTF/check_tf.py v2 (AMEND2, 20b4e79a), diff kept in
++check_te_vs_tf.diff). Files only, no model forward, no metric verdict. Never overwrites OUT. The reference run of every entry is the BU0 run
++of the same dataset / seed.
++  check_te.py smoke --logdir out/smoke --out out/smoke/smoke_check.json
++      The four arm smokes (BU0TEAD / BU0TEAU / BU0TEBD / BU0TEBU Flickr s42, stop 1): per-run items + the mechanism items.
++  check_te.py cells --logdir out/cells --out out/cells/cells_check.json
++      The 36 cells (4 arms x 3 datasets x 3 seeds): per-run items, stop 59, rows 0..59, checkpoints e004..e059 with matching sidecars,
+       final model present, mechanism items.
+-Per-run items: runner rc 0; exactly one run dir (main result/, none in the worktree result/); route line; no Traceback; args = BU0 args
+-plus exactly the new keys of gen_tf.NEW_KEYS (routing_adaptive_topp_full_range False etc.); shared keys equal except paths / date / tag /
+-stop and exactly routing_adaptive_topp_min / _max, which must equal the ARM's window for the dataset (BU0: the old window) and satisfy
+-0 < min <= max < 1; routing_adaptive_topp True, router_type sinkhorn, plan_distill_target postmask and lambda_bu 0.0 as in BU0; log header
+-= BU0 header; rows 0..stop in order; every train_* value finite.
+-Mechanism items (the window changed something): epoch-0 train_routing_mean_effective_k finite, within [1, 4] and != BU0's epoch-0
+-value; train_routing_mean_effective_k finite, >= 1 and < 4 in every row (an empirical campaign gate, not a property of every enabled
+-mask); val_routing_mean_effective_k finite and within [1, 4] INCLUSIVE in every row. The stage-TW cap k <= 3 is not checked.
+-AMEND2 (2026-12-11, PREREGISTRATION_TF_AMEND2.md; made AFTER the two smoke epochs were seen and BEFORE any of the 18 cells): the original
+-val item "< 4 in every row (mask active)" is replaced by the inclusive [1, 4] item, because an enabled block-4e mask keeps all 4 slots on a
+-uniform row (window .65 / .99: tau .905 > prev_cum .75). Strict val k < 4 per row and the rows at k = 4 are reported in info only. The
+-same check_log serves smoke and cells. Pre-AMEND2 version: v1_preserved/check_tf_pre_amend2_84f515d2.py.
++Per-run items: as stage TF, with the arm's change = exactly ONE window end (gen_te.arm_shared_change): that end must equal the arm's value
++and BU0's old value in the reference; the other end is a shared key and must equal BU0's; 0 < min <= max < 1.
++Mechanism items: the stage-TF AMEND2 predicate from the start (one shared check_log for smoke and cells): epoch-0 train k finite, within
++[1, 4] and != BU0's; train k finite, >= 1 and < 4 in every row (empirical campaign gate); val k finite and within [1, 4] inclusive in every
++row; strict val k < 4 and the rows at 4 are reported in info only.
+ exit 0 only if every item of every entry passes; an exception inside an entry is a failed item (never ignored)."""
+ import argparse
+ import csv
+@@ -44,8 +38,8 @@
+     return m
+ 
+ 
+-G = _mod("gen_tf_for_check", os.path.join(TD, "stageTF", "gen_tf.py"))
+-NG = _mod("nest_gate_for_tf", os.path.join(TD, "stageTCX", "nest_gate.py"))
++G = _mod("gen_te_for_check", os.path.join(TD, "stageTE", "gen_te.py"))
++NG = _mod("nest_gate_for_te", os.path.join(TD, "stageTCX", "nest_gate.py"))
+ 
+ 
+ def arg_values(p):
+@@ -93,7 +87,7 @@
+ 
+ 
+ def check_args(new, ref, is_arm, stop, ds, arm):
+-    """is_arm is always True in stage TF (no replay)."""
++    """is_arm is always True in stage TE (no replay)."""
+     ok, info = {}, {}
+     a, r = arg_values(new), arg_values(ref)
+     nk = set(G.NEW_KEYS)

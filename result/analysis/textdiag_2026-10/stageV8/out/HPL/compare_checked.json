@@ -1,0 +1,10 @@
+{
+ "arm": "HPL",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "baaa3dc621901f53833abbf5970fc390a1cc330493bd4f6f72691214e9de72d8",
+  "compare.json": "56a15606620807c27c1bfc309be893643790553e74e29fc44a9ed1aeaf35fb9c"
+ },
+ "screen_state": "FAIL"
+}

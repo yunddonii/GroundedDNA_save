@@ -1,0 +1,233 @@
+--- v1_preserved/curt_verify_v1.py	2026-12-03 15:46:16.824864737 +0900
++++ curt_verify.py	2026-12-03 17:14:23.533934542 +0900
+@@ -17,12 +17,15 @@
+   wiring       the CURRENT student readout is the unchanged shared one (w_v, no w_c / w_o) -- verified on real checkpoints by curt_wiring.py
+   repro        value reproduction check (NOT a gate on the run: every output is produced whatever its outcome; no retry, no endpoint change)
+   interp       CURRENT s42 / s43 / s44 scored; control re-score of CPD s42 equal to the stored ROT row -> reference rows allowed in table C
++v2 (2026-12-03, after the v1 manifest refusal): the endpoint tag / seed / dataset come from the FINAL weights' sidecar extra
++(sidecar_identity); bind_training() runs before any official file is hashed and is shared with the replay 'preflight'.
+ ACCESS BOUNDARY: 'manifest', 'static', 'entry' and every gate hash the bytes of official artefacts (the two setting1 lists, stored official
+ records, ROT / CPDT official outputs) without parsing any value. That IS official access: those commands run only inside the released
+ sequence (manifest -> static -> MAN_SHA substitution -> plan -> one 'all'). Only 'template' (reads no file) and the synthetic-fixture tests
+ run before the release.
+ Usage:
+   curt_verify.py template OUT.json                 the manifest's shape with __FILL__ placeholders (reads no file)
++  curt_verify.py preflight OUT.json                (v2) TRAINING-ONLY replay vs the real refit runs; official paths refused; labelled record
+   curt_verify.py manifest OUT.json                 [released sequence] build the manifest (exclusive create) after the refit finished
+   curt_verify.py static MANIFEST SHA               [released sequence] structure, preflight re-applied, population, references, sources
+   curt_verify.py entry MANIFEST SHA                [released sequence] rehash every listed file; exit 1 on any change
+@@ -240,20 +243,34 @@
+     return None
+ 
+ 
+-def build(out):
+-    cells = json.load(open(CELLS_OK)); assert cells.get("mode") == "cells", CELLS_OK
+-    assert sorted(c.get("tag") for c in cells["cells"]) == sorted(f"{STEM}_s{s}" for s in SEEDS), "cells_ok: tags"
+-    man = {"scope": "CURT official stage: CURRENT MS-COCO refit repeat s42 / s43 / s44 at e044 (user order 2026-12-03; /data EIO)",
+-           "files": {}, "targets": [], "expect_n": list(EXPECT_N), "outputs": OFF, "value_reproduction_rule": RULE,
+-           "args_rule": {"ident": sorted(IDENT), "allowed_changed": sorted(ALLOWED), "new_defaults": NEW_DEFAULTS, "want_seed42": want(42)},
+-           "interp_files": INTERP_FILES, "population_lists": list(POP_LISTS), "source_core": SOURCE_CORE,
+-           "stored": {"gf": STORED_GF, "compare": STORED_CMP}, "not_bound_on_data": "the 11-05 run dirs and official codes (/data, EIO): missing"}
++SIDECAR = "model_state_dict.pth.runtime.json"
++
+ 
++def sidecar_identity(ep, d, tag, s):
++    """(v2, 2026-12-03) run tag / seed / dataset of the endpoint. The trainer writes them ONLY into the final weights' sidecar extra
++    (train_siglip2.py 2860-2890); an epoch-checkpoint sidecar extra carries checkpoint_role / excluded only (1616-1626). The caller has
++    already asserted final-weights sha == endpoint sha, so the final extra identifies the endpoint bytes; the endpoint's own extra must
++    name the slim epoch-checkpoint role. v1 read the tag from the endpoint extra and refused the real runs
++    (verification/STEP1_REFUSAL_20261203.txt; v1 copy in v1_preserved/)."""
++    ex_ep = json.load(open(os.path.join(ep, SIDECAR))).get("extra", {})
++    ex_fin = json.load(open(os.path.join(d, SIDECAR))).get("extra", {})
++    assert ex_ep.get("checkpoint_role") == "epoch_checkpoint_slim", (ep, "endpoint sidecar role", ex_ep)
++    assert ex_fin.get("tag") == tag and int(ex_fin.get("random_seed", -1)) == s and ex_fin.get("dataset") == DATASET, (d, "final sidecar identity", ex_fin)
++    return {"endpoint": ex_ep, "final": ex_fin}
++
++
++def bind_training(files):
++    """(v2) the TRAINING-ONLY preflight, shared by 'manifest' (run FIRST, before any official file is hashed) and the offline replay
++    'preflight': cells_ok, refit records, the two PIN lists, core sources, then per seed the run dir / endpoint / final weights / sidecars /
++    args / run_identity / cell, then the retained source identity. Opens no official list, part-C file, stored official record or ROT /
++    CPDT official output. Fills `files` (path -> sha256); returns (targets, source_identity record)."""
+     def add(p):
+-        man["files"][no_data(p)] = sha(p)
+-    for p in [CELLS_OK, os.path.join(CELLS_DIR, "cells.txt"), os.path.join(T, "PINS_CURT.txt"), ROT_PINS] + CURT_RECORDS + POP_LISTS + INTERP_FILES + SOURCE_CORE:
++        files[no_data(p)] = sha(p)
++    cells = json.load(open(CELLS_OK)); assert cells.get("mode") == "cells", CELLS_OK
++    assert sorted(c.get("tag") for c in cells["cells"]) == sorted(f"{STEM}_s{s}" for s in SEEDS), "cells_ok: tags"
++    for p in [CELLS_OK, os.path.join(CELLS_DIR, "cells.txt"), os.path.join(T, "PINS_CURT.txt"), ROT_PINS] + CURT_RECORDS + SOURCE_CORE:
+         add(p)
+-    launch = None
++    launch = None; targets = []
+     for s in SEEDS:
+         tag = f"{STEM}_s{s}"; d = one_run_dir(tag); ep = os.path.join(d, "epoch_ckpt", f"e{STOP:03d}")
+         cell = [c for c in cells["cells"] if c.get("tag") == tag]
+@@ -264,7 +281,7 @@
+                  [cmp_, os.path.join(CELLS_DIR, tag + ".log")]:
+             add(f)
+         bad = args_rule(os.path.join(ep, "args.txt"), cmp_, s); assert not bad, (ep, bad)
+-        assert man["files"][os.path.join(ep, "args.txt")] == man["files"][os.path.join(d, "args.txt")], (ep, "endpoint args.txt differs from the run's")
++        assert files[os.path.join(ep, "args.txt")] == files[os.path.join(d, "args.txt")], (ep, "endpoint args.txt differs from the run's")
+         e = expect(ep, STOP); fin = expect(d, STOP)     # final weights: own sidecar at epoch 44, same checkpoint bytes as the endpoint
+         assert fin["ckpt_sha256"] == e["ckpt_sha256"], (d, "final weights differ from epoch_ckpt/e044")
+         ri = json.load(open(os.path.join(d, "run_identity.json"))); a = args_txt(os.path.join(ep, "args.txt"))
+@@ -272,14 +289,29 @@
+                  "stop_after_epoch": ri.get("stop_after_epoch"), "val_split_ratio": ri.get("val_split_ratio"), "digest": ri.get("digest")}
+         assert (ident["seed"], ident["dataset"], ident["selection_mode"], ident["stop_after_epoch"], float(ident["val_split_ratio"])) == \
+             (s, DATASET, "refit", STOP, 0.0), (d, ident)
+-        sc = json.load(open(os.path.join(ep, "model_state_dict.pth.runtime.json"))).get("extra", {})
+-        assert sc.get("tag") == tag and int(sc.get("random_seed", -1)) == s and sc.get("dataset") == DATASET, (ep, sc)
++        sc = sidecar_identity(ep, d, tag, s)      # v2: tag / seed / dataset from the FINAL sidecar; endpoint sidecar role checked
+         launch = min(launch or 1 << 62, os.stat(os.path.join(d, "args.txt")).st_mtime_ns)
+-        man["targets"].append({"seed": s, "tag": tag, "orig_tag": f"{ORIG_STEM}_s{s}", "run_dir": d, "endpoint": ep, "code_name": cname(ep),
++        targets.append({"seed": s, "tag": tag, "orig_tag": f"{ORIG_STEM}_s{s}", "run_dir": d, "endpoint": ep, "code_name": cname(ep),
+                                "comparison_args": cmp_, "expect": e, "final_weights": {"path": os.path.join(d, "model_state_dict.pth"), **fin},
+-                               "args_sha256": man["files"][os.path.join(ep, "args.txt")], "args_key_values": {k: a.get(k) for k in KEYVALS},
++                               "args_sha256": files[os.path.join(ep, "args.txt")], "args_key_values": {k: a.get(k) for k in KEYVALS},
+                                "run_identity": ident, "sidecar_extra": sc, "cell": cell[0], "cell_head": cell_head(os.path.join(CELLS_DIR, tag + ".log"))})
+-    man["source_identity"], sbad = source_identity(launch, os.path.join(T, "PINS_CURT.txt"), ROT_PINS); assert not sbad, sbad
++    src, sbad = source_identity(launch, os.path.join(T, "PINS_CURT.txt"), ROT_PINS); assert not sbad, sbad
++    return targets, src
++
++
++def build(out):
++    man = {"scope": "CURT official stage: CURRENT MS-COCO refit repeat s42 / s43 / s44 at e044 (user order 2026-12-03; /data EIO)",
++           "files": {}, "targets": [], "expect_n": list(EXPECT_N), "outputs": OFF, "value_reproduction_rule": RULE,
++           "args_rule": {"ident": sorted(IDENT), "allowed_changed": sorted(ALLOWED), "new_defaults": NEW_DEFAULTS, "want_seed42": want(42)},
++           "interp_files": INTERP_FILES, "population_lists": list(POP_LISTS), "source_core": SOURCE_CORE,
++           "stored": {"gf": STORED_GF, "compare": STORED_CMP}, "not_bound_on_data": "the 11-05 run dirs and official codes (/data, EIO): missing",
++           "verifier_revision": "v2 (2026-12-03): sidecar identity from the final weights' sidecar; training-only preflight first"}
++
++    def add(p):
++        man["files"][no_data(p)] = sha(p)
++    man["targets"], man["source_identity"] = bind_training(man["files"])     # v2: training-only checks first, then official files
++    for p in POP_LISTS + INTERP_FILES:
++        add(p)
+     # population = the bytes the ROT stage read (its manifest bound the same two lists)
+     rm = json.load(open(ROT_MANIFEST))
+     assert all(rm["files"].get(p) == man["files"][p] for p in POP_LISTS), "population lists differ from the ROT manifest's"
+@@ -365,8 +397,8 @@
+     return bad
+ 
+ 
+-def static(m, msha):
+-    """structure + preflight re-applied on the bound files (load() already rehashed every file) + population + references + sources."""
++def static_training(m):
++    """(v2) the training-only part of static (structure, per-seed preflight re-applied, source / refit-record binding, /data, source identity)."""
+     bad = []
+     ts = m["targets"]
+     if [t["seed"] for t in ts] != list(SEEDS):
+@@ -396,22 +428,21 @@
+                 bad.append(f"s{s}: sidecar expectation changed")
+         except (AssertionError, KeyError, OSError) as ex:
+             bad.append(f"s{s}: sidecar {ex}")
++        try:                                                    # v2: sidecar identity re-applied (final extra + endpoint role)
++            if sidecar_identity(ep, d, t["tag"], s) != t["sidecar_extra"]:
++                bad.append(f"s{s}: sidecar identity changed")
++        except (AssertionError, KeyError, OSError, TypeError, ValueError) as ex:
++            bad.append(f"s{s}: sidecar identity {ex}")
+         bad += [f"s{s}: {x}" for x in args_rule(os.path.join(ep, "args.txt"), t["comparison_args"], s)]
+         a = args_txt(os.path.join(ep, "args.txt"))
+         if {k: a.get(k) for k in KEYVALS} != t["args_key_values"]:
+             bad.append(f"s{s}: args key values")
+         if not (t["cell"].get("ok") is True and t["cell"].get("dir") == d):
+             bad.append(f"s{s}: cell")
+-    if not all(f in m["files"] for f in INTERP_FILES + SOURCE_CORE + CURT_RECORDS + [CELLS_OK]):
+-        bad.append("part-C / source / refit-record files not bound")
++    if not all(f in m["files"] for f in SOURCE_CORE + CURT_RECORDS + [CELLS_OK]):
++        bad.append("source / refit-record files not bound")
+     if any(p == FORBIDDEN_ROOT or p.startswith(FORBIDDEN_ROOT + "/") for p in m["files"]):
+         bad.append("a /data path is bound")
+-    bad += population_bad(m)
+-    try:
+-        if reference_consistency(m["files"]) != m["reference"]:
+-            bad.append("reference inputs changed")
+-    except (AssertionError, KeyError, OSError) as ex:
+-        bad.append(f"reference inputs: {ex}")
+     try:
+         src, sbad = source_identity(m["source_identity"]["launch_mtime_ns"], os.path.join(T, "PINS_CURT.txt"), ROT_PINS)
+         bad += sbad
+@@ -419,6 +450,21 @@
+             bad.append("source identity changed since the manifest")
+     except (OSError, KeyError) as ex:
+         bad.append(f"source identity: {ex}")
++    return bad
++
++
++def static(m, msha):
++    """structure + preflight re-applied on the bound files (load() already rehashed every file) + population + references + sources.
++    (v2) the training-only part is static_training(), shared with the offline replay 'preflight'."""
++    bad = static_training(m)
++    if not all(f in m["files"] for f in INTERP_FILES):
++        bad.append("part-C files not bound")
++    bad += population_bad(m)
++    try:
++        if reference_consistency(m["files"]) != m["reference"]:
++            bad.append("reference inputs changed")
++    except (AssertionError, KeyError, OSError) as ex:
++        bad.append(f"reference inputs: {ex}")
+     print(json.dumps({"static": "OK" if not bad else "FAIL", "bad": bad}))
+     return not bad
+ 
+@@ -628,10 +674,61 @@
+     return ok
+ 
+ 
++PREFLIGHT_DEFERRED = [
++    "population lists (MSCOCO setting1 test.txt / database.txt): hashed and compared with the ROT manifest -> released manifest only",
++    "part-C files (lexicons, caption JSONs, instances): hashed and compared with the ROT manifest -> released manifest only",
++    "stored official records (11-09 GF / compare) bound -> released manifest only",
++    "ROT / CPDT reference records, CS embedding, control npz (reference_consistency) -> released manifest only",
++    "static: population_bad, part-C binding, reference consistency; entry / phase gates -> released sequence only"]
++PREFLIGHT_RAN = [
++    "cells_ok mode == cells and the three RFR tags", "sha256 of cells_ok / cells.txt / PINS_CURT / PINS_ROT / refit records / core sources",
++    "per seed: exactly one run dir across result roots; the passing cell; sha256 of endpoint + final weights / args / sidecars / run_identity / log / config / CPDRF args / cell log",
++    "per seed: args rule vs the same-seed CPDRF args; endpoint args.txt == run args.txt",
++    "per seed: expect(e044) (checkpoint sha == sidecar, epoch 44, epsilon schedule) and expect(final); final sha == e044 sha",
++    "per seed: run_identity (seed, dataset, refit, stop 44, val 0.0)",
++    "per seed: sidecar_identity (v2): endpoint role epoch_checkpoint_slim; final extra tag / random_seed / dataset",
++    "retained source identity (sha == PINS_CURT == PINS_ROT, mtime before launch; pinned non-analysis files before launch)",
++    "static_training on the replay record (structure, naming, re-applied preflight, source / refit-record binding, no /data, source identity)"]
++
++
++def _official_refusal(opened):
++    """audit hook: record every opened path; refuse (PermissionError) any official list / part-C file / stored official record / ROT or CPDT
++    official output / this stage's out/official / /data. Installed only by 'preflight'."""
++    forb = {os.path.abspath(p) for p in POP_LISTS + INTERP_FILES + [STORED_GF, STORED_CMP, CPDT_COMPARE, ROT_MANIFEST, ROT_COMPARE,
++                                                                    ROT_INTERP_OK, ROT_SR, ROT_CS, ROT_EMB, ROT_EMB_JSON]}
++    pre = tuple(os.path.abspath(p) + "/" for p in (ROT_OFF, CPDT_OFF, OFF, FORBIDDEN_ROOT))
++
++    def hook(event, args):
++        if event == "open" and args and isinstance(args[0], (str, bytes)):
++            q = os.path.abspath(os.fsdecode(args[0])); opened.append(q)
++            if q in forb or q.startswith(pre) or os.path.basename(q) in ("test.txt", "database.txt"):
++                raise PermissionError(f"preflight replay refuses an official / forbidden path: {q}")
++    sys.addaudithook(hook)
++
++
++def preflight(out):
++    """(v2) TRAINING-ONLY offline replay against the real refit runs: bind_training() + static_training(), with every official path refused
++    by an audit hook. Writes a labelled record (exclusive create) -- never an official manifest, never an 'all static passed' claim."""
++    opened = []; _official_refusal(opened)
++    files = {}; targets, src = bind_training(files)
++    pseudo = {"files": files, "targets": targets, "source_identity": src}
++    bad = static_training(pseudo)
++    rec = {"kind": "CURT v2 TRAINING-ONLY preflight replay (not an official manifest; official paths refused by an audit hook)",
++           "verdict": "TRAINING PREFLIGHT OK" if not bad else "TRAINING PREFLIGHT FAIL", "bad": bad, "ran": PREFLIGHT_RAN,
++           "deferred_official_dependent": PREFLIGHT_DEFERRED, "targets": targets, "source_identity": src, "files": files,
++           "opened_paths": sorted(set(opened))}
++    with open(out, "x") as f:
++        json.dump(rec, f, indent=1)
++    print(json.dumps({"preflight": rec["verdict"], "bad": bad, "files": len(files), "opened": len(rec["opened_paths"])}))
++    return not bad
++
++
+ if __name__ == "__main__":
+     cmd = sys.argv[1]
+     if cmd == "manifest":
+         build(sys.argv[2]); sys.exit(0)
++    if cmd == "preflight":
++        sys.exit(0 if preflight(sys.argv[2]) else 1)
+     if cmd == "template":
+         template(sys.argv[2]); sys.exit(0)
+     m = load(sys.argv[2], sys.argv[3])

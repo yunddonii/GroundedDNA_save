@@ -1,0 +1,212 @@
+--- stagePCM/pcm_core.py	2026-11-05 16:20:12.632108201 +0900
++++ stagePCS/pcm_core.py	2026-11-05 17:30:02.238111960 +0900
+@@ -1,4 +1,4 @@
+-"""PCM core (2026-11-05; pcmepp_adaptation_review_20261105 sections C-F; PROPOSAL, nothing run). Our application hypothesis, not a reproduction of PCME++.
++"""PCS core (2026-11-05; decision_pcm_completed_scale_followup_20261105): stagePCM/pcm_core.py with two constant multipliers on the new BCE terms: local gamma_local * BCE_local_m + VIB_local_m; text gamma_text * BCE_text_m + VIB_text_m. Global term, VIB, heads, masks, a, b unchanged. Our application hypothesis, not a reproduction of PCME++.
+ Training only, through pcm_entry.py and the stagePCM overlays. Evaluation-mode criterion calls (no rows) use the pinned methods. The model's state_dict is unchanged, so scorers use the default path.
+ 
+ Pair loss (official form): d = |mu_i - mu_j|^2 + s_i + s_j, logit = b - a d, BCE = softplus(logit) - y logit, on known pairs only.
+@@ -19,7 +19,7 @@
+ 
+ from loss_siglip2 import DNACodonHashLoss
+ 
+-STATE = {"mode": None, "rel": None, "rel_path": None, "T": None, "pos2opt": None, "rows": None, "epoch": None, "stats": {}, "heads": None, "bound": False, "a": {}, "capture": None, "grad_ratio": {}}
++STATE = {"mode": None, "rel": None, "rel_path": None, "T": None, "pos2opt": None, "rows": None, "epoch": None, "stats": {}, "heads": None, "bound": False, "a": {}, "capture": None, "grad_ratio": {}, "gamma": {"local": None, "text": None}}
+ S0 = 0.1            # total s_i + s_j at initialization (numerical scale only: about the d of cos .95; fixed, train-only)
+ BETA = 1e-4         # official vib_beta, official mean(B, D) reduction
+ LOGVAR_MIN, LOGVAR_MAX = -30.0, 2.0
+@@ -192,7 +192,7 @@
+             mu = F.normalize(visual_tokens_view1[:, k + 1, :], dim=-1, eps=1e-8); s = extra = None
+             if heads is not None:
+                 lv = _logvar(heads.local[k], mu, _stat("local", k + 1)); s = lv.exp().sum(-1); extra = BETA * _vib(mu, lv)
+-            term = pair_loss(mu, mu, pos, neg, a, s, s, _stat("local", k + 1))
++            term = STATE["gamma"]["local"] * pair_loss(mu, mu, pos, neg, a, s, s, _stat("local", k + 1))
+             if extra is not None:
+                 term = term + extra
+             total = total + term / float(M)         # 1 / 5 share per local slot, as today's mean over 5
+@@ -217,7 +217,7 @@
+             s1 = s2 = extra = None
+             if heads is not None:
+                 l1, l2 = _logvar(heads.img[k], i_n[:, k], _stat("text", k + 1), .5), _logvar(heads.txt[k], t_n[:, k], _stat("text", k + 1), .5); s1, s2 = l1.exp().sum(-1), l2.exp().sum(-1); extra = BETA * (_vib(i_n[:, k], l1) + _vib(t_n[:, k], l2))
+-            term = pair_loss(i_n[:, k], t_n[:, k], pos, neg, a, s1, s2, _stat("text", k + 1))
++            term = STATE["gamma"]["text"] * pair_loss(i_n[:, k], t_n[:, k], pos, neg, a, s1, s2, _stat("text", k + 1))
+             terms.append(term + extra if extra is not None else term)
+             if STATE["capture"] is not None:
+                 STATE["capture"].append({"path": "text", "m": k + 1, "term": term})
+@@ -240,6 +240,6 @@
+             out[e][pth] = {}
+             for m, v in axes.items():
+                 c = max(v["calls"], 1); out[e][pth][m] = dict(v, p_pos=v["p_pos"] / c, p_neg=v["p_neg"] / c, b=v["b"] / c, loss=v["loss"] / c, s=v["s"] / c, s_std=v["s_std"] / c, clamp=v["clamp"] / c, known_share=(v["pos"] + v["neg"]) / max(v["pos"] + v["neg"] + v["unknown"], 1), no_pos_row_share=v["rows_no_pos"] / max(v["rows"], 1))
+-    json.dump({"mode": STATE["mode"], "relation": STATE["rel_path"], "a": STATE["a"], "S0": S0, "beta": BETA, "grad_ratio": STATE["grad_ratio"], "per_epoch": out}, open(os.path.join(run_dir, "pcm_stats.json"), "w"), indent=1)
++    json.dump({"mode": STATE["mode"], "relation": STATE["rel_path"], "a": STATE["a"], "gamma": STATE["gamma"], "S0": S0, "beta": BETA, "grad_ratio": STATE["grad_ratio"], "per_epoch": out}, open(os.path.join(run_dir, "pcm_stats.json"), "w"), indent=1)
+     if STATE["heads"] is not None:
+         torch.save(STATE["heads"].state_dict(), os.path.join(run_dir, "pcm_heads.pth"))
+--- stagePCM/pcm_entry.py	2026-11-05 15:56:12.967322946 +0900
++++ stagePCS/pcs_entry.py	2026-11-05 17:30:02.238111960 +0900
+@@ -1,5 +1,5 @@
+-"""PCM entry (2026-11-05; PROPOSAL, not run). stageFNE/fne_entry.py pattern + the storage route of stageV6/fixed_sgp_lr05/storage_entry.py.
+-  pcm_entry.py --mode p0|p1 --relation REL.npz --route /data/... -- train_siglip2.py <args...>
++"""PCS entry (2026-11-05): stagePCM/pcm_entry.py, mode p1 only, with the two multipliers from gamma.json for the dataset in the command.
++  pcs_entry.py --mode p1 --relation REL.npz --route /data/... -- train_siglip2.py <args...>
+ Loads the digest-pinned overlays (stagePCM/overlay) as train_siglip2 and loss_siglip2 and executes the trainer's unchanged __main__ block. The trainer's __file__ names a path under --route, so the run dir goes to /data.
+ PCM keeps the CURRENT model state_dict, so scorers load runs through the default path. This entry is for training only. Writes pcm_stats.json, pcm_entry.json and, in p1, pcm_heads.pth into the run dir."""
+ import hashlib, json, os, sys
+@@ -10,7 +10,7 @@
+     sys.path.insert(0, p)                                     # final order: OVL, HERE, CK, WT, WT/scripts
+ dg = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+ argv = sys.argv[1:]
+-assert argv[:1] == ["--mode"] and argv[1] in ("p0", "p1") and argv[2:3] == ["--relation"] and argv[4:5] == ["--route"] and argv[6:7] == ["--"] and os.path.basename(argv[7]) == "train_siglip2.py", "usage: see docstring"
++assert argv[:1] == ["--mode"] and argv[1] == "p1" and argv[2:3] == ["--relation"] and argv[4:5] == ["--route"] and argv[6:7] == ["--"] and os.path.basename(argv[7]) == "train_siglip2.py", "usage: see docstring"
+ mode, rpath, route = argv[1], argv[3], argv[5]
+ assert os.path.isabs(route) and route.startswith("/data/"), route
+ assert "--no-post_eval_compositional" in argv, "the other __file__ uses must stay off"
+@@ -23,12 +23,13 @@
+ assert pcm_core.__file__ == os.path.join(HERE, "pcm_core.py") and loss_siglip2.__file__ == os.path.join(OVL, "loss_siglip2.py"), (pcm_core.__file__, loss_siglip2.__file__)
+ rel = pcm_core.load_relation(rpath); assert dg(rpath) == rel["meta"]["npz_sha256"], "relation npz differs from its meta"
+ pcm_core.STATE.update(mode=mode, rel=rel, rel_path=os.path.realpath(rpath))
++GT = json.load(open(os.path.join(HERE, "gamma.json")))["table"][argv[argv.index("--dataset") + 1]]; pcm_core.STATE["gamma"].update(local=GT["gamma_local"], text=GT["gamma_text"])
+ compact_save.install(); os.chdir(WT)
+ import train_siglip2 as T                                     # noqa: E402  the overlay
+ assert T.__file__ == os.path.join(OVL, "train_siglip2.py"), T.__file__
+ OVL_FILE = T.__file__
+ T.__dict__["__file__"] = os.path.join(route, "train_siglip2.py")   # result_root = dirname(realpath(__file__)) + /result
+-print(f"[pcm] mode={mode} relation={rpath} ({dg(rpath)[:16]}); route={route}; overlays {OVL_SHA}; pcm_core.py sha256={dg(pcm_core.__file__)}", flush=True)
++print(f"[pcm] gamma local={GT['gamma_local']} text={GT['gamma_text']}; mode={mode} relation={rpath} ({dg(rpath)[:16]}); route={route}; overlays {OVL_SHA}; pcm_core.py sha256={dg(pcm_core.__file__)}", flush=True)
+ sys.argv = argv[7:]
+ src = open(OVL_FILE).read(); key = "if __name__ == '__main__':"
+ assert src.count(key) == 1
+@@ -39,7 +40,7 @@
+         raise
+ run_dir = getattr(T.__dict__.get("args"), "save_model_state_path", None)
+ pcm_core.dump(run_dir)
+-info = {"mode": mode, "relation": rpath, "relation_sha256": dg(rpath), "overlay_sha256": OVL_SHA, "pcm_core_sha256": dg(pcm_core.__file__), "bound": pcm_core.STATE["bound"], "a": pcm_core.STATE["a"], "compact_slimmed": compact_save.STATE["slimmed"]}
++info = {"mode": mode, "gamma": pcm_core.STATE["gamma"], "relation": rpath, "relation_sha256": dg(rpath), "overlay_sha256": OVL_SHA, "pcm_core_sha256": dg(pcm_core.__file__), "bound": pcm_core.STATE["bound"], "a": pcm_core.STATE["a"], "compact_slimmed": compact_save.STATE["slimmed"]}
+ if run_dir and os.path.isdir(run_dir):
+     json.dump(info, open(os.path.join(run_dir, "pcm_entry.json"), "w"), indent=1)
+ print(f"[pcm] done mode={mode}; bound={pcm_core.STATE['bound']}; epochs with stats {len(pcm_core.STATE['stats'])}", flush=True)
+--- stagePCM/run_pcm.sh	2026-11-05 16:20:36.381943556 +0900
++++ stagePCS/run_pcs.sh	2026-11-05 17:30:02.250110866 +0900
+@@ -1,16 +1,16 @@
+ #!/usr/bin/env bash
+-# PCM screen (2026-11-05; pcmepp_adaptation_review_20261105; PREREGISTRATION.md here). Generated from the V1 runner. Exits with the failing status. Nothing here runs without the supervision's execution decision.
+-#   run_pcm.sh preflight "<6 gpus>"   pins, no earlier status / run dir, monitor alive, GPUs idle, /home >= 4120 MiB, /data >= 8000 MiB, start deadline 2026-11-06 12:30 KST
+-#   run_pcm.sh smoke <gpu>            PCM0 then PCM1 two-epoch Flickr smoke, same GPU, sequential, each under smoke_probe.py -> summarize_pcm.py --check-smoke
+-#   run_pcm.sh all "<6 gpus>"         refuses without out/smoke_ok.json -> 6 cells (3 datasets x PCM0, PCM1, seed 42) -> --check-cells -> 24 scorers -> summarize_pcm.py
+-# Run dirs on /data/yschoi/gdna_fixedh_route/pcm/result. Decoding AP always PYTHONHASHSEED=0. No test, terminal or pin access; nothing moved or deleted; one pass, no retry.
++# PCS: PCM1 with two fixed multipliers (2026-11-05; decision_pcm_completed_scale_followup_20261105; PREREGISTRATION.md here). Generated from the PCM runner. Exits with the failing status.
++#   run_pcs.sh preflight "<3 gpus>"   pins, no earlier status / run dir, monitor alive, GPUs idle, /home >= 4120 MiB, /data >= 5000 MiB, start deadline 2026-11-06 12:30 KST
++#   run_pcs.sh smoke <gpu>            one two-epoch Flickr smoke under smoke_probe.py -> summarize_pcs.py --check-smoke (ratios .95-1.05 on the original initial inputs)
++#   run_pcs.sh all "<3 gpus>"         refuses without out/smoke_ok.json -> 3 cells (seed 42) -> --check-cells -> 12 scorers -> summarize_pcs.py
++# Run dirs on /data/yschoi/gdna_fixedh_route/pcs/result. Decoding AP always PYTHONHASHSEED=0. No test, terminal or pin access; nothing moved or deleted; one pass, no retry.
+ set -u
+ TD=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10; cd $TD || exit 90
+-PYB=/home/yschoi/.conda/envs/dna_hashing/bin; PY=$PYB/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stagePCM; K=$O; RR=/data/yschoi/gdna_fixedh_route/pcm/result; mkdir -p $O/out
+-REPLY=/home/yschoi/GroundedDNA/docs/research_supervision_20261031/experiment_reply.txt; STATE=$TD/STATE.md; ST=/data/yschoi/gdna_p3exec_authority/runs/pcm_cells.status
++PYB=/home/yschoi/.conda/envs/dna_hashing/bin; PY=$PYB/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stagePCS; K=$O; RR=/data/yschoi/gdna_fixedh_route/pcs/result; mkdir -p $O/out
++REPLY=/home/yschoi/GroundedDNA/docs/research_supervision_20261031/experiment_reply.txt; STATE=$TD/STATE.md; ST=/data/yschoi/gdna_p3exec_authority/runs/pcs_cells.status
+ ENVR="env -u PYTHONPATH -u POSTBIO_DUMP OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= GDNA_NUM_SEMANTIC_PARTS=5"
+-TS=td1_flickr_V6fK64apG0PSPCM0SMK_s42; TC=td1_flickr_V6fK64apG0PSPCM1SMK_s42
+-note() { local now; now=$(date '+%Y-%m-%d %H:%M KST'); printf '\n=== %s — [status only, no scientific claim] stagePCM: %s ===\n' "$now" "$1" >> $REPLY; printf '%s\n' "- $now: stagePCM: $1" >> $STATE; }
++TS=td1_flickr_V6fK64apG0PSPCS1SMK_s42
++note() { local now; now=$(date '+%Y-%m-%d %H:%M KST'); printf '\n=== %s — [status only, no scientific claim] stagePCS: %s ===\n' "$now" "$1" >> $REPLY; printf '%s\n' "- $now: stagePCS: $1" >> $STATE; }
+ floorm() { local fm; fm=$(( $(df -k --output=avail /home | tail -1) / 1024 )); [ "$fm" -ge "$1" ] || { echo "disk floor: $fm MiB free on /home < $1 MiB at $2"; return 1; }; }
+ gpufree() { for g in "$@"; do u=$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i $g); nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -q "$u" && { echo "GPU $g busy"; return 1; }; done; return 0; }
+ tag() { case $1 in coco) echo td1_coco_V6c1fK64apG0PSLT10W15$2_N44_s42;; nus) echo td1_nus_V6fK64apG0PS$2_N9_s42;; flickr25k) echo td1_flickr_V6fK64apG0PS$2_N9_s42;; esac; }
+@@ -45,14 +45,14 @@
+ rc=0
+ case ${1:-} in
+ preflight)
+-  read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 6 ] || { echo "give 6 GPUs"; exit 2; }
++  read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
+   ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; exit 1; }
+   [ ! -e $ST ] || { echo "$ST already exists"; exit 1; }
+-  [ "$(ls -d $RR/*PCM* 2>/dev/null | wc -l)" -eq 0 ] || { echo "a PCM run dir already exists"; exit 1; }
+-  [ ! -e $O/out/cells.txt ] && [ ! -e $O/out/smoke_ok.json ] || { echo "earlier stagePCM output exists"; exit 1; }
+-  pgrep -f "stagePCM/monitor_pcm.sh" > /dev/null || { echo "monitor not running"; exit 1; }
++  [ "$(ls -d $RR/*PCS* 2>/dev/null | wc -l)" -eq 0 ] || { echo "a PCS run dir already exists"; exit 1; }
++  [ ! -e $O/out/cells.txt ] && [ ! -e $O/out/smoke_ok.json ] || { echo "earlier stagePCS output exists"; exit 1; }
++  pgrep -f "stagePCS/monitor_pcs.sh" > /dev/null || { echo "monitor not running"; exit 1; }
+   floorm 4120 preflight || exit 1
+-  fd=$(( $(df -k --output=avail /data | tail -1) / 1024 )); [ "$fd" -ge 8000 ] || { echo "/data free $fd MiB < 8000"; exit 1; }
++  fd=$(( $(df -k --output=avail /data | tail -1) / 1024 )); [ "$fd" -ge 5000 ] || { echo "/data free $fd MiB < 5000"; exit 1; }
+   gpufree "${G[@]}" || exit 1
+   [ "$(date '+%Y%m%d%H%M')" -le 202611061230 ] || { echo "past the latest start 2026-11-06 12:30 KST"; exit 1; }
+   echo "preflight ok: GPUs ${G[*]}; /home free $(( $(df -k --output=avail /home | tail -1) / 1024 )) MiB; /data free $fd MiB";;
+@@ -61,30 +61,28 @@
+   ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; exit 1; }
+   P=$O/out/smoke_probe; mkdir -p $P
+   cell $g $TS 1800 "$O/smoke_probe.py --expect clean --out $P/$TS.json --" || rc=1
+-  if [ $rc -eq 0 ]; then floorm 4100 control || rc=1; fi
+-  if [ $rc -eq 0 ]; then cell $g $TC 1800 "$O/smoke_probe.py --expect clean --out $P/$TC.json --" || rc=1; fi
+-  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pcm.py --check-smoke || rc=1; fi;;
++  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pcs.py --check-smoke || rc=1; fi;;
+ all)
+-  read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 6 ] || { echo "give 6 GPUs"; exit 2; }
++  read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
+   [ -s $O/out/smoke_ok.json ] || { echo "no passed smoke: out/smoke_ok.json is missing"; exit 1; }
+   floorm 4100 launch || exit 1; gpufree "${G[@]}" || exit 1
+   ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; exit 1; }
+-  note "smoke passed; launching 6 cells on GPUs ${G[*]}"
++  note "smoke passed; launching 3 cells on GPUs ${G[*]}"
+   i=0; pids=()
+-  for arm in PCM0 PCM1; do for ds in coco nus flickr25k; do tmo=3600; [ $ds = coco ] && tmo=10800; cell ${G[$i]} $(tag $ds $arm) $tmo & pids+=($!); i=$((i + 1)); done; done
++  for arm in PCS1; do for ds in coco nus flickr25k; do tmo=3600; [ $ds = coco ] && tmo=10800; cell ${G[$i]} $(tag $ds $arm) $tmo & pids+=($!); i=$((i + 1)); done; done
+   for p in "${pids[@]}"; do wait $p || rc=1; done
+-  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pcm.py --check-cells || rc=1; fi
++  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pcs.py --check-cells || rc=1; fi
+   if [ $rc -eq 0 ]; then floorm 4100 scoring || rc=1; fi
+   if [ $rc -eq 0 ]; then
+-    J=$O/jobs_pcm.txt; : > $J
+-    for arm in PCM0 PCM1; do for ds in coco nus flickr25k; do for k in mideval decoding near collision; do echo "$ds $k $arm" >> $J; done; done; done
++    J=$O/jobs_pcs.txt; : > $J
++    for arm in PCS1; do for ds in coco nus flickr25k; do for k in mideval decoding near collision; do echo "$ds $k $arm" >> $J; done; done; done
+     xargs -P 12 -L 1 bash -c 'score "$0" "$1" "$2"' < $J || rc=1
+-    for k in mideval decoding near collision; do n=0; for arm in PCM0 PCM1; do for ds in coco nus flickr25k; do [ -s $O/out/$arm/$k/$(grp $ds)_s42.json ] && n=$((n + 1)); done; done; echo "scored $k: $n of 6"; [ $n -eq 6 ] || rc=1; done
+-    n=$(wc -l < $O/out/decoder_calls.txt); echo "decoder calls: $n (budget 6)"; [ "$n" -eq 6 ] || rc=1
++    for k in mideval decoding near collision; do n=0; for arm in PCS1; do for ds in coco nus flickr25k; do [ -s $O/out/$arm/$k/$(grp $ds)_s42.json ] && n=$((n + 1)); done; done; echo "scored $k: $n of 3"; [ $n -eq 3 ] || rc=1; done
++    n=$(wc -l < $O/out/decoder_calls.txt); echo "decoder calls: $n (budget 3)"; [ "$n" -eq 3 ] || rc=1
+   fi
+   if [ $rc -eq 0 ]; then floorm 4100 summary || rc=1; fi
+-  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pcm.py || rc=1; fi
+-  note "runner finished rc=$rc; summary (if rc 0): stagePCM/SUMMARY_PCM.md; log /data/yschoi/gdna_p3exec_authority/runs/pcm_cells.log";;
+-*) echo "usage: run_pcm.sh preflight \"<6 gpus>\" | smoke <gpu> | all \"<6 gpus>\""; exit 2;;
++  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pcs.py || rc=1; fi
++  note "runner finished rc=$rc; summary (if rc 0): stagePCS/SUMMARY_PCS.md; log /data/yschoi/gdna_p3exec_authority/runs/pcs_cells.log";;
++*) echo "usage: run_pcs.sh preflight \"<3 gpus>\" | smoke <gpu> | all \"<3 gpus>\""; exit 2;;
+ esac
+-echo "run_pcm ${1:-} rc=$rc $(date '+%F %T')"; exit "$rc"
++echo "run_pcs ${1:-} rc=$rc $(date '+%F %T')"; exit "$rc"
+--- stagePCM/monitor_pcm.sh	2026-11-05 16:20:36.381943556 +0900
++++ stagePCS/monitor_pcs.sh	2026-11-05 17:30:02.250110866 +0900
+@@ -1,20 +1,20 @@
+ #!/usr/bin/env bash
+-# PCM resource monitor (copy of the V1 monitor; own alert 2800 / pause 3000 MiB on the /data route, proposed for 2 smokes + 6 cells; /home thresholds unchanged). Metadata only, every 60 s: /home free MiB and this pilot's OWN footprint (the /data pcm route + stagePCM).
+-# ALERT at free <= 4500 MiB or footprint >= 2800 MiB. PAUSE (SIGSTOP, reversible with SIGCONT, nothing deleted) of this pilot's own python processes (command line containing
+-# PCM0 / PCM1 tags or stagePCM/out/) at free <= 4100 MiB or footprint >= 3000 MiB. Exits when runs/pcm_cells.status exists (unique to this pilot) or after 3 h.
++# PCS resource monitor (copy of the PCM monitor; own alert 1800 / pause 2000 MiB on the /data route; /home thresholds unchanged). Metadata only, every 60 s: /home free MiB and this pilot's OWN footprint (the /data pcs route + stagePCS).
++# ALERT at free <= 4500 MiB or footprint >= 1800 MiB. PAUSE (SIGSTOP, reversible with SIGCONT, nothing deleted) of this pilot's own python processes (command line containing
++# PCS1 tags or stagePCS/out/) at free <= 4100 MiB or footprint >= 2000 MiB. Exits when runs/pcs_cells.status exists (unique to this pilot) or after 3 h.
+ set -u
+-K=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCM; L=$K/out/monitor.log; A=$K/out/MONITOR_ALERT; P=$K/out/MONITOR_PAUSED
+-ST=/data/yschoi/gdna_p3exec_authority/runs/pcm_cells.status; t0=$(date +%s)
+-own() { du -sbc /data/yschoi/gdna_fixedh_route/pcm $K 2>/dev/null | tail -1 | cut -f1; }
++K=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCS; L=$K/out/monitor.log; A=$K/out/MONITOR_ALERT; P=$K/out/MONITOR_PAUSED
++ST=/data/yschoi/gdna_p3exec_authority/runs/pcs_cells.status; t0=$(date +%s)
++own() { du -sbc /data/yschoi/gdna_fixedh_route/pcs $K 2>/dev/null | tail -1 | cut -f1; }
+ while :; do
+   fk=$(df -k --output=avail /home | tail -1); ob=$(own); now=$(date '+%F %T')
+   echo "$now free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" >> $L
+-  if [ "$fk" -le $((4100 * 1024)) ] || [ "$ob" -ge $((3000 * 1048576)) ]; then
+-    if [ ! -e $P ]; then pids=$(pgrep -f "python.*(PCM0|PCM1|stagePCM/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now PAUSED pids=[$pids] free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" | tee -a $L > $P; fi
+-  elif [ "$fk" -le $((4500 * 1024)) ] || [ "$ob" -ge $((2800 * 1048576)) ]; then
++  if [ "$fk" -le $((4100 * 1024)) ] || [ "$ob" -ge $((2000 * 1048576)) ]; then
++    if [ ! -e $P ]; then pids=$(pgrep -f "python.*(PCS1|stagePCS/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now PAUSED pids=[$pids] free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" | tee -a $L > $P; fi
++  elif [ "$fk" -le $((4500 * 1024)) ] || [ "$ob" -ge $((1800 * 1048576)) ]; then
+     [ -e $A ] || echo "$now ALERT free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" | tee -a $L > $A
+   fi
+-  [ -s $ST ] && { echo "$now pcm_cells finished; monitor exits" >> $L; exit 0; }
+-  [ $(( $(date +%s) - t0 )) -gt 10800 ] && { pids=$(pgrep -f "python.*(PCM0|PCM1|stagePCM/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now MONITOR 3 h LIMIT: PAUSED pids=[$pids]; not left unattended; report" | tee -a $L > $P; exit 0; }
++  [ -s $ST ] && { echo "$now pcs_cells finished; monitor exits" >> $L; exit 0; }
++  [ $(( $(date +%s) - t0 )) -gt 10800 ] && { pids=$(pgrep -f "python.*(PCS1|stagePCS/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now MONITOR 3 h LIMIT: PAUSED pids=[$pids]; not left unattended; report" | tee -a $L > $P; exit 0; }
+   sleep 60
+ done

@@ -1,0 +1,22 @@
+You are a careful visual annotator. Look at the image and output ONE JSON object with five English fields. Each field describes a DIFFERENT part of this particular image, in enough detail that this image could be told apart from other images showing the same kind of thing. Describe only the things themselves: never describe light, lighting, brightness, shadows, focus, sharpness, blur, haze, color tones or hues, mood, or how the picture is framed or composed.
+
+Fields:
+- "C_global": one sentence of 12 to 20 words that names the main things, what is happening and the place.
+- "C_primary_object": the most prominent countable thing in the image (an object, a person, an animal, or a single plant), as a noun phrase of 8 to 14 words built around ONE concrete head noun. Add the details that make THIS instance recognizable: how many, size, color or material as a modifier, posture or state, a distinctive part, what it wears or carries, and where it sits. Example: "a large brown dog with a red collar lying on its side on the sand".
+- "C_secondary_object": another countable thing that is different from the primary one, in the same format (8 to 14 words, one head noun, with its own details). If there is no other distinct thing, use the first option that applies: (1) a small or background object such as a sign, a pole, a fence, a single tree or a rock; (2) otherwise another instance or a part of the primary thing, for example "a second smaller apple with a bruise behind the first one". Never write "none". Never use the place or spread-out surroundings such as sky, water, grass, sand, snow or road in this field.
+- "C_activity_or_relation": what the primary thing is doing, or how it relates to the secondary thing, as a verb phrase of 8 to 14 words with subject, verb and object, and the manner or instrument when visible. Example: "the dog resting on its side after chasing the frisbee across the beach".
+- "C_scene_type": the kind of place AND its large, spread-out surroundings and their state (sky, water, grass, sand, snow, road, walls, floor, furniture), as a noun phrase of 8 to 14 words. Time of day or weather may be included only when clearly visible and only as a modifier. Example: "a wide sandy beach with low grassy dunes under a pale overcast sky".
+
+Colors and materials:
+- Color, material and pattern words are allowed as modifiers of a noun ("black balloon", "wooden bench"), at most two per field; most fields need none or one. They must never be the head of a phrase. Do not describe the colors of the sky, light or water as tones or hues.
+
+Rules:
+- ONE head concept per field: the head noun of one field must not be the head noun of another field. Details may repeat only when they describe a part of the same thing.
+- Every object and scene phrase must contain a concrete noun (a thing or a place). Never use the word "background" as a thing; name the actual thing or place instead.
+- Countable things (objects, people, animals, single trees, single rocks) belong in the object fields. The place and spread-out surroundings (sky, water, grass, sand, snow, road, walls, floor) belong in the scene field.
+- Never use these words: silhouette, silhouetted, blurred, blurry, blur, glowing, glow, lit, sunlit, illuminated, lighting, light, daylight, shadow, shadows, warm, dramatic, atmosphere, ambient, dim, bright, hazy, haze, focus, focused, sharp, soft, vibrant, tones, hues, framed, framing, cozy, close-up.
+- Do not repeat the primary object's head noun in the scene field.
+- Never write "none", "n/a" or an empty string.
+- Output only the JSON object, with no other text.
+
+{"codebook_texts": {"C_global": "", "C_primary_object": "", "C_secondary_object": "", "C_activity_or_relation": "", "C_scene_type": ""}}

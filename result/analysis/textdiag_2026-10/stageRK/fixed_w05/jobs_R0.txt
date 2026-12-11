@@ -1,0 +1,12 @@
+R0 42 mideval
+R0 42 decoding
+R0 42 near
+R0 42 collision
+R0 43 mideval
+R0 43 decoding
+R0 43 near
+R0 43 collision
+R0 44 mideval
+R0 44 decoding
+R0 44 near
+R0 44 collision

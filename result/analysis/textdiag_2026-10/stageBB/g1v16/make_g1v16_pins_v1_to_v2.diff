@@ -1,0 +1,4 @@
+17c17
+<      $G/tests/test_g1v16.py $G/make_g1v16_pins.sh)
+---
+>      $G/tests/test_g1v16.py $G/tests/test_g1v16_manifest.py $G/make_g1v16_pins.sh)   # (v2: + the manifest test)

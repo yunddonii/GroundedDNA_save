@@ -117,8 +117,13 @@ def encode_split(
                     part_attention_mask=None,
                     return_routing=True,
                 )
-            assert outputs["routing_mode"] == "codebook_mean", (
-                f"[extraction] expected codebook_mean routing at eval, got "
+            # (2026-10-08, Stage 3-C) "memory" / "predictor" are text-free deployment
+            # routings computed from the image feature (--anchor_source); "text" is
+            # still refused here: extraction must never route with captions.
+            # (2026-10-13, Stage PD) "free_router": anchors built from the image's own
+            # routing keys by the caption-free student (--free_router anchors).
+            assert outputs["routing_mode"] in ("codebook_mean", "memory", "predictor", "free_router"), (
+                f"[extraction] expected a text-free deployment routing at eval, got "
                 f"{outputs['routing_mode']!r}"
             )
             base_indices = outputs["base_indices"]               # [B, 18]
@@ -393,13 +398,18 @@ def extract_code(args: Config) -> None:
 
     ckpt_path = _find_model_checkpoint(args.save_model_state_path)
     if os.path.exists(ckpt_path):
-        sd = torch.load(ckpt_path, map_location=args.device)
-        # `strict=False` because the checkpoint may predate the new gumbel/anchor keys.
-        missing, unexpected = model.load_state_dict(sd, strict=False)
+        from dna_utils.run_identity import load_model_state_dict_for_extraction
+        missing, unexpected, phase3_binding = \
+            load_model_state_dict_for_extraction(
+                model, ckpt_path, map_location=args.device)
+        # Only legacy checkpoints may predate newer keys. A checkpoint carrying
+        # sealed Phase-3 metadata was produced by this committed architecture
+        # and the shared loader makes any mismatch fatal.
         if missing or unexpected:
             print(f"[extraction] load_state_dict: "
                   f"missing={len(missing)} unexpected={len(unexpected)}")
-        print(f"[extraction] loaded checkpoint from {ckpt_path}")
+        print(f"[extraction] loaded checkpoint from {ckpt_path} "
+              f"(phase3_exact={phase3_binding is not None})")
         # F01: restore the epoch BEFORE the first forward. `_current_epoch` is
         # a plain int and is absent from the state dict, so a fresh model sits
         # at 0 and the router runs at the INITIAL Sinkhorn epsilon instead of

@@ -1,0 +1,11 @@
+1c1,3
+< """(G1V16, 2026-11-27: a COPY of tools/g1v15_manifest.py (unchanged there) with only the arm table = {vb2} (the VB2 reference smoke,
+---
+> """(G1V16 manifest v2, 2026-11-27 18:09, supervision b7320b4a section 3: + the reference run's args.txt in RUN_FILES, the one comparison
+> input check_g1v16 Part B reads that v1 did not record; v1 kept in v1_preserved/)
+> (G1V16, 2026-11-27: a COPY of tools/g1v15_manifest.py (unchanged there) with only the arm table = {vb2} (the VB2 reference smoke,
+22c24,25
+< RUN_FILES = ("log.csv", "config.pt", "model_state_dict.pth", "criterion_state_dict.pth", "model_state_dict.pth.runtime.json")
+---
+> RUN_FILES = ("log.csv", "config.pt", "model_state_dict.pth", "criterion_state_dict.pth", "model_state_dict.pth.runtime.json",
+>              "args.txt")                                                   # (v2) read by check_g1v16 Part B

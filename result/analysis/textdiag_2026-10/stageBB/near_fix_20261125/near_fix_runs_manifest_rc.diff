@@ -1,0 +1,12 @@
+--- a/near_fix_runs.sh
++++ b/near_fix_runs.sh
+@@ -67,7 +67,8 @@
+ json.dump(man, open(os.path.join(dst, "RECOVERY_MANIFEST.json"), "w"), indent=1)
+ print("RECOVERY_MANIFEST.json written")
+ EOF
+-  [ $rn -eq 0 ] && [ $rc_chk -eq 0 ]; rc=$?; echo "near_fix rescore $ARM rc=$rc"; exit $rc;;
++  rc_man=$?; echo "RECOVERY_MANIFEST writer rc=$rc_man"      # (supervision 07:30) a failed / missing manifest must fail the recovery
++  [ $rn -eq 0 ] && [ $rc_chk -eq 0 ] && [ $rc_man -eq 0 ] && [ -s $DST/RECOVERY_MANIFEST.json ]; rc=$?; echo "near_fix rescore $ARM rc=$rc"; exit $rc;;
+ equiv)
+   E=$O/out/near_fix_20261125/equiv; [ ! -e $E ] || { echo "$E exists"; exit 4; }; mkdir -p $E; rc=0
+   same_json() { $PY -I -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); [x.pop('module_provenance', None) for x in (a, b)]; sys.exit(0 if a == b else 1)" "$1" "$2"; }

@@ -1,0 +1,71 @@
+TMUX_RUN_START=2026-11-25 05:28:26  SESSION=sr_extract21_attempt2_20261125
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/run_sr_extract.sh /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/extract_manifest_attempt2_20261125.json 
+[sr-extract] begin 2026-11-25 05:28:26 KST manifest /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/extract_manifest_attempt2_20261125.json sha256 feab366c5b1f7ff93ff719878d0348ce252638f189da08a3f090cda4de64f5c7
+[sr-extract] pre-check ok
+[sr-extract] entry check ok
+[sr-extract] 1/21 CPD coco s42 run 05:28:27 timeout 7200s threads 8
+[sr-extract] 1/21 CPD coco s42 done 05:30:30 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 2/21 CPD nus s42 run 05:30:30 timeout 7200s threads 8
+[sr-extract] 2/21 CPD nus s42 done 05:32:18 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 3/21 CPD flickr s42 run 05:32:18 timeout 3600s threads 8
+[sr-extract] 3/21 CPD flickr s42 done 05:33:23 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 4/21 CURRENT coco s42 run 05:33:23 timeout 7200s threads 8
+[sr-extract] 4/21 CURRENT coco s42 done 05:35:34 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 5/21 CURRENT coco s43 run 05:35:34 timeout 7200s threads 8
+[sr-extract] 5/21 CURRENT coco s43 done 05:37:43 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 6/21 CURRENT coco s44 run 05:37:43 timeout 7200s threads 8
+[sr-extract] 6/21 CURRENT coco s44 done 05:39:22 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 7/21 CURRENT nus s42 run 05:39:23 timeout 7200s threads 8
+[sr-extract] 7/21 CURRENT nus s42 done 05:41:20 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 8/21 CURRENT nus s43 run 05:41:20 timeout 7200s threads 8
+[sr-extract] 8/21 CURRENT nus s43 done 05:43:17 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 9/21 CURRENT nus s44 run 05:43:17 timeout 7200s threads 8
+[sr-extract] 9/21 CURRENT nus s44 done 05:45:06 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 10/21 CURRENT flickr s42 run 05:45:06 timeout 3600s threads 8
+[sr-extract] 10/21 CURRENT flickr s42 done 05:46:05 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 11/21 CURRENT flickr s43 run 05:46:05 timeout 3600s threads 8
+[sr-extract] 11/21 CURRENT flickr s43 done 05:47:06 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 12/21 CURRENT flickr s44 run 05:47:06 timeout 3600s threads 8
+[sr-extract] 12/21 CURRENT flickr s44 done 05:48:06 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 13/21 OFF coco s42 run 05:48:06 timeout 7200s threads 8
+[sr-extract] 13/21 OFF coco s42 done 05:49:51 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 14/21 OFF coco s43 run 05:49:51 timeout 7200s threads 8
+[sr-extract] 14/21 OFF coco s43 done 05:51:45 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 15/21 OFF coco s44 run 05:51:45 timeout 7200s threads 8
+[sr-extract] 15/21 OFF coco s44 done 05:53:23 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 16/21 OFF nus s42 run 05:53:23 timeout 7200s threads 8
+[sr-extract] 16/21 OFF nus s42 done 05:55:00 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 17/21 OFF nus s43 run 05:55:00 timeout 7200s threads 8
+[sr-extract] 17/21 OFF nus s43 done 05:56:51 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 18/21 OFF nus s44 run 05:56:52 timeout 7200s threads 8
+[sr-extract] 18/21 OFF nus s44 done 05:58:17 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 19/21 OFF flickr s42 run 05:58:17 timeout 3600s threads 8
+[sr-extract] 19/21 OFF flickr s42 done 05:59:08 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 20/21 OFF flickr s43 run 05:59:08 timeout 3600s threads 8
+[sr-extract] 20/21 OFF flickr s43 done 05:59:53 V4 pass
+[sr-extract] entry check ok
+[sr-extract] 21/21 OFF flickr s44 run 05:59:53 timeout 3600s threads 8
+[sr-extract] 21/21 OFF flickr s44 done 06:00:43 V4 pass
+[sr-extract] all 21 extractions done, V4 pass on all; end 2026-11-25 06:00:43 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=1937
+TMUX_RUN_END=2026-11-25 06:00:43

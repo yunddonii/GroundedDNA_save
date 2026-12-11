@@ -1,0 +1,20 @@
+--- a/run_bb.sh
++++ b/run_bb.sh
+@@ -71,12 +71,14 @@
+ cells)
+   read -ra G <<< "${3:-}"; [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
+   pins || exit 1; floorm launch || exit 1; gpufree "${G[@]}" || exit 1
+-  [ -s $SO/smoke_ok.json ] || { echo "no $SO/smoke_ok.json: run the smoke first"; exit 1; }
++  # (2026-11-25) the original smoke folder or, when it has none, the near-recovery folder bound by its RECOVERY_MANIFEST (resolve_smoke_ok.py)
++  SOK=$($PY $O/resolve_smoke_ok.py $ARM) || { echo "no usable smoke_ok.json (refusal above)"; exit 1; }
++  echo "smoke_ok used: $SOK"
+   [ ! -e $OV ] || { echo "$OV exists; the cells run once"; exit 1; }
+-  mapfile -t TMO < <($PY -c "import json,sys; g=json.load(open(sys.argv[1]))['guards_s']; print(g['coco_T10W15']); print(g['nus_base']); print(g['flickr25k_base'])" $SO/smoke_ok.json)
++  mapfile -t TMO < <($PY -c "import json,sys; g=json.load(open(sys.argv[1]))['guards_s']; print(g['coco_T10W15']); print(g['nus_base']); print(g['flickr25k_base'])" $SOK)
+   [ ${#TMO[@]} -eq 3 ] && [[ "${TMO[0]}" =~ ^[0-9]+$ && "${TMO[1]}" =~ ^[0-9]+$ && "${TMO[2]}" =~ ^[0-9]+$ ]] || { echo "no guards in smoke_ok.json"; exit 1; }
+   mkdir -p $OV/run || exit 1
+-  note "launching 3 cells (COCO, NUS, Flickr; seed 42) on GPUs ${G[*]}; guards ${TMO[*]} s"
++  note "launching 3 cells (COCO, NUS, Flickr; seed 42) on GPUs ${G[*]}; guards ${TMO[*]} s; smoke_ok $SOK"
+   pids=(); i=0
+   for ds in coco nus flickr25k; do
+     cell ${G[$i]} $(tagof $ds $ARM 42) ${TMO[$i]} $OV/run & pids+=($!); i=$((i + 1))

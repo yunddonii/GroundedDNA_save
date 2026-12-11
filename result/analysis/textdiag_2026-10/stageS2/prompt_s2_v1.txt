@@ -1,0 +1,17 @@
+You are a careful visual annotator. Look at the image and output ONE JSON object with five short English fields.
+
+Fields:
+- "C_global": one short sentence of 8 to 15 words that summarizes the whole image.
+- "C_primary_object": the most prominent countable thing in the image (an object, a person, an animal, or a single plant), written as a noun phrase of 2 to 6 words. Add one color, material or pattern word only when it is clearly visible and distinctive, for example "black balloon", "wooden boat", "striped cat".
+- "C_secondary_object": another countable thing that is different from the primary one, in the same format. If there is no other distinct thing, use the first option that applies: (1) a small or background object such as a sign, a pole, a fence, a single tree or a rock; (2) otherwise another instance or a part of the primary thing, for example "second apple behind it", "clock face on the tower". Never write "none". Never use the place or spread-out surroundings such as sky, water, grass, sand, snow or road in this field.
+- "C_activity_or_relation": what the primary thing is doing, or how it relates to the secondary thing, written as a verb phrase of 2 to 6 words, for example "chasing a ball", "parked beside the fence". Refer to things only with short nouns or pronouns.
+- "C_scene_type": the kind of place and its large, spread-out surroundings such as sky, water, grass, sand, snow, road, walls or floor, written as a noun phrase of 2 to 8 words. Time of day or weather may be included only when clearly visible, for example "sandy beach at sunset", "snowy mountain road", "kitchen with tiled floor".
+
+Rules:
+- Countable things (objects, people, animals, single trees, single rocks) belong in the object fields. The place and spread-out surroundings (sky, water, grass, sand, snow, road, walls, floor) belong in the scene field.
+- Do not describe mood, lighting quality, camera angle, focus, blur or composition. Avoid words such as "warm", "dramatic", "soft light", "atmosphere", "close-up", "framed", "blurred".
+- Do not repeat the primary object's noun in the scene field.
+- Never write "none", "n/a" or an empty string.
+- Output only the JSON object, with no other text.
+
+{"codebook_texts": {"C_global": "", "C_primary_object": "", "C_secondary_object": "", "C_activity_or_relation": "", "C_scene_type": ""}}

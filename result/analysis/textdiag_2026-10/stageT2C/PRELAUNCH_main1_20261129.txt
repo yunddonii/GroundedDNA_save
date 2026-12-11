@@ -1,0 +1,22 @@
+T2C main1 pre-launch record (clearance T2C_main1_20261129, groundeddna-80)
+time 2026-11-29 11:56:06 KST
+09468a4d2c130dd66200a1947c6866d599896512376f0a97bea9f5d27f27f3c1  /home/yschoi/GroundedDNA/result/research_supervision_20261113/T2C_main1_clearance_20261129.json
+1806b316b0e92882c3bd933a79fb58079e8ecf3deec2ff3ef860fb106d3a37cb  /home/yschoi/GroundedDNA/result/research_supervision_20261113/T2C_smoke1_terminal_review_20261129.json
+cec08857f1766d342d4e2cd2634663751f156cf8d6fbc4505a5f317a15658d07  T2C_PACKAGE_20261129.md
+159a8c9d132c27da9cab6366ac1b7fc71a7ba81befd7ced0e34cfe808f16156c  PREREGISTRATION_T2C.md
+020a4098c28dd08cfead1f230bb3f1bd2c469392f5d98a67de52c1c4a9a634b4  PREREGISTRATION_T2C_AMEND1.md
+813b8a71e809971664edcd05126e383dbb2b1c5cb6cd7f0d854bcdcaa72ad0ec  t2c_manifest.json
+54415a1e5ae8e45c980e103e4120755fb96acd14067429dfcd0ba97e7459087c  PINS_T2C.txt
+351d457e3c793d5658cb32f0e605aff0def9d5c759b01d1d486fb02ea39fd2b9  run_t2c.sh
+723fe0a0cb38e87393f4ca06480d6db1ff4a2a5ac58e2b9194ba9db0866e8f23  out/smoke1/SMOKE_OK.json
+PINS_T2C lines 189
+pin_verify_rc=0
+out/run1 absent
+tmux t2c_main1_20261129 absent
+state files named t2c_main1_20261129.*: 0
+smoke: rc=0 seconds=235 end=2026-11-29 11:50:50 ; tmux smoke session live: no
+tmux sessions: audit_watch gdna_research_supervision_20261113 ledger_watch_anchor 
+processes with cwd in gdna_textdiag: 1
+python trainer/scorer processes: 1
+resources: nproc 128; load 1.43 1.95 1.88; mem avail 240 GiB; / avail 111G
+addendum 2026-11-29 11:56:42 KST: the two counts of 1 above were the record block itself (its own 'cd' into stageT2C, and pgrep matching its parent shell's command line). Re-scan by pid: processes with cwd in gdna_textdiag 0; python train/score/extract processes 0. One stale 'tail -F nf_dna_20261129.log' (pid 1906216, my earlier log monitor, not a run) was killed by explicit pid. All conditions hold.

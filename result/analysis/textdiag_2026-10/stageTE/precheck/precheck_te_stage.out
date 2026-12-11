@@ -1,0 +1,55 @@
+OK  G1 gen_te.check() on the real cmds/ rc 0 (check OK 40 commands)
+OK  G2 positive control: scratch copy of cmds/ (HERE redirected) passes
+OK  G3 negative: the same copy with td1_coco_V6c1fK64apG0PSLT10W15BU0TEAD_N59_s43 max .95 -> .9 is refused (differs from the generator: td1_coco_V6c1fK64apG0PSLT10W15BU0TEAD_N59_s43)
+OK  G4 every arm window moves exactly its declared end (one_end, one shared change)
+OK  G5 tau shift sign over s in (0, .75]: AD / BD lower tau (sparser), AU / BU higher (denser), every dataset
+OK  G6 a uniform row keeps 4 slots on COCO / Flickr and 3 on NUS for BU0 and every TE arm ([(('coco', 'BU0'), 4), (('coco', 'BU0TEAD'), 4), (('coco', 'BU0TEAU'), 4)] ...)
+OK  C1 real BU0TFS args offered as BU0TEAD: fails exactly ["shared keys equal except paths / date / tag / stop (and the arm's allowed change)"]
+OK  C1 real BU0TFS args offered as BU0TEBD: fails exactly ["shared keys equal except paths / date / tag / stop (and the arm's allowed change)"]
+OK  C1 real BU0TFS args offered as BU0TEAU: fails exactly ['routing_adaptive_topp_min = 0.65 (BU0 0.6)', "shared keys equal except paths / date / tag / stop (and the arm's allowed change)"]
+OK  C1 real BU0TFS args offered as BU0TEBU: fails exactly ['routing_adaptive_topp_max = 0.99 (BU0 0.95)', "shared keys equal except paths / date / tag / stop (and the arm's allowed change)"]
+OK  C1 real BU0TFD args offered as BU0TEAU: fails exactly ["shared keys equal except paths / date / tag / stop (and the arm's allowed change)"]
+OK  C1 real BU0TFD args offered as BU0TEBU: fails exactly ["shared keys equal except paths / date / tag / stop (and the arm's allowed change)"]
+OK  C1 real BU0TFD args offered as BU0TEAD: fails exactly ['routing_adaptive_topp_min = 0.55 (BU0 0.6)', "shared keys equal except paths / date / tag / stop (and the arm's allowed change)"]
+OK  C1 real BU0TFD args offered as BU0TEBD: fails exactly ['routing_adaptive_topp_max = 0.9 (BU0 0.95)', "shared keys equal except paths / date / tag / stop (and the arm's allowed change)"]
+OK  C2 scratch BU0TFS args with the BU0TEAD window ('0.55', '0.95') pass every item (window read back 0.55/0.95)
+OK  C2 scratch BU0TFS args with the BU0TEBD window ('0.6', '0.9') pass every item (window read back 0.6/0.9)
+OK  C2 scratch BU0TFD args with the BU0TEAU window ('0.65', '0.95') pass every item (window read back 0.65/0.95)
+OK  C2 scratch BU0TFD args with the BU0TEBU window ('0.6', '0.99') pass every item (window read back 0.6/0.99)
+OK  C3 negative: window .6 / 1.0 offered as BU0TEBU fails exactly the arm-end and mask items: ['routing_adaptive_topp_max = 0.99 (BU0 0.95)', 'window 0 < min <= max < 1 (mask applied)']
+OK  C4 real BU0TFS log.csv vs BU0 passes every log item (7 items)
+OK  C4 real BU0TFD log.csv vs BU0 passes every log item (7 items)
+OK  C5 scratch TFS log mutation val4: fails exactly []; rows_at_4 ['7'], strict False
+OK  C5 scratch TFS log mutation val4p: fails exactly ['mechanism: val_routing_mean_effective_k finite and within [1, 4] inclusive in every row (AMEND2)']
+OK  C5 scratch TFS log mutation valnan: fails exactly ['mechanism: val_routing_mean_effective_k finite and within [1, 4] inclusive in every row (AMEND2)']
+OK  C5 scratch TFS log mutation train4: fails exactly ['mechanism: train_routing_mean_effective_k finite, >= 1 and < 4 in every row (empirical gate)']
+OK  C5 scratch TFS log mutation e0eq: fails exactly ["mechanism: epoch-0 train_routing_mean_effective_k differs from BU0's"]
+OK  C5 scratch TFS log mutation droplast: fails exactly ['rows = epochs 0..59 in order']
+OK  C6 entry() on the REAL td1_flickr_V6fK64apG0PSBU0TFS_N59_s42 cell (checkpoints hashed) offered as BU0TEAD: fails exactly the shared-keys args item (38 items; failing ["args: shared keys equal except paths / date / tag / stop (and the arm's allowed change)"])
+OK  C6 entry() on the REAL td1_coco_V6c1fK64apG0PSLT10W15BU0TFD_N59_s42 cell (checkpoints hashed) offered as BU0TEBU: fails exactly the shared-keys args item (38 items; failing ["args: shared keys equal except paths / date / tag / stop (and the arm's allowed change)"])
+OK  C7 one check_log / check_args, called once from entry(); main calls entry() in both modes (smoke and cells share them)
+OK  T1 table_te replay BU0TFS P: cells / verdict / sparsity == TABLE_TF.json (no harm on all three)
+OK  T1 table_te replay BU0TFS L: cells / verdict / sparsity == TABLE_TF.json (no harm on all three)
+OK  T1 table_te replay BU0TFD P: cells / verdict / sparsity == TABLE_TF.json (harm on flickr)
+OK  T1 table_te replay BU0TFD L: cells / verdict / sparsity == TABLE_TF.json (harm on nus)
+OK  T2 the patch was in memory only: a fresh gen_te import still has the four TE arms
+OK  R1 SMOKE_OK gate admits the positive scratch record (rc 0, ['[te] SMOKE_OK admitted'])
+OK  R2 SMOKE_OK gate refuses mutant mode_cells (rc 1)
+OK  R2 SMOKE_OK gate refuses mutant pass_false (rc 1)
+OK  R2 SMOKE_OK gate refuses mutant pass_string (rc 1)
+OK  R2 SMOKE_OK gate refuses mutant other_pin (rc 1)
+OK  R2 SMOKE_OK gate refuses mutant tf_arms (rc 1)
+OK  R2 SMOKE_OK gate refuses mutant arm_order (rc 1)
+OK  R2 SMOKE_OK gate refuses mutant check_changed (rc 1)
+OK  R2 SMOKE_OK gate refuses mutant check_fail (rc 1)
+OK  R2 SMOKE_OK gate refuses mutant check_3_entries (rc 1)
+OK  R3 the record writer's arm list BU0TEAD,BU0TEAU,BU0TEBD,BU0TEBU == the gate's
+OK  R4 cells: the TAGS loop and the lane dispatch are the declared ones; lane 0 = AD s42 then BD s42, lane 3 = AU s42 then BU s42; 36 distinct tags, each in exactly one lane
+OK  R5 bash -n run_te.sh
+OK  R5 bash -n chain_te.sh
+OK  R5 bash -n make_pins_te.sh
+OK  R5 bash -n sr/run_te_sr.sh
+OK  R6 the chain's downstream outputs are absent now ([])
+OK  R7 chain_te.sh calls run_te.sh smoke / cells, te_sr_manifest.py, make_te_sr_pins.py, run_te_sr.sh, te_results.py
+[precheck-te-stage] 53/53 expectations hold
+rc=0

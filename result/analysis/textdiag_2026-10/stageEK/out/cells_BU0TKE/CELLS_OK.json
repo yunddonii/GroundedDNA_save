@@ -1,0 +1,111 @@
+{
+ "ek": "cells",
+ "arm": "BU0TKE",
+ "pass": true,
+ "pins_sha256": "cb01b6599a4b8450f50b552b9ee2d52240d83bf87b1a27e412022c5f1d295dfd",
+ "pins_at_start_copy_sha256": "cb01b6599a4b8450f50b552b9ee2d52240d83bf87b1a27e412022c5f1d295dfd",
+ "runner_sha256": "b3106d56eb75d6ed4bcd9b07de7515c60e57a6f45cb5550094003574bcb5a496",
+ "check_sha256": "20a8b16cd088ec92363b6dd7c23320b7ad04c6ba1ded5cd45b82119a69f6f860",
+ "timings": [
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s43",
+   "gpu": "1",
+   "uuid": "GPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+   "start": "2026-12-08 20:04:44",
+   "end": "2026-12-08 21:02:15",
+   "seconds": "3451",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s44",
+   "gpu": "2",
+   "uuid": "GPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+   "start": "2026-12-08 20:04:44",
+   "end": "2026-12-08 21:04:24",
+   "seconds": "3580",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-08 20:04:44",
+   "end": "2026-12-08 21:04:47",
+   "seconds": "3603",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0TKE_N59_s43",
+   "gpu": "4",
+   "uuid": "GPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+   "start": "2026-12-08 20:04:44",
+   "end": "2026-12-08 21:05:45",
+   "seconds": "3661",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0TKE_N59_s42",
+   "gpu": "3",
+   "uuid": "GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+   "start": "2026-12-08 20:04:44",
+   "end": "2026-12-08 21:08:17",
+   "seconds": "3813",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0TKE_N59_s44",
+   "gpu": "5",
+   "uuid": "GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99",
+   "start": "2026-12-08 20:04:44",
+   "end": "2026-12-08 21:08:42",
+   "seconds": "3838",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TKE_N59_s43",
+   "gpu": "4",
+   "uuid": "GPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+   "start": "2026-12-08 21:05:45",
+   "end": "2026-12-08 21:34:54",
+   "seconds": "1749",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TKE_N59_s42",
+   "gpu": "3",
+   "uuid": "GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+   "start": "2026-12-08 21:08:17",
+   "end": "2026-12-08 21:37:55",
+   "seconds": "1778",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TKE_N59_s44",
+   "gpu": "5",
+   "uuid": "GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99",
+   "start": "2026-12-08 21:08:42",
+   "end": "2026-12-08 21:38:40",
+   "seconds": "1798",
+   "rc": "0"
+  }
+ ],
+ "gpu_map": [
+  "0\tGPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+  "1\tGPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+  "2\tGPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+  "3\tGPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+  "4\tGPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+  "5\tGPU-bf4ed000-d77c-f059-2bb2-31ee39703e99"
+ ],
+ "sizes": [
+  "815123066\t/home/yschoi/GroundedDNA/result/261208+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815123072\t/home/yschoi/GroundedDNA/result/261208+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815123030\t/home/yschoi/GroundedDNA/result/261208+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815122885\t/home/yschoi/GroundedDNA/result/261208+nuswide_setting1_td1_nus_V6fK64apG0PSBU0TKE_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815123195\t/home/yschoi/GroundedDNA/result/261208+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TKE_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815122879\t/home/yschoi/GroundedDNA/result/261208+nuswide_setting1_td1_nus_V6fK64apG0PSBU0TKE_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815123213\t/home/yschoi/GroundedDNA/result/261208+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TKE_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815122867\t/home/yschoi/GroundedDNA/result/261208+nuswide_setting1_td1_nus_V6fK64apG0PSBU0TKE_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815123130\t/home/yschoi/GroundedDNA/result/261208+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TKE_N59_s44+bs+64+e+60+proj_lr+0.001"
+ ]
+}

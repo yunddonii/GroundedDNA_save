@@ -1,0 +1,31 @@
+TMUX_RUN_START=2026-12-08 18:32:12  SESSION=ek_cells_20261208
+TMUX_RUN_CMD=bash -c bash\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageEK/run_ek.sh\ cells\ BU0DE0\ \'0\ 1\ 2\ 3\ 4\ 5\'\ \&\&\ bash\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageEK/run_ek.sh\ cells\ BU0TKE\ \'0\ 1\ 2\ 3\ 4\ 5\' 
+[ek] /home free 37974 MiB (floor 27600)
+[ek] cells start 2026-12-08 18:32:28 KST; pins cb01b6599a4b8450f50b552b9ee2d52240d83bf87b1a27e412022c5f1d295dfd; runner b3106d56eb75d6ed4bcd9b07de7515c60e57a6f45cb5550094003574bcb5a496; GPUs 0 1 2 3 4 5
+[ek] td1_coco_V6c1fK64apG0PSLT10W15BU0DE0_N59_s43 rc=0 3504 s 2026-12-08 19:30:52
+[ek] td1_coco_V6c1fK64apG0PSLT10W15BU0DE0_N59_s44 rc=0 3533 s 2026-12-08 19:31:21
+[ek] td1_coco_V6c1fK64apG0PSLT10W15BU0DE0_N59_s42 rc=0 3563 s 2026-12-08 19:31:51
+[ek] td1_nus_V6fK64apG0PSBU0DE0_N59_s44 rc=0 3603 s 2026-12-08 19:32:31
+[ek] td1_nus_V6fK64apG0PSBU0DE0_N59_s42 rc=0 3676 s 2026-12-08 19:33:44
+[ek] td1_nus_V6fK64apG0PSBU0DE0_N59_s43 rc=0 3732 s 2026-12-08 19:34:40
+[ek] td1_flickr_V6fK64apG0PSBU0DE0_N59_s44 rc=0 1748 s 2026-12-08 20:01:39
+[ek] td1_flickr_V6fK64apG0PSBU0DE0_N59_s42 rc=0 1770 s 2026-12-08 20:03:14
+[ek] td1_flickr_V6fK64apG0PSBU0DE0_N59_s43 rc=0 1756 s 2026-12-08 20:03:56
+[ek] cells ok 2026-12-08 20:04:22 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageEK/out/cells_BU0DE0/CELLS_OK.json
+[ek] table written 2026-12-08 20:04:28 KST: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageEK/out/table_BU0DE0/TABLE_EK.md
+[ek] /home free 30518 MiB (floor 27600)
+[ek] cells start 2026-12-08 20:04:44 KST; pins cb01b6599a4b8450f50b552b9ee2d52240d83bf87b1a27e412022c5f1d295dfd; runner b3106d56eb75d6ed4bcd9b07de7515c60e57a6f45cb5550094003574bcb5a496; GPUs 0 1 2 3 4 5
+[ek] td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s43 rc=0 3451 s 2026-12-08 21:02:15
+[ek] td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s44 rc=0 3580 s 2026-12-08 21:04:24
+[ek] td1_coco_V6c1fK64apG0PSLT10W15BU0TKE_N59_s42 rc=0 3603 s 2026-12-08 21:04:47
+[ek] td1_nus_V6fK64apG0PSBU0TKE_N59_s43 rc=0 3661 s 2026-12-08 21:05:45
+[ek] td1_nus_V6fK64apG0PSBU0TKE_N59_s42 rc=0 3813 s 2026-12-08 21:08:17
+[ek] td1_nus_V6fK64apG0PSBU0TKE_N59_s44 rc=0 3838 s 2026-12-08 21:08:42
+[ek] td1_flickr_V6fK64apG0PSBU0TKE_N59_s43 rc=0 1749 s 2026-12-08 21:34:54
+[ek] td1_flickr_V6fK64apG0PSBU0TKE_N59_s42 rc=0 1778 s 2026-12-08 21:37:55
+[ek] td1_flickr_V6fK64apG0PSBU0TKE_N59_s44 rc=0 1798 s 2026-12-08 21:38:40
+[ek] cells ok 2026-12-08 21:39:06 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageEK/out/cells_BU0TKE/CELLS_OK.json
+[ek] table written 2026-12-08 21:39:09 KST: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageEK/out/table_BU0TKE/TABLE_EK.md
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=11217
+TMUX_RUN_END=2026-12-08 21:39:09

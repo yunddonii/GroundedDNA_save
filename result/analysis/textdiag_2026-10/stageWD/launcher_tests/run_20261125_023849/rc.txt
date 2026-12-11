@@ -1,0 +1,6 @@
+L1_dryrun_real rc=0
+L2_fake_path rc=2
+L3_failing_fake_ckpt rc=1
+L4_outdir_exists rc=2
+L5_pin_mismatch rc=2
+L6_dryrun_fake rc=0

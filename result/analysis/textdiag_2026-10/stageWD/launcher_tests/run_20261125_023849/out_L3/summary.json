@@ -1,0 +1,25 @@
+{
+ "status": "stopped_at_failure",
+ "launcher_sha256": "0349d56fa0944539795264fdda22cea5782804c17c29c494a99cb418f2ff816c",
+ "pins": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/launcher_tests/run_20261125_023849/pins_fake.json",
+ "pins_sha256": "ddfb68c363c3cbae26bbf5ddd3d8d123759f6933a91830a954f78892dc2e91f1",
+ "timeout_s": 900,
+ "started": "2026-11-25 02:38:51 KST",
+ "items": [
+  {
+   "key": "CPD_flickr25k_e004",
+   "ckpt_dir": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/launcher_tests/run_20261125_023849/fake_run_e004/epoch_ckpt/e004",
+   "status": "failed",
+   "rc": 1,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/launcher_tests/run_20261125_023849/fake_run_e004/epoch_ckpt/e004 --epoch 4 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/flickr25k.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/launcher_tests/run_20261125_023849/out_L3/CPD_flickr25k_e004.json",
+   "seconds": 9.0
+  },
+  {
+   "key": "CPD_flickr25k_e009",
+   "ckpt_dir": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/launcher_tests/run_20261125_023849/fake_run_e009/epoch_ckpt/e009",
+   "status": "not_run",
+   "rc": null
+  }
+ ],
+ "ended": "2026-11-25 02:39:00 KST"
+}

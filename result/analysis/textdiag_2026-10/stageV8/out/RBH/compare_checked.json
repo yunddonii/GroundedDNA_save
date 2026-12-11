@@ -1,0 +1,10 @@
+{
+ "arm": "RBH",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "ca41e52b7fff5412ded9530457d78eb21dce3db9c8f417eca6ae6d33912a800f",
+  "compare.json": "be2e16aea7b648f044c455f6d41e44b2f3b5b9fbc51666aa1786043ded30bf28"
+ },
+ "screen_state": "FAIL"
+}

@@ -1,0 +1,9 @@
+/home/yschoi/.conda/envs/dna_hashing/lib/python3.10/site-packages/sklearn/metrics/_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+{"val_rows": 1000, "probe_accuracy": {"C_primary_object": {"top1": 0.45, "balanced": 0.4278, "chance_top1": 0.018, "K": 128}, "C_secondary_object": {"top1": 0.355, "balanced": 0.3328, "chance_top1": 0.019, "K": 128}, "C_activity_or_relation": {"top1": 0.384, "balanced": 0.353, "chance_top1": 0.023, "K": 128}, "C_color_texture": {"top1": 0.256, "balanced": 0.2396, "chance_top1": 0.018, "K": 128}}}
+oracle        lexical                S=+0.832 ci=[0.7505, 0.9142] pos_axes=4  {'primary_': (73930, 5.198, 2.449), 'secondar': (27721, 9.139, 3.656), 'activity': (12035, 5.418, 2.475), 'color_te': (15104, 6.566, 2.73)}
+oracle        lexical_axis_exclusive S=+1.425 ci=[1.2767, 1.5701] pos_axes=4  {'primary_': (61559, 3.927, 1.374), 'secondar': (18786, 6.398, 1.373), 'activity': (8054, 2.634, 0.733), 'color_te': (10983, 5.528, 0.885)}
+probe         lexical                S=+0.197 ci=[0.1358, 0.2597] pos_axes=4  {'primary_': (73930, 3.98, 3.218), 'secondar': (27721, 6.001, 4.715), 'activity': (12035, 3.744, 2.865), 'color_te': (15104, 3.507, 3.282)}
+probe         lexical_axis_exclusive S=+0.377 ci=[0.2471, 0.5068] pos_axes=4  {'primary_': (61559, 2.664, 2.078), 'secondar': (18786, 3.188, 2.128), 'activity': (8054, 1.359, 0.997), 'color_te': (10983, 1.952, 1.131)}
+image_kmeans  lexical                S=+0.000 ci=[-0.0, 0.0] pos_axes=1  {'primary_': (73930, 3.368, 3.368), 'secondar': (27721, 5.137, 5.137), 'activity': (12035, 3.382, 3.382), 'color_te': (15104, 3.682, 3.682)}
+image_kmeans  lexical_axis_exclusive S=+0.000 ci=[-0.0, 0.0] pos_axes=0  {'primary_': (61559, 2.116, 2.116), 'secondar': (18786, 2.376, 2.376), 'activity': (8054, 0.836, 0.836), 'color_te': (10983, 1.528, 1.528)}

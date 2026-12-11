@@ -1,0 +1,6 @@
+OK  261013+mscoco_setting1_td1_coco_S2cPD2_N39_s44+bs+64+e+60+proj_lr+0.001 ['free_router.norm.bias', 'free_router.norm.weight', 'free_router.queries', 'free_router.w_k', 'free_router.w_v']
+OK  261013+mscoco_setting1_td1_coco_S2cPD2_N39_s43+bs+64+e+60+proj_lr+0.001 ['free_router.norm.bias', 'free_router.norm.weight', 'free_router.queries', 'free_router.w_k', 'free_router.w_v']
+OK  261013+mscoco_setting1_td1_coco_S2cPD2_N39_s42+bs+64+e+60+proj_lr+0.001 ['free_router.norm.bias', 'free_router.norm.weight', 'free_router.queries', 'free_router.w_k', 'free_router.w_v']
+OK  261013+mscoco_setting1_td1_coco_S2cPD1_N39_s44+bs+64+e+60+proj_lr+0.001 ['free_router.norm.bias', 'free_router.norm.weight', 'free_router.queries', 'free_router.w_k', 'free_router.w_v']
+OK  261013+mscoco_setting1_td1_coco_S2cPD1_N39_s43+bs+64+e+60+proj_lr+0.001 ['free_router.norm.bias', 'free_router.norm.weight', 'free_router.queries', 'free_router.w_k', 'free_router.w_v']
+OK  261013+mscoco_setting1_td1_coco_S2cPD1_N39_s42+bs+64+e+60+proj_lr+0.001 ['free_router.norm.bias', 'free_router.norm.weight', 'free_router.queries', 'free_router.w_k', 'free_router.w_v']

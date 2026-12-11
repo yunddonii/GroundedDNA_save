@@ -1,0 +1,32 @@
+{
+ "arms": {
+  "vb2": {
+   "ref_tag": "td1_flickr_V6fK64apG0PSVB2SMK_s42",
+   "ref_dir": "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSVB2SMK_s42+bs+64+e+60+proj_lr+0.001",
+   "ref_log": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/out/VB2_smoke/td1_flickr_V6fK64apG0PSVB2SMK_s42.log",
+   "files": {
+    "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSVB2SMK_s42+bs+64+e+60+proj_lr+0.001/log.csv": "8bfc3c6d88455c0d1f18c4ecf3b41a815170298ab247c48a86d7377aad0aec6b",
+    "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSVB2SMK_s42+bs+64+e+60+proj_lr+0.001/config.pt": "94ed41dc813a098caf68f0e68d2757e6fbea69355deb2d3bb1c1fb54258987ea",
+    "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSVB2SMK_s42+bs+64+e+60+proj_lr+0.001/model_state_dict.pth": "7d3b8d5925c6c0fb42e8b64da5514da32322977995601720e0610222bea0d179",
+    "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSVB2SMK_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict.pth": "21b9bd423a928174bf68dfa1280e8f4e73a25e28f7c9971e8d5bb4a16aace093",
+    "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSVB2SMK_s42+bs+64+e+60+proj_lr+0.001/model_state_dict.pth.runtime.json": "5efaf6bb7ebebb8075119cbfe8d247caf2321d09df0a7ac3a9405dfaaa719daf",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/out/VB2_smoke/td1_flickr_V6fK64apG0PSVB2SMK_s42.log": "e24e559e48fbe82b33dbaa05cfde9fcaaedd0022904b0c5c7848c0c3aa102d1c",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/cmds/td1_flickr_V6fK64apG0PSVB2SMK_s42.cmd": "c23966720e79bf61c7acb872a337571e13dc17363ddf2f70f002009fed6637c3",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/PINS_BB_VB2.txt": "90001075710b4583d14504d055b8f05e7c528ee48f23b7844363ceff536079da"
+   }
+  }
+ },
+ "tools": {
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/g1v16/g1v16.sh": "64a7384f2f4cbc53f644d0d53f046fd736944734ac63cd303731e22cc0d03d4b",
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/g1v16/check_g1v16.py": "0c3b1d42c1c12a95c82ab63b97e17f63c871ecdb1e868347fd92a1410b4d056e",
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/g1v16/g1v16_manifest.py": "21b878f16a5f94a472f80b1dd1feb38f9c642a8030dd5b9064f475fb1b049a1b",
+  "/home/yschoi/gdna_bb_dev/db_text_suffix_20261125/tools/check_g1v15.py": "c3b7176c82ba918df4ae1ab84a40a24799b2df17e4b94e9adee009008235c3de",
+  "/home/yschoi/gdna_bb_dev/db_text_suffix_20261125/tools/refpin_gate.py": "401994d2b771bcca48be9bf9d9f234c35f1fcd79b2ba434fa0de632ff02fe2a0",
+  "/home/yschoi/gdna_bb_dev/db_text_suffix_20261125/tools/optimizer_order_check.py": "f41c97880c6b057f2401c862fb4039c00b22682b2d1ac50a6378c424c5457831",
+  "/home/yschoi/gdna_bb_dev/db_text_suffix_20261125/tools/optimizer_order_child.py": "2c5c6b6d7a93a2510351b62c1346a5ae775f7b8d22ab305661afbb903c6c5e88",
+  "/home/yschoi/gdna_bb_dev/db_text_suffix_20261125/tools/optimizer_order_check_20261125.json": "a72405d4d85508494d52406481cdd82d971a3cddfc7ddcf917995976924cebc2"
+ },
+ "post_apply": {
+  "/home/yschoi/gdna_bb_dev/db_text_suffix_20261125/POST_APPLY_SHA256.txt": "eb42dd2cf6a3afbd50c0750e84b862587c734f3e516731d3c36e9bfe731aeb59"
+ }
+}

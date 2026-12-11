@@ -1,0 +1,9 @@
+TMUX_RUN_START=2026-12-03 08:51:20  SESSION=roscore_smoke_mech_20261203
+TMUX_RUN_CMD=timeout --kill-after=60 4000 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/verification/smoke_mech_base.sh /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/ro/mech_smoke/CURB_nus_s42.json 
+START 2026-12-03 08:51:20 KST
+END 2026-12-03 08:51:50 KST rc=0
+batch 16/17 16s
+{"gates_ok": true, "gates": {"G4_readout_as_expected": true, "G4_tsot_flag_as_expected": true, "G2_class_forward_is_model_siglip2": true, "G2_hook_once_and_equal": true, "G3_routing_modes": true, "G1_state_unchanged": true, "G5_free_plan_agree_recomputed": true}, "seconds": 18.8}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=30
+TMUX_RUN_END=2026-12-03 08:51:50

@@ -1,0 +1,64 @@
+TMUX_RUN_START=2026-12-11 20:06:39  SESSION=tf_cont_20261211
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/chain_tf_cont.sh TF_preserved_smoke_recheck_and_steps2_6_once_20261211 0\ 1\ 2\ 3\ 4\ 5 
+[chain] TF continuation (steps 2-6) start 2026-12-11 20:06:39 KST; chain sha 93ce00de6d52a5fe709b45be273985a47443d1dd237e59a1ae8f4161211b5dff
+[cont] key consumed -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/out/continuation_key_consumed.json
+[cont] preconditions ok 2026-12-11 20:06:39 KST
+[chain] step 2 cells start 2026-12-11 20:06:39 KST
+[tf] SMOKE_OK_v2 admitted
+[tf] /home free 101865 MiB (floor 37500)
+[tf] cells start 2026-12-11 20:06:56 KST; pins 59d0ce533d5cc1e2adcdcfb036fbb8936e9100c381fb7cb687c0223e2b61f8fd; runner 673ada8d3b7f93676dcfca8a74082470e6382640152eb34c770faf27c8c52df3; GPUs 0 1 2 3 4 5
+[tf] td1_coco_V6c1fK64apG0PSLT10W15BU0TFD_N59_s42 rc=0 3430 s 2026-12-11 21:04:06
+[tf] td1_coco_V6c1fK64apG0PSLT10W15BU0TFD_N59_s44 rc=0 3526 s 2026-12-11 21:05:42
+[tf] td1_coco_V6c1fK64apG0PSLT10W15BU0TFS_N59_s44 rc=0 3554 s 2026-12-11 21:06:10
+[tf] td1_coco_V6c1fK64apG0PSLT10W15BU0TFS_N59_s42 rc=0 3580 s 2026-12-11 21:06:36
+[tf] td1_coco_V6c1fK64apG0PSLT10W15BU0TFD_N59_s43 rc=0 3628 s 2026-12-11 21:07:24
+[tf] td1_coco_V6c1fK64apG0PSLT10W15BU0TFS_N59_s43 rc=0 3650 s 2026-12-11 21:07:46
+[tf] td1_nus_V6fK64apG0PSBU0TFD_N59_s42 rc=0 3647 s 2026-12-11 22:04:54
+[tf] td1_nus_V6fK64apG0PSBU0TFS_N59_s44 rc=0 3564 s 2026-12-11 22:05:34
+[tf] td1_nus_V6fK64apG0PSBU0TFS_N59_s42 rc=0 3575 s 2026-12-11 22:06:11
+[tf] td1_nus_V6fK64apG0PSBU0TFD_N59_s43 rc=0 3590 s 2026-12-11 22:07:14
+[tf] td1_nus_V6fK64apG0PSBU0TFD_N59_s44 rc=0 3717 s 2026-12-11 22:07:39
+[tf] td1_nus_V6fK64apG0PSBU0TFS_N59_s43 rc=0 3671 s 2026-12-11 22:08:57
+[tf] td1_flickr_V6fK64apG0PSBU0TFD_N59_s42 rc=0 1784 s 2026-12-11 22:34:38
+[tf] td1_flickr_V6fK64apG0PSBU0TFS_N59_s44 rc=0 1757 s 2026-12-11 22:34:51
+[tf] td1_flickr_V6fK64apG0PSBU0TFS_N59_s42 rc=0 1786 s 2026-12-11 22:35:57
+[tf] td1_flickr_V6fK64apG0PSBU0TFD_N59_s43 rc=0 1775 s 2026-12-11 22:36:49
+[tf] td1_flickr_V6fK64apG0PSBU0TFD_N59_s44 rc=0 1840 s 2026-12-11 22:38:19
+[tf] td1_flickr_V6fK64apG0PSBU0TFS_N59_s43 rc=0 1856 s 2026-12-11 22:39:53
+[tf] cells ok 2026-12-11 22:40:23 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/out/cells/CELLS_OK.json
+[tf] table written 2026-12-11 22:40:27 KST: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/out/table/TABLE_TF.md
+[chain] step 2 cells rc=0 2026-12-11 22:40:27 KST
+[chain] step 3 sr_manifest start 2026-12-11 22:40:27 KST
+[tf-sr-manifest] 54 entries -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/tf_sr_manifest.json sha256 eda87e867fdba09fc044afd1f8aa3c3d2165a4b071b1362720eb03c3fee49c24
+[chain] step 3 sr_manifest rc=0 2026-12-11 22:40:31 KST
+[chain] step 4 sr_pins start 2026-12-11 22:40:31 KST
+[tf-sr-pins] 393 entries (74 sources, 298 data, 20 own, + JSON)
+[tf-sr-pins] PINS_TFSR.txt 865993784806a15f937428cbfd06f2c9957d3340637870ac1b083fe6a83eb731  PINS_TFSR.json eb62af671fe22ddb9e7178a3ddfd6c02f33c54a3db1fdfd948dcc4aa4083d857  manifest eda87e867fdba09fc044afd1f8aa3c3d2165a4b071b1362720eb03c3fee49c24
+[chain] step 4 sr_pins rc=0 2026-12-11 22:40:36 KST
+[chain] step 5 sr_run start 2026-12-11 22:40:36 KST (log sr/run_tf_sr.log)
+[chain] step 5 sr_run rc=0 2026-12-11 23:26:46 KST
+[tfsr] nus e009 BU0TFS_nus_s44_e009 extract 22:49:39
+[tfsr] nus e009 BU0TFS_nus_s44_e009 gate pass 22:51:39
+[tfsr] nus e009 BU0TFD_nus_s42_e009 extract 22:51:39
+[tfsr] nus e009 BU0TFD_nus_s42_e009 gate pass 22:53:33
+[tfsr] nus e009 BU0TFD_nus_s43_e009 extract 22:53:33
+[tfsr] nus e009 BU0TFD_nus_s43_e009 gate pass 22:55:18
+[tfsr] nus e009 BU0TFD_nus_s44_e009 extract 22:55:18
+[tfsr] nus e009 BU0TFD_nus_s44_e009 gate pass 22:56:55
+[tfsr] nus e009 scoring + pairs done 2026-12-11 23:00:57
+[tfsr] nus e009 D-a complete 2026-12-11 23:16:11
+[tfsr] post-run pins rc=0
+[tcx-cap] 504 files, total 204955163 bytes, cap 1073741824, missing 0 -> ok
+[tcx-cap] 216 files, total 746681 bytes, cap 209715200, missing 0 -> ok
+[tfsr] output bytes 205904208
+[tfsr] all done 2026-12-11 23:26:46 KST
+[chain] step 6 sr_report start 2026-12-11 23:26:46 KST
+[tf-results] coco: retained (no neighbour satisfied the fixed acceptance rule on this round (BU0TFS: not admissible, BU0TFD: not admissible))
+[tf-results] nus: retained (no neighbour satisfied the fixed acceptance rule on this round (BU0TFS: not admissible, BU0TFD: not admissible))
+[tf-results] flickr: retained (no neighbour satisfied the fixed acceptance rule on this round (BU0TFS: not admissible, BU0TFD: not admissible))
+[tf-results] problems 0; BU0 cross-check mismatches 0
+[chain] step 6 sr_report rc=0 2026-12-11 23:26:46 KST
+[chain] TF continuation done 2026-12-11 23:26:46 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=12007
+TMUX_RUN_END=2026-12-11 23:26:46

@@ -1,0 +1,6 @@
+control	0	6	rc0	-
+equiv	0	29	pass	/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/out/realpath_20261125/equiv_FZ.json
+neg_cpd	1	5	identity_refused	/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/out/realpath_20261125/neg_cpd.json
+neg_vb2	1	6	identity_refused	/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/out/realpath_20261125/neg_vb2.json
+restore	0	20	pass	/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/out/realpath_20261125/restore_VB2.json
+neg_fz	1	20	only:trained suffix differs from the verified pretrained blocks	/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/out/realpath_20261125/neg_restore_FZ.json

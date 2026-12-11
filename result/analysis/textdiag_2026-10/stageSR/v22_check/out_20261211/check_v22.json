@@ -1,0 +1,177 @@
+{
+ "checks": {
+  "C1_scorer_is_q2_path": {
+   "pass": true,
+   "current": {
+    "sr_score": "9742a53082ad9965103a8841279955237516dfa1cca4041ba0ea7ab2c8818aa6",
+    "sr_axes": "044f330c31d92698a36a3cc3603442e4aeba052ac3c024cc9c7378a02fd97380",
+    "sr_metrics": "f2016dcc875e6211a7f90ea481b2b90f25a8c01936589f6cebf1ec3946ae5ec6",
+    "sr_data": "a85ff08971ce19db9f1ba874ca09dc6703e911d6e7d21d84eea1ea1256422282"
+   },
+   "q2": {
+    "sr_score": "9742a53082ad9965103a8841279955237516dfa1cca4041ba0ea7ab2c8818aa6",
+    "sr_axes": "044f330c31d92698a36a3cc3603442e4aeba052ac3c024cc9c7378a02fd97380",
+    "sr_metrics": "f2016dcc875e6211a7f90ea481b2b90f25a8c01936589f6cebf1ec3946ae5ec6",
+    "sr_data": "a85ff08971ce19db9f1ba874ca09dc6703e911d6e7d21d84eea1ea1256422282"
+   },
+   "sr_contract_v22": "58b2b3e25f133c7ad61c68d0ca3bd13f3e1bbe2eccaad6c5c7c40c3ce4431497",
+   "sr_score_v22": "16d49cb0cad1ac374d53c6d44c779eab4717addfc7167ce4bdc3359f75f52d00"
+  },
+  "C2_v21_reproduces_stored": {
+   "pass": true,
+   "cells": {
+    "e009_s42": {
+     "stored_sha256": "2afc4cfd0e247f7e361776d78e5cacbbb5002896b8b24bf97b00bf54c8685c12",
+     "equal": true,
+     "first_diffs": []
+    },
+    "e009_s43": {
+     "stored_sha256": "89abe24f4f32de7251a8fecc9ee46d98a74f89013448a447fd2ce39e370eab64",
+     "equal": true,
+     "first_diffs": []
+    },
+    "e009_s44": {
+     "stored_sha256": "45c38824ec00e97f66e3f5a36b86b5ba85ced3473c579b9b3c25f28a544e3f30",
+     "equal": true,
+     "first_diffs": []
+    },
+    "e059_s42": {
+     "stored_sha256": "d0edc7a3a2b0d6274b90d9a7d722ce2ccd7c8ff974508f2ce1ef2564fdbb6b35",
+     "equal": true,
+     "first_diffs": []
+    },
+    "e059_s43": {
+     "stored_sha256": "e99d48e8490502be476663a81644c3b484ba5dc829818fbd69b8122216f08e6e",
+     "equal": true,
+     "first_diffs": []
+    },
+    "e059_s44": {
+     "stored_sha256": "130b4b7076148099334209761e9c56d4c5a8d97602506f26761c703d2cde5dea",
+     "equal": true,
+     "first_diffs": []
+    }
+   }
+  },
+  "C3_apply_coco_nus_unchanged": {
+   "pass": true,
+   "state": "v2.2",
+   "diffs": []
+  },
+  "C4_v22_equals_q2_adapter": {
+   "pass": true,
+   "cells": {
+    "e009_s42": {
+     "models_equal_q2_on_shared_keys": true,
+     "bootstrap_equal_q2_on_shared_keys": true,
+     "extra_keys_models": 44,
+     "extra_keys_bootstrap": 6,
+     "extra_keys_all_ambiguous": true,
+     "differs_from_stored_v21": true,
+     "provisional_false": true,
+     "graded_three_axes": true,
+     "first_diffs": []
+    },
+    "e009_s43": {
+     "models_equal_q2_on_shared_keys": true,
+     "bootstrap_equal_q2_on_shared_keys": true,
+     "extra_keys_models": 44,
+     "extra_keys_bootstrap": 6,
+     "extra_keys_all_ambiguous": true,
+     "differs_from_stored_v21": true,
+     "provisional_false": true,
+     "graded_three_axes": true,
+     "first_diffs": []
+    },
+    "e009_s44": {
+     "models_equal_q2_on_shared_keys": true,
+     "bootstrap_equal_q2_on_shared_keys": true,
+     "extra_keys_models": 44,
+     "extra_keys_bootstrap": 6,
+     "extra_keys_all_ambiguous": true,
+     "differs_from_stored_v21": true,
+     "provisional_false": true,
+     "graded_three_axes": true,
+     "first_diffs": []
+    },
+    "e059_s42": {
+     "models_equal_q2_on_shared_keys": true,
+     "bootstrap_equal_q2_on_shared_keys": true,
+     "extra_keys_models": 44,
+     "extra_keys_bootstrap": 6,
+     "extra_keys_all_ambiguous": true,
+     "differs_from_stored_v21": true,
+     "provisional_false": true,
+     "graded_three_axes": true,
+     "first_diffs": []
+    },
+    "e059_s43": {
+     "models_equal_q2_on_shared_keys": true,
+     "bootstrap_equal_q2_on_shared_keys": true,
+     "extra_keys_models": 44,
+     "extra_keys_bootstrap": 6,
+     "extra_keys_all_ambiguous": true,
+     "differs_from_stored_v21": true,
+     "provisional_false": true,
+     "graded_three_axes": true,
+     "first_diffs": []
+    },
+    "e059_s44": {
+     "models_equal_q2_on_shared_keys": true,
+     "bootstrap_equal_q2_on_shared_keys": true,
+     "extra_keys_models": 44,
+     "extra_keys_bootstrap": 6,
+     "extra_keys_all_ambiguous": true,
+     "differs_from_stored_v21": true,
+     "provisional_false": true,
+     "graded_three_axes": true,
+     "first_diffs": []
+    }
+   }
+  },
+  "C5_apply_idempotent_and_refuses": {
+   "pass": true,
+   "idempotent": true,
+   "refuses_unknown_state": true
+  },
+  "C6_entry_point_compat": {
+   "pass": true,
+   "rc": 0,
+   "expect": 0.7378596203430268,
+   "compat": {
+    "legacy_mAP_at_R": 0.7378596203430268,
+    "R": 5000,
+    "n_query": 500,
+    "expect": 0.7378596203430268,
+    "abs_diff": 0.0,
+    "pass": true
+   },
+   "sidecar": {
+    "sr_contract": "v2.2",
+    "decided": "2026-12-11 user decision (b): Flickr provisional lifted; all three datasets always evaluated",
+    "contract_state": "v2.2",
+    "sr_contract_v22_sha256": "58b2b3e25f133c7ad61c68d0ca3bd13f3e1bbe2eccaad6c5c7c40c3ce4431497",
+    "sr_score_v22_sha256": "16d49cb0cad1ac374d53c6d44c779eab4717addfc7167ce4bdc3359f75f52d00",
+    "output": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/v22_check/out_20261211/c6_compat_BU0_flickr_e009_s42.json",
+    "output_sha256": "bef03c9274b9a81e2bf7e1c69812326a47d1b2fc9ec8f91329a26f66617377b0",
+    "flickr_own_slot": {
+     "object": 1,
+     "condition": 2,
+     "scene": 4
+    }
+   },
+   "stdout_tail": "{\"legacy_mAP_at_R\": 0.7378596203430268, \"R\": 5000, \"n_query\": 500, \"expect\": 0.7378596203430268, \"abs_diff\": 0.0, \"pass\": true}\n",
+   "stderr_tail": ""
+  }
+ },
+ "inputs": {
+  "q2": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/analysis_20261210/out_q2/q2_flickr_rescore.json",
+   "sha256": "a0b13f3951255ecd6bcbd981ff6ac99acc99a714bba9e88119344f25551ceb12"
+  },
+  "tw_sr": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/TW_SR_RESULTS_20261210.json",
+   "sha256": "75a1ca23f3c265a9993c5b6d3dc4c7f3bdd642bf57ad29682a1403f0e469ce9c"
+  }
+ },
+ "all_pass": true
+}

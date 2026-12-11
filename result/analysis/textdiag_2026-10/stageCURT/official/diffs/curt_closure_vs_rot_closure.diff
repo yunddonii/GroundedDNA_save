@@ -1,0 +1,47 @@
+--- orig/rot_closure.py
++++ curt_closure.py
+@@ -1,5 +1,7 @@
+-"""(2026-12-03, ROT) copy of stageCPDT/cpdt_closure.py (diff rot_closure_vs_cpdt_closure.diff): the tool list of run_rot_official.sh
+-(remote_test_codes, rot_verify, rot_table, rot_interp, rot_embed of stageROT/official + the unchanged stageT scorers); the rest unchanged.
++"""(2026-12-03, CURT) copy of stageROT/official/rot_closure.py (diff diffs/curt_closure_vs_rot_closure.diff): the tool list of
++run_curt_official.sh (remote_test_codes, curt_verify, curt_table, curt_interp of stageCURT/official + the unchanged stageT scorers);
++extra files = score_test_codes_gf.py, this tool, curt_wiring.py and the core training sources of curt_verify.SOURCE_CORE (retained
++source identity); the rest unchanged.
+ ---- original header ----
+ (2026-11-30, CPDT) import closure of the tools run_cpdt_official.sh starts, as it starts them (cwd = worktree, PYTHONPATH unset,
+ GDNA_NUM_SEMANTIC_PARTS=5, -I or not, script dir first when not -I). The probe imports the tool as a module (main guard keeps main() from
+@@ -9,10 +11,10 @@
+ import json, os, subprocess, sys
+ PY = "/home/yschoi/.conda/envs/dna_hashing/bin/python"; WT = "/home/yschoi/gdna_textdiag"; TD = WT + "/result/analysis/textdiag_2026-10"
+ ENV = "/home/yschoi/.conda/envs/dna_hashing"
+-TOOLS = [("stageROT/official/remote_test_codes.py", False, []), ("stageT/score_test_codes.py", False, []),
++TOOLS = [("stageCURT/official/remote_test_codes.py", False, []), ("stageT/score_test_codes.py", False, []),
+          ("stageRA/slot_aware_projection.py", False, ["dna_utils"]), ("stageT/terminal_compare.py", False, ["apply_bio_projection", "slot_aware_projection"]),
+-         ("stageROT/official/rot_verify.py", True, []), ("stageROT/official/rot_table.py", True, []),
+-         ("stageROT/official/rot_interp.py", True, []), ("stageROT/official/rot_embed.py", True, [])]
++         ("stageCURT/official/curt_verify.py", True, []), ("stageCURT/official/curt_table.py", True, []),
++         ("stageCURT/official/curt_interp.py", True, [])]
+ PROBE = r'''
+ import ast, importlib, importlib.util, json, os, sys
+ p, iso, extra = sys.argv[1], sys.argv[2] == "1", json.loads(sys.argv[3])
+@@ -65,7 +67,8 @@
+     env.pop("PYTHONPATH", None)
+     rec = {"tools": [], "pass": True}; union = set()
+     for rel, iso, extra in TOOLS:
+-        path = os.path.join(TD, rel); cmd = [PY] + (["-I"] if iso else []) + ["-c", PROBE, path, "1" if iso else "0", json.dumps(extra)]
++        # -B: '-I' ignores PYTHONDONTWRITEBYTECODE (first CURT run 15:49 left package __pycache__; removed, record kept as r1)
++        path = os.path.join(TD, rel); cmd = [PY, "-B"] + (["-I"] if iso else []) + ["-c", PROBE, path, "1" if iso else "0", json.dumps(extra)]
+         r = subprocess.run(cmd, cwd=WT, env=env, capture_output=True, text=True, timeout=900)
+         line = [x for x in r.stdout.splitlines() if x.startswith("CLOSURE_JSON ")]
+         t = {"tool": rel, "isolated": iso, "rc": r.returncode}
+@@ -75,7 +78,9 @@
+             d = json.loads(line[0][len("CLOSURE_JSON "):]); fs = sorted(set(d["files"]) | {os.path.realpath(path)})
+             t.update(ok=True, n_files=len(fs), failed_inner=d["failed_inner"]); union |= set(fs)
+         rec["tools"].append(t)
+-    extra_files = [TD + "/stageT/score_test_codes_gf.py", TD + "/stageROT/official/rot_closure.py"]   # the runner is bound by its own sha (it carries MAN_SHA)
++    extra_files = [TD + "/stageT/score_test_codes_gf.py", TD + "/stageCURT/official/curt_closure.py", TD + "/stageCURT/official/curt_wiring.py"] + \
++        [WT + "/" + f for f in ("config.py", "model_siglip2.py", "train_siglip2.py", "loss_siglip2.py", "dataloaders.py", "extraction_siglip2.py",
++                                "evaluation_siglip2.py", "models/semantic_router.py")]   # the runner is bound by its own sha (it carries MAN_SHA)
+     rec["files"] = sorted(f for f in union | set(extra_files) if not f.startswith("/tmp/")); rec["n_files"] = len(rec["files"])   # torch writes rpc templates to /tmp at import
+     with open(out, "x") as f:
+         json.dump(rec, f, indent=1)

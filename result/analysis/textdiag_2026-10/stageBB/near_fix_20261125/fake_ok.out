@@ -1,0 +1,6 @@
+near (near_rescore_attempt2_20261125) rc=0 0 s
+FAKE_CHECK
+check-smoke (near_rescore_attempt2_20261125) rc=0
+RECOVERY_MANIFEST.json written
+RECOVERY_MANIFEST writer rc=0
+near_fix rescore FZ rc=0

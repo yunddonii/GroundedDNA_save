@@ -1,0 +1,30 @@
+TMUX_RUN_START=2026-12-10 23:03:03  SESSION=twa_q1_rp_cells_20261210
+TMUX_RUN_CMD=timeout --kill-after=60 7200 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/analysis_20261210/q1_router_runs.sh /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/analysis_20261210/out_q1_router/cells 
+[q1rp] 2026-12-10 23:03:03 start BU0_s42_e044 gpu 0
+[q1rp] 2026-12-10 23:03:03 start BU0_s43_e044 gpu 1
+[q1rp] 2026-12-10 23:03:03 start BU0_s44_e044 gpu 2
+[q1rp] 2026-12-10 23:03:03 start BU0TW_s42_e044 gpu 3
+[q1rp] 2026-12-10 23:03:03 start BU0TW_s43_e044 gpu 4
+[q1rp] 2026-12-10 23:03:03 start BU0TW_s44_e044 gpu 5
+[q1rp] 2026-12-10 23:03:26 end BU0_s43_e044 rc=0
+[q1rp] 2026-12-10 23:03:26 start BU0_s43_e059 gpu 1
+[q1rp] 2026-12-10 23:03:30 end BU0TW_s43_e044 rc=0
+[q1rp] 2026-12-10 23:03:30 start BU0TW_s43_e059 gpu 4
+[q1rp] 2026-12-10 23:03:37 end BU0_s42_e044 rc=0
+[q1rp] 2026-12-10 23:03:37 start BU0_s42_e059 gpu 0
+[q1rp] 2026-12-10 23:03:37 end BU0TW_s44_e044 rc=0
+[q1rp] 2026-12-10 23:03:37 start BU0TW_s44_e059 gpu 5
+[q1rp] 2026-12-10 23:03:37 end BU0_s44_e044 rc=0
+[q1rp] 2026-12-10 23:03:37 start BU0_s44_e059 gpu 2
+[q1rp] 2026-12-10 23:03:37 end BU0TW_s42_e044 rc=0
+[q1rp] 2026-12-10 23:03:37 start BU0TW_s42_e059 gpu 3
+[q1rp] 2026-12-10 23:03:53 end BU0TW_s43_e059 rc=0
+[q1rp] 2026-12-10 23:03:58 end BU0_s43_e059 rc=0
+[q1rp] 2026-12-10 23:04:09 end BU0_s42_e059 rc=0
+[q1rp] 2026-12-10 23:04:10 end BU0_s44_e059 rc=0
+[q1rp] 2026-12-10 23:04:10 end BU0TW_s42_e059 rc=0
+[q1rp] 2026-12-10 23:04:10 end BU0TW_s44_e059 rc=0
+[q1rp] cells rc0 12 / 12, json 12 / 12
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=67
+TMUX_RUN_END=2026-12-10 23:04:10

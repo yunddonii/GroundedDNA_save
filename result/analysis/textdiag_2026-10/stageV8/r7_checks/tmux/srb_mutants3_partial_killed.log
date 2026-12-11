@@ -1,0 +1,14 @@
+TMUX_RUN_START=2026-11-25 23:11:36  SESSION=srb_mutants3
+TMUX_RUN_CMD=timeout 4800 env -u PYTHONPATH -u SR_SRC /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/run_srb_mutants.py --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/mutants_srb_run3.json --basetemp /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pyt/mut3 
+M01_native_rule_gt True
+M02_gt0_rule_ge True
+M03_no_finite_checks True
+M08_no_split_membership True
+M09_guard_noop True
+M19_checkpoint_guard_off True
+N01_read_checked_no_compare True
+N02_read_checked_accepts_missing True
+N03_no_identity_check True
+N04_no_production_modules True
+N05_no_row_count_checks False
+M10_record_ignored True

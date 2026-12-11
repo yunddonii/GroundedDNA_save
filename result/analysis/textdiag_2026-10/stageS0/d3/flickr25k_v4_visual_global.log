@@ -1,0 +1,13 @@
+/home/yschoi/.conda/envs/dna_hashing/lib/python3.10/site-packages/sklearn/metrics/_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/yschoi/.conda/envs/dna_hashing/lib/python3.10/site-packages/sklearn/metrics/_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/yschoi/.conda/envs/dna_hashing/lib/python3.10/site-packages/sklearn/metrics/_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+{"val_rows": 500, "probe_accuracy": {"C_primary_object": {"top1": 0.348, "balanced": 0.3412, "chance_top1": 0.02, "K": 128}, "C_secondary_object": {"top1": 0.14, "balanced": 0.1094, "chance_top1": 0.028, "K": 128}, "C_activity_or_relation": {"top1": 0.32, "balanced": 0.2955, "chance_top1": 0.02, "K": 128}, "C_color_texture": {"top1": 0.182, "balanced": 0.1525, "chance_top1": 0.022, "K": 128}}}
+oracle        lexical                S=+0.973 ci=[0.7727, 1.1574] pos_axes=4  {'primary_': (7896, 6.6, 2.486), 'secondar': (8253, 5.432, 1.839), 'activity': (1566, 4.726, 1.852), 'color_te': (5215, 5.167, 2.112)}
+oracle        lexical_axis_exclusive S=+1.500 ci=[1.2073, 1.9051] pos_axes=4  {'primary_': (6514, 5.707, 1.739), 'secondar': (7038, 4.628, 1.073), 'activity': (1161, 3.907, 0.539), 'color_te': (4232, 4.552, 1.158)}
+probe         lexical                S=+0.130 ci=[-0.0251, 0.2797] pos_axes=2  {'primary_': (7896, 4.576, 3.366), 'secondar': (8253, 1.987, 1.996), 'activity': (1566, 2.137, 2.214), 'color_te': (5215, 2.709, 2.105)}
+probe         lexical_axis_exclusive S=+0.264 ci=[0.0598, 0.4709] pos_axes=4  {'primary_': (6514, 3.921, 2.927), 'secondar': (7038, 1.633, 1.463), 'activity': (1161, 1.872, 1.285), 'color_te': (4232, 1.875, 1.424)}
+image_kmeans  lexical                S=-0.000 ci=[-0.0, 0.0] pos_axes=0  {'primary_': (7896, 3.674, 3.674), 'secondar': (8253, 2.487, 2.487), 'activity': (1566, 2.219, 2.219), 'color_te': (5215, 2.51, 2.51)}
+image_kmeans  lexical_axis_exclusive S=+0.000 ci=[-0.0, 0.0] pos_axes=2  {'primary_': (6514, 3.064, 3.064), 'secondar': (7038, 1.722, 1.722), 'activity': (1161, 1.044, 1.044), 'color_te': (4232, 1.68, 1.68)}

@@ -1,0 +1,44 @@
+TMUX_RUN_START=2026-11-27 18:09:11  SESSION=v8bb_VB2D0_recover
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/run_vb2d0_v3.sh recover VB2D0 
+[recover] pins v2 + recovery inputs ok; start 2026-11-27 18:09:23 KST
+  args v2: D-b defaults filled into the CPD reference (absent there): ['clip_text_suffix', 'clip_text_suffix_lr', 'train_clip_text_blocks']
+[PASS] failure identity: status rc=1 / 306 s / end 16:44:03; one [FAIL] = the args line; its details = exactly the three D-b keys; 28 [PASS]
+[PASS] output link: cells / cell log (GPU, CMD = current command, rc 0) / times / 5 jobs rc 0 / decoder call / scorer outputs name this run / no v1 smoke_ok / checkpoint = sidecar
+[PASS] PIN v1 a62b73ac (209) unchanged now; pre and post smoke logs = its 209 OK lines
+[PASS] recovery inputs (frozen list) = the required files, all unchanged
+[PASS] F1 args: no problem; filled = the three D-b keys (['clip_text_suffix', 'clip_text_suffix_lr', 'train_clip_text_blocks'])
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 rc 0
+[PASS] smoke: target run dir exists exactly once (1 found)
+[PASS] smoke: CPD reference run dir td1_flickr_V6fK64apG0PSCPDSMK_s42 exists exactly once (1 found)
+[PASS] smoke: args / epoch / log / checkpoint checks ran (both run dirs unique)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 args = CPD (3 D-b default-off keys filled only where CPD lacks them) + _pfx10 paths + VB2 suffix keys + weight_decay 0.0
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 log.csv: exactly epochs 0..1, full rows, train_* / val_* finite
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 [clip-suffix] active line in the training log
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 [clip-suffix] init from the verified snapshot line in the training log
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 VB2: one optimizer-group line, 32 tensors, lr 1e-05
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 VB2: effective lr 1.000e-05 printed for all 2 epochs
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 VB2D0: the one vision optimizer-group line says weight_decay=0.0
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 VB2D0: 'effective lr 1.000e-05, weight_decay 0.0' printed once for each epoch 0..1
+[PASS] td1_flickr_V6fK64apG0PSVB2D0SMK_s42 VB2D0: no [clip-text-suffix] line (no text suffix)
+[PASS] final checkpoint: 32 vision suffix tensors all finite, no text suffix tensor
+[PASS] final checkpoint: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] final checkpoint: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] final checkpoint: no backbone.* tensor (slim / compact format)
+[PASS] final checkpoint: VB2 copy differs from the pretrained blocks
+[PASS] flickr25k_base mideval: output parsed
+[PASS] flickr25k_base mideval: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base decoding: output parsed
+[PASS] flickr25k_base decoding: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base near: output parsed
+[PASS] flickr25k_base near: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base collision: output parsed
+[PASS] flickr25k_base collision: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base usage: output parsed
+[PASS] flickr25k_base usage: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] smoke cell wall time recorded (10 s .. 3,600 s)
+[PASS] recheck = the original check set (the 28 recorded [PASS] labels + the args label)
+guards (s): {'coco_T10W15': 10800, 'nus_base': 3600, 'flickr25k_base': 3600} final checkpoint bytes: 114870760
+run_vb2d0_v3 recover VB2D0 rc=0 2026-11-27 18:09:45
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=34
+TMUX_RUN_END=2026-11-27 18:09:45

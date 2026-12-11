@@ -1,0 +1,7 @@
+10a11
+> # v2 (2026-11-27): OWN adds smoke_gate.py, tests/test_smoke_gate.py and PINS_TCRT_v1_a76048e7.txt (v1 builder kept in v1_preserved/).
+27c28,29
+<      $T/tests/test_tcrt.py $T/tests/test_tau_evidence.py $T/tests/fake_runner_check.sh $T/static/parsed_args.json $T/cmds/*.cmd)
+---
+>      $T/tests/test_tcrt.py $T/tests/test_tau_evidence.py $T/tests/fake_runner_check.sh $T/static/parsed_args.json $T/cmds/*.cmd
+>      $T/smoke_gate.py $T/tests/test_smoke_gate.py $T/PINS_TCRT_v1_a76048e7.txt)   # (v2) + smoke gate, its tests, the v1 PIN list

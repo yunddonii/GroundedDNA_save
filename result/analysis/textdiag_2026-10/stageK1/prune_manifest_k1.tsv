@@ -1,0 +1,63 @@
+path	bytes	mtime	sidecar_sha256	sidecar_epoch
+/home/yschoi/GroundedDNA/result/261012+flickr25k_setting1_td1_flickr_K1gate_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T21:46:25	d4cb310cc22c945b3fc327f7fd4b7978d3a8dab180dc98702305df01b17ea5cf	4
+/home/yschoi/GroundedDNA/result/261012+flickr25k_setting1_td1_flickr_K1gate_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T21:46:25		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vG0_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T21:55:12	01ef5a0c2522c010998162f6599ea966efedbc4d9c858c1a65338dfd5aec9bab	4
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vG0_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T21:55:12		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vG0_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:13:56	c4442df8c67657aa5e4c5422fe0264f42afd3686aefc00ed8562eaef37f945b5	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vG0_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:13:58		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vG0_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:15:16	221b0d35508e2d15cd9a7e83f7161fb12e534484b36e1ae10b5bbbefb9460e65	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vG0_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:15:17		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1dG0_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:21:43	378fc520a0a2956a7d938bb165a726ae88a945bb275100f87c43fdeef085ce61	24
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1dG0_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:21:44		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1dG0_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:46:55	4ba716a41c03593361c3a865833ef0afabd73579ee520c2780e5db739ee7f704	4
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1dG0_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:46:55		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1dG0_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:12:46	342e6857bc6b924236b220f86a6e8d39e9a02351906c6defc5ba5391c5516e25	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1dG0_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:12:47		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1d_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:51:03	8c4361c62998df324a1a54a0bf9954797943a8498988f9156194b42e713078a1	39
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1d_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:51:04		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1d_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:21:00	6f9abd2f085abeb8197ec081f14634eecf01885d1bccc1cff8e4d35d8a27fbf8	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1d_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:21:01		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1d_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:42:39	155a46ee9b5f3abab8f870bfbf2e7bdc7192196588522ac4b94ef9ac556212c6	34
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1d_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:42:41		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1tG0_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:28:07	d4689155d66e1dae996a70ef98201cc278f09e2330e41b869aa5764ed51e5f27	29
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1tG0_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:28:08		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1tG0_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:22:48	d72a2fed2c24dd5719ed61b68973d9cf08f91b417867cbce8e32a9974dd17d82	24
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1tG0_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:22:50		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1tG0_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:01:37	fd9d0a84ebfea5634b070d96161acb4f835e4cd99bb9894eb009f50bc07a537f	9
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1tG0_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:01:38		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1t_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:30:24	e833cc6cd7a042ecb82cd3aaee2b9a65b425d8509a42f23d2a40e8522c6baedb	29
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1t_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:30:26		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1t_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:31:20	e6c073749974b19a48eb15297b072b85c42c5613f0e4688f3a5b34afb7b803de	29
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1t_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:31:21		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1t_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:03:15	e127ddbe87e102ca69e7f4815a765ce2e99535bd3d61323ac9c0584f27ea70e5	9
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S1vK1t_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:03:16		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cG0_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:11:19	28f0a2c813f95992b853503baa18aacf2cabe11cf24474c71c4268e7b7baf189	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cG0_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:11:20		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cG0_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:14:44	e5418bffb683b998ec6690b4060e2b1bdc4345273cb520e85360626bd98b41bd	9
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cG0_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:14:46		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cG0_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:05:44	629707650c3d42ff57f8a7c74942124012d130e21d27d7032746e57be992aabf	14
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cG0_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:05:46		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1dG0_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:59:37	1c0192a1cb191de34e6be1114a682ebe8581955953080f0c5b4d27e5d3ed6487	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1dG0_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:59:39		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1dG0_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:55:41	5eb44f48c12ee33d3460b485a5d2b65dd3e1b56bd34dcfb65f7cf8daec6f5107	14
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1dG0_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:55:42		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1d_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-13T00:14:40	a98bd832f09e5364fbb80576eb28e4f4922cf3a65012af14050b652dd763bc5f	4
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1d_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-13T00:14:40		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1d_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:55:06	03648c044c44eba794125eacb3e2efac80c481ecae4f1e08dcdc9458d269af3b	14
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1d_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:55:07		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1d_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-13T00:01:23	57ec03baef8786233c16397cee5a1f2ff41a35a628f4d9fa1710a6177927da96	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1d_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-13T00:01:24		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1tG0_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:16:45	0f4c7985724b1650ce389d11d5b84515aaf3b3fbeed62de8e317c9978058f3c3	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1tG0_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:16:46		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1tG0_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:40:01	0b0da612763c03627840c1509317c3dd76c5075d4e7b93d2f46f51656e5295cb	14
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1tG0_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:40:03		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1tG0_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:10:03	b3649905e3704ac96df678c3e38f7dc797e3283afc7e61db72d2c5bbeba5a3f6	14
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1tG0_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:10:04		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1t_N39_s42+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T23:09:34	f0a2174857ef5430ddf63fba1e9937cdf0670b7aae3c3cf2f050e3ad8bc1ee32	19
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1t_N39_s42+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T23:09:35		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1t_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:57:31	09082f982ce6517b89decb776c8613caf38d35a32e0e508256321f59adcb4833	9
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1t_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:57:33		
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1t_N39_s44+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-12T22:55:13	2c76ec0821f87a33cdb389d741fb1244fd088d690de71229c9686586a2912207	9
+/home/yschoi/GroundedDNA/result/261012+mscoco_setting1_td1_coco_S2cK1t_N39_s44+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-12T22:55:14		
+/home/yschoi/GroundedDNA/result/261013+mscoco_setting1_td1_coco_S2cK1dG0_N39_s43+bs+64+e+60+proj_lr+0.001/model_state_dict_best.pth	655215730	2026-10-13T00:22:51	881e3c108def396be4c59e9594f4c87a1ecf23ea997e2f32d029c742256e6116	14
+/home/yschoi/GroundedDNA/result/261013+mscoco_setting1_td1_coco_S2cK1dG0_N39_s43+bs+64+e+60+proj_lr+0.001/criterion_state_dict_best.pth	20682	2026-10-13T00:22:52		

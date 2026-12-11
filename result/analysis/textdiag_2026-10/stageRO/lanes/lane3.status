@@ -1,0 +1,9 @@
+2026-12-03 03:13:11 KST lane start gpu=3 cells=td1_nus_V6fK64apG0PSCPDXBTSOT_N59_s42:18000 td1_flickr_V6fK64apG0PSCPDXBTSOT_N59_s42:8000
+2026-12-03 03:13:12 KST exec_manifest_start=OK files=41 bad=[]
+2026-12-03 03:13:12 KST td1_nus_V6fK64apG0PSCPDXBTSOT_N59_s42 start timeout=18000s
+2026-12-03 05:31:59 KST td1_nus_V6fK64apG0PSCPDXBTSOT_N59_s42 rc=0
+2026-12-03 05:31:59 KST td1_flickr_V6fK64apG0PSCPDXBTSOT_N59_s42 start timeout=8000s
+2026-12-03 06:38:49 KST td1_flickr_V6fK64apG0PSCPDXBTSOT_N59_s42 rc=0
+2026-12-03 06:38:50 KST exec_manifest_end=OK files=41 bad=[]
+2026-12-03 06:38:50 KST failed_cells=none
+2026-12-03 06:38:50 KST lane done rc=0

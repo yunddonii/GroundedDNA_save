@@ -1,0 +1,91 @@
+--- verification/submitted_8e1c039f/run_roscore.sh	2026-12-03 09:06:03.746166534 +0900
++++ run_roscore.sh	2026-12-03 09:32:05.743487315 +0900
+@@ -18,7 +18,7 @@
+ #     (outputs kept on failure): SR 1 GiB = out/codes + out/verify + out/score + out/near + out/primary + RO_TABLE_* + table_*.log (rc 17);
+ #     mechanism 300 MiB = out/mech (rc 18); overall out/ 1.5 GiB (rc 19, in addition, never instead)
+ # Every command has its own timeout (inside the outer one). Environment of every model call = the SR runners' (GDNA_NUM_SEMANTIC_PARTS=5, CPU, HF / transformers offline, -u PYTHONPATH -u POSTBIO_DUMP).
+-# Exit: 0 ok; 2 setup; 3 pins; 4 output exists; 5 identity; 12 post pins; 16 verdict; 17 SR cap; 18 mechanism cap; 19 overall cap;
++# Exit: 0 ok; 2 setup (stream: also a failed or non-exact stream list -> nothing extracted); 3 pins; 4 output exists; 5 identity; 12 post pins; 16 verdict; 17 SR cap; 18 mechanism cap; 19 overall cap;
+ #       (after the streams the first failing of: 12, 20, 17 / 18 / 19, 16 is the exit code; every message is logged)
+ #       20 a stream failed (its own log names the step; its base has no verdict). Stream codes (in stream_<ds>_<base>.log and the rc
+ #       lines): 2 setup, 5 identity, 10 extraction, 11 arm compat, 12 arm verify gate, 13 scoring, 14 table, 21 near, 22 primary,
+@@ -61,6 +61,23 @@
+ EOF
+ }
+ 
++check_lists() {   # check_lists <ds> <base> <BASE rows> <ARMS rows> <endpoints> : exactly the stream's fixed lists, else nonzero
++  # (audit_RO_TSOT_score_package_20261203: every list is materialised with its exit status checked, then checked here BEFORE any loop)
++  local ds=$1 base=$2 brows=$3 arows=$4 eps=$5 P EP at wantb wanta gotb gota
++  case $ds in coco) P=44 ;; nus|flickr) P=9 ;; *) echo "[roscore] list check: unknown dataset $ds"; return 2 ;; esac
++  [ "$eps" = "$P 59" ] || { echo "[roscore] list check: $ds endpoints '$eps' != '$P 59'"; return 2; }
++  wantb=""; wanta=""
++  for EP in $P 59; do
++    wantb+="14 $(printf '%s_%s_s42_e%03d' "$base" "$ds" "$EP") $EP $base BASE"$'\n'
++    for at in RO TSOT; do wanta+="14 $(printf '%s%s_%s_s42_e%03d' "$base" "$at" "$ds" "$EP") $EP $base$at $at"$'\n'; done
++  done
++  gotb=$(printf '%s\n' "$brows" | awk -F'\t' '{print NF, $2, $6, $3, $4}')$'\n'
++  gota=$(printf '%s\n' "$arows" | awk -F'\t' '{print NF, $2, $6, $3, $4}')$'\n'
++  [ "$gotb" = "$wantb" ] || { echo "[roscore] list check: $ds $base BASE rows are not exactly the 2 expected (P, L); nothing extracted"; return 2; }
++  [ "$gota" = "$wanta" ] || { echo "[roscore] list check: $ds $base ARMS rows are not exactly the 4 expected; nothing extracted"; return 2; }
++  return 0
++}
++
+ extract_one() {   # extract_one <i> <name> <arm> <arm_type> <seed> <epoch> <epoch_dir> <out> <timeout> <threads> <expect>
+   local i=$1 name=$2 arm=$3 at=$4 seed=$5 ep=$6 epd=$7 out=$8 tmo=$9 thr=${10} exp=${11} stem rc E3 XP
+   stem=${out%.npz}; E3=$(printf 'e%03d' "$ep")
+@@ -90,16 +107,24 @@
+ }
+ 
+ stream() {   # stream <ds> <base>
+-  local ds=$1 base=$2 EP E3 i name arm at seed ep epd out tmo thr exp rd ts mo rc sd nd pd stem
+-  # 1. base reproduction controls (P, L), then 2. arm extractions -- in manifest order
+-  for kind in BASE ARMS; do
+-    while IFS=$'\t' read -r i name arm at seed ep epd out tmo thr exp rd ts mo; do
+-      extract_one "$i" "$name" "$arm" "$at" "$seed" "$ep" "$epd" "$out" "$tmo" "$thr" "$exp"; rc=$?
+-      [ "$rc" -eq 0 ] || return "$rc"
+-    done < <(entries "$ds" "$base" "$kind")
+-  done
++  local ds=$1 base=$2 EP E3 i name arm at seed ep epd out tmo thr exp rd ts mo rc sd nd pd stem brows arows eps rows
++  # 0. materialise the stream's lists, each with its exit status checked, and check them exactly (2 BASE rows P, L; 4 ARMS rows;
++  #    endpoints P L) before ANY loop; every loop below reuses these checked lists
++  brows=$(entries "$ds" "$base" BASE) || { echo "[roscore] $ds $base BASE list command failed (rc $?); nothing extracted"; return 2; }
++  arows=$(entries "$ds" "$base" ARMS) || { echo "[roscore] $ds $base ARMS list command failed (rc $?); nothing extracted"; return 2; }
++  eps=$(timeout 120 "$PY" -I -c 'import json,sys; print(" ".join(str(x) for x in json.load(open(sys.argv[1]))["epochs"][sys.argv[2]]))' "$MAN" "$ds") || { echo "[roscore] $ds endpoint list command failed (rc $?); nothing extracted"; return 2; }
++  check_lists "$ds" "$base" "$brows" "$arows" "$eps" || return 2
++  # 1. both base reproduction controls (P, L) must pass before the first arm extraction; 2. arm extractions (manifest order)
++  while IFS=$'\t' read -r -u 3 i name arm at seed ep epd out tmo thr exp rd ts mo; do
++    extract_one "$i" "$name" "$arm" "$at" "$seed" "$ep" "$epd" "$out" "$tmo" "$thr" "$exp"; rc=$?
++    [ "$rc" -eq 0 ] || return "$rc"
++  done 3<<< "$brows"
++  while IFS=$'\t' read -r -u 3 i name arm at seed ep epd out tmo thr exp rd ts mo; do
++    extract_one "$i" "$name" "$arm" "$at" "$seed" "$ep" "$epd" "$out" "$tmo" "$thr" "$exp"; rc=$?
++    [ "$rc" -eq 0 ] || return "$rc"
++  done 3<<< "$arows"
+   # 3. per endpoint and arm: paired SR scoring vs the own base -> near -> primary + code-based guards
+-  for EP in $(timeout 120 "$PY" -I -c 'import json,sys; print(" ".join(str(x) for x in json.load(open(sys.argv[1]))["epochs"][sys.argv[2]]))' "$MAN" "$ds"); do
++  for EP in $eps; do
+     E3=$(printf 'e%03d' "$EP")
+     sd="$OUT/score/$base/$ds/$E3"; nd="$OUT/near/$base/$ds/$E3"; pd="$OUT/primary/$base/$ds/$E3"
+     mkdir -p "$sd" "$nd" "$pd" || return 2
+@@ -122,17 +147,17 @@
+     done
+   done
+   # 4. mechanism readouts (descriptive) on the base and both arms at P and L
+-  for kind in BASE ARMS; do
+-    while IFS=$'\t' read -r i name arm at seed ep epd out tmo thr exp rd ts mo; do
++  for rows in "$brows" "$arows"; do
++    while IFS=$'\t' read -r -u 3 i name arm at seed ep epd out tmo thr exp rd ts mo; do
+       mkdir -p "$(dirname "$mo")" || return 2
+       timeout --kill-after=60 3600 env -u PYTHONPATH -u POSTBIO_DUMP OMP_NUM_THREADS="$thr" MKL_NUM_THREADS="$thr" nice -n 10 "$PY" -I "$R/ro_mech.py" \
+         --ckpt_dir "$epd" --expect_readout "$rd" --expect_tsot "$ts" --out "$mo" > "${mo%.json}.log" 2>&1
+       rc=$?; [ "$rc" -eq 0 ] || { echo "[roscore] mechanism failed ($name, rc $rc)"; return 23; }
+       echo "[roscore] $ds $base $name mechanism done $(date '+%H:%M:%S')"
+-    done < <(entries "$ds" "$base" "$kind")
++    done 3<<< "$rows"
+   done
+   # 5. one table per endpoint
+-  for EP in $(timeout 120 "$PY" -I -c 'import json,sys; print(" ".join(str(x) for x in json.load(open(sys.argv[1]))["epochs"][sys.argv[2]]))' "$MAN" "$ds"); do
++  for EP in $eps; do
+     E3=$(printf 'e%03d' "$EP")
+     timeout 600 "$PY" -I "$R/ro_table.py" --dataset "$ds" --epoch "$EP" --base "$base" --score_dir "$OUT/score/$base/$ds/$E3" --near_dir "$OUT/near/$base/$ds/$E3" \
+       --primary_dir "$OUT/primary/$base/$ds/$E3" --verify_dir "$OUT/verify/$ds/$E3" --mech_dir "$OUT/mech/$ds/$E3" \

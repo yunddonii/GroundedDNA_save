@@ -1,0 +1,10 @@
+policy: dp_base_hamming_global_first_v1:lexicographic(min_total_edits,max_global_slot_edits);global_slot=bases_0-2;edit_cost_global_999_local_1000;remaining_ties=dp_base_hamming_v1_order(prev_base_ACGT_then_run_asc_then_gc_asc;terminal_base_ACGT_then_run_asc_then_gc_asc)
+coco s42 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00
+coco s43 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00
+coco s44 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00
+nus s42 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00
+nus s43 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00
+nus s44 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00
+flickr s42 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00
+flickr s43 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00
+flickr s44 P: images edited 1.000; slot codon edited per slot [1.0, 1.0, 1.0, 1.0, 1.0]; bases changed per edited image 15.00

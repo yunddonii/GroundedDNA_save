@@ -1,0 +1,20 @@
+# FIXED-FNE TH025 pins (2026-11-04 18:44:52 KST; before launch)
+d0ca0412fede3295f81c8fa6d64514ef1da9f62ac56ba1725bc2dd0549f62194  PREREGISTRATION.md
+e1d47ca9c25a8b2f49e261d4b391bf53c71335ec48e4069f4fda8d663307b360  make_cmds_th025.py
+cfb530637c34ff8c34141df78dea5d95f8f711ce57aa215e7088045ec66e1039  cmds/td1_flickr_V6fK64apG0PSFNELEOTH025_N9_s42.cmd
+113e52a95c08bc2310cd823bd2ce1203b893e44415adfbf9940ab9f597f02316  cmds/td1_flickr_V6fK64apG0PSTH025_N9_s42.cmd
+d56751b49a02894ca883522bbde219dabc63036d14ee4623d35ff2a08a783373  run_th025.sh
+83357e0924560bd8ce8a3a1624d482e65a0f2982682676c0ce3720915c4f141c  monitor_th025.sh
+8983e5a30622d4114ca4b949c0420eaddaa51024e93f34b6be5bb3439a476680  summarize_th025.py
+74131768b3c3961d7127ef682d97c6502e27c141b988ace95040bed4ed5f2c2c  ../fne_core.py
+1f2c0e16c6f3b78c7c6e0fe16c117d9426a117364fd4f8d31094c55988b49cc5  ../fne_entry.py
+df22d611b3cd6da4d3976d080ac10e403b123e65ed1ab751bf1d2ef0a997a9a4  ../overlay/train_siglip2.py
+b693a2b2e898e7da496fed403aa353867c8596a98108eb8ea2661b495d6c8ba9  ../relation/rel_flickr25k.npz
+d40a2b85446960a215351d4af3a9e8f598955582ef61fda9e168fd6db8dd81f7  ../../stageCK/compact_save.py
+4faf827171f2c02b07785e7cf67f38e50ec40f1c36167498796956fb561586f9  ../../stageL/run_queue_main.sh
+9db8dffb57b37e519aa74d471ea8fff77ce6d1d62c7d5fb704811b2b885f5213  ../../stageRA/summarize_rcd.py
+8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb  ../../stageRA/postbio_score.py
+b0c4af1b88ed90499a9542d3964793554ebfe15e9babacf9755c33fffa3f00b2  ../../stagePD/offline_mideval.py
+3e84849e009465cdb79ea15efa1f443845d8dd0f23e23d160fd36699204c613d  ../../stagePD/codon_word_decoding.py
+58a5cf40535278f908b9843469b131696e7cc3db982cbf148565dda7411f2b99  ../../stageRA/codon_distance_sharing.py
+bb1dc68e320d06d3ccbbb7e031403d76b83f5630087b2c4db7d2c972c3ae6d76  ../../stageRA/collision_decomp.py

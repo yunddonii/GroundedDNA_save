@@ -1,0 +1,77 @@
+1c1,4
+< """(2026-11-24, v3 after the supervision's static review of v2: audit_cleanup_v2_20261124.txt; v1 and v2 files are kept unchanged)
+---
+> """(2026-11-24, v4 = v3 + the two fixes of audit_cleanup_v3_20261124.txt: any non-Abort error or interrupt ends with a non-zero rc and an
+> "incomplete" summary, the in-flight action is marked uncertain; the survivor identity check runs before every action incl. slim; the pretrained
+> reference is pinned to the local revision with local_files_only. v1, v2 and v3 files are kept unchanged.)
+> v3 header (kept): v3 after the supervision's static review of v2: audit_cleanup_v2_20261124.txt
+18,19c21,24
+< 4. Any failed check, refusal or reload mismatch: the file is kept, the record is flushed, and the program stops with exit code 2.
+<    Exit code 0 means every executed action passed its checks; the summary json holds deleted / slimmed / skipped / failed counts.
+---
+> 4. Any failed check, refusal or reload mismatch (Abort, raised before any change of that file): the file is kept, the record is flushed,
+>    exit code 2. Any other exception: exit code 3; KeyboardInterrupt: exit code 130; in both cases the in-flight action is logged as
+>    "uncertain - check manually" (no success or no-change is assumed). The summary json is written as status "running" at the start and as
+>    "complete" (rc 0) only after the last action; any other ending writes status "failed" / "interrupted". A stale summary is not evidence.
+29c34
+< HFNAME = "openai/clip-vit-base-patch16"
+---
+> HFNAME = "openai/clip-vit-base-patch16"; HFREV = "57c216476eefef5ab752ec549e440a49ae4ae5f3"
+69,70c74,79
+<     st = os.stat(p)
+<     return [st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns]
+---
+>     """file identity incl. content: (device, inode, size, mtime, ctime, sha256). Inode reuse within one timestamp tick cannot fake the hash."""
+>     st = os.stat(p); hsh = hashlib.sha256()
+>     with open(p, "rb") as f:
+>         for chunk in iter(lambda: f.read(1 << 22), b""):
+>             hsh.update(chunk)
+>     return [st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns, hsh.hexdigest()]
+160c169
+<         m = CLIPModel.from_pretrained(HFNAME)
+---
+>         m = CLIPModel.from_pretrained(HFNAME, revision=HFREV, local_files_only=True)
+280c289,290
+<     summ = os.path.join(HERE, "summary_v3.json"); rc = 0; t0 = time.time(); done_runs = {}
+---
+>     summ = os.path.join(HERE, "summary_v3.json"); rc = None; status = "running"; t0 = time.time(); done_runs = {}; inflight = None
+>     json.dump({"status": "running", "rc": None, "started": time.strftime("%Y-%m-%d %H:%M:%S")}, open(summ, "w"), indent=1)
+283c293
+<             rd = os.path.join(ROOT, a["run"]); rec = dict(a, t=time.strftime("%Y-%m-%d %H:%M:%S"))
+---
+>             rd = os.path.join(ROOT, a["run"]); rec = dict(a, t=time.strftime("%Y-%m-%d %H:%M:%S")); inflight = a   # conservative: uncertain from here
+291a302,303
+>                 check_survivor_unchanged(rd, a, sv)                              # every action, slim included
+>                 inflight = a
+297d308
+<                     check_survivor_unchanged(rd, a, sv)
+302a314
+>                 inflight = None
+304c316
+<                 rec.update(result="failed", detail=str(e)); cnt["failed"] += 1
+---
+>                 rec.update(result="failed", detail=str(e) + " (raised before any change of this file; original kept)"); cnt["failed"] += 1
+306c318
+<                 rc = 2
+---
+>                 rc = 2; status = "failed"; inflight = None
+310a323,330
+>         if rc is None:
+>             rc = 0; status = "complete"
+>     except KeyboardInterrupt:
+>         rc = 130; status = "interrupted"
+>     except Exception as e:                                                       # noqa: BLE001 - any other error ends the run as failed
+>         rc = 3; status = "failed"; cnt["failed"] += 1
+>         log.write(json.dumps({"run": inflight["run"] if inflight else None, "path": inflight["path"] if inflight else None, "result": "failed",
+>                               "detail": f"{type(e).__name__}: {e}", "t": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n"); log.flush()
+312c332,335
+<         json.dump({"counts": cnt, "planned": len(acts), "reviewed": len(R["actions"]), "dropped_not_executed": len(dropped), "executed": sum(cnt.values()), "rc": rc, "hf_revision": _HF.get("revision"),
+---
+>         if inflight is not None and status in ("failed", "interrupted"):
+>             log.write(json.dumps({"run": inflight["run"], "op": inflight["op"], "path": inflight["path"], "result": "uncertain - check manually",
+>                                   "detail": f"run ended ({status}) while this action was in flight", "t": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n"); log.flush()
+>         json.dump({"status": status, "counts": cnt, "planned": len(acts), "reviewed": len(R["actions"]), "dropped_not_executed": len(dropped), "executed": sum(cnt.values()), "rc": rc, "hf_revision": _HF.get("revision"),
+314c337
+<     print(("STOPPED on a failed check" if rc else "done") + f" {cnt}", flush=True)
+---
+>     print(("done" if rc == 0 else f"STOPPED ({status}, rc {rc})") + f" {cnt}", flush=True)

@@ -1,0 +1,7 @@
+TMUX_RUN_START=2026-12-02 19:29:45  SESSION=fig3b_v2_20261202
+TMUX_RUN_CMD=env -u PYTHONPATH CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 GDNA_NUM_SEMANTIC_PARTS=5 timeout -k 60 3600 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/fig3b.py /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261202_fig3b 
+coco {'queries_equal_stored': True, 'codon_picks_equal_stored': True, 'top10_current_and_first_baseline_equal_stored': True} {'CURRENT': {'eligible': {'mean': 0.9240000000000002, 'n': 225}, 'all_labelled': {'mean': 0.8804000000000001, 'n': 1000}}, 'CroVCA': {'eligible': {'mean': 0.9346666666666668, 'n': 225}, 'all_labelled': {'mean': 0.8815, 'n': 1000}}, 'SDC': {'eligible': {'mean': 0.9364444444444444, 'n': 225}, 'all_labelled': {'mean': 0.895, 'n': 1000}}}
+nus {'queries_equal_stored': True, 'codon_picks_equal_stored': True, 'top10_current_and_first_baseline_equal_stored': True} {'CURRENT': {'eligible': {'mean': 0.9140877598152425, 'n': 433}, 'all_labelled': {'mean': 0.8804761904761905, 'n': 1050}}, 'OH': {'eligible': {'mean': 0.9064665127020787, 'n': 433}, 'all_labelled': {'mean': 0.8704761904761905, 'n': 1050}}, 'CroVCA': {'eligible': {'mean': 0.9057736720554274, 'n': 433}, 'all_labelled': {'mean': 0.8736190476190476, 'n': 1050}}}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=89
+TMUX_RUN_END=2026-12-02 19:31:14

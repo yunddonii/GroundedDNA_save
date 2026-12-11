@@ -1,0 +1,74 @@
+{
+ "spec": "spec_real_coco_20261201.json",
+ "spec_sha256": "52dff0270b8e3b04d3ac9fe30da175d1914776493984bb04f985894d5570a154",
+ "models": {
+  "CURRENT_s42": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_coco_s42.npz",
+   "sha256": "f44f7eb00acfeb600e9d68bce7c58fcba9f289e15dfa9c1f2db42bf4591cdd98"
+  },
+  "CURRENT_s43": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_coco_s43.npz",
+   "sha256": "73ed8e4584e88f5323b9149ff4084877bd1264f1cb1e9e078a0c02a03d5ff8d7"
+  },
+  "CURRENT_s44": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_coco_s44.npz",
+   "sha256": "fd4ea05c1b32acc17fc2e5714c57f235567ebbf7e23f4b19295da093c7d9db3a"
+  },
+  "OFF_s42": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/OFF_coco_s42.npz",
+   "sha256": "13595e4878d0539d772df4be51894f03188da591dee72220f92c947934974764"
+  },
+  "OFF_s43": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/OFF_coco_s43.npz",
+   "sha256": "2c5b716af23bb0a6d9b48b1d25ce5c628024e36219106294688720d7da6842f0"
+  },
+  "OFF_s44": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/OFF_coco_s44.npz",
+   "sha256": "edc0694f0e6105fc711ded13b143fac9e9ada43d594b578d3e5b9bdc45f11662"
+  },
+  "CPD_s42": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_coco_s42.npz",
+   "sha256": "6ef71fd1ec78048a833e1c3aac8d524eebc03a22739c31722217059f9798ec0c"
+  },
+  "bihalf_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/bihalf_s42_gf.npz",
+   "sha256": "8063c32a08e5b7a05175bbbbf4a4b5d57fcd9fff3db69d8fd83f2e809e9934dd"
+  },
+  "cibhash_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/cibhash_s42_gf.npz",
+   "sha256": "81e733b12dbe51ea2503529f8b7401704d1035dbf9231dd2fbf29d68e3c05b08"
+  },
+  "cimon_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/cimon_s42_gf.npz",
+   "sha256": "1ac2ac177ee64ecf8fbef415527095d3ee77484743a683530cbc1e82d961c29a"
+  },
+  "crovca_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/crovca_s42_gf.npz",
+   "sha256": "ea809bf39245cdaa9e44ee48d30c4b8c337e9a2e5e10368fd27980d47ff03393"
+  },
+  "greedyhash_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/greedyhash_s42_gf.npz",
+   "sha256": "0fe9b98e0d5948d013454f4b0ffb955ae2a27ad7346f8a1f5a864b10d07a65a3"
+  },
+  "hhch_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/hhch_s42_gf.npz",
+   "sha256": "910cc0bf90a4f423741bdf7047963ed3b4c6a23d1c62b494c9f62757e98c506f"
+  },
+  "mls3rduh_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/mls3rduh_s42_gf.npz",
+   "sha256": "9c6b5eb288f7a0ac8e4996e5f52c9e40ed03ceac2bd82b70e83b15659da4d0f2"
+  },
+  "oh_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/oh_s42_gf.npz",
+   "sha256": "aabab65fca59d3c862f38b8cf790426de4990c3672fb6902e62bacc82d1fceac"
+  },
+  "sdc_paper_s42_gf": {
+   "codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/codes/sdc_paper_s42_gf.npz",
+   "sha256": "2aa3d963da6392798202ed3dceb03ed062a93d927a52e9c561085af6ac5a2158"
+  }
+ },
+ "query_ids_sha256": "8fd89af078ee9176c7777481cfef86207bc41770d96e3c76cf2409bad8dc0a8b",
+ "gallery_ids_sha256": "97567e35751408049bdeaba1778cc44d3d8dd0230f1daa3afafce515536f7482",
+ "n_query": 1000,
+ "n_gallery": 9000
+}

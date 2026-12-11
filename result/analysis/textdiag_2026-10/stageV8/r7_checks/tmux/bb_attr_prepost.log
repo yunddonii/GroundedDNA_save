@@ -1,0 +1,8 @@
+TMUX_RUN_START=2026-11-25 06:21:27  SESSION=bb_attr_prepost
+TMUX_RUN_CMD=bash /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/sb_attr/run.sh 
+pre: 63 failed, 231 passed, 7 warnings in 72.72s (0:01:12) rc=1  failed=63
+post: 63 failed, 231 passed, 7 warnings in 73.12s (0:01:13) rc=1  failed=63
+pre-vs-post failed-set diff lines: 0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=75
+TMUX_RUN_END=2026-11-25 06:22:42

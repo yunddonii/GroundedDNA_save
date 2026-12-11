@@ -1,0 +1,19 @@
+TMUX_RUN_START=2026-11-29 00:24:54  SESSION=maq_run2_20261128
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageMAQ/run_maq.sh 
+[maq] start 2026-11-29 00:24:57 KST
+[maq] flickr preflight ok
+[maq] nus preflight ok
+[maq] coco preflight ok
+[maq] flickr extract 2026-11-29 00:25:35
+[maq] flickr score 2026-11-29 00:25:56
+[maq-cap] total 1086731 bytes, cap 2147483648, missing 0 -> ok
+[maq] nus extract 2026-11-29 00:26:55
+[maq] nus score 2026-11-29 00:27:23
+[maq-cap] total 2361529 bytes, cap 2147483648, missing 0 -> ok
+[maq] coco extract 2026-11-29 00:29:31
+[maq] coco score 2026-11-29 00:29:58
+[maq-cap] total 2259269 bytes, cap 2147483648, missing 0 -> ok
+[maq] ok 2026-11-29 00:32:08 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=434
+TMUX_RUN_END=2026-11-29 00:32:08

@@ -1,0 +1,112 @@
+TMUX_RUN_START=2026-11-27 18:46:31  SESSION=v8bb_VB2D0_cells
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/launch_cells_guarded_20261127.sh 3\ 4\ 5 
+smoke_ok used: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out_recovery_VB2D0_smoke_v2/smoke_ok_v2.json
+=== td1_flickr_V6fK64apG0PSVB2D0_N9_s42 rc=0 2026-11-27 18:53:03
+=== td1_nus_V6fK64apG0PSVB2D0_N9_s42 rc=0 2026-11-27 18:59:10
+=== td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 rc=0 2026-11-27 19:38:29
+  args v2: D-b defaults filled into the CPD reference (absent there): ['clip_text_suffix', 'clip_text_suffix_lr', 'train_clip_text_blocks']
+  args v2: D-b defaults filled into the CPD reference (absent there): ['clip_text_suffix', 'clip_text_suffix_lr', 'train_clip_text_blocks']
+  args v2: D-b defaults filled into the CPD reference (absent there): ['clip_text_suffix', 'clip_text_suffix_lr', 'train_clip_text_blocks']
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 rc 0
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42: target run dir exists exactly once (1 found)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42: CPD reference run dir td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42 exists exactly once (1 found)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42: args / epoch / log / checkpoint checks ran (both run dirs unique)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 args = CPD (3 D-b default-off keys filled only where CPD lacks them) + _pfx10 paths + VB2 suffix keys + weight_decay 0.0
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 log.csv: exactly epochs 0..44, full rows, train_* / val_* finite
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 [clip-suffix] active line in the training log
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 [clip-suffix] init from the verified snapshot line in the training log
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 VB2: one optimizer-group line, 32 tensors, lr 1e-05
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 VB2: effective lr 1.000e-05 printed for all 45 epochs
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 VB2D0: the one vision optimizer-group line says weight_decay=0.0
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 VB2D0: 'effective lr 1.000e-05, weight_decay 0.0' printed once for each epoch 0..44
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 VB2D0: no [clip-text-suffix] line (no text suffix)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 final: 32 vision suffix tensors all finite, no text suffix tensor
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 final: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 final: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 final: no backbone.* tensor (slim / compact format)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 final: VB2 copy differs from the pretrained blocks
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 e044: 32 vision suffix tensors all finite, no text suffix tensor
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 e044: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 e044: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 e044: no backbone.* tensor (slim / compact format)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15VB2D0_N44_s42 e044: VB2 copy differs from the pretrained blocks
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 rc 0
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42: target run dir exists exactly once (1 found)
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42: CPD reference run dir td1_nus_V6fK64apG0PSCPD_N9_s42 exists exactly once (1 found)
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42: args / epoch / log / checkpoint checks ran (both run dirs unique)
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 args = CPD (3 D-b default-off keys filled only where CPD lacks them) + _pfx10 paths + VB2 suffix keys + weight_decay 0.0
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 log.csv: exactly epochs 0..9, full rows, train_* / val_* finite
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 [clip-suffix] active line in the training log
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 [clip-suffix] init from the verified snapshot line in the training log
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 VB2: one optimizer-group line, 32 tensors, lr 1e-05
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 VB2: effective lr 1.000e-05 printed for all 10 epochs
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 VB2D0: the one vision optimizer-group line says weight_decay=0.0
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 VB2D0: 'effective lr 1.000e-05, weight_decay 0.0' printed once for each epoch 0..9
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 VB2D0: no [clip-text-suffix] line (no text suffix)
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 final: 32 vision suffix tensors all finite, no text suffix tensor
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 final: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 final: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 final: no backbone.* tensor (slim / compact format)
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 final: VB2 copy differs from the pretrained blocks
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 e009: 32 vision suffix tensors all finite, no text suffix tensor
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 e009: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 e009: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 e009: no backbone.* tensor (slim / compact format)
+[PASS] td1_nus_V6fK64apG0PSVB2D0_N9_s42 e009: VB2 copy differs from the pretrained blocks
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 rc 0
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42: target run dir exists exactly once (1 found)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42: CPD reference run dir td1_flickr_V6fK64apG0PSCPD_N9_s42 exists exactly once (1 found)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42: args / epoch / log / checkpoint checks ran (both run dirs unique)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 args = CPD (3 D-b default-off keys filled only where CPD lacks them) + _pfx10 paths + VB2 suffix keys + weight_decay 0.0
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 log.csv: exactly epochs 0..9, full rows, train_* / val_* finite
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 [clip-suffix] active line in the training log
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 [clip-suffix] init from the verified snapshot line in the training log
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 VB2: one optimizer-group line, 32 tensors, lr 1e-05
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 VB2: effective lr 1.000e-05 printed for all 10 epochs
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 VB2D0: the one vision optimizer-group line says weight_decay=0.0
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 VB2D0: 'effective lr 1.000e-05, weight_decay 0.0' printed once for each epoch 0..9
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 VB2D0: no [clip-text-suffix] line (no text suffix)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 final: 32 vision suffix tensors all finite, no text suffix tensor
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 final: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 final: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 final: no backbone.* tensor (slim / compact format)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 final: VB2 copy differs from the pretrained blocks
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 e009: 32 vision suffix tensors all finite, no text suffix tensor
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 e009: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 e009: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 e009: no backbone.* tensor (slim / compact format)
+[PASS] td1_flickr_V6fK64apG0PSVB2D0_N9_s42 e009: VB2 copy differs from the pretrained blocks
+[PASS] coco_T10W15 mideval: output parsed
+[PASS] coco_T10W15 mideval: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] coco_T10W15 decoding: output parsed
+[PASS] coco_T10W15 decoding: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] coco_T10W15 near: output parsed
+[PASS] coco_T10W15 near: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] coco_T10W15 collision: output parsed
+[PASS] coco_T10W15 collision: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] coco_T10W15 usage: output parsed
+[PASS] coco_T10W15 usage: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] nus_base mideval: output parsed
+[PASS] nus_base mideval: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] nus_base decoding: output parsed
+[PASS] nus_base decoding: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] nus_base near: output parsed
+[PASS] nus_base near: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] nus_base collision: output parsed
+[PASS] nus_base collision: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] nus_base usage: output parsed
+[PASS] nus_base usage: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base mideval: output parsed
+[PASS] flickr25k_base mideval: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base decoding: output parsed
+[PASS] flickr25k_base decoding: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base near: output parsed
+[PASS] flickr25k_base near: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base collision: output parsed
+[PASS] flickr25k_base collision: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base usage: output parsed
+[PASS] flickr25k_base usage: suffix path used ([clip-suffix] active in the scorer log)
+run_vb2d0_v3 cells VB2D0 rc=0 2026-11-27 19:46:12
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=3593
+TMUX_RUN_END=2026-11-27 19:46:24

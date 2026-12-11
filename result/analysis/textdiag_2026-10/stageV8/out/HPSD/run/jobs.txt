@@ -1,0 +1,15 @@
+coco mideval HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+coco decoding HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+coco near HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+coco collision HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+coco usage HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+nus mideval HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+nus decoding HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+nus near HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+nus collision HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+nus usage HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+flickr25k mideval HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+flickr25k decoding HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+flickr25k near HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+flickr25k collision HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD
+flickr25k usage HPSD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPSD

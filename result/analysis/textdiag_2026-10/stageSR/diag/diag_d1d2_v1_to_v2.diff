@@ -1,0 +1,102 @@
+--- diag_d1d2_v1_8162a9c5.py	2026-11-25 22:32:24.013124805 +0900
++++ diag_d1d2.py	2026-11-25 22:55:04.596668631 +0900
+@@ -26,9 +26,17 @@
+     purity of code k = (# eligible gallery images in k whose main object is c) / (# ALL eligible gallery images in k,
+     before any top-10 filtering); weighted purity = sum_k (n_ck / n_c) * purity_k. Aggregates: macro mean over the 10
+     categories, and micro weighted purity over all their images.
+-Usage: diag_d1d2.py --codes CURRENT_s42=PATH.npz --out OUT.json
++Scope (v2, supervision 22:51): the production entry (main) is fixed to ONE previously validated code file -- the SR
++attempt-2 CURRENT s42 COCO code (sha256 f44f7eb0..., its extraction sidecar and V4 record) -- and is not a general
++validator of arbitrary --codes. It refuses SR modules imported from anywhere but the production stageSR directory
++(the SR_SRC hook exists for synthetic tests only; the launcher also strips SR_SRC and PYTHONPATH). Axes are built with
++with_captions=False (only O is used). Reads (traced 2026-11-25): setting1 train.txt / test.txt / database.txt (ID lists:
++train rows and the official-row disjointness assert only, no label content of official rows), instances_val2014.json
++(category names) and both instance files (D-1), plus the one code file.
++Usage: diag_d1d2.py --codes CURRENT_s42=<the fixed path> --out OUT.json
+ """
+ import argparse
++import io
+ import json
+ import math
+ import os
+@@ -46,6 +54,13 @@
+ import sr_metrics as SM  # noqa: E402
+ import sr_score as SC  # noqa: E402
+ 
++PROD_SR = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR"
++CODES_DIR = PROD_SR + "/out/codes_attempt2_20261125"
++CURRENT_NAME = "CURRENT_s42"
++CURRENT_PATH = CODES_DIR + "/CURRENT_coco_s42.npz"
++CURRENT_SHA = "f44f7eb00acfeb600e9d68bce7c58fcba9f289e15dfa9c1f2db42bf4591cdd98"
++CURRENT_SIDECAR = CODES_DIR + "/CURRENT_coco_s42.json"
++CURRENT_V4 = CODES_DIR + "/CURRENT_coco_s42_v4.json"
+ NA_LEVELS = {"codeword": "NA (not stored in the attempt-2 code files)", "raw_codon": "NA (not stored in the attempt-2 code files)"}
+ 
+ 
+@@ -180,7 +195,43 @@
+             "aggregate": agg, "note": "dispersion / purity description; not causal evidence about the balance loss"}
+ 
+ 
+-def run(axes, z, loader=load_instances):
++def production_modules():
++    """The SR modules actually imported must be the production stageSR files (refuse a synthetic SR_SRC)."""
++    mods = {"sr_axes": AX, "sr_data": D, "sr_metrics": SM, "sr_score": SC, "sr_text": AX.T}
++    prod = os.path.realpath(PROD_SR)
++    bad = {k: m.__file__ for k, m in mods.items() if os.path.dirname(os.path.realpath(m.__file__)) != prod}
++    if bad:
++        raise DiagError(f"SR modules not imported from the production directory {PROD_SR}: {bad}")
++    return {k: {"path": os.path.realpath(m.__file__), "sha256": sha(m.__file__)} for k, m in mods.items()}
++
++
++def load_fixed_codes(spec):
++    """Only the one validated CURRENT s42 code file: exact name, path, sha256 of the bytes actually loaded, and the
++    upstream extraction sidecar / V4 record that validated it."""
++    name, _, path = spec.partition("=")
++    if name != CURRENT_NAME or os.path.realpath(path) != os.path.realpath(CURRENT_PATH):
++        raise DiagError(f"--codes must be {CURRENT_NAME}={CURRENT_PATH} (this entry is not a general validator)")
++    with open(CURRENT_PATH, "rb") as f:
++        raw = f.read()
++    import hashlib
++    got = hashlib.sha256(raw).hexdigest()
++    if got != CURRENT_SHA:
++        raise DiagError(f"code file sha256 {got} != {CURRENT_SHA}")
++    with open(CURRENT_SIDECAR) as f:
++        side = json.load(f)
++    with open(CURRENT_V4) as f:
++        v4 = json.load(f)
++    if side.get("npz_sha256") != CURRENT_SHA:
++        raise DiagError("extraction sidecar does not record this code file")
++    if not (v4.get("pass") is True and v4.get("arm") == "CURRENT" and v4.get("dataset") == "coco" and int(v4.get("seed", -1)) == 42):
++        raise DiagError("V4 record is not a PASS for CURRENT coco s42")
++    z = dict(np.load(io.BytesIO(raw)))
++    return z, {"name": name, "path": CURRENT_PATH, "sha256": got, "sidecar": CURRENT_SIDECAR, "sidecar_sha256": sha(CURRENT_SIDECAR),
++               "v4": CURRENT_V4, "v4_sha256": sha(CURRENT_V4), "scope": "the one previously validated CURRENT s42 code file"}
++
++
++def run(axes, z, loader=None):
++    loader = loader or load_instances
+     root = D.DS_ROOT["coco"]
+     q, g = SC.check_internal(z, axes["_paths"], root, "codes")
+     if not np.array_equal(np.asarray(z["q_labels"]).astype(np.int8), axes["_labels"][q]) or \
+@@ -226,16 +277,15 @@
+     ap.add_argument("--out", required=True)
+     a = ap.parse_args(argv)
+     t0 = time.time()
++    deps = production_modules()                      # before anything is read
+     if os.path.exists(a.out):
+         raise DiagError(f"{a.out} exists")
+-    name, path = a.codes.split("=", 1)
+-    z = dict(np.load(path))
+-    axes = AX.build_axes("coco")
++    z, codes = load_fixed_codes(a.codes)
++    axes = AX.build_axes("coco", with_captions=False)
+     out = run(axes, z)
+-    out.update({"codes": {"name": name, "path": path, "sha256": sha(path)},
++    out.update({"codes": codes, "dependencies": deps,
+                 "instances": {s: {"path": D.INSTANCES[s], "sha256": sha(D.INSTANCES[s])} for s in D.INSTANCES},
+-                "tool_sha256": {"diag_d1d2": sha(os.path.abspath(__file__)), "sr_axes": sha(AX.__file__),
+-                                "sr_metrics": sha(SM.__file__), "sr_score": sha(SC.__file__), "sr_data": sha(D.__file__)},
++                "tool_sha256": {"diag_d1d2": sha(os.path.abspath(__file__))},
+                 "status": "reference values; not an upper bound; not causal evidence", "seconds": round(time.time() - t0, 1)})
+     with open(a.out + ".tmp", "w") as f:
+         json.dump(out, f, indent=1)

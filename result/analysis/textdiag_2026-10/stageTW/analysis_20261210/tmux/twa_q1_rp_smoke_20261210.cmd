@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -uo pipefail
+env CUDA_VISIBLE_DEVICES=0 GDNA_SNAP=/home/yschoi/gdna_textdiag GDNA_NUM_SEMANTIC_PARTS=5 OMP_NUM_THREADS=8 timeout --kill-after=30 1800 env -u PYTHONPATH /home/yschoi/.conda/envs/dna_hashing/bin/python -I -B /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/router_probe.py --run /home/yschoi/GroundedDNA/result/261204+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s42+bs+64+e+60+proj_lr+0.001 --ckpt epoch_ckpt/e044/model_state_dict.pth --targets /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/coco_targets_v6c1f.npz --n 1000 --modes D --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/analysis_20261210/out_q1_router/smoke_BU0_s42_e044_D.json 

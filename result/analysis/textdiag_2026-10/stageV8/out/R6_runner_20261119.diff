@@ -1,0 +1,85 @@
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_r6/gen_step.py	2026-11-19 04:38:03.512657730 +0900
++++ gen_step.py	2026-11-19 04:38:03.544654814 +0900
+@@ -54,9 +54,16 @@
+     "TXS": {ds: ["--text_hash_ntxent_view", "clean"] + _RELNPZ(ds) + ["--text_hash_ntxent_target", "relation", "--text_hash_relation_alpha", "0.5"]
+             for ds in ("coco", "nus", "flickr")},
+ })
++# (2026-11-19, round 6; PREREGISTRATION_R6_NULL.md, DESIGN_R6_NULL_GLOBAL.md C2) dustbin column with image-only eligibility, from CURRENT:
++# NUL = local 4 + dustbin; NULG = NUL + the null-pooled value mixed into the global token.
++ARMS.update({
++    "G1V12": [],                                                # CURRENT unchanged under the round-6 source (identity + parser reference)
++    "NUL": ["--routing_dustbin_kappa", "1.0"],
++    "NULG": ["--routing_dustbin_kappa", "1.0", "--null_to_global"],
++})
+ # flags of an arm that REPLACE a value already in the CURRENT command (argparse keeps the last occurrence); every other arm flag must be new
+ OVERRIDES = {"CMR": {"--free_router", "--lambda_plan_distill", "--lambda_anchor_distill", "--plan_distill_target"}}
+-SMOKE_ONLY = {"G1V8", "G1V9", "G1V10", "G1V11"}
++SMOKE_ONLY = {"G1V8", "G1V9", "G1V10", "G1V11", "G1V12"}
+ SMOKE_STOP = 1
+ OUT = os.path.join(HERE, "cmds")
+ 
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_r6/compare_step.py	2026-11-19 04:38:03.512657730 +0900
++++ compare_step.py	2026-11-19 04:38:03.548654449 +0900
+@@ -58,7 +58,12 @@
+ # CURRENT unchanged under it, checked against G1V10 + these keys; TXD / TXS use the G1V11 run as parser reference.
+ NEWKEYS5 = {"text_hash_ntxent_view": "aug", "text_hash_relation_alpha": "0.5"}
+ ROUND5 = {"TXD", "TXS"}
++# (2026-11-19, round 6) the source gained --routing_dustbin_kappa and --null_to_global; G1V12 = CURRENT unchanged under it, checked against
++# G1V11 + these keys; NUL / NULG use the G1V12 run as parser reference.
++NEWKEYS6 = {"routing_dustbin_kappa": "None", "null_to_global": "False"}
++ROUND6 = {"NUL", "NULG"}
+ _TXNPZ = {g: _RELF({"coco_T10W15": "coco", "nus_base": "nus", "flickr25k_base": "flickr25k"}[g]) for g in ("coco_T10W15", "nus_base", "flickr25k_base")}
++ARMFLAGS.update({"G1V12": {}, "NUL": {"routing_dustbin_kappa": "1.0"}, "NULG": {"routing_dustbin_kappa": "1.0", "null_to_global": "True"}})
+ ARMFLAGS.update({"G1V11": {},
+                  "TXD": {g: {"text_hash_ntxent_view": "clean", "caption_relation_npz": p} for g, p in _TXNPZ.items()},
+                  "TXS": {g: {"text_hash_ntxent_view": "clean", "caption_relation_npz": p, "text_hash_ntxent_target": "relation",
+@@ -78,7 +83,9 @@
+         "RLX": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_caption_relation_excluded", ">0")],
+         "RLO": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_loss_cibhash_ntxent", "!=cur")],
+         "CIR": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0")],
+-        "G1V11": [("*", "ALL==cur")],
++        "G1V11": [("*", "ALL==cur")], "G1V12": [("*", "ALL==cur")],
++        "NUL": [("train_loss_plan_distill", "!=cur"), ("train_routing_null_eligible_frac", ">0")],
++        "NULG": [("train_loss_plan_distill", "!=cur"), ("train_routing_null_eligible_frac", ">0"), ("train_routing_null_global_weight", ">0")],
+         "TXD": [("train_loss_text_hash_ntxent_add", "!=cur"), ("train_text_hash_clean_discriminative", ">0"), ("train_loss_caption_relation", "==0")],
+         "TXS": [("train_loss_text_hash_ntxent_add", "!=cur"), ("train_text_hash_clean_discriminative", ">0"), ("train_loss_caption_relation", "==0")]}
+ # lines the cell log must contain (relation arms): binding, the first clean forward's state / RNG check, the first-batch report
+@@ -191,6 +198,16 @@
+         assert not any(k in ref for k in NEWKEYS3), "a declared round-3 key already exists in the G1V9 args"
+         ref.update(NEWKEYS3)
+         want = dict(cur); want.update({k: ref[k] for k in ref if k not in cur}); return want
++    if arm == "G1V12":                                              # (2026-11-19) checked against the G1V11 run (identity verified) + the round-6 keys
++        assert os.path.isfile(os.path.join(OUT, "G1V11_smoke", "smoke_ok.json")), "G1V11 has not passed"
++        ref = B.args_of(B.rdir(G.smoke_tag("G1V11")))
++        assert not any(k in ref for k in NEWKEYS6), "a declared round-6 key already exists in the G1V11 args"
++        ref.update(NEWKEYS6)
++        want = dict(cur); want.update({k: ref[k] for k in ref if k not in cur}); return want
++    if arm in ROUND6:                                               # round-6 arms: the G1V12 run (identity verified) is the parser reference
++        assert os.path.isfile(os.path.join(OUT, "G1V12_smoke", "smoke_ok.json")), "G1V12 has not passed: no parser reference for this arm"
++        ref = B.args_of(B.rdir(G.smoke_tag("G1V12")))
++        want = dict(cur); want.update({k: ref[k] for k in ref if k not in cur}); want.update(ARMFLAGS[arm]); return want
+     if arm == "G1V11":                                              # (2026-11-19) checked against the G1V10 run (identity verified) + the round-5 keys
+         assert os.path.isfile(os.path.join(OUT, "G1V10_smoke", "smoke_ok.json")), "G1V10 has not passed"
+         ref = B.args_of(B.rdir(G.smoke_tag("G1V10")))
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_r6/check_step.py	2026-11-19 04:38:03.512657730 +0900
++++ check_step.py	2026-11-19 04:38:03.548654449 +0900
+@@ -17,7 +17,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__)); TD = os.path.dirname(HERE)
+ OUT = os.path.join(HERE, "out"); CUR = os.path.join(TD, "stageV7", "out_v4", "CURRENT", "collision")
+ GROUPS = {"coco_T10W15": 9000, "nus_base": 9450, "flickr25k_base": 4500}; SEEDS = (42, 43, 44); K = 64
+-MONOTONE = {"CCOT", "CMR", "CWQ", "RLA", "RLB", "RLC", "G0E", "BHC", "RBH", "RLX", "RLO", "CIR", "TXD", "TXS"}   # round 3 (2026-11-18): the head still reads the quantised codeword only; argmax at deployment   # round 2 (2026-11-17): gate off, head reads the quantised codeword, no residual (flags unchanged)          # CMR, CWQ (2026-11-17): global gate off, codon head reads the quantised codeword only, no codon residual (flags unchanged from CURRENT)
++MONOTONE = {"CCOT", "CMR", "CWQ", "RLA", "RLB", "RLC", "G0E", "BHC", "RBH", "RLX", "RLO", "CIR", "TXD", "TXS", "NUL", "NULG"}   # round 3 (2026-11-18): the head still reads the quantised codeword only; argmax at deployment   # round 2 (2026-11-17): gate off, head reads the quantised codeword, no residual (flags unchanged)          # CMR, CWQ (2026-11-17): global gate off, codon head reads the quantised codeword only, no codon residual (flags unchanged from CURRENT)
+ RUNS = "/data/yschoi/gdna_p3exec_authority/runs"
+ sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+ cnt = lambda x: isinstance(x, int) and not isinstance(x, bool) and x >= 0
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_r6/make_pins.sh	2026-11-19 04:38:03.512657730 +0900
++++ make_pins.sh	2026-11-19 04:38:03.548654449 +0900
+@@ -5,7 +5,7 @@
+ ARM=$1; WT=/home/yschoi/gdna_textdiag; TD=$WT/result/analysis/textdiag_2026-10; O=$TD/stageV8; P=$O/PINS_$ARM.txt
+ [ ! -e $P ] || { echo "$P exists"; exit 1; }
+ ls $O/cmds/*PS${ARM}SMK*_s42.cmd > /dev/null
+-{ for f in $WT/model_siglip2.py $WT/loss_siglip2.py $WT/train_siglip2.py $WT/config.py $WT/models/semantic_router.py $WT/dataloaders.py $WT/tests/test_cibhash_visual_token_stage.py $WT/tests/test_caption_relation.py $WT/dna_utils/caption_relation.py $WT/tests/test_codon_bihalf.py $WT/tests/test_caption_relation_exclude.py $WT/tests/test_rla_local_off.py $WT/tests/test_cibhash_slot_norm.py $O/PREREGISTRATION_R3_BHC.md $O/PREREGISTRATION_R3_COMBO.md $O/PREREGISTRATION_R3_RLO.md $WT/tests/test_codon_relation.py $O/PREREGISTRATION_R4_CIR.md $WT/tests/test_text_hash_clean.py $O/PREREGISTRATION_R5_TXDS.md $O/compare_combo.py \
++{ for f in $WT/model_siglip2.py $WT/loss_siglip2.py $WT/train_siglip2.py $WT/config.py $WT/models/semantic_router.py $WT/dataloaders.py $WT/tests/test_cibhash_visual_token_stage.py $WT/tests/test_caption_relation.py $WT/dna_utils/caption_relation.py $WT/tests/test_codon_bihalf.py $WT/tests/test_caption_relation_exclude.py $WT/tests/test_rla_local_off.py $WT/tests/test_cibhash_slot_norm.py $O/PREREGISTRATION_R3_BHC.md $O/PREREGISTRATION_R3_COMBO.md $O/PREREGISTRATION_R3_RLO.md $WT/tests/test_codon_relation.py $O/PREREGISTRATION_R4_CIR.md $WT/tests/test_text_hash_clean.py $O/PREREGISTRATION_R5_TXDS.md $WT/tests/test_routing_dustbin.py $O/PREREGISTRATION_R6_NULL.md $O/DESIGN_R6_NULL_GLOBAL.md $O/null_stats.py $O/compare_combo.py \
+    $TD/stagePCM/relation/pcm_rel_coco.npz $TD/stagePCM/relation/pcm_rel_coco.json $TD/stagePCM/relation/pcm_rel_nus.npz $TD/stagePCM/relation/pcm_rel_nus.json $TD/stagePCM/relation/pcm_rel_flickr25k.npz $TD/stagePCM/relation/pcm_rel_flickr25k.json \
+    $TD/stageV6/fixed_sgp_lr05/storage_entry.py $TD/stageV6/cmds_lam/td1_coco_V6c1fK64apG0PSLT10W15_N44_s42.cmd $TD/stageV6/cmds_v6f/td1_nus_V6fK64apG0PS_N9_s42.cmd $TD/stageV6/cmds_v6f/td1_flickr_V6fK64apG0PS_N9_s42.cmd \
+    $TD/stageRA/postbio_score.py $TD/stagePD/codon_word_decoding.py $TD/stagePD/offline_mideval.py $TD/stageRA/codon_distance_sharing.py $TD/stageRA/collision_decomp.py $TD/precheck/global_stratified.py \

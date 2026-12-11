@@ -1,0 +1,48 @@
+T2CT CPDT2 prelaunch (owner text path, f99d6c76) start 2026-11-30 04:15:25 KST
+clearance /home/yschoi/GroundedDNA/result/research_supervision_20261113/T2CT_CPDT2_once_clearance_20261130.json = f4d0474b00176c3d33671433abdc2009d2971610205f616ff50b9547b11a0636
+package T2CT_CPDT2_PACKAGE_20261130.md = bf2a203e2286ba5a3e75fc81102a4e2cce9aa8b274816d0b40796b38cb3a24f3
+PIN PINS_T2CT_CPDT2.txt = a5f57e1ed4c73994c0bace89d6db2c8ebc0c8db35b2e90bcaa4b03945977bde5 (318 lines)
+OK  b96f5af8475fdd18  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2ct_t2.sh
+OK  1eb9528879be7a55  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/check_t2ct_t2.py
+OK  ada5d8749bb274a4  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh
+OK  d934c09c4b12ec79  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/gen_t2ct.py
+OK  fbc4a3eea3d59c30  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/make_t2ct_t2_pins.sh
+OK  506f0013cdea0065  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/manifests/T2_BASE_MANIFEST_CPDT2.json
+OK  f611a21d00afab5e  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/IMPORT_CLOSURE_cpdt2_20261130.json
+OK  3b2d855ef8c7bdcc  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/T2_TOOL_CLOSURE_cpdt2_20261130.json
+pinned OK b96f5af8475fdd18  run_t2ct_t2.sh
+pinned OK 1eb9528879be7a55  check_t2ct_t2.py
+pinned OK e678fc24bd2c1628  check_t2ct_gnest.py
+pinned OK 367365dedbdb2a61  tests/test_t2ct_t2.py
+pinned OK d934c09c4b12ec79  gen_t2ct.py
+pinned OK ada5d8749bb274a4  tmux_local_run.sh
+pinned OK 506f0013cdea0065  manifests/T2_BASE_MANIFEST_CPDT2.json
+full PIN verify rc 0 (04:15:35)
+prerequisite OK 77bfb05931883752  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/out/gate1/GATE1_OK.json
+prerequisite OK 4f33cbd8ad4b5b92  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/t2ct_gate1_20261129.status
+prerequisite OK ad63f3eb883509aa  /home/yschoi/gdna_bb_dev/t2ct_20261129/POST_APPLY_SHA256.txt
+applied source verify rc 0
+prerequisite OK 18f533c4d7b8e9a3  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/manifests/GREUSE_MANIFEST.json
+CUR-T2 status: rc=0 seconds=5676 end=2026-11-30 04:14:17 
+CUR-T2 T2_OK.json 66f61b83a8b734f2: pass, 9 PASS, PIN 9efed058
+CUR-T2 PIN verify rc 0
+frozen checker preflight PASS (/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/prelaunch_cpdt2_preflight_1795979744.json, cce42612d707ef9e)
+gen_t2ct.py --check rc 0
+out/cpdt2 absent
+canonical records t2ct_cpdt2_20261130.{cmd,log,status} absent
+tmux session t2ct_cpdt2_20261130 absent
+run dirs of the 9 CPDT2 tags absent (main + worktree result/)
+/home free 96018 MiB (floor 38432)
+GPU 0, GPU-4ac2ea6b-1925-e1ba-5463-02827507d897, 11 MiB
+GPU 1, GPU-47b162a4-5db7-e986-03ea-181752d39fd5, 11 MiB
+GPU 2, GPU-65da79f2-d9fe-007d-c5dd-7f3599156777, 11 MiB
+GPU 3, GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed, 11 MiB
+GPU 4, GPU-09e3ce04-0bce-569f-5cc8-e58957758b82, 11 MiB
+GPU 5, GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99, 11 MiB
+trainer processes: 0; compute apps: 0
+command: GDNA_TMUX_STATE_DIR=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh t2ct_cpdt2_20261130 timeout --kill-after=120 28800 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2ct_t2.sh CPDT2 "0 1 2 3 4 5"
+all prelaunch checks passed 2026-11-30 04:15:52 KST; calling the launcher once (this consumes the permit)
+STARTED tmux session 't2ct_cpdt2_20261130' (local wrapper v2)
+  log    : /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/t2ct_cpdt2_20261130.log
+  status : /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/t2ct_cpdt2_20261130.status   (written when it exits)
+launcher_rc=0 at 2026-11-30 04:15:52 KST

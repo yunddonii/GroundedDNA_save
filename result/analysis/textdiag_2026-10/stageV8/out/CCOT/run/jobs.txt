@@ -1,0 +1,15 @@
+coco mideval CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+coco decoding CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+coco near CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+coco collision CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+coco usage CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+nus mideval CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+nus decoding CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+nus near CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+nus collision CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+nus usage CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+flickr25k mideval CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+flickr25k decoding CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+flickr25k near CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+flickr25k collision CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT
+flickr25k usage CCOT /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CCOT

@@ -1,0 +1,14 @@
+TMUX_RUN_START=2026-12-11 19:44:54  SESSION=tf_chain_20261211
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/chain_tf.sh 0\ 1 0\ 1\ 2\ 3\ 4\ 5 
+[chain] TF chain start 2026-12-11 19:44:54 KST; chain sha 4284040fc58a6c5851f938cb8376e3e99373291c1b97693f0b5e75838009d0d6
+[chain] step 1 smoke start 2026-12-11 19:44:54 KST
+[tf] /home free 101989 MiB (floor 21500)
+[tf] smoke start 2026-12-11 19:45:11 KST; pins 2ab7e6226f734e1f8010e5134d1cc75d3b7e95de3285bf04d3800de651cd5645; runner c25f0e8eb6f84b02aed7febccaa8a3b6c0b0b2ecb813a1bff4c3f93e7e877c8e; GPUs 0 1
+[tf] td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42 rc=0 59 s 2026-12-11 19:46:10
+[tf] td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42 rc=0 60 s 2026-12-11 19:46:11
+[tf] check_tf smoke FAILED: see /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/out/smoke/smoke_check.json
+[chain] step 1 smoke rc=14 2026-12-11 19:46:13 KST
+[chain] stopped at step 1 (smoke); later steps not started
+TMUX_RUN_RC=31
+TMUX_RUN_SECONDS=79
+TMUX_RUN_END=2026-12-11 19:46:13

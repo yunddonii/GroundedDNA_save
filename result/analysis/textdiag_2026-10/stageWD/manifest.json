@@ -1,0 +1,161 @@
+{
+ "n_expected": 14,
+ "n_present": 14,
+ "items": [
+  {
+   "arm": "CPD",
+   "dataset": "nus",
+   "epoch": 4,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "present",
+   "model_sha256": "9bad4d7b2f2df89e9681a58e235ee85667a9449c002f47f0d2c6a66176ddfb20",
+   "args_sha256": "958938cdad313437f976eba2eb57809d2640f0370d46bd68a6a2485193192ab4",
+   "model_bytes": 58156968,
+   "runtime_epoch": 4
+  },
+  {
+   "arm": "CPD",
+   "dataset": "nus",
+   "epoch": 9,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "status": "present",
+   "model_sha256": "ba7081d9f37c285d70983d2461bc110bb7b2b3846a3763f3ac962113db38136d",
+   "args_sha256": "958938cdad313437f976eba2eb57809d2640f0370d46bd68a6a2485193192ab4",
+   "model_bytes": 58156968,
+   "runtime_epoch": 9
+  },
+  {
+   "arm": "CPD",
+   "dataset": "flickr25k",
+   "epoch": 4,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "present",
+   "model_sha256": "630c95b30f4614f52a169dcffad07dfb91dcc50a47f1308c75b322d79c1ab201",
+   "args_sha256": "14125dc07dcf99d35d0bf136ff230a2bb8c5eb697fae84fbd5cd8f5013a35d15",
+   "model_bytes": 58156968,
+   "runtime_epoch": 4
+  },
+  {
+   "arm": "CPD",
+   "dataset": "flickr25k",
+   "epoch": 9,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "status": "present",
+   "model_sha256": "d409cd8bb07abe516d4311323bcc5ae5607a289f8ad47b3873ba8fa39e870281",
+   "args_sha256": "14125dc07dcf99d35d0bf136ff230a2bb8c5eb697fae84fbd5cd8f5013a35d15",
+   "model_bytes": 58156968,
+   "runtime_epoch": 9
+  },
+  {
+   "arm": "CPD",
+   "dataset": "coco",
+   "epoch": 4,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "present",
+   "model_sha256": "31d8bba169d263ae9407567ff91e253a677dbaaadb1683bafdbbd6c7d2960a9e",
+   "args_sha256": "3aa7d48799b94350683bb6d17a49f70a689d008e2376208c21dc8de76eba8f7f",
+   "model_bytes": 58156968,
+   "runtime_epoch": 4
+  },
+  {
+   "arm": "CPD",
+   "dataset": "coco",
+   "epoch": 19,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019",
+   "status": "present",
+   "model_sha256": "9f6b390e3950538b3c7de3e9ba07bf7e7053222c8cdd0c68a43bc8f15f176f34",
+   "args_sha256": "3aa7d48799b94350683bb6d17a49f70a689d008e2376208c21dc8de76eba8f7f",
+   "model_bytes": 58156968,
+   "runtime_epoch": 19
+  },
+  {
+   "arm": "CPD",
+   "dataset": "coco",
+   "epoch": 44,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "status": "present",
+   "model_sha256": "00b59de13a9bc148a94d2f04a6d2d7ebc8eb64866d74aaf82f9cc6408a32aca7",
+   "args_sha256": "3aa7d48799b94350683bb6d17a49f70a689d008e2376208c21dc8de76eba8f7f",
+   "model_bytes": 58156968,
+   "runtime_epoch": 44
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "nus",
+   "epoch": 4,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "present",
+   "model_sha256": "824d17b649b87b191495611c6e1b8588f18fe56afb594ae1134fcf3c86b2fe43",
+   "args_sha256": "74a1f4b4c47ed9203a3dc7b23f7342ebae8c5455088684138e46721e6c35ccc3",
+   "model_bytes": 58156968,
+   "runtime_epoch": 4
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "nus",
+   "epoch": 9,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "status": "present",
+   "model_sha256": "13704ca9d82576643e2b77ac079df9c0cd642a1650436430209a83183a02b144",
+   "args_sha256": "74a1f4b4c47ed9203a3dc7b23f7342ebae8c5455088684138e46721e6c35ccc3",
+   "model_bytes": 58156968,
+   "runtime_epoch": 9
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "flickr25k",
+   "epoch": 4,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "present",
+   "model_sha256": "8a788ad8ec878c3d8899fd4d77cdc2f8961f09b229549e2bc12d804a8b4444ad",
+   "args_sha256": "f0305414fc4b3034ba9e9c113abbad90bca4f62c3f60b124e8ade283d57bf740",
+   "model_bytes": 58156968,
+   "runtime_epoch": 4
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "flickr25k",
+   "epoch": 9,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "status": "present",
+   "model_sha256": "e911ce8587b75855e7bd6217c90bf6f5b1380c7deb2fccbc7a56ae51a4630ac0",
+   "args_sha256": "f0305414fc4b3034ba9e9c113abbad90bca4f62c3f60b124e8ade283d57bf740",
+   "model_bytes": 58156968,
+   "runtime_epoch": 9
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "coco",
+   "epoch": 4,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "present",
+   "model_sha256": "50dedd87bc66b5c068e482d45abf9ea31e1adc2db88ee4e1b6d1fba3ee39d24e",
+   "args_sha256": "d60a83edb25490844637c74b37fc73879003da7946c49422b30686e5b64b8d98",
+   "model_bytes": 58156968,
+   "runtime_epoch": 4
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "coco",
+   "epoch": 19,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019",
+   "status": "present",
+   "model_sha256": "a17d8cf0f7d64c3e883d9b53316ef2925e380c2457f3a32a1de67d5d963f1a5d",
+   "args_sha256": "d60a83edb25490844637c74b37fc73879003da7946c49422b30686e5b64b8d98",
+   "model_bytes": 58156968,
+   "runtime_epoch": 19
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "coco",
+   "epoch": 44,
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "status": "present",
+   "model_sha256": "27c73d2c5e83774c4bee81a807563f64dd2cb24c2aacdd7838cf688f5f8a71d1",
+   "args_sha256": "d60a83edb25490844637c74b37fc73879003da7946c49422b30686e5b64b8d98",
+   "model_bytes": 58156968,
+   "runtime_epoch": 44
+  }
+ ],
+ "note": "missing checkpoints are not retrained or replaced by another epoch"
+}

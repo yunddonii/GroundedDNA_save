@@ -1,0 +1,20 @@
+1c1
+< """(2026-11-30) CPD refit checks (training records only; reads no official data). Usage: check_cpdrf.py smoke|cells OUT_DIR
+---
+> """(2026-12-03) CURRENT COCO refit-repeat checks (copied from stageCPDT/check_cpdrf.py; COCO only; routing_plan_detach_pool must be False) (training records only; reads no official data). Usage: check_cpdrf.py smoke|cells OUT_DIR
+3c3
+< '[p0-stage2] OFFICIAL TEST ISOLATED' line; args.txt (dash-padded) has routing_plan_detach_pool True, use_gumbel_softmax False,
+---
+> '[p0-stage2] OFFICIAL TEST ISOLATED' line; args.txt (dash-padded) has routing_plan_detach_pool False, use_gumbel_softmax False,
+9c9
+< C = "td1_coco_V6c1fK64apG0PSLT10W15CPDRF"; N = "td1_nus_V6fK64apG0PSCPDRF"; F = "td1_flickr_V6fK64apG0PSCPDRF"
+---
+> C = "td1_coco_V6c1fK64apG0PSLT10W15RFR"
+31c31
+<     want = {"routing_plan_detach_pool": "True", "use_gumbel_softmax": "False", "hash_target_mode": "siglip_cos", "num_semantic_parts": "5",
+---
+>     want = {"routing_plan_detach_pool": "False", "use_gumbel_softmax": "False", "hash_target_mode": "siglip_cos", "num_semantic_parts": "5",
+50c50
+<         spec = [(f"{C}_N44_s{s}", 44, s, True) for s in (42, 43, 44)] + [(f"{x}_N9_s{s}", 9, s, True) for x in (N, F) for s in (42, 43, 44)]
+---
+>         spec = [(f"{C}_N44_s{s}", 44, s, True) for s in (42, 43, 44)]

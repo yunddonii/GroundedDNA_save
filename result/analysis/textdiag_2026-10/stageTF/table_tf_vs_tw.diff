@@ -1,0 +1,142 @@
+1,15c1,14
+< """TW table + pre-registered readings (PREREGISTRATION_TW.md section 3; derived from stageTR/table_tr.py before any TW result). Reads log.csv
+< rows and the training-EMA codeword usage buffer quantizer.cluster_size of the endpoint checkpoints (CPU, weights_only). No forward.
+<   table_tw.py --cells_check out/cells/cells_check.json --out_dir out/table
+< Needs a passing cells_check. BU0TW vs base BU0, paired by seed, at P (COCO e044 / NUS e009 / Flickr e009) and L (e059); P and L are two
+< epochs of the same nine runs, never pooled.
+< Layer 1, sparsity (pre-registered direction; primary = deployment D route = trainer validation): per dataset x endpoint x seed,
+< "met" if val mean effective k is lower AND val one-slot share (val_routing_fraction_top1 = share of patches keeping one slot) is higher
+< than BU0's, "partial" if exactly one of the two holds, "not met" if neither; cell summary = the three seed labels. Secondary (training
+< T route, same rule): train mean effective k / train one-slot share. Missing / non-finite -> NOT ESTABLISHED.
+< Harm rule (identical to LRM / QR / EK / TK / TR; trainer RAW-code validation retrieval): D1 mean dmAP >= -.008; D2 not all three dmAP < 0;
+< D3 mean dunique >= -.05; D4 mean ddead <= +.05; "no harm" iff D1-D4; any missing / non-finite main input -> NOT ESTABLISHED. Passing it is
+< not an interpretability gain and not an adoption.
+< Report-only (no expected direction): train / val free_plan_agree, eval base normalized entropy, duplicate rate, val codon_joint, train
+< entropy, train quant, train text_code_kl, train plan distill, EMA effective codewords and EMA worst max ratio.
+< Writes TABLE_TW.json / TABLE_TW.md (refuses to overwrite); all inputs are read before the output directory is created."""
+---
+> """TF table + pre-registered layer-1 readings (PREREGISTRATION_TF.md section 2.1; derived from stageTW/table_tw.py, diff kept in
+> table_tf_vs_tw.diff). Reads log.csv rows and the training-EMA codeword usage buffer quantizer.cluster_size of the endpoint checkpoints
+> (CPU, weights_only). No forward.
+>   table_tf.py --cells_check out/cells/cells_check.json --out_dir out/table
+> Needs a passing cells_check of both arms. Each arm (BU0TFS, BU0TFD) vs base BU0, paired by seed, at P (COCO e044 / NUS e009 / Flickr e009)
+> and L (e059); P and L are two epochs of the same runs, never pooled; arms never pooled.
+> Layer 1, sparsity (implementation reading with a pre-registered direction per arm; primary = deployment D route = trainer validation):
+> per arm x dataset x endpoint x seed, BU0TFS: "met" if val mean effective k is lower AND val one-slot share is higher than BU0's;
+> BU0TFD: "met" if val mean effective k is higher AND val one-slot share is lower; "partial" if exactly one holds, "not met" if neither.
+> Secondary (training T route, same rule). Missing / non-finite -> NOT ESTABLISHED.
+> Harm rule (identical to TW; trainer RAW-code validation retrieval): D1 mean dmAP >= -.008; D2 not all three dmAP < 0; D3 mean dunique
+> >= -.05; D4 mean ddead <= +.05; "no harm" iff D1-D4; any missing / non-finite main input -> NOT ESTABLISHED. This is rule R4 of section 3.
+> Report-only (no expected direction): as in TW.
+> Writes TABLE_TF.json / TABLE_TF.md (refuses to overwrite); all inputs are read before the output directory is created."""
+50c49
+< C = _mod("check_tw_for_table", os.path.join(TD, "stageTW", "check_tw.py"))
+---
+> C = _mod("check_tf_for_table", os.path.join(TD, "stageTF", "check_tf.py"))
+97c96
+< def cell(ds, ep):
+---
+> def cell(arm, ds, ep):
+100c99
+<         m, w = C.run_dirs(ds, G.arm_tag(ds, s))
+---
+>         m, w = C.run_dirs(ds, G.arm_tag(arm, ds, s))
+126c125
+<     return {"dataset": ds, "epoch": ep, "per_seed": per, "mean_delta_vs_bu0": mean, "rules": rules, "status": status, "why": why}
+---
+>     return {"arm": arm, "dataset": ds, "epoch": ep, "per_seed": per, "mean_delta_vs_bu0": mean, "rules": rules, "status": status, "why": why}
+136a136,138
+> SPARSER = {"BU0TFS": True, "BU0TFD": False}
+> 
+> 
+138c140
+<     """Layer 1 (direction fixed in PREREGISTRATION_TW.md section 3): primary = val (D route), secondary = train (T route)."""
+---
+>     """Layer 1 (direction fixed in PREREGISTRATION_TF.md section 2.1 per arm): primary = val (D route), secondary = train (T route)."""
+151c153
+<                     n = int(a < 0) + int(b > 0)
+---
+>                     n = (int(a < 0) + int(b > 0)) if SPARSER[c["arm"]] else (int(a > 0) + int(b < 0))
+153c155,156
+<             out.append({"route": route, "dataset": c["dataset"], "epoch": c["epoch"], "delta_effective_k": dk, "delta_one_slot_share": ds_,
+---
+>             out.append({"arm": c["arm"], "expected": "k down, one-slot up" if SPARSER[c["arm"]] else "k up, one-slot down",
+>                         "route": route, "dataset": c["dataset"], "epoch": c["epoch"], "delta_effective_k": dk, "delta_one_slot_share": ds_,
+178,179c181,182
+<     if cc.get("mode") != "cells" or cc.get("arm") != G.ARM or cc.get("pass") is not True:
+<         print("cells_check is not a passing cells check of this arm; refusing")
+---
+>     if cc.get("mode") != "cells" or cc.get("arms") != list(G.ARMS) or cc.get("pass") is not True:
+>         print("cells_check is not a passing cells check of both arms; refusing")
+182,184c185,189
+<     for name, eps in (("P", P), ("L", {ds: L for ds in P})):
+<         cs = [cell(ds, eps[ds]) for ds in P]
+<         res[name] = {"cells": cs, "verdict": verdict(cs), "sparsity": sparsity(cs)}
+---
+>     for arm in G.ARMS:
+>         res[arm] = {}
+>         for name, eps in (("P", P), ("L", {ds: L for ds in P})):
+>             cs = [cell(arm, ds, eps[ds]) for ds in P]
+>             res[arm][name] = {"cells": cs, "verdict": verdict(cs), "sparsity": sparsity(cs)}
+186,214c191,221
+<     json.dump({"prereg": "stageTW/PREREGISTRATION_TW.md", "arm": G.ARM, "window_bu0": G.WINDOW, "window_arm": G.NEW_WINDOW, "results": res},
+<               open(os.path.join(a.out_dir, "TABLE_TW.json"), "x"), indent=1)
+<     md = [f"# TW table: {G.ARM} = BU0 with the top-p window {G.NEW_WINDOW} instead of {G.WINDOW} (Delta = arm - BU0, paired by seed; "
+<           "validation split, trainer in-run eval + training-EMA usage; P and L are two epochs of the same runs; not a significance test)", ""]
+<     for key, v in res.items():
+<         md += [f"## {key}: **{v['verdict']}**", "",
+<                "| dataset | epoch | dmAP@R s42/43/44 | mean dmAP | mean dunique | mean ddead | BU0 mAP / unique / dead (mean) | D1 D2 D3 D4 | status |",
+<                "|---|---|---|---|---|---|---|---|---|"]
+<         for c in v["cells"]:
+<             dm = "/".join(f4(c["per_seed"][s]["delta_vs_bu0"]["eval_mAP_at_R"]) for s in G.SEEDS)
+<             base = " / ".join(mean_of(c, "bu0", k) for k in MAIN)
+<             rules = " ".join("T" if x else "F" for x in c["rules"].values()) if c["rules"] else "NA"
+<             md.append(f"| {c['dataset']} | e{c['epoch']:03d} | {dm} | {f4(c['mean_delta_vs_bu0']['eval_mAP_at_R'])} | "
+<                       f"{f4(c['mean_delta_vs_bu0']['eval_unique_code_ratio'])} | {f4(c['mean_delta_vs_bu0']['eval_dead_code_ratio_mean'])} | "
+<                       f"{base} | {rules} | {c['status']} |")
+<         md += ["", "Layer 1 sparsity (pre-registered direction: effective k down AND one-slot share up; per seed met / partial / not met):", "",
+<                "| route | dataset | epoch | d eff-k s42/43/44 | d one-slot s42/43/44 | labels | summary |", "|---|---|---|---|---|---|---|"]
+<         for m in v["sparsity"]:
+<             md.append(f"| {m['route']} | {m['dataset']} | e{m['epoch']:03d} | " + "/".join(f4(x) for x in m["delta_effective_k"])
+<                       + " | " + "/".join(f4(x) for x in m["delta_one_slot_share"]) + f" | {'/'.join(m['labels'])} | {m['summary']} |")
+<         md += ["", "Report only (no expected direction):", "",
+<                "| dataset | epoch | quantity | BU0 mean | arm mean | delta s42/43/44 | mean delta |", "|---|---|---|---|---|---|---|"]
+<         for c in v["cells"]:
+<             for k in REPORT + ["ema_eff_codewords", "ema_worst_max_ratio"]:
+<                 md.append(f"| {c['dataset']} | e{c['epoch']:03d} | {SHORT[k]} | {mean_of(c, 'bu0', k)} | {mean_of(c, 'arm', k)} | "
+<                           + "/".join(f4(c["per_seed"][s]["delta_vs_bu0"][k]) for s in G.SEEDS)
+<                           + f" | {f4(c['mean_delta_vs_bu0'][k])} |")
+<         md.append("")
+<     open(os.path.join(a.out_dir, "TABLE_TW.md"), "x").write("\n".join(md) + "\n")
+---
+>     json.dump({"prereg": "stageTF/PREREGISTRATION_TF.md", "arms": list(G.ARMS), "window_bu0": G.WINDOW, "window_arm": G.ARM_WINDOW,
+>                "results": res}, open(os.path.join(a.out_dir, "TABLE_TF.json"), "x"), indent=1)
+>     md = ["# TF table: BU0TFS / BU0TFD = BU0 with a top-p window one .05 step sparser / denser (Delta = arm - BU0, paired by seed; "
+>           "validation split, trainer in-run eval + training-EMA usage; P and L are two epochs of the same runs; arms never pooled; "
+>           "not a significance test)", "", f"Windows: BU0 {G.WINDOW}; BU0TFS {G.ARM_WINDOW['BU0TFS']}; BU0TFD {G.ARM_WINDOW['BU0TFD']}", ""]
+>     for arm in G.ARMS:
+>         for key, v in res[arm].items():
+>             md += [f"## {arm} {key}: **{v['verdict']}**", "",
+>                    "| dataset | epoch | dmAP@R s42/43/44 | mean dmAP | mean dunique | mean ddead | BU0 mAP / unique / dead (mean) | D1 D2 D3 D4 | status |",
+>                    "|---|---|---|---|---|---|---|---|---|"]
+>             for c in v["cells"]:
+>                 dm = "/".join(f4(c["per_seed"][s]["delta_vs_bu0"]["eval_mAP_at_R"]) for s in G.SEEDS)
+>                 base = " / ".join(mean_of(c, "bu0", k) for k in MAIN)
+>                 rules = " ".join("T" if x else "F" for x in c["rules"].values()) if c["rules"] else "NA"
+>                 md.append(f"| {c['dataset']} | e{c['epoch']:03d} | {dm} | {f4(c['mean_delta_vs_bu0']['eval_mAP_at_R'])} | "
+>                           f"{f4(c['mean_delta_vs_bu0']['eval_unique_code_ratio'])} | {f4(c['mean_delta_vs_bu0']['eval_dead_code_ratio_mean'])} | "
+>                           f"{base} | {rules} | {c['status']} |")
+>             md += ["", f"Layer 1 sparsity ({arm}; pre-registered direction: {v['sparsity'][0]['expected']}; per seed met / partial / not met):", "",
+>                    "| route | dataset | epoch | d eff-k s42/43/44 | d one-slot s42/43/44 | labels | summary |", "|---|---|---|---|---|---|---|"]
+>             for m in v["sparsity"]:
+>                 md.append(f"| {m['route']} | {m['dataset']} | e{m['epoch']:03d} | " + "/".join(f4(x) for x in m["delta_effective_k"])
+>                           + " | " + "/".join(f4(x) for x in m["delta_one_slot_share"]) + f" | {'/'.join(m['labels'])} | {m['summary']} |")
+>             md += ["", "Report only (no expected direction):", "",
+>                    "| dataset | epoch | quantity | BU0 mean | arm mean | delta s42/43/44 | mean delta |", "|---|---|---|---|---|---|---|"]
+>             for c in v["cells"]:
+>                 for k in REPORT + ["ema_eff_codewords", "ema_worst_max_ratio"]:
+>                     md.append(f"| {c['dataset']} | e{c['epoch']:03d} | {SHORT[k]} | {mean_of(c, 'bu0', k)} | {mean_of(c, 'arm', k)} | "
+>                               + "/".join(f4(c["per_seed"][s]["delta_vs_bu0"][k]) for s in G.SEEDS)
+>                               + f" | {f4(c['mean_delta_vs_bu0'][k])} |")
+>             md.append("")
+>     open(os.path.join(a.out_dir, "TABLE_TF.md"), "x").write("\n".join(md) + "\n")

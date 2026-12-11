@@ -1,0 +1,7 @@
+TMUX_RUN_START=2026-11-29 13:56:06  SESSION=t2ct_suite_snap_v3_20261129
+TMUX_RUN_CMD=bash /home/yschoi/gdna_bb_dev/t2ct_20261129/run_suite_t2ct_v2.sh /home/yschoi/gdna_bb_dev/t2ct_20261129/src /home/yschoi/gdna_bb_dev/t2ct_20261129/suite_snap_v3 present:cbb39f9d31d6bfa71ec39f1b7f9c355bae39832c6dca99b5b686cd5b87a447f9 
+suite rc=1 121 failed, 2033 passed, 55 skipped, 7 warnings, 4 errors, 40 subtests passed in 624.18s (0:10:24) failed=119 errors=4 source_unchanged_rc=0 testfile_unchanged_rc=0
+run_suite_t2ct_v2 rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=627
+TMUX_RUN_END=2026-11-29 14:06:33

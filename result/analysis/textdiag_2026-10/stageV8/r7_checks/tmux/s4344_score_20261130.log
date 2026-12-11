@@ -1,0 +1,25 @@
+TMUX_RUN_START=2026-12-01 00:42:49  SESSION=s4344_score_20261130
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/s4344/run_s4344_score.sh 5 
+nest rc=0
+extract VB2D0L s42 e044 rc=0 00:43:45
+extract VB2D0L s42 e059 rc=0 00:44:25
+extract VB2D0L s43 e044 rc=0 00:45:16
+extract VB2D0L s43 e059 rc=0 00:46:04
+extract VB2D0L s44 e044 rc=0 00:46:48
+extract VB2D0L s44 e059 rc=0 00:47:25
+extract FZL s42 e044 rc=0 00:48:19
+extract FZL s42 e059 rc=0 00:49:10
+extract FZL s43 e044 rc=0 00:49:51
+extract FZL s43 e059 rc=0 00:50:30
+extract FZL s44 e044 rc=0 00:51:10
+extract FZL s44 e059 rc=0 00:51:50
+score s44 e044 rc=0
+score s42 e044 rc=0
+score s43 e044 rc=0
+score s42 e059 rc=0
+score s43 e059 rc=0
+score s44 e059 rc=0
+6
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=683
+TMUX_RUN_END=2026-12-01 00:54:12

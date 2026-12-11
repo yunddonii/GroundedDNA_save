@@ -1,0 +1,1 @@
+ab_rp_V6c1fK64apG0PSG_N44_s42|/home/yschoi/GroundedDNA/result/261025+mscoco_setting1_td1_coco_V6c1fK64apG0PSG_N44_s42+bs+64+e+60+proj_lr+0.001|model_state_dict.pth|--targets coco_targets_v6c1f.npz --modes T,D

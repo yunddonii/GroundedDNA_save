@@ -1,0 +1,90 @@
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_rlo/check_step.py	2026-11-18 20:22:17.798988238 +0900
++++ check_step.py	2026-11-18 20:22:17.830985324 +0900
+@@ -17,7 +17,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__)); TD = os.path.dirname(HERE)
+ OUT = os.path.join(HERE, "out"); CUR = os.path.join(TD, "stageV7", "out_v4", "CURRENT", "collision")
+ GROUPS = {"coco_T10W15": 9000, "nus_base": 9450, "flickr25k_base": 4500}; SEEDS = (42, 43, 44); K = 64
+-MONOTONE = {"CCOT", "CMR", "CWQ", "RLA", "RLB", "RLC", "G0E", "BHC", "RBH", "RLX"}   # round 3 (2026-11-18): the head still reads the quantised codeword only; argmax at deployment   # round 2 (2026-11-17): gate off, head reads the quantised codeword, no residual (flags unchanged)          # CMR, CWQ (2026-11-17): global gate off, codon head reads the quantised codeword only, no codon residual (flags unchanged from CURRENT)
++MONOTONE = {"CCOT", "CMR", "CWQ", "RLA", "RLB", "RLC", "G0E", "BHC", "RBH", "RLX", "RLO"}   # round 3 (2026-11-18): the head still reads the quantised codeword only; argmax at deployment   # round 2 (2026-11-17): gate off, head reads the quantised codeword, no residual (flags unchanged)          # CMR, CWQ (2026-11-17): global gate off, codon head reads the quantised codeword only, no codon residual (flags unchanged from CURRENT)
+ RUNS = "/data/yschoi/gdna_p3exec_authority/runs"
+ sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+ cnt = lambda x: isinstance(x, int) and not isinstance(x, bool) and x >= 0
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_rlo/compare_combo.py	2026-11-18 20:22:17.798988238 +0900
++++ compare_combo.py	2026-11-18 20:22:17.830985324 +0900
+@@ -17,7 +17,7 @@
+ 
+ CS = _load("compare_seeds_for_combo", os.path.join(HERE, "compare_seeds.py"))
+ B, GROUPS, AXN, ALL = CS.B, CS.GROUPS, CS.AXN, CS.ALL
+-PARTS = {"RBH": ("RLA", "BHC"), "RLX": ("RLA",)}
++PARTS = {"RBH": ("RLA", "BHC"), "RLX": ("RLA",), "RLO": ("RLA",)}
+ 
+ 
+ def readings():
+@@ -85,7 +85,8 @@
+     head = [f"# Stage V8 round 3 — {arm} against RLA (PREREGISTRATION_R3_COMBO.md 3.5; reported, not a verdict)", "",
+             "One seed per combination (42). The verdict is the compare_step.py screen against CURRENT. 'inside the RLA range' uses RLA seeds 42-44; "
+             "a value outside it is a description, not statistical significance." + (" The interaction column is (RBH - RLA) - (BHC - CURRENT) at seed 42." if arm == "RBH" else
+-            " RLX - RLA is the increment of the exclusion on top of RLA; there is no exclusion-alone arm."), ""]
++            (" RLO - RLA is the effect of removing the four local instance NT-Xent terms on top of RLA (PREREGISTRATION_R3_RLO.md)." if arm == "RLO" else
++            " RLX - RLA is the increment of the exclusion on top of RLA; there is no exclusion-alone arm.")), ""]
+     P, Rr, Ra, Rb = build(arm, out_root, cur_root, usage_root)
+     if P:
+         L = head + ["INCOMPLETE: a required input is missing, malformed or breaks the count contract. Nothing is interpreted.", ""] + [f"- {p}" for p in P[:40]]
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_rlo/compare_step.py	2026-11-18 20:22:17.798988238 +0900
++++ compare_step.py	2026-11-18 20:22:17.830985324 +0900
+@@ -39,7 +39,7 @@
+ # (2026-11-18, round 3) the source gained --codon_bihalf and --caption_relation_exclude; G1V10 = CURRENT unchanged under it,
+ # checked against G1V9 + these keys.
+ NEWKEYS3 = {"codon_bihalf": "off", "caption_relation_exclude": "none"}
+-ROUND3 = {"BHC", "RBH", "RLX"}                                      # parser reference = the G1V10 run
++ROUND3 = {"BHC", "RBH", "RLX", "RLO"}                                      # parser reference = the G1V10 run
+ ROWS_OPT = {"coco_T10W15": 9000, "nus_base": 9450, "flickr25k_base": 4500}; NEPOCH = {"coco_T10W15": 45, "nus_base": 10, "flickr25k_base": 10}
+ # arm -> args.txt values of its flags, and the log columns that must be > 0 on every epoch (the term is live)
+ ARMFLAGS = {"CCOT": {"lambda_codeword_codon_sinkhorn": "0.1"}, "G1V8": {},
+@@ -50,7 +50,8 @@
+             "RLA": _RELA("prevq"), "RLB": _RELA("quantized"), "RLC": _RELA("bridge", grad=True),
+             "G1V10": {}, "BHC": {"codon_bihalf": "codeword"},
+             "RBH": {g: dict(v, codon_bihalf="codeword") for g, v in _RELA("prevq").items()},
+-            "RLX": {g: dict(v, caption_relation_exclude="positive") for g, v in _RELA("prevq").items()}}
++            "RLX": {g: dict(v, caption_relation_exclude="positive") for g, v in _RELA("prevq").items()},
++            "RLO": {g: dict(v, cibhash_local_target="none", cibhash_ntxent_slot_norm="all") for g, v in _RELA("prevq").items()}}
+ ROUND2 = {"G0E", "RLA", "RLB", "RLC"}                               # parser reference = the G1V9 run
+ # (column, op) checks on the training log. '>0' / '==0': on every epoch (a missing column counts as 0 for '==0'); '!=cur': the epoch-0 value differs
+ # from the stored CURRENT seed-42 run of the same dataset (the change is live; training is bit-reproducible, see G1V8); 'ALL==cur': every
+@@ -64,11 +65,12 @@
+         "RLC": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_loss_vq", "!=cur")],
+         "G1V10": [("*", "ALL==cur")], "BHC": [("train_bihalf_maxshare", ">0"), ("train_loss_quant", "!=cur")],
+         "RBH": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_bihalf_maxshare", ">0")],
+-        "RLX": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_caption_relation_excluded", ">0")]}
++        "RLX": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_caption_relation_excluded", ">0")],
++        "RLO": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_loss_cibhash_ntxent", "!=cur")]}
+ # lines the cell log must contain (relation arms): binding, the first clean forward's state / RNG check, the first-batch report
+ LOGLINES = {a: [r"\[caption_relation\] bound .*opt_train rows; stage ", r"\[caption_relation\] first clean forward: \d+ buffers, quantizer state and \d+ RNG states unchanged",
+                 r"\[caption_relation\] first training batch: stage ", r"\[caption_relation\] first-batch weighted gradient norms: \{"] for a in ("RLA", "RLB", "RLC")}
+-LOGLINES.update({a: LOGLINES["RLA"] for a in ("RBH", "RLX")})       # (2026-11-18) the combinations keep RLA's relation log lines
++LOGLINES.update({a: LOGLINES["RLA"] for a in ("RBH", "RLX", "RLO")})       # (2026-11-18) the combinations keep RLA's relation log lines
+ SMOKE_ONLY = G.SMOKE_ONLY
+ SLOTS = ("1", "2", "3", "4"); num, cnt = CK.num, CK.cnt
+ jl = B.jl
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_rlo/gen_step.py	2026-11-18 20:22:17.798988238 +0900
++++ gen_step.py	2026-11-18 20:22:17.826985688 +0900
+@@ -39,6 +39,8 @@
+     # (2026-11-18, round 3 section 3; PREREGISTRATION_R3_COMBO.md) the two combinations on RLA
+     "RBH": {ds: _rel(ds, "prevq") + ["--codon_bihalf", "codeword"] for ds in ("coco", "nus", "flickr")},
+     "RLX": {ds: _rel(ds, "prevq") + ["--caption_relation_exclude", "positive"] for ds in ("coco", "nus", "flickr")},
++    # (2026-11-18, round 3 section 4; PREREGISTRATION_R3_RLO.md) RLA minus the four local-slot instance NT-Xent terms (global keeps 1/M)
++    "RLO": {ds: _rel(ds, "prevq") + ["--cibhash_local_target", "none", "--cibhash_ntxent_slot_norm", "all"] for ds in ("coco", "nus", "flickr")},
+ })
+ # flags of an arm that REPLACE a value already in the CURRENT command (argparse keeps the last occurrence); every other arm flag must be new
+ OVERRIDES = {"CMR": {"--free_router", "--lambda_plan_distill", "--lambda_anchor_distill", "--plan_distill_target"}}
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_rlo/make_pins.sh	2026-11-18 20:22:17.798988238 +0900
++++ make_pins.sh	2026-11-18 20:22:17.830985324 +0900
+@@ -5,7 +5,7 @@
+ ARM=$1; WT=/home/yschoi/gdna_textdiag; TD=$WT/result/analysis/textdiag_2026-10; O=$TD/stageV8; P=$O/PINS_$ARM.txt
+ [ ! -e $P ] || { echo "$P exists"; exit 1; }
+ ls $O/cmds/*PS${ARM}SMK*_s42.cmd > /dev/null
+-{ for f in $WT/model_siglip2.py $WT/loss_siglip2.py $WT/train_siglip2.py $WT/config.py $WT/models/semantic_router.py $WT/dataloaders.py $WT/tests/test_cibhash_visual_token_stage.py $WT/tests/test_caption_relation.py $WT/dna_utils/caption_relation.py $WT/tests/test_codon_bihalf.py $WT/tests/test_caption_relation_exclude.py $O/PREREGISTRATION_R3_BHC.md $O/PREREGISTRATION_R3_COMBO.md \
++{ for f in $WT/model_siglip2.py $WT/loss_siglip2.py $WT/train_siglip2.py $WT/config.py $WT/models/semantic_router.py $WT/dataloaders.py $WT/tests/test_cibhash_visual_token_stage.py $WT/tests/test_caption_relation.py $WT/dna_utils/caption_relation.py $WT/tests/test_codon_bihalf.py $WT/tests/test_caption_relation_exclude.py $WT/tests/test_rla_local_off.py $WT/tests/test_cibhash_slot_norm.py $O/PREREGISTRATION_R3_BHC.md $O/PREREGISTRATION_R3_COMBO.md $O/PREREGISTRATION_R3_RLO.md $O/compare_combo.py \
+    $TD/stagePCM/relation/pcm_rel_coco.npz $TD/stagePCM/relation/pcm_rel_coco.json $TD/stagePCM/relation/pcm_rel_nus.npz $TD/stagePCM/relation/pcm_rel_nus.json $TD/stagePCM/relation/pcm_rel_flickr25k.npz $TD/stagePCM/relation/pcm_rel_flickr25k.json \
+    $TD/stageV6/fixed_sgp_lr05/storage_entry.py $TD/stageV6/cmds_lam/td1_coco_V6c1fK64apG0PSLT10W15_N44_s42.cmd $TD/stageV6/cmds_v6f/td1_nus_V6fK64apG0PS_N9_s42.cmd $TD/stageV6/cmds_v6f/td1_flickr_V6fK64apG0PS_N9_s42.cmd \
+    $TD/stageRA/postbio_score.py $TD/stagePD/codon_word_decoding.py $TD/stagePD/offline_mideval.py $TD/stageRA/codon_distance_sharing.py $TD/stageRA/collision_decomp.py $TD/precheck/global_stratified.py \

@@ -1,0 +1,12 @@
+TMUX_RUN_START=2026-12-10 23:02:10  SESSION=twa_q1_coco_20261210
+TMUX_RUN_CMD=timeout --kill-after=30 3600 env -u PYTHONPATH OMP_NUM_THREADS=8 /home/yschoi/.conda/envs/dna_hashing/bin/python -I -B /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/analysis_20261210/q1_coco_tables.py /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/analysis_20261210/out_q1 
+[q1] e044_s42 done
+[q1] e044_s43 done
+[q1] e044_s44 done
+[q1] e059_s42 done
+[q1] e059_s43 done
+[q1] e059_s44 done
+wrote /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/analysis_20261210/out_q1/q1_coco_tables.json
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=20
+TMUX_RUN_END=2026-12-10 23:02:30

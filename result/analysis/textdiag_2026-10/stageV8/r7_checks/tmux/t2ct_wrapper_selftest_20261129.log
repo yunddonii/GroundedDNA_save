@@ -1,0 +1,6 @@
+TMUX_RUN_START=2026-11-29 16:04:40  SESSION=t2ct_wrapper_selftest_20261129
+TMUX_RUN_CMD=bash -c echo\ hello\;\ exit\ 3 
+hello
+TMUX_RUN_RC=3
+TMUX_RUN_SECONDS=0
+TMUX_RUN_END=2026-11-29 16:04:40

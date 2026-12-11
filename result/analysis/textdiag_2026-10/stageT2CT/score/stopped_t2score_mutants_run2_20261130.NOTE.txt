@@ -1,0 +1,1 @@
+stopped by me at 2026-11-30 03:05:09 KST during its baseline (no mutant ran), to add a static test for the exit-20 line before any result; not a result

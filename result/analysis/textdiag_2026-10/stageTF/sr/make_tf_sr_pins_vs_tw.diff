@@ -1,0 +1,141 @@
+1,7c1,6
+< """(TW SR; derived from stageBI/make_bi_pins.py: same JSON-then-TXT binding) Builds PINS_TWSR.json first, then PINS_TWSR.txt (sha256sum
+< format) that also pins the JSON. Runs AFTER the BU0TW cells and tw_sr_manifest.py (the manifest needs the new checkpoints). Refuses to
+< overwrite.
+<   sources ("sources" map = the import allowlist tw_sr_check verify compares each extraction against): every source of
+<            stageBI/PINS_BI.json "sources", RE-HASHED NOW. A source whose hash changed since PINS_BI must be pinned in
+<            stageTR/PINS_TR.txt with exactly its current bytes (the frozen TR tree = the TR flag change, default off; TW changes no
+<            source); any other change is refused. + the tools the runner calls (same list as BI).
+---
+> """(TF SR; derived from stageTW/sr/make_tw_sr_pins.py: same JSON-then-TXT binding, diff kept in make_tf_sr_pins_vs_tw.diff) Builds
+> PINS_TFSR.json first, then PINS_TFSR.txt (sha256sum format) that also pins the JSON. Runs AFTER the TF cells and tf_sr_manifest.py (the
+> manifest needs the new checkpoints). Refuses to overwrite.
+>   sources ("sources" map = the import allowlist tf_sr_check verify / contract compare against): every source of stageTW/sr/PINS_TWSR.json
+>            "sources", RE-HASHED NOW; ANY change since PINS_TWSR is refused (stage TF changes no source) + the SR v2.2 files (entry
+>            sr_score_v22.py, adapter sr_axes_v22.py, contract module sr_contract_v22.py, sandbox run_sandboxed.sh) + the tools the runner calls.
+9,15c8,14
+<            runtime / args / config (hashed from the BYTES; must equal the manifest's record, else refused) + every stored BU0 code /
+<            sidecar (bridge; also pinned in PINS_TW before the run) + the D-a cache files = the FIXED 48 PINS_BI.json "data" paths of the
+<            three cache directories (16 each; re-hashed, must equal the PINS_BI record, no conflict; the directories are never listed, so
+<            no new file is admitted -- 12-10 correction TW-SR-FIXED-CACHE-ADMISSION) + the manifest itself;
+<            the JSON records manifest_sha256 (the runner reads it from there)
+<   own:     this sub-stage's files and PREREGISTRATION_TW.md
+< Usage: make_tw_sr_pins.py"""
+---
+>            runtime / args / config (hashed from the BYTES; must equal the manifest's record, else refused) + every stored stage-TW BU0 code /
+>            sidecar (bridge) + the D-a cache files = the FIXED 48 PINS_BI.json "data" paths of the three cache directories (re-hashed, must
+>            equal the PINS_BI record; directories never listed) + the stage-TW reference inputs of tf_results.py (TW_SR_RESULTS, Q2 rescore,
+>            TABLE_TW, PROBE_TW) + the v2.2 train-admission evidence files + the manifest itself; the JSON records manifest_sha256 (the runner
+>            reads it from there)
+>   own:     this sub-stage's files, its prechecks and PREREGISTRATION_TF.md
+> Usage: make_tf_sr_pins.py"""
+21c20
+< B = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr"
+---
+> B = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr"
+23a23
+> TWJ = f"{TD}/stageTW/sr/PINS_TWSR.json"
+25,27c25,29
+< TRPINS = f"{TD}/stageTR/PINS_TR.txt"
+< OWN = ["../PREREGISTRATION_TW.md", "tw_sr_manifest.py", "tw_sr_check.py", "tw_sr_check_vs_bi.diff", "run_tw_sr.sh", "run_tw_sr_vs_bi.diff",
+<        "make_tw_sr_pins.py", "tw_sr_results.py"]
+---
+> OWN = ["../PREREGISTRATION_TF.md", "tf_sr_manifest.py", "tf_sr_manifest_vs_tw.diff", "tf_sr_check.py", "tf_sr_check_vs_tw.diff", "run_tf_sr.sh",
+>        "run_tf_sr_vs_tw.diff", "make_tf_sr_pins.py", "make_tf_sr_pins_vs_tw.diff", "tf_pairs.py", "tf_results.py",
+>        "precheck/precheck_tf_sr_manifest.py", "precheck/precheck_tf_sr_manifest.out", "precheck/precheck_tf_sr_check.py",
+>        "precheck/precheck_tf_sr_check.out", "precheck/precheck_tf_pairs.py", "precheck/precheck_tf_pairs.out",
+>        "precheck/precheck_compat_v22.out", "precheck/precheck_tf_results.py", "precheck/precheck_tf_results.out"]
+31,32c33,38
+< TOOLS = [f"{TD}/stageSR/tcsr/tcsr_table.py", f"{TD}/stageRA/collision_decomp.py", f"{TD}/stageV7/u2_usage.py", f"{TD}/stageT2C/t2c_score.py",
+<          f"{TD}/stageTCX/score/tcx_output_cap.py", f"{TD}/stageT2CT/score/t2_near.py", f"{TD}/stageT2CT/score/t2_table.py"]
+---
+> TOOLS = [f"{TD}/stageSR/{f}" for f in ("sr_score_v22.py", "sr_axes_v22.py", "sr_contract_v22.py", "v22_check/run_sandboxed.sh", "sr_score.py",
+>                                        "sr_axes.py", "sr_data.py", "sr_metrics.py", "sr_codes.py")] + \
+>         [f"{TD}/stageRA/postbio_score.py", f"{TD}/stageRA/collision_decomp.py", f"{TD}/stageV7/u2_usage.py", f"{TD}/stageTCX/score/tcx_output_cap.py"]
+> REFDATA = [f"{TD}/stageTW/sr/TW_SR_RESULTS_20261210.json", f"{TD}/stageTW/analysis_20261210/out_q2/q2_flickr_rescore.json",
+>            f"{TD}/stageTW/out/table/TABLE_TW.json", f"{TD}/stageTW/out/probe_table/PROBE_TW.json",
+>            f"{TD}/stageTW/sr/PINS_TWSR.txt", f"{TD}/stageTW/sr/run_tw_sr.log"]
+43,51d48
+< def pins_txt(path):
+<     d = {}
+<     for ln in open(path):
+<         if ln.strip():
+<             h, p = ln.rstrip("\n").split("  ", 1)
+<             d[p] = h
+<     return d
+< 
+< 
+53,55c50,52
+<     """(12-10 correction TW-SR-FIXED-CACHE-ADMISSION) The D-a cache files are the FIXED list of PINS_BI.json "data" paths inside the three
+<     cache directories (48 = 16 per directory), never a listing of the directory. Each path is re-hashed now and must equal its PINS_BI
+<     record; a path already in `data` with another hash is a conflict. Returns ({path: hash}, [refusals]); nothing new is admitted."""
+---
+>     """The D-a cache files are the FIXED list of PINS_BI.json "data" paths inside the three cache directories (48 = 16 per directory),
+>     never a listing of the directory. Each path is re-hashed now and must equal its PINS_BI record; a path already in `data` with another
+>     hash is a conflict. Returns ({path: hash}, [refusals]); nothing new is admitted."""
+72c69
+<     txt, js = os.path.join(B, "PINS_TWSR.txt"), os.path.join(B, "PINS_TWSR.json")
+---
+>     txt, js = os.path.join(B, "PINS_TFSR.txt"), os.path.join(B, "PINS_TFSR.json")
+74c71
+<         print("[tw-sr-pins] PINS_TWSR exists; refusing to overwrite", file=sys.stderr)
+---
+>         print("[tf-sr-pins] PINS_TFSR exists; refusing to overwrite", file=sys.stderr)
+76,79c73,75
+<     tk = pins_txt(TRPINS)
+<     base = json.load(open(BIJ))
+<     src, changed, bad_src = {}, [], []
+<     for p, h in base["sources"].items():
+---
+>     tw = json.load(open(TWJ))
+>     src, changed = {}, []
+>     for p, h in tw["sources"].items():
+83,86c79,80
+<             if tk.get(p) != src[p]:
+<                 bad_src.append(p)
+<     if bad_src:
+<         print(f"[tw-sr-pins] sources changed since PINS_BI and not equal to their PINS_TR record (refused): {bad_src}", file=sys.stderr)
+---
+>     if changed:
+>         print(f"[tf-sr-pins] sources changed since PINS_TWSR (refused; stage TF changes no source): {changed}", file=sys.stderr)
+95c89
+<             print(f"[tw-sr-pins] attempt-2 data changed since 11-25 (refused): {p}", file=sys.stderr)
+---
+>             print(f"[tf-sr-pins] attempt-2 data changed since 11-25 (refused): {p}", file=sys.stderr)
+97c91
+<     man_p = os.path.join(B, "tw_sr_manifest.json")
+---
+>     man_p = os.path.join(B, "tf_sr_manifest.json")
+116c110
+<         print(f"[tw-sr-pins] bytes differ from the manifest: {bad}", file=sys.stderr)
+---
+>         print(f"[tf-sr-pins] bytes differ from the manifest: {bad}", file=sys.stderr)
+118c112
+<     fixed, bad = fixed_cache_data(base, data)
+---
+>     fixed, bad = fixed_cache_data(json.load(open(BIJ)), data)
+120c114
+<         print(f"[tw-sr-pins] fixed cache admission refused: {bad}", file=sys.stderr)
+---
+>         print(f"[tf-sr-pins] fixed cache admission refused: {bad}", file=sys.stderr)
+122a117,122
+>     for p in REFDATA:
+>         h = sha(p)
+>         if data.get(p, h) != h:
+>             print(f"[tf-sr-pins] {p}: two hashes", file=sys.stderr)
+>             return 1
+>         data[p] = h
+125,127c125,126
+<     rec = {"sources": dict(sorted(src.items())), "data": dict(sorted(data.items())), "own": own, "bi_pins_json": BIJ,
+<            "bi_pins_json_sha256": sha(BIJ), "sources_changed_since_bi_pins": changed,
+<            "changed_sources_equal_to_pins_tr": True, "pins_tr": [TRPINS, sha(TRPINS)], "manifest": man_p, "manifest_sha256": sha(man_p),
+---
+>     rec = {"sources": dict(sorted(src.items())), "data": dict(sorted(data.items())), "own": own, "twsr_pins_json": TWJ,
+>            "twsr_pins_json_sha256": sha(TWJ), "sources_changed_since_twsr_pins": changed, "manifest": man_p, "manifest_sha256": sha(man_p),
+137,139c136,137
+<     print(f"[tw-sr-pins] {len(allp)} entries ({len(src)} sources, {len(data)} data, {len(own)} own, + JSON); "
+<           f"sources changed since PINS_BI (all equal to PINS_TR): {changed}")
+<     print(f"[tw-sr-pins] PINS_TWSR.txt {sha(txt)}  PINS_TWSR.json {sha(js)}  manifest {rec['manifest_sha256']}")
+---
+>     print(f"[tf-sr-pins] {len(allp)} entries ({len(src)} sources, {len(data)} data, {len(own)} own, + JSON)")
+>     print(f"[tf-sr-pins] PINS_TFSR.txt {sha(txt)}  PINS_TFSR.json {sha(js)}  manifest {rec['manifest_sha256']}")

@@ -1,0 +1,188 @@
+--- orig/run_rot_official_prefill_3f2f0cc6.sh
++++ run_curt_official.sh
+@@ -1,98 +1,96 @@
+ #!/usr/bin/env bash
+-# (2026-12-03) ROT official stage runner: copy of stageCPDT/run_cpdt_official.sh (diff run_rot_official_vs_cpdt.diff). PREPARED; runs only
+-# after the supervision release (a NEW release; the CPDT permits are consumed) and the refit's terminal success. Phases run in
+-# order, each once (its output must be absent), each starts with the entry gate (manifest sha + every listed file rehashed + PINS_ROT
+-# verify) and requires the previous phase's <phase>_ok.json. No retry, no overwrite; the first failure stops the chain with its rc.
+-# ACCESS BOUNDARY (post-review 2): the gate rehashes the bytes of official artefacts bound in the manifest (the six setting1 test.txt /
+-# database.txt lists, stored CPDT / stageT official codes and records) -- official access even though no value is parsed. So 'plan',
+-# like 'all', belongs to the released sequence: rot_verify.py manifest -> rot_verify.py static -> MAN_SHA substitution -> plan -> one 'all'.
+-# Identity chain (acyclic): PINS_ROT.txt (sources, frozen before any manifest; this runner is NOT in it) <- manifest (binds the PIN sha)
+-# <- this runner (binds MAN_SHA) <- the prelaunch record (binds this runner's final sha).
+-#   run_rot_official.sh all "G1 G2 G3"   static -> ctrl (G1 NUS, G2 Flickr) -> encode (G1 COCO, G2 NUS, G3 Flickr; P and L in one process
+-#                                        per dataset) -> score (CPU) -> compare (CPU) -> interp (embed on G1, SR x 3 and CS on CPU) -> table
+-#   run_rot_official.sh plan             no child: resolve and print every argument; its gate + static rehash the manifest files, which
+-#                                        include official lists / stored official codes = official access (released sequence only)
+-# rc: 2 usage, 3 gate / PIN / static, 4 output exists, 6 disk, 7 GPU, 8 output cap, 20 ctrl, 21 encode, 22 score, 23 compare, 25 embed,
+-#     26 SR, 27 CS, 28 interp gate, 24 table. The script exits with the failing phase's code (0 only when everything passed).
++# (2026-12-03) CURT official stage runner: adapted copy of stageROT/official/run_rot_official.sh (diff diffs/run_curt_official_vs_rot.diff).
++# PREPARED; runs only after the supervision release and the stageCURT refit's terminal success (cells_ok.json). Phases run in order, each
++# once (its output must be absent), each starts with the entry gate (manifest sha + every bound file rehashed + PINS_CURT verify) and
++# requires the previous phase's output. No retry, no overwrite; the first failure stops the chain with its rc.
++# ACCESS BOUNDARY: the gate rehashes the bytes of official artefacts bound in the manifest (the MSCOCO setting1 test.txt / database.txt,
++# stored official records, ROT / CPDT official outputs) -- official access even though no value is parsed. So 'plan', like 'all', belongs to
++# the released sequence: curt_verify.py manifest -> curt_verify.py static -> MAN_SHA substitution -> plan -> one 'all'.
++# Identity chain (acyclic): PINS_CURT.txt (sources; frozen before any manifest; this runner is NOT in it) <- manifest (binds the PIN sha)
++# <- this runner (binds MAN_SHA) <- the prelaunch record (binds this runner's final sha). Nothing under /data is read (curt_verify.no_data).
++#   run_curt_official.sh all "G1 G2 G3"  GPU check (index valid, no duplicate, idle) -> static -> encode (seed 42 on G1, 43 on G2, 44 on G3;
++#                                        one process per seed) -> score (CPU) -> compare (CPU) -> repro (value reproduction check vs the
++#                                        11-05/11-09 record: written whatever the outcome, never gating) -> interp (SR and CS in parallel,
++#                                        CPU, ROT's bound CS embedding) -> table
++#   run_curt_official.sh plan            no child: resolve and print every argument; its gate + static rehash official bytes (released only)
++# rc: 2 usage (also an unknown / duplicate GPU index), 3 gate / PIN / static / unfilled MAN_SHA, 4 output exists, 6 disk, 7 GPU busy or query
++#     failed, 8 output cap, 21 encode, 22 score, 23 compare, 29 reproduction check not computable, 26 SR, 27 CS, 28 interp gate, 24 table.
++#     The script exits with the failing phase's code (0 only when everything passed). A NOT REPRODUCED seed is an outcome, not a failure.
++# Timeouts (s; from the ROT 12-03 run, see the package doc): encode 14400 per process, score 10800, compare 10800, SR 10800, CS 3600,
++# each verify / gate 1800; outer timeout in the launch command (21600).
+ set -u
+-T=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageROT/official; ST=$T/../../stageT; WT=/home/yschoi/gdna_textdiag
+-PY=/home/yschoi/.conda/envs/dna_hashing/bin/python; MAN=$T/out/official_manifest.json
+-MAN_SHA=__FILL__   # substituted only in the released sequence, after 'rot_verify.py manifest' and 'rot_verify.py static'; the runner then refuses no more
+-OFF=$T/out/official; KA=120; CAP_MIB=3072
+-EV="env -u PYTHONPATH GDNA_NUM_SEMANTIC_PARTS=5 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1"
++unset CURT_OFF_TEST
++T=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCURT/official; ST=$T/../../stageT; WT=/home/yschoi/gdna_textdiag
++PY="/home/yschoi/.conda/envs/dna_hashing/bin/python -B"; MAN=$T/out/official_manifest.json
++MAN_SHA=__FILL__   # substituted only in the released sequence, after 'curt_verify.py manifest' and 'curt_verify.py static'
++OFF=$T/out/official; KA=120; CAP_MIB=1536; SEEDS=(42 43 44)
++TO_ENC=14400; TO_SCORE=10800; TO_CMP=10800; TO_SR=10800; TO_CS=3600; TO_V=1800
++EV="env -u PYTHONPATH -u CURT_OFF_TEST PYTHONDONTWRITEBYTECODE=1 GDNA_NUM_SEMANTIC_PARTS=5 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1"
+ cd $WT || exit 90
+ mf() { $PY -I -c 'import json,sys; m=json.load(open(sys.argv[1])); exec(sys.argv[2])' $MAN "$1"; }
+-models() { $PY -I -c 'import json,sys; sys.path.insert(0, sys.argv[2]); import rot_verify as V; m=json.load(open(sys.argv[1])); print("\n".join(f"--model\n{n}={d}" for n, d in V.interp_models(m, sys.argv[3])))' $MAN $T "$1"; }
+-gate() { $PY -I $T/rot_verify.py entry $MAN $MAN_SHA > /dev/null || { echo "[rot] gate: manifest/files changed"; exit 3; }
+-  ( cd / && sha256sum -c --quiet $T/PINS_ROT.txt ) || { echo "[rot] gate: PIN broken"; exit 3; }; echo "[rot] gate OK $(date '+%F %T') ($1)"; }
+-floor() { local fm; fm=$(( $(df -k --output=avail /home | tail -1) / 1024 )); [ "$fm" -ge 22528 ] || { echo "[rot] /home free $fm MiB < 22528"; exit 6; }; }
+-cap() { local u; u=$(( $(du -sk $OFF | cut -f1) / 1024 )); [ "$u" -le $CAP_MIB ] || { echo "[rot] output $u MiB > cap $CAP_MIB MiB after $1"; exit 8; }; }
+-gpufree() { local g u apps; apps=$(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || { echo "[rot] GPU query failed"; exit 7; }
+-  for g in "$@"; do u=$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i "$g") && [ -n "$u" ] || { echo "[rot] GPU $g query failed"; exit 7; }
+-    echo "$apps" | grep -q "$u" && { echo "[rot] GPU $g busy"; exit 7; }; done; }
++models() { $PY -I -c 'import json,sys; sys.path.insert(0, sys.argv[2]); import curt_verify as V; m=json.load(open(sys.argv[1])); print("\n".join(f"--model\n{n}={d}" for n, d in V.interp_models(m)))' $MAN $T; }
++gate() { timeout -k $KA $TO_V $PY -I $T/curt_verify.py entry $MAN $MAN_SHA > /dev/null || { echo "[curt] gate: manifest/files changed"; exit 3; }
++  ( cd / && timeout -k $KA $TO_V sha256sum -c --quiet $T/PINS_CURT.txt ) || { echo "[curt] gate: PIN broken"; exit 3; }; echo "[curt] gate OK $(date '+%F %T') ($1)"; }
++verify() { timeout -k $KA $TO_V $PY -I $T/curt_verify.py "$1" $MAN $MAN_SHA; }
++floor() { local fm; fm=$(( $(df -k --output=avail /home | tail -1) / 1024 )); [ "$fm" -ge 22528 ] || { echo "[curt] /home free $fm MiB < 22528"; exit 6; }; }
++cap() { local u; u=$(( $(du -sk $OFF | cut -f1) / 1024 )); [ "$u" -le $CAP_MIB ] || { echo "[curt] output $u MiB > cap $CAP_MIB MiB after $1"; exit 8; }; }
++gpucheck() { local VALID apps g u; declare -A SEEN   # (stageCURT/run_currf.sh gpuvalid + ROT gpufree) valid index, given once, idle
++  VALID=$(nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "[curt] GPU index query failed"; exit 7; }
++  apps=$(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || { echo "[curt] GPU query failed"; exit 7; }
++  for g in "$@"; do
++    [[ "$g" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$g" || { echo "[curt] not a GPU index: $g"; exit 2; }
++    [ -z "${SEEN[$g]:-}" ] || { echo "[curt] GPU $g given twice"; exit 2; }; SEEN[$g]=1
++    u=$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i "$g") && [ -n "$u" ] || { echo "[curt] GPU $g query failed"; exit 7; }
++    echo "$apps" | grep -q "$u" && { echo "[curt] GPU $g busy"; exit 7; }; done; return 0; }
+ waitall() { local rc=0 p; for p in "$@"; do wait $p || rc=1; done; return $rc; }
+-[ "$MAN_SHA" != __FILL__ ] || { echo "[rot] MAN_SHA not filled"; exit 3; }
+-static() { gate static; $PY -I $T/rot_verify.py static $MAN $MAN_SHA || { echo "[rot] static check FAILED"; exit 3; }; }
+-ctrl() { gate ctrl; [ ! -e $OFF/ctrl ] || { echo "[rot] $OFF/ctrl exists"; exit 4; }; floor; gpufree $1 $2; mkdir -p $OFF/ctrl $OFF/logs; local pids=() k g lim ep
+-  for x in "nuswide $1 2100" "flickr25k $2 2000"; do set -- $x; k=$1; g=$2; lim=$3
+-    ep=$(mf "print([r['endpoint'] for r in m['controls']['$k'] if r['seed'] == 42][0])") || exit 20
+-    $EV CUDA_VISIBLE_DEVICES=$g timeout -k $KA 3600 $PY $T/remote_test_codes.py --mode encode --runs $ep --out_dir $OFF/ctrl/$k --limit $lim > $OFF/logs/ctrl_$k.log 2>&1 & pids+=($!); done
+-  waitall "${pids[@]}" || { echo "[rot] ctrl encode failed"; exit 20; }
+-  $PY -I $T/rot_verify.py ctrl $MAN $MAN_SHA > $OFF/logs/ctrl_verify.log 2>&1 || { echo "[rot] ctrl verify FAILED"; exit 20; }; cap ctrl; echo "[rot] ctrl OK $(date '+%F %T')"; }
+-encode() { gate encode; [ -f $OFF/ctrl_ok.json ] || exit 21; [ ! -e $OFF/codes ] || { echo "[rot] $OFF/codes exists"; exit 4; }; floor; gpufree $1 $2 $3; mkdir -p $OFF/codes; local pids=() i=0 k
+-  local G=($1 $2 $3) TO=(14400 18000 7200)
+-  for k in mscoco nuswide flickr25k; do
+-    mapfile -t EPS < <(mf "print('\n'.join(r['endpoint'] for r in m['targets']['$k']['runs']))")
+-    [ ${#EPS[@]} -eq 2 ] || { echo "[rot] $k: ${#EPS[@]} endpoints, expected P and L"; exit 21; }
+-    $EV CUDA_VISIBLE_DEVICES=${G[$i]} timeout -k $KA ${TO[$i]} $PY $T/remote_test_codes.py --mode encode --runs "${EPS[@]}" --out_dir $OFF/codes/$k > $OFF/logs/encode_$k.log 2>&1 & pids+=($!)
+-    echo "[rot] encode $k -> GPU ${G[$i]} pid $! ($(date '+%F %T'))"; i=$((i + 1)); done
+-  waitall "${pids[@]}" || { echo "[rot] encode failed"; exit 21; }
+-  $PY -I $T/rot_verify.py encode $MAN $MAN_SHA > $OFF/logs/encode_verify.log 2>&1 || { echo "[rot] encode verify FAILED"; exit 21; }; cap encode; echo "[rot] encode OK $(date '+%F %T')"; }
+-score() { gate score; [ -f $OFF/encode_ok.json ] || exit 22; [ ! -e $OFF/score ] || { echo "[rot] $OFF/score exists"; exit 4; }; mkdir -p $OFF/score; local pids=() k
+-  for k in nuswide flickr25k; do   # CURRENT stored codes: the two npz only, into new dirs next to the RO codes; bytes checked by the manifest sha
+-    mapfile -t CS < <(mf "print('\n'.join(r['stored_codes'] + ' ' + r['code_name'] for r in m['controls']['$k']))")
+-    for l in "${CS[@]}"; do set -- $l; mkdir $OFF/codes/$k/$2 || exit 22; cp $1/extract_query.npz $1/extract_db.npz $OFF/codes/$k/$2/ || exit 22
+-      for s in query db; do [ "$(sha256sum < $OFF/codes/$k/$2/extract_$s.npz | cut -d' ' -f1)" = "$(mf "print(m['files']['$1/extract_$s.npz'])")" ] || { echo "[rot] copy differs $2 $s"; exit 22; }; done; done; done
+-  for k in mscoco nuswide flickr25k; do
+-    mapfile -t EPS < <(mf "print('\n'.join([r['endpoint'] for r in m['targets']['$k']['runs']] + [r['endpoint'] for r in m['controls'].get('$k', [])]))")
+-    $EV timeout -k $KA 10800 $PY $ST/score_test_codes_gf.py --codes_dir $OFF/codes/$k --runs "${EPS[@]}" --out $OFF/score/score_${k}_gf.json --i_have_the_users_go > $OFF/logs/score_$k.log 2>&1 & pids+=($!); done
+-  waitall "${pids[@]}" || { echo "[rot] score failed"; exit 22; }
+-  $PY -I $T/rot_verify.py score $MAN $MAN_SHA > $OFF/logs/score_verify.log 2>&1 || { echo "[rot] score verify FAILED"; exit 22; }; cap score; echo "[rot] score OK $(date '+%F %T')"; }
+-compare() { gate compare; [ -f $OFF/score_ok.json ] || exit 23; [ ! -e $OFF/compare ] || { echo "[rot] $OFF/compare exists"; exit 4; }; mkdir -p $OFF/compare; : > $OFF/compare/no_baselines.txt; local pids=() k
+-  for k in mscoco nuswide flickr25k; do
+-    D=$(mf "print(m['targets']['$k']['dataset'])"); mapfile -t ON < <(mf "print('\n'.join('$OFF/codes/$k/' + r['code_name'] for r in m['targets']['$k']['runs']))")
+-    mapfile -t OF < <(mf "print('\n'.join('$OFF/codes/$k/' + r['code_name'] for r in m['controls'].get('$k', [])))")
+-    OFFARG=(); [ ${#OF[@]} -gt 0 ] && [ -n "${OF[0]}" ] && OFFARG=(--ours_off "${OF[@]}")
+-    $EV timeout -k $KA 10800 $PY $ST/terminal_compare.py --ours_on "${ON[@]}" "${OFFARG[@]}" --baselines $OFF/compare/no_baselines.txt --dataset $D \
+-      --gf_scores_json $OFF/score/score_${k}_gf.json --out $OFF/compare/compare_$k.json > $OFF/logs/compare_$k.log 2>&1 & pids+=($!); done
+-  waitall "${pids[@]}" || { echo "[rot] compare failed"; exit 23; }; cap compare; echo "[rot] compare OK $(date '+%F %T')"; }
+-interp() { gate interp; [ -f $OFF/score_ok.json ] && [ -d $OFF/compare ] || exit 26; [ ! -e $OFF/interp ] || { echo "[rot] $OFF/interp exists"; exit 4; }
+-  floor; gpufree $1; mkdir -p $OFF/interp; local pids=() k s
+-  $EV CUDA_VISIBLE_DEVICES=$1 timeout -k $KA 3600 $PY -I $T/rot_embed.py --pop official --released --out $OFF/interp/emb_coco_official.npz \
+-    > $OFF/logs/embed.log 2>&1 || { echo "[rot] embed failed"; exit 25; }; echo "[rot] embed OK $(date '+%F %T')"
+-  for x in "mscoco coco" "nuswide nus" "flickr25k flickr"; do set -- $x; k=$1; s=$2
+-    mapfile -t MA < <(models $k); [ ${#MA[@]} -ge 10 ] || { echo "[rot] $k: model list"; exit 26; }
+-    $EV timeout -k $KA 10800 $PY -I $T/rot_interp.py sr --ds $s --pop official --released "${MA[@]}" --out $OFF/interp/sr_$s.json > $OFF/logs/sr_$s.log 2>&1 & pids+=($!); done
+-  waitall "${pids[@]}" || { echo "[rot] SR failed"; exit 26; }; echo "[rot] SR OK $(date '+%F %T')"
+-  mapfile -t MA < <(models mscoco)
+-  $EV timeout -k $KA 3600 $PY -I $T/rot_interp.py cs --pop official --released --emb $OFF/interp/emb_coco_official.npz "${MA[@]}" --oracle \
+-    --out $OFF/interp/cs_coco.json > $OFF/logs/cs_coco.log 2>&1 || { echo "[rot] CS failed"; exit 27; }
+-  $PY -I $T/rot_verify.py interp $MAN $MAN_SHA > $OFF/logs/interp_verify.log 2>&1 || { echo "[rot] interp verify FAILED"; exit 28; }; cap interp; echo "[rot] interp OK $(date '+%F %T')"; }
+-table() { gate table; [ -f $OFF/interp_ok.json ] || exit 24; $EV $PY -I $T/rot_table.py > $OFF/logs/table.log 2>&1 || { echo "[rot] table failed"; exit 24; }; echo "[rot] table OK $(date '+%F %T')"; }
++mancheck() { [ "$MAN_SHA" != __FILL__ ] || { echo "[curt] MAN_SHA not filled"; exit 3; }; }
++static() { gate static; verify static || { echo "[curt] static check FAILED"; exit 3; }; }
++encode() { gate encode; [ ! -e $OFF/codes ] || { echo "[curt] $OFF/codes exists"; exit 4; }; floor; gpucheck "$@"; mkdir -p $OFF/codes
++  local pids=() i=0 s ep G=("$@")
++  for s in "${SEEDS[@]}"; do ep=$(mf "print([t['endpoint'] for t in m['targets'] if t['seed'] == $s][0])") || exit 21
++    $EV CUDA_VISIBLE_DEVICES=${G[$i]} timeout -k $KA $TO_ENC $PY $T/remote_test_codes.py --mode encode --runs "$ep" --out_dir $OFF/codes/s$s > $OFF/logs/encode_s$s.log 2>&1 & pids+=($!)
++    echo "[curt] encode s$s -> GPU ${G[$i]} pid $! ($(date '+%F %T'))"; i=$((i + 1)); done
++  waitall "${pids[@]}" || { echo "[curt] encode failed"; exit 21; }
++  verify encode > $OFF/logs/encode_verify.log 2>&1 || { echo "[curt] encode verify FAILED"; exit 21; }; cap encode; echo "[curt] encode OK $(date '+%F %T')"; }
++score() { gate score; [ -f $OFF/encode_ok.json ] || exit 22; [ ! -e $OFF/score ] && [ ! -e $OFF/codes/mscoco ] || { echo "[curt] $OFF/score or codes/mscoco exists"; exit 4; }
++  mkdir -p $OFF/score $OFF/codes/mscoco; local s cn EPS
++  for s in "${SEEDS[@]}"; do cn=$(mf "print([t['code_name'] for t in m['targets'] if t['seed'] == $s][0])") || exit 22   # rename (same fs), bytes re-checked by score
++    mv -n -T "$OFF/codes/s$s/$cn" "$OFF/codes/mscoco/$cn" && [ -d "$OFF/codes/mscoco/$cn" ] && [ ! -e "$OFF/codes/s$s/$cn" ] || { echo "[curt] move s$s"; exit 22; }; done
++  mapfile -t EPS < <(mf "print('\n'.join(t['endpoint'] for t in m['targets']))"); [ ${#EPS[@]} -eq 3 ] || exit 22
++  $EV timeout -k $KA $TO_SCORE $PY $ST/score_test_codes_gf.py --codes_dir $OFF/codes/mscoco --runs "${EPS[@]}" --out $OFF/score/score_mscoco_gf.json --i_have_the_users_go > $OFF/logs/score.log 2>&1 || { echo "[curt] score failed"; exit 22; }
++  verify score > $OFF/logs/score_verify.log 2>&1 || { echo "[curt] score verify FAILED"; exit 22; }; cap score; echo "[curt] score OK $(date '+%F %T')"; }
++compare() { gate compare; [ -f $OFF/score_ok.json ] || exit 23; [ ! -e $OFF/compare ] || { echo "[curt] $OFF/compare exists"; exit 4; }; mkdir -p $OFF/compare; : > $OFF/compare/no_baselines.txt; local ON
++  mapfile -t ON < <(mf "print('\n'.join('$OFF/codes/mscoco/' + t['code_name'] for t in m['targets']))"); [ ${#ON[@]} -eq 3 ] || exit 23
++  $EV timeout -k $KA $TO_CMP $PY $ST/terminal_compare.py --ours_on "${ON[@]}" --baselines $OFF/compare/no_baselines.txt --dataset MSCOCO \
++    --gf_scores_json $OFF/score/score_mscoco_gf.json --out $OFF/compare/compare_mscoco.json > $OFF/logs/compare.log 2>&1 || { echo "[curt] compare failed"; exit 23; }
++  cap compare; echo "[curt] compare OK $(date '+%F %T')"; }
++repro() { gate repro; [ -f $OFF/compare/compare_mscoco.json ] || exit 29; [ ! -e $OFF/repro ] || { echo "[curt] $OFF/repro exists"; exit 4; }
++  verify repro > $OFF/logs/repro.log 2>&1 || { echo "[curt] value reproduction check not computable"; exit 29; }
++  echo "[curt] value reproduction check written (recorded outcome, not a gate): $(tail -1 $OFF/logs/repro.log) $(date '+%F %T')"; }
++interp() { gate interp; [ -f $OFF/repro/value_reproduction.json ] || exit 26; [ ! -e $OFF/interp ] || { echo "[curt] $OFF/interp exists"; exit 4; }
++  floor; mkdir -p $OFF/interp; local MA EMB p1 p2 r1=0 r2=0
++  mapfile -t MA < <(models); [ ${#MA[@]} -eq 8 ] || { echo "[curt] model list"; exit 26; }
++  EMB=$(mf "print(m['reference']['emb'])") || exit 27
++  $EV timeout -k $KA $TO_SR $PY -I $T/curt_interp.py sr --ds coco --pop official --released "${MA[@]}" --out $OFF/interp/sr_coco.json > $OFF/logs/sr_coco.log 2>&1 & p1=$!
++  $EV timeout -k $KA $TO_CS $PY -I $T/curt_interp.py cs --pop official --released --emb "$EMB" "${MA[@]}" --oracle --out $OFF/interp/cs_coco.json > $OFF/logs/cs_coco.log 2>&1 & p2=$!
++  wait $p1 || r1=1; wait $p2 || r2=1
++  [ $r1 -eq 0 ] || { echo "[curt] SR failed"; exit 26; }; [ $r2 -eq 0 ] || { echo "[curt] CS failed"; exit 27; }
++  verify interp > $OFF/logs/interp_verify.log 2>&1 || { echo "[curt] interp verify FAILED"; exit 28; }; cap interp; echo "[curt] interp OK $(date '+%F %T')"; }
++table() { gate table; [ -f $OFF/interp_ok.json ] || exit 24; $EV timeout -k $KA $TO_V $PY -I $T/curt_table.py > $OFF/logs/table.log 2>&1 || { echo "[curt] table failed"; exit 24; }
++  echo "[curt] table OK $(date '+%F %T')"; }
+ plan() {  # no child: resolve and print every argument the phases would use; the gate / static rehash official bytes (released sequence only)
+-  gate plan; $PY -I $T/rot_verify.py static $MAN $MAN_SHA || exit 3
+-  for k in nuswide flickr25k; do echo "ctrl $k: $(mf "print([r['endpoint'] for r in m['controls']['$k'] if r['seed'] == 42][0])")"; done
+-  for k in mscoco nuswide flickr25k; do
+-    mapfile -t EPS < <(mf "print('\n'.join(r['endpoint'] for r in m['targets']['$k']['runs']))"); echo "encode $k: ${#EPS[@]} endpoints"; printf '  %s\n' "${EPS[@]}"
+-    mapfile -t SE < <(mf "print('\n'.join([r['endpoint'] for r in m['targets']['$k']['runs']] + [r['endpoint'] for r in m['controls'].get('$k', [])]))"); echo "score $k: ${#SE[@]} runs"
+-    mapfile -t MA < <(models $k); echo "interp $k: $(( ${#MA[@]} / 2 )) models"; printf '  %s\n' "${MA[@]}" | grep -v -- '--model'; done
+-  echo "[rot] plan OK"; }
++  gate plan; verify static || exit 3; local s
++  for s in "${SEEDS[@]}"; do echo "encode s$s: $(mf "print([t['endpoint'] for t in m['targets'] if t['seed'] == $s][0])") -> $OFF/codes/s$s"; done
++  echo "score: $(mf "print(' '.join(t['code_name'] for t in m['targets']))")"
++  echo "interp models:"; models | grep -v -- '--model' | sed 's/^/  /'; echo "CS embedding: $(mf "print(m['reference']['emb'])")"
++  echo "[curt] plan OK"; }
+ case ${1:-} in
+-plan) plan;;
++plan) mancheck; plan;;
+ all) read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
+-  [ ! -e $OFF ] || { echo "[rot] $OFF exists; the stage runs once"; exit 4; }
+-  echo "[rot] start $(date '+%F %T')"; static; mkdir -p $OFF/logs; ctrl ${G[0]} ${G[1]}; encode ${G[0]} ${G[1]} ${G[2]}; score; compare; interp ${G[0]}; table
+-  ( cd / && sha256sum -c --quiet $T/PINS_ROT.txt ) && echo "[rot] post PIN OK" || { echo "[rot] post PIN broken"; exit 3; }
+-  echo "[rot] all OK $(date '+%F %T')";;
+-*) echo "usage: run_rot_official.sh all \"G1 G2 G3\" | plan"; exit 2;;
++  gpucheck "${G[@]}"; mancheck
++  [ ! -e $OFF ] || { echo "[curt] $OFF exists; the stage runs once"; exit 4; }
++  echo "[curt] start $(date '+%F %T')"; static; mkdir -p $OFF/logs; encode "${G[@]}"; score; compare; repro; interp; table
++  ( cd / && sha256sum -c --quiet $T/PINS_CURT.txt ) && echo "[curt] post PIN OK" || { echo "[curt] post PIN broken"; exit 3; }
++  echo "[curt] all OK $(date '+%F %T')";;
++*) echo "usage: run_curt_official.sh all \"G1 G2 G3\" | plan"; exit 2;;
+ esac

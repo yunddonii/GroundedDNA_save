@@ -1,0 +1,26 @@
+TMUX_RUN_START=2026-11-29 21:25:19  SESSION=t2ct_curb_20261129
+TMUX_RUN_CMD=timeout --kill-after=120 28800 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2ct_curb.sh 0\ 1\ 2\ 3\ 4\ 5 
+[t2ct-curb] start 2026-11-29 21:25:42 KST; pins 65db5c15fbafc2f298b3e974a03b8b99a971dcf03b0d47153f616e4636367734; runner df02df0b6638bd456076511a6ba3517a1765e579b7a7a9a808aa3b16ebc1a42c; GPUs 0 1 2 3 4 5
+[t2ct-curb] td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42 rc=0 3555 s 2026-11-29 22:24:57
+[t2ct-curb] td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44 rc=0 3621 s 2026-11-29 22:26:03
+[t2ct-curb] td1_nus_V6fK64apG0PSCURB_N59_s44 rc=0 3646 s 2026-11-29 22:26:28
+[t2ct-curb] td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43 rc=0 3661 s 2026-11-29 22:26:43
+[t2ct-curb] td1_nus_V6fK64apG0PSCURB_N59_s42 rc=0 3677 s 2026-11-29 22:26:59
+[t2ct-curb] td1_nus_V6fK64apG0PSCURB_N59_s43 rc=0 3780 s 2026-11-29 22:28:42
+[t2ct-curb] td1_flickr_V6fK64apG0PSCURB_N59_s44 rc=0 1744 s 2026-11-29 22:55:32
+[t2ct-curb] td1_flickr_V6fK64apG0PSCURB_N59_s42 rc=0 1791 s 2026-11-29 22:56:50
+[t2ct-curb] td1_flickr_V6fK64apG0PSCURB_N59_s43 rc=0 1806 s 2026-11-29 22:58:48
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001 = 815146598 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43+bs+64+e+60+proj_lr+0.001 = 815146115 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44+bs+64+e+60+proj_lr+0.001 = 815146063 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001 = 815145893 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001 = 815145873 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001 = 815145866 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001 = 815146170 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001 = 815146213 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001 = 815146245 B (cap 2147483648)
+[t2ct-curb] size /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/out/curb = 4230004 B (cap 1073741824)
+[t2ct-curb] curb ok 2026-11-29 22:59:23 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=5644
+TMUX_RUN_END=2026-11-29 22:59:23

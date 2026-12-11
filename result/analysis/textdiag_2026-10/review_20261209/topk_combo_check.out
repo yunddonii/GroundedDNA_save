@@ -1,0 +1,8 @@
+alpha 0.1 COCO: rows with top-p k > A k: 0 / 1000000; top-p k < A k: 243561 / 1000000
+alpha 0.1 NUS: rows with top-p k > A k: 0 / 1000000; top-p k < A k: 372505 / 1000000
+alpha 0.3 COCO: rows with top-p k > A k: 0 / 1000000; top-p k < A k: 506790 / 1000000
+alpha 0.3 NUS: rows with top-p k > A k: 0 / 1000000; top-p k < A k: 744808 / 1000000
+alpha 1.0 COCO: rows with top-p k > A k: 0 / 1000000; top-p k < A k: 651392 / 1000000
+alpha 1.0 NUS: rows with top-p k > A k: 0 / 1000000; top-p k < A k: 978593 / 1000000
+alpha 3.0 COCO: rows with top-p k > A k: 0 / 1000000; top-p k < A k: 614954 / 1000000
+alpha 3.0 NUS: rows with top-p k > A k: 0 / 1000000; top-p k < A k: 998342 / 1000000

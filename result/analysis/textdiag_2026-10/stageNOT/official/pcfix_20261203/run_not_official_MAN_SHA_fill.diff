@@ -1,0 +1,4 @@
+21c21
+< MAN_SHA=__FILL__   # substituted only in the released sequence, after 'not_official_verify.py manifest'
+---
+> MAN_SHA=b90c089bf81970aec87d0b58524f333bc840315621f1af9c6b6195e39c1900c6   # substituted only in the released sequence, after 'not_official_verify.py manifest'

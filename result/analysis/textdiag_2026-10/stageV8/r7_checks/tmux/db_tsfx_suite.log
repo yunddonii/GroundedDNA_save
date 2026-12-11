@@ -1,0 +1,7 @@
+TMUX_RUN_START=2026-11-25 13:02:56  SESSION=db_tsfx_suite
+TMUX_RUN_CMD=bash /home/yschoi/gdna_bb_dev/db_text_suffix_20261125/run_suite_dbsnap.sh 
+suite rc=1 121 failed, 1972 passed, 55 skipped, 7 warnings, 4 errors, 40 subtests passed in 601.76s (0:10:01) new_vs_suite29b=22 gone_vs_suite29b=1 source_unchanged_rc=0
+run_suite_dbsnap rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=605
+TMUX_RUN_END=2026-11-25 13:13:01

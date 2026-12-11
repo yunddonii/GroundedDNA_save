@@ -1,0 +1,10 @@
+policy: dp_base_hamming_global_first_v1:lexicographic(min_total_edits,max_global_slot_edits);global_slot=bases_0-2;edit_cost_global_999_local_1000;remaining_ties=dp_base_hamming_v1_order(prev_base_ACGT_then_run_asc_then_gc_asc;terminal_base_ACGT_then_run_asc_then_gc_asc)
+coco s42 P: images edited 0.399; slot codon edited per slot [0.332, 0.0, 0.033, 0.019, 0.09]; bases changed per edited image 1.64
+coco s43 P: images edited 0.401; slot codon edited per slot [0.354, 0.003, 0.04, 0.009, 0.067]; bases changed per edited image 1.49
+coco s44 P: images edited 0.420; slot codon edited per slot [0.277, 0.0, 0.05, 0.07, 0.101]; bases changed per edited image 1.36
+nus s42 P: images edited 0.307; slot codon edited per slot [0.267, 0.004, 0.016, 0.02, 0.019]; bases changed per edited image 1.30
+nus s43 P: images edited 0.366; slot codon edited per slot [0.312, 0.008, 0.022, 0.006, 0.075]; bases changed per edited image 1.59
+nus s44 P: images edited 0.348; slot codon edited per slot [0.264, 0.004, 0.031, 0.067, 0.028]; bases changed per edited image 1.40
+flickr s42 P: images edited 0.393; slot codon edited per slot [0.278, 0.017, 0.043, 0.047, 0.094]; bases changed per edited image 1.45
+flickr s43 P: images edited 0.367; slot codon edited per slot [0.222, 0.014, 0.083, 0.041, 0.037]; bases changed per edited image 1.20
+flickr s44 P: images edited 0.395; slot codon edited per slot [0.314, 0.007, 0.05, 0.015, 0.058]; bases changed per edited image 1.48

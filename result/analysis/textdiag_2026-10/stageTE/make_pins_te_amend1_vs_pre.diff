@@ -1,0 +1,21 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/v1_preserved/make_pins_te_pre_amend1_8e82bba7.sh	2026-12-12 00:06:51.007334454 +0900
++++ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/make_pins_te.sh	2026-12-12 00:35:30.646643123 +0900
+@@ -10,6 +10,8 @@
+ # A path listed in (b)-(c) that is already in (a) is kept once (counted, not an error). Excluded: out/, tmux records, __pycache__.
+ # Refuses an existing PINS_TE.txt, a missing / dangling / non-regular path, a duplicate path or an empty list; writes a temporary file,
+ # verifies it with sha256sum --check, then links it in place. Any failure exits nonzero and leaves no PINS_TE.txt.
++# AMEND1 (2026-12-12, PREREGISTRATION_TE_AMEND1.md A6): the explicit list also names PREREGISTRATION_TE_AMEND1.md and
++# make_pins_te_amend1_vs_pre.diff; nothing else changed. Pre-AMEND1 copy: v1_preserved/make_pins_te_pre_amend1_8e82bba7.sh.
+ set -euo pipefail
+ TD=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10
+ L=$TD/stageTE
+@@ -24,7 +26,8 @@
+ awk '{print $2}' "$F/PINS_TF.txt" > "$LIST"
+ {
+   for f in PREREGISTRATION_TE.md gen_te.py gen_te_vs_tf.diff check_te.py check_te_vs_tf.diff table_te.py table_te_vs_tf.diff run_te.sh \
+-           run_te_vs_tf.diff chain_te.sh chain_te_vs_tf.diff make_pins_te.sh make_pins_te_vs_tf.diff; do
++           run_te_vs_tf.diff chain_te.sh chain_te_vs_tf.diff make_pins_te.sh make_pins_te_vs_tf.diff \
++           PREREGISTRATION_TE_AMEND1.md make_pins_te_amend1_vs_pre.diff; do
+     echo "$L/$f"
+   done
+   find "$L/cmds" -maxdepth 1 -type f -name '*.cmd' | sort

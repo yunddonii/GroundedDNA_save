@@ -1,0 +1,6 @@
+TMUX_RUN_START=2026-12-02 18:33:26  SESSION=at_smoke_20261202
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAT/run_at.sh 0 cur_coco_s42 
+0|cur_coco_s42|18:33:50
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=24
+TMUX_RUN_END=2026-12-02 18:33:50

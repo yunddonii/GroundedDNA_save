@@ -1,0 +1,86 @@
+--- ../stageTF/table_tf.py	2026-12-11 17:50:24.142306594 +0900
++++ table_te.py	2026-12-12 00:01:12.006234878 +0900
+@@ -1,17 +1,17 @@
+-"""TF table + pre-registered layer-1 readings (PREREGISTRATION_TF.md section 2.1; derived from stageTW/table_tw.py, diff kept in
+-table_tf_vs_tw.diff). Reads log.csv rows and the training-EMA codeword usage buffer quantizer.cluster_size of the endpoint checkpoints
++"""TE table + pre-registered layer-1 readings (PREREGISTRATION_TE.md section 2.1; derived from stageTF/table_tf.py, diff kept in
++table_te_vs_tf.diff). Reads log.csv rows and the training-EMA codeword usage buffer quantizer.cluster_size of the endpoint checkpoints
+ (CPU, weights_only). No forward.
+-  table_tf.py --cells_check out/cells/cells_check.json --out_dir out/table
+-Needs a passing cells_check of both arms. Each arm (BU0TFS, BU0TFD) vs base BU0, paired by seed, at P (COCO e044 / NUS e009 / Flickr e009)
++  table_te.py --cells_check out/cells/cells_check.json --out_dir out/table
++Needs a passing cells_check of the four arms. Each arm (BU0TEAD, BU0TEAU, BU0TEBD, BU0TEBU) vs base BU0, paired by seed, at P (COCO e044 / NUS e009 / Flickr e009)
+ and L (e059); P and L are two epochs of the same runs, never pooled; arms never pooled.
+ Layer 1, sparsity (implementation reading with a pre-registered direction per arm; primary = deployment D route = trainer validation):
+-per arm x dataset x endpoint x seed, BU0TFS: "met" if val mean effective k is lower AND val one-slot share is higher than BU0's;
+-BU0TFD: "met" if val mean effective k is higher AND val one-slot share is lower; "partial" if exactly one holds, "not met" if neither.
++per arm x dataset x endpoint x seed, BU0TEAD and BU0TEBD (tau lowered): "met" if val mean effective k is lower AND val one-slot share is
++higher than BU0's; BU0TEAU and BU0TEBU (tau raised): "met" if val mean effective k is higher AND val one-slot share is lower; "partial" if exactly one holds, "not met" if neither.
+ Secondary (training T route, same rule). Missing / non-finite -> NOT ESTABLISHED.
+ Harm rule (identical to TW; trainer RAW-code validation retrieval): D1 mean dmAP >= -.008; D2 not all three dmAP < 0; D3 mean dunique
+ >= -.05; D4 mean ddead <= +.05; "no harm" iff D1-D4; any missing / non-finite main input -> NOT ESTABLISHED. This is rule R4 of section 3.
+ Report-only (no expected direction): as in TW.
+-Writes TABLE_TF.json / TABLE_TF.md (refuses to overwrite); all inputs are read before the output directory is created."""
++Writes TABLE_TE.json / TABLE_TE.md (refuses to overwrite); all inputs are read before the output directory is created."""
+ import argparse
+ import csv
+ import importlib.util
+@@ -46,7 +46,7 @@
+     return m
+ 
+ 
+-C = _mod("check_tf_for_table", os.path.join(TD, "stageTF", "check_tf.py"))
++C = _mod("check_te_for_table", os.path.join(TD, "stageTE", "check_te.py"))
+ G = C.G
+ 
+ 
+@@ -133,11 +133,11 @@
+     return "no harm on all three" if not bad else "harm on " + ", ".join(bad)
+ 
+ 
+-SPARSER = {"BU0TFS": True, "BU0TFD": False}
++SPARSER = {"BU0TEAD": True, "BU0TEAU": False, "BU0TEBD": True, "BU0TEBU": False}
+ 
+ 
+ def sparsity(cells):
+-    """Layer 1 (direction fixed in PREREGISTRATION_TF.md section 2.1 per arm): primary = val (D route), secondary = train (T route)."""
++    """Layer 1 (direction fixed in PREREGISTRATION_TE.md sections 1 / 2.1 per arm): primary = val (D route), secondary = train (T route)."""
+     out = []
+     for c in cells:
+         per = c["per_seed"]
+@@ -179,7 +179,7 @@
+         return 2
+     cc = json.load(open(a.cells_check))
+     if cc.get("mode") != "cells" or cc.get("arms") != list(G.ARMS) or cc.get("pass") is not True:
+-        print("cells_check is not a passing cells check of both arms; refusing")
++        print("cells_check is not a passing cells check of the four arms; refusing")
+         return 3
+     res = {}
+     for arm in G.ARMS:
+@@ -188,11 +188,12 @@
+             cs = [cell(arm, ds, eps[ds]) for ds in P]
+             res[arm][name] = {"cells": cs, "verdict": verdict(cs), "sparsity": sparsity(cs)}
+     os.makedirs(a.out_dir)
+-    json.dump({"prereg": "stageTF/PREREGISTRATION_TF.md", "arms": list(G.ARMS), "window_bu0": G.WINDOW, "window_arm": G.ARM_WINDOW,
+-               "results": res}, open(os.path.join(a.out_dir, "TABLE_TF.json"), "x"), indent=1)
+-    md = ["# TF table: BU0TFS / BU0TFD = BU0 with a top-p window one .05 step sparser / denser (Delta = arm - BU0, paired by seed; "
+-          "validation split, trainer in-run eval + training-EMA usage; P and L are two epochs of the same runs; arms never pooled; "
+-          "not a significance test)", "", f"Windows: BU0 {G.WINDOW}; BU0TFS {G.ARM_WINDOW['BU0TFS']}; BU0TFD {G.ARM_WINDOW['BU0TFD']}", ""]
++    json.dump({"prereg": "stageTE/PREREGISTRATION_TE.md", "arms": list(G.ARMS), "window_bu0": G.WINDOW, "window_arm": G.ARM_WINDOW,
++               "arm_end": G.ARM_END, "results": res}, open(os.path.join(a.out_dir, "TABLE_TE.json"), "x"), indent=1)
++    md = ["# TE table: BU0TEAD / BU0TEAU / BU0TEBD / BU0TEBU = BU0 with ONE end of the top-p window moved by one step (a down / a up / "
++          "b down / b up; Delta = arm - BU0, paired by seed; validation split, trainer in-run eval + training-EMA usage; P and L are two "
++          "epochs of the same runs; arms never pooled; not a significance test)", "",
++          "Windows: BU0 " + str(G.WINDOW) + "; " + "; ".join(f"{x} {G.ARM_WINDOW[x]}" for x in G.ARMS), ""]
+     for arm in G.ARMS:
+         for key, v in res[arm].items():
+             md += [f"## {arm} {key}: **{v['verdict']}**", "",
+@@ -218,7 +219,7 @@
+                               + "/".join(f4(c["per_seed"][s]["delta_vs_bu0"][k]) for s in G.SEEDS)
+                               + f" | {f4(c['mean_delta_vs_bu0'][k])} |")
+             md.append("")
+-    open(os.path.join(a.out_dir, "TABLE_TF.md"), "x").write("\n".join(md) + "\n")
++    open(os.path.join(a.out_dir, "TABLE_TE.md"), "x").write("\n".join(md) + "\n")
+     print("\n".join(md))
+     return 0
+ 

@@ -1,0 +1,956 @@
+{
+ "manifest": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/ro_manifest.json",
+ "entries": {
+  "CURBRO_coco_s42_e044": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBTSOT_coco_s42_e044": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBRO_coco_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBTSOT_coco_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBRO_coco_s42_e044": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBTSOT_coco_s42_e044": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBRO_coco_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBTSOT_coco_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBRO_nus_s42_e009": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+nuswide_setting1_td1_nus_V6fK64apG0PSCURBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBTSOT_nus_s42_e009": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+nuswide_setting1_td1_nus_V6fK64apG0PSCURBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBRO_nus_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+nuswide_setting1_td1_nus_V6fK64apG0PSCURBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBTSOT_nus_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+nuswide_setting1_td1_nus_V6fK64apG0PSCURBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBRO_nus_s42_e009": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBTSOT_nus_s42_e009": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBRO_nus_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBTSOT_nus_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBRO_flickr_s42_e009": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBTSOT_flickr_s42_e009": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBRO_flickr_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CURBTSOT_flickr_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBRO_flickr_s42_e009": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBTSOT_flickr_s42_e009": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBRO_flickr_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXBRO_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "per_slot_lowrank",
+   "rank": 192,
+   "tsot_teacher_only": false,
+   "gamma_per_eps": null,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_c": [
+     4,
+     192,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_o": [
+     4,
+     768,
+     192
+    ]
+   },
+   "keys_added_vs_base": [
+    "free_router.w_c",
+    "free_router.w_o"
+   ],
+   "keys_removed_vs_base": [
+    "free_router.w_v"
+   ],
+   "shape_changes_vs_base": [],
+   "ok": true
+  },
+  "CPDXBTSOT_flickr_s42_e059": {
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXBTSOT_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "own_base_checkpoint": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+   "missing_non_backbone": [],
+   "unexpected": [],
+   "readout": "shared",
+   "rank": null,
+   "tsot_teacher_only": true,
+   "gamma_per_eps": 400.0,
+   "free_router_tensors": {
+    "free_router.norm.bias": [
+     768
+    ],
+    "free_router.norm.weight": [
+     768
+    ],
+    "free_router.queries": [
+     4,
+     768
+    ],
+    "free_router.w_k": [
+     768,
+     768
+    ],
+    "free_router.w_v": [
+     768,
+     768
+    ]
+   },
+   "keys_added_vs_base": [],
+   "keys_removed_vs_base": [],
+   "shape_changes_vs_base": [],
+   "ok": true
+  }
+ },
+ "pass": true,
+ "note": "load only; no forward pass",
+ "n_checked": 24
+}

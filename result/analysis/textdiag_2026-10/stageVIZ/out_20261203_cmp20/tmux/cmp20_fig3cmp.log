@@ -1,0 +1,96 @@
+TMUX_RUN_START=2026-12-03 13:51:23  SESSION=cmp20_fig3cmp
+TMUX_RUN_CMD=env OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 NUMEXPR_NUM_THREADS=8 /home/yschoi/.conda/envs/dna_hashing/bin/python -B /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/fig3cmp.py 
+png /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261203_cmp20/CMP20_coco_1.png
+png /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261203_cmp20/CMP20_coco_2.png
+png /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261203_cmp20/CMP20_coco_3.png
+png /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261203_cmp20/CMP20_coco_4.png
+png /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261203_cmp20/CMP20_nus_1.png
+png /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261203_cmp20/CMP20_nus_2.png
+png /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261203_cmp20/CMP20_nus_3.png
+png /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVIZ/out_20261203_cmp20/CMP20_nus_4.png
+{
+"coco": {
+"s10": {
+"CURRENT_P": 0.3834,
+"CPDRO_L": 0.3904,
+"CURRENT_L": 0.3781,
+"CPD_L": 0.3868,
+"CPDRO_P": 0.3968
+},
+"p10": {
+"CURRENT_P": 0.924,
+"CPDRO_L": 0.9089,
+"CURRENT_L": 0.908,
+"CPD_L": 0.9147,
+"CPDRO_P": 0.9311
+},
+"jac10": {
+"CURRENT_P": 0.496,
+"CPDRO_L": 0.4866,
+"CURRENT_L": 0.486,
+"CPD_L": 0.4977,
+"CPDRO_P": 0.5082
+},
+"d1": {
+"CURRENT_P": 0.64,
+"CPDRO_L": 0.5067,
+"CURRENT_L": 0.7333,
+"CPD_L": 0.5156,
+"CPDRO_P": 0.6622
+},
+"nd0": {
+"CURRENT_P": 4.1244,
+"CPDRO_L": 4.3244,
+"CURRENT_L": 4.0222,
+"CPD_L": 4.4578,
+"CPDRO_P": 4.7244
+},
+"s10_all1000": {
+"CURRENT_P": 0.3952,
+"CPDRO_L": 0.3987,
+"CURRENT_L": 0.3959,
+"CPD_L": 0.3943,
+"CPDRO_P": 0.4039
+},
+"shown10_sim": {
+"CURRENT_P": 0.3838,
+"CPDRO_L": 0.3913,
+"CURRENT_L": 0.3782,
+"CPD_L": 0.3867,
+"CPDRO_P": 0.3973
+}
+},
+"nus": {
+"p10": {
+"CURRENT_P": 0.9141,
+"CPDRO_L": 0.9178,
+"CURRENT_L": 0.9196,
+"CPD_L": 0.9109,
+"CPDRO_P": 0.9259
+},
+"jac10": {
+"CURRENT_P": 0.404,
+"CPDRO_L": 0.417,
+"CURRENT_L": 0.4127,
+"CPD_L": 0.4153,
+"CPDRO_P": 0.4243
+},
+"d1": {
+"CURRENT_P": 1.0762,
+"CPDRO_L": 0.9654,
+"CURRENT_L": 1.0855,
+"CPD_L": 0.9169,
+"CPDRO_P": 0.8845
+},
+"nd0": {
+"CURRENT_P": 2.5612,
+"CPDRO_L": 2.455,
+"CURRENT_L": 2.1778,
+"CPD_L": 2.5866,
+"CPDRO_P": 3.1848
+}
+}
+}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=75
+TMUX_RUN_END=2026-12-03 13:52:38

@@ -1,0 +1,2393 @@
+{
+ "mscoco": {
+  "rows": {
+   "n_rows": 500,
+   "all_opt_train": true,
+   "equals_generator_draw(seed 20261202)": true
+  },
+  "format_gate": {
+   "n_rows": 500,
+   "n_unique_ids": 500,
+   "rows_retried": 72,
+   "retried_fixed": 12,
+   "rows_flagged_problems_after_retry": 60,
+   "rows_missing_or_none_field(recheck)": 60,
+   "bad_share": 0.12,
+   "gate_le_1pct": false,
+   "empty_or_none_by_field": {
+    "main": 0,
+    "partner": 60,
+    "activity": 5,
+    "setting": 0
+   },
+   "prompt_sha_ok": true,
+   "prompt_version": {
+    "axes_v7": 500
+   }
+  },
+  "clean_rows(all 4 v7 fields non-empty)": 440,
+  "reading1_unknown_and_backdrop": {
+   "main": {
+    "empty_or_none": 0.0,
+    "unknown_exact": 0.0,
+    "unknown_deviation": 0.0,
+    "deviations": []
+   },
+   "partner": {
+    "empty_or_none": 0.12,
+    "unknown_exact": 0.058,
+    "unknown_deviation": 0.03,
+    "deviations": [
+     [
+      "not identifiable",
+      15
+     ]
+    ]
+   },
+   "activity": {
+    "empty_or_none": 0.01,
+    "unknown_exact": 0.0,
+    "unknown_deviation": 0.074,
+    "deviations": [
+     [
+      "not identifiable",
+      37
+     ]
+    ]
+   },
+   "setting": {
+    "empty_or_none": 0.0,
+    "unknown_exact": 0.0,
+    "unknown_deviation": 0.0,
+    "deviations": []
+   },
+   "setting_plain_backdrop_v7": 0.018,
+   "setting_contains_backdrop_v7": 0.022,
+   "scene_plain_backdrop_v6": 0.042,
+   "scene_contains_backdrop_v6": 0.044,
+   "v6_note": "v6 prompts have no 'not identifiable' phrases; v6 none-like values are retried by the generator"
+  },
+  "reading2_genericness": {
+   "main (v6 primary_object)": {
+    "v7_top1": 0.084,
+    "v7_top10": 0.366,
+    "v7_distinct": 280,
+    "v7_top": [
+     [
+      "man",
+      0.084
+     ],
+     [
+      "person",
+      0.072
+     ],
+     [
+      "group of people",
+      0.062
+     ],
+     [
+      "woman",
+      0.062
+     ],
+     [
+      "child",
+      0.026
+     ]
+    ],
+    "v6_top1": 0.02,
+    "v6_top10": 0.124,
+    "v6_distinct": 376,
+    "v6_top": [
+     [
+      "giraffe",
+      0.02
+     ],
+     [
+      "person in blue jacket",
+      0.016
+     ],
+     [
+      "white toilet",
+      0.014
+     ],
+     [
+      "man with glasses",
+      0.014
+     ],
+     [
+      "group of adults",
+      0.014
+     ]
+    ],
+    "clean_rows": {
+     "n": 440,
+     "v7_top1": 0.091,
+     "v7_top10": 0.375,
+     "v6_top1": 0.02,
+     "v6_top10": 0.114
+    }
+   },
+   "partner (v6 other_object)": {
+    "v7_top1": 0.12,
+    "v7_top10": 0.324,
+    "v7_distinct": 294,
+    "v7_top": [
+     [
+      "<empty>",
+      0.12
+     ],
+     [
+      "no other object clearly visible",
+      0.058
+     ],
+     [
+      "not identifiable",
+      0.03
+     ],
+     [
+      "on a skateboard",
+      0.024
+     ],
+     [
+      "holding a tennis racket",
+      0.022
+     ]
+    ],
+    "v6_top1": 0.092,
+    "v6_top10": 0.316,
+    "v6_distinct": 215,
+    "v6_top": [
+     [
+      "person",
+      0.092
+     ],
+     [
+      "table",
+      0.05
+     ],
+     [
+      "building",
+      0.034
+     ],
+     [
+      "tree",
+      0.032
+     ],
+     [
+      "car",
+      0.026
+     ]
+    ],
+    "clean_rows": {
+     "n": 440,
+     "v7_top1": 0.066,
+     "v7_top10": 0.243,
+     "v6_top1": 0.095,
+     "v6_top10": 0.316
+    }
+   },
+   "activity (v6 action)": {
+    "v7_top1": 0.074,
+    "v7_top10": 0.202,
+    "v7_distinct": 342,
+    "v7_top": [
+     [
+      "not identifiable",
+      0.074
+     ],
+     [
+      "standing",
+      0.028
+     ],
+     [
+      "standing upright",
+      0.022
+     ],
+     [
+      "sitting",
+      0.018
+     ],
+     [
+      "parked at the curb",
+      0.012
+     ]
+    ],
+    "v6_top1": 0.182,
+    "v6_top10": 0.564,
+    "v6_distinct": 101,
+    "v6_top": [
+     [
+      "standing",
+      0.182
+     ],
+     [
+      "parked",
+      0.108
+     ],
+     [
+      "sitting",
+      0.078
+     ],
+     [
+      "walking",
+      0.038
+     ],
+     [
+      "sliced",
+      0.032
+     ]
+    ],
+    "clean_rows": {
+     "n": 440,
+     "v7_top1": 0.075,
+     "v7_top10": 0.211,
+     "v6_top1": 0.168,
+     "v6_top10": 0.561
+    }
+   },
+   "setting (v6 scene_type)": {
+    "v7_top1": 0.06,
+    "v7_top10": 0.242,
+    "v7_distinct": 322,
+    "v7_top": [
+     [
+      "grass field",
+      0.06
+     ],
+     [
+      "city street",
+      0.034
+     ],
+     [
+      "wooden table surface",
+      0.022
+     ],
+     [
+      "snowy mountain slope",
+      0.022
+     ],
+     [
+      "living room",
+      0.02
+     ]
+    ],
+    "v6_top1": 0.05,
+    "v6_top10": 0.242,
+    "v6_distinct": 319,
+    "v6_top": [
+     [
+      "city street",
+      0.05
+     ],
+     [
+      "plain backdrop",
+      0.042
+     ],
+     [
+      "bathroom with tiled floor",
+      0.028
+     ],
+     [
+      "snowy mountain slope",
+      0.026
+     ],
+     [
+      "kitchen with tiled floor",
+      0.024
+     ]
+    ],
+    "clean_rows": {
+     "n": 440,
+     "v7_top1": 0.055,
+     "v7_top10": 0.239,
+     "v6_top1": 0.048,
+     "v6_top10": 0.241
+    }
+   }
+  },
+  "reading3_clip_text_cosine(raw, mean of 6 field pairs)": {
+   "v7_mean": 0.731,
+   "v6_mean": 0.699,
+   "paired_diff_v7_minus_v6": 0.032,
+   "diff_95ci_normal": [
+    0.027,
+    0.038
+   ],
+   "diff_sd": 0.061,
+   "share_images_v7_lower": 0.302,
+   "n": 440,
+   "per_field_pair(v7 / v6)": {
+    "main~partner": [
+     0.722,
+     0.687
+    ],
+    "main~activity": [
+     0.727,
+     0.681
+    ],
+    "main~setting": [
+     0.673,
+     0.627
+    ],
+    "partner~activity": [
+     0.807,
+     0.782
+    ],
+    "partner~setting": [
+     0.731,
+     0.715
+    ],
+    "activity~setting": [
+     0.726,
+     0.698
+    ]
+   },
+   "supplementary_excl_rows_with_any_v7_unknown": {
+    "n": 366,
+    "v7_mean": 0.73,
+    "v6_mean": 0.696,
+    "paired_diff": 0.034
+   }
+  },
+  "reading3_secondary_all_rows_empty_encoded_as_is": {
+   "v7_mean": 0.734,
+   "v6_mean": 0.703,
+   "paired_diff_v7_minus_v6": 0.032,
+   "diff_95ci_normal": [
+    0.026,
+    0.037
+   ],
+   "diff_sd": 0.06,
+   "share_images_v7_lower": 0.312,
+   "n": 500,
+   "per_field_pair(v7 / v6)": {
+    "main~partner": [
+     0.729,
+     0.695
+    ],
+    "main~activity": [
+     0.728,
+     0.688
+    ],
+    "main~setting": [
+     0.678,
+     0.633
+    ],
+    "partner~activity": [
+     0.807,
+     0.783
+    ],
+    "partner~setting": [
+     0.732,
+     0.717
+    ],
+    "activity~setting": [
+     0.732,
+     0.7
+    ]
+   },
+   "supplementary_excl_rows_with_any_v7_unknown": {
+    "n": 422,
+    "v7_mean": 0.734,
+    "v6_mean": 0.701,
+    "paired_diff": 0.033
+   }
+  },
+  "reading4_uncertainty_coefficient": {
+   "v7": {
+    "U(partner|main)": {
+     "n": 499,
+     "U": 0.271,
+     "U_shuffled": 0.189,
+     "U_minus_shuffled": 0.082
+    },
+    "U(activity|main)": {
+     "n": 500,
+     "U": 0.355,
+     "U_shuffled": 0.184,
+     "U_minus_shuffled": 0.17
+    },
+    "U(setting|main)": {
+     "n": 500,
+     "U": 0.259,
+     "U_shuffled": 0.187,
+     "U_minus_shuffled": 0.072
+    },
+    "U(main|partner)": {
+     "n": 499,
+     "U": 0.313,
+     "U_shuffled": 0.217,
+     "U_minus_shuffled": 0.096
+    },
+    "U(activity|partner)": {
+     "n": 499,
+     "U": 0.34,
+     "U_shuffled": 0.207,
+     "U_minus_shuffled": 0.134
+    },
+    "U(setting|partner)": {
+     "n": 499,
+     "U": 0.32,
+     "U_shuffled": 0.219,
+     "U_minus_shuffled": 0.101
+    },
+    "U(main|activity)": {
+     "n": 500,
+     "U": 0.43,
+     "U_shuffled": 0.229,
+     "U_minus_shuffled": 0.201
+    },
+    "U(partner|activity)": {
+     "n": 499,
+     "U": 0.357,
+     "U_shuffled": 0.214,
+     "U_minus_shuffled": 0.143
+    },
+    "U(setting|activity)": {
+     "n": 500,
+     "U": 0.311,
+     "U_shuffled": 0.209,
+     "U_minus_shuffled": 0.102
+    },
+    "U(main|setting)": {
+     "n": 500,
+     "U": 0.317,
+     "U_shuffled": 0.239,
+     "U_minus_shuffled": 0.079
+    },
+    "U(partner|setting)": {
+     "n": 499,
+     "U": 0.34,
+     "U_shuffled": 0.222,
+     "U_minus_shuffled": 0.118
+    },
+    "U(activity|setting)": {
+     "n": 500,
+     "U": 0.315,
+     "U_shuffled": 0.218,
+     "U_minus_shuffled": 0.097
+    }
+   },
+   "v6": {
+    "U(other_object|primary_object)": {
+     "n": 500,
+     "U": 0.269,
+     "U_shuffled": 0.193,
+     "U_minus_shuffled": 0.076
+    },
+    "U(action|primary_object)": {
+     "n": 500,
+     "U": 0.33,
+     "U_shuffled": 0.187,
+     "U_minus_shuffled": 0.143
+    },
+    "U(scene_type|primary_object)": {
+     "n": 500,
+     "U": 0.263,
+     "U_shuffled": 0.195,
+     "U_minus_shuffled": 0.068
+    },
+    "U(primary_object|other_object)": {
+     "n": 500,
+     "U": 0.296,
+     "U_shuffled": 0.209,
+     "U_minus_shuffled": 0.087
+    },
+    "U(action|other_object)": {
+     "n": 500,
+     "U": 0.246,
+     "U_shuffled": 0.199,
+     "U_minus_shuffled": 0.046
+    },
+    "U(scene_type|other_object)": {
+     "n": 500,
+     "U": 0.287,
+     "U_shuffled": 0.206,
+     "U_minus_shuffled": 0.081
+    },
+    "U(primary_object|action)": {
+     "n": 500,
+     "U": 0.408,
+     "U_shuffled": 0.231,
+     "U_minus_shuffled": 0.177
+    },
+    "U(other_object|action)": {
+     "n": 500,
+     "U": 0.277,
+     "U_shuffled": 0.225,
+     "U_minus_shuffled": 0.051
+    },
+    "U(scene_type|action)": {
+     "n": 500,
+     "U": 0.311,
+     "U_shuffled": 0.216,
+     "U_minus_shuffled": 0.095
+    },
+    "U(primary_object|scene_type)": {
+     "n": 500,
+     "U": 0.332,
+     "U_shuffled": 0.243,
+     "U_minus_shuffled": 0.09
+    },
+    "U(other_object|scene_type)": {
+     "n": 500,
+     "U": 0.33,
+     "U_shuffled": 0.231,
+     "U_minus_shuffled": 0.098
+    },
+    "U(action|scene_type)": {
+     "n": 500,
+     "U": 0.317,
+     "U_shuffled": 0.222,
+     "U_minus_shuffled": 0.095
+    }
+   },
+   "v7_mean_U_minus_shuffled(12 ordered pairs)": 0.116,
+   "v6_mean_U_minus_shuffled(12 ordered pairs)": 0.092,
+   "n": 500,
+   "note": "n <= 500: plug-in U is biased upward; compare U - shuffled. UNK phrases are one category, empty another."
+  },
+  "reading4_clean_rows": {
+   "v7": {
+    "U(partner|main)": {
+     "n": 439,
+     "U": 0.297,
+     "U_shuffled": 0.209,
+     "U_minus_shuffled": 0.088
+    },
+    "U(activity|main)": {
+     "n": 440,
+     "U": 0.351,
+     "U_shuffled": 0.2,
+     "U_minus_shuffled": 0.151
+    },
+    "U(setting|main)": {
+     "n": 440,
+     "U": 0.269,
+     "U_shuffled": 0.2,
+     "U_minus_shuffled": 0.069
+    },
+    "U(main|partner)": {
+     "n": 439,
+     "U": 0.349,
+     "U_shuffled": 0.246,
+     "U_minus_shuffled": 0.102
+    },
+    "U(activity|partner)": {
+     "n": 439,
+     "U": 0.373,
+     "U_shuffled": 0.231,
+     "U_minus_shuffled": 0.142
+    },
+    "U(setting|partner)": {
+     "n": 439,
+     "U": 0.346,
+     "U_shuffled": 0.232,
+     "U_minus_shuffled": 0.114
+    },
+    "U(main|activity)": {
+     "n": 440,
+     "U": 0.433,
+     "U_shuffled": 0.244,
+     "U_minus_shuffled": 0.189
+    },
+    "U(partner|activity)": {
+     "n": 439,
+     "U": 0.392,
+     "U_shuffled": 0.239,
+     "U_minus_shuffled": 0.154
+    },
+    "U(setting|activity)": {
+     "n": 440,
+     "U": 0.326,
+     "U_shuffled": 0.229,
+     "U_minus_shuffled": 0.097
+    },
+    "U(main|setting)": {
+     "n": 440,
+     "U": 0.336,
+     "U_shuffled": 0.252,
+     "U_minus_shuffled": 0.085
+    },
+    "U(partner|setting)": {
+     "n": 439,
+     "U": 0.369,
+     "U_shuffled": 0.258,
+     "U_minus_shuffled": 0.111
+    },
+    "U(activity|setting)": {
+     "n": 440,
+     "U": 0.331,
+     "U_shuffled": 0.236,
+     "U_minus_shuffled": 0.094
+    }
+   },
+   "v6": {
+    "U(other_object|primary_object)": {
+     "n": 440,
+     "U": 0.272,
+     "U_shuffled": 0.199,
+     "U_minus_shuffled": 0.072
+    },
+    "U(action|primary_object)": {
+     "n": 440,
+     "U": 0.325,
+     "U_shuffled": 0.198,
+     "U_minus_shuffled": 0.127
+    },
+    "U(scene_type|primary_object)": {
+     "n": 440,
+     "U": 0.269,
+     "U_shuffled": 0.201,
+     "U_minus_shuffled": 0.068
+    },
+    "U(primary_object|other_object)": {
+     "n": 440,
+     "U": 0.305,
+     "U_shuffled": 0.223,
+     "U_minus_shuffled": 0.083
+    },
+    "U(action|other_object)": {
+     "n": 440,
+     "U": 0.259,
+     "U_shuffled": 0.214,
+     "U_minus_shuffled": 0.045
+    },
+    "U(scene_type|other_object)": {
+     "n": 440,
+     "U": 0.304,
+     "U_shuffled": 0.221,
+     "U_minus_shuffled": 0.083
+    },
+    "U(primary_object|action)": {
+     "n": 440,
+     "U": 0.409,
+     "U_shuffled": 0.25,
+     "U_minus_shuffled": 0.16
+    },
+    "U(other_object|action)": {
+     "n": 440,
+     "U": 0.29,
+     "U_shuffled": 0.243,
+     "U_minus_shuffled": 0.048
+    },
+    "U(scene_type|action)": {
+     "n": 440,
+     "U": 0.334,
+     "U_shuffled": 0.236,
+     "U_minus_shuffled": 0.098
+    },
+    "U(primary_object|scene_type)": {
+     "n": 440,
+     "U": 0.347,
+     "U_shuffled": 0.259,
+     "U_minus_shuffled": 0.088
+    },
+    "U(other_object|scene_type)": {
+     "n": 440,
+     "U": 0.349,
+     "U_shuffled": 0.257,
+     "U_minus_shuffled": 0.092
+    },
+    "U(action|scene_type)": {
+     "n": 440,
+     "U": 0.342,
+     "U_shuffled": 0.242,
+     "U_minus_shuffled": 0.1
+    }
+   },
+   "v7_mean_U_minus_shuffled(12 ordered pairs)": 0.116,
+   "v6_mean_U_minus_shuffled(12 ordered pairs)": 0.089,
+   "n": 440,
+   "note": "n <= 500: plug-in U is biased upward; compare U - shuffled. UNK phrases are one category, empty another."
+  },
+  "reading6_cost": {
+   "gen_loop_img_per_s": 1.24,
+   "gen_loop_seconds": 402,
+   "images": 500,
+   "log_retried": 72,
+   "log_still_bad": 60,
+   "gpu": "0",
+   "rc": "0",
+   "wall_seconds_incl_load": 485,
+   "wall_img_per_s": 1.031,
+   "note": "3 jobs ran at the same time on GPUs 0 / 1 / 2 (one dataset each); batch 8, greedy, bf16"
+  },
+  "reading5_coco_vs_human": {
+   "n_images": 500,
+   "support(mention proxy, not an error rate)": {
+    "main": {
+     "v7": {
+      "words": 952,
+      "in_ge1_human": 0.768,
+      "in_ge2_human": 0.623,
+      "rows_excluded_unknown_or_empty": 0
+     },
+     "v6": {
+      "words": 1246,
+      "in_ge1_human": 0.556,
+      "in_ge2_human": 0.419,
+      "rows_excluded_unknown_or_empty": 0
+     }
+    },
+    "partner": {
+     "v7": {
+      "words": 776,
+      "in_ge1_human": 0.647,
+      "in_ge2_human": 0.448,
+      "rows_excluded_unknown_or_empty": 104
+     },
+     "v6": {
+      "words": 605,
+      "in_ge1_human": 0.666,
+      "in_ge2_human": 0.448,
+      "rows_excluded_unknown_or_empty": 0
+     }
+    },
+    "activity": {
+     "v7": {
+      "words": 985,
+      "in_ge1_human": 0.621,
+      "in_ge2_human": 0.424,
+      "rows_excluded_unknown_or_empty": 42
+     },
+     "v6": {
+      "words": 546,
+      "in_ge1_human": 0.632,
+      "in_ge2_human": 0.44,
+      "rows_excluded_unknown_or_empty": 0
+     }
+    },
+    "setting": {
+     "v7": {
+      "words": 1273,
+      "in_ge1_human": 0.383,
+      "in_ge2_human": 0.167,
+      "rows_excluded_unknown_or_empty": 0
+     },
+     "v6": {
+      "words": 1320,
+      "in_ge1_human": 0.345,
+      "in_ge2_human": 0.16,
+      "rows_excluded_unknown_or_empty": 0
+     }
+    }
+   },
+   "main_entity_vs_human": {
+    "v7": {
+     "has_object_class": {
+      "share": 0.95,
+      "n": 500
+     },
+     "class==human_consensus_first": {
+      "share": 0.901,
+      "n": 473
+     },
+     "class_named_by_ge2_humans": {
+      "share": 0.973,
+      "n": 475
+     }
+    },
+    "v6_primary": {
+     "has_object_class": {
+      "share": 0.962,
+      "n": 500
+     },
+     "class==human_consensus_first": {
+      "share": 0.887,
+      "n": 477
+     },
+     "class_named_by_ge2_humans": {
+      "share": 0.958,
+      "n": 481
+     }
+    }
+   },
+   "partner_vs_human_second": {
+    "v7": {
+     "has_object_class": {
+      "share": 0.546,
+      "n": 500
+     },
+     "class==human_consensus_second(when both exist)": {
+      "share": 0.637,
+      "n": 234
+     },
+     "class_named_by_ge1_human": {
+      "share": 0.897,
+      "n": 273
+     },
+     "class_named_by_ge2_humans": {
+      "share": 0.769,
+      "n": 273
+     },
+     "supplementary_same_class_as_main": {
+      "share": 0.074,
+      "n": 270
+     }
+    },
+    "v6_other": {
+     "has_object_class": {
+      "share": 0.792,
+      "n": 500
+     },
+     "class==human_consensus_second(when both exist)": {
+      "share": 0.433,
+      "n": 305
+     },
+     "class_named_by_ge1_human": {
+      "share": 0.841,
+      "n": 396
+     },
+     "class_named_by_ge2_humans": {
+      "share": 0.732,
+      "n": 396
+     },
+     "supplementary_same_class_as_main": {
+      "share": 0.238,
+      "n": 382
+     }
+    }
+   },
+   "human_consensus_second_exists": 0.692,
+   "setting_with_object_noun(noun count, see note)": {
+    "v7": {
+     "with_object_noun": 0.23,
+     "excl_structure_plant": 0.186,
+     "n": 500
+    },
+    "v6_scene": {
+     "with_object_noun": 0.166,
+     "excl_structure_plant": 0.142,
+     "n": 500
+    }
+   },
+   "appearance_words_in_main_entity": {
+    "v7": {
+     "colour": 0.248,
+     "material": 0.036,
+     "size": 0.018,
+     "clothing_or_hair": 0.044,
+     "any_appearance": 0.306,
+     "supplementary_age_gender_word": 0.248,
+     "n": 500
+    },
+    "v6_primary": {
+     "colour": 0.576,
+     "material": 0.042,
+     "size": 0.022,
+     "clothing_or_hair": 0.348,
+     "any_appearance": 0.69,
+     "supplementary_age_gender_word": 0.378,
+     "n": 500
+    }
+   },
+   "posture_in_activity": {
+    "v7": {
+     "posture_only": 0.297,
+     "first_verb_posture": 0.308,
+     "no_verb_by_rule": 0.033,
+     "n": 458
+    },
+    "v6_action": {
+     "posture_only": 0.336,
+     "first_verb_posture": 0.336,
+     "no_verb_by_rule": 0.042,
+     "n": 500
+    }
+   }
+  },
+  "share_rows_with_any_v7_unknown": 0.156,
+  "clip_check_v6_text_vs_cache_text_part": {
+   "C_primary_object": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_other_object": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_action": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_scene_type": {
+    "mean": 1.0,
+    "min": 1.0
+   }
+  }
+ },
+ "nuswide": {
+  "rows": {
+   "n_rows": 500,
+   "all_opt_train": true,
+   "equals_generator_draw(seed 20261202)": true
+  },
+  "format_gate": {
+   "n_rows": 500,
+   "n_unique_ids": 500,
+   "rows_retried": 335,
+   "retried_fixed": 20,
+   "rows_flagged_problems_after_retry": 315,
+   "rows_missing_or_none_field(recheck)": 315,
+   "bad_share": 0.63,
+   "gate_le_1pct": false,
+   "empty_or_none_by_field": {
+    "main": 0,
+    "partner": 315,
+    "activity": 44,
+    "setting": 0
+   },
+   "prompt_sha_ok": true,
+   "prompt_version": {
+    "axes_v7": 500
+   }
+  },
+  "clean_rows(all 4 v7 fields non-empty)": 185,
+  "reading1_unknown_and_backdrop": {
+   "main": {
+    "empty_or_none": 0.0,
+    "unknown_exact": 0.078,
+    "unknown_deviation": 0.0,
+    "deviations": []
+   },
+   "partner": {
+    "empty_or_none": 0.63,
+    "unknown_exact": 0.072,
+    "unknown_deviation": 0.036,
+    "deviations": [
+     [
+      "not identifiable",
+      18
+     ]
+    ]
+   },
+   "activity": {
+    "empty_or_none": 0.088,
+    "unknown_exact": 0.0,
+    "unknown_deviation": 0.068,
+    "deviations": [
+     [
+      "not identifiable",
+      34
+     ]
+    ]
+   },
+   "setting": {
+    "empty_or_none": 0.0,
+    "unknown_exact": 0.0,
+    "unknown_deviation": 0.0,
+    "deviations": []
+   },
+   "setting_plain_backdrop_v7": 0.05,
+   "setting_contains_backdrop_v7": 0.058,
+   "scene_plain_backdrop_v6": 0.096,
+   "scene_contains_backdrop_v6": 0.096,
+   "v6_note": "v6 prompts have no 'not identifiable' phrases; v6 none-like values are retried by the generator"
+  },
+  "reading2_genericness": {
+   "main (v6 primary_object)": {
+    "v7_top1": 0.078,
+    "v7_top10": 0.308,
+    "v7_distinct": 290,
+    "v7_top": [
+     [
+      "no distinct main entity identifiable",
+      0.078
+     ],
+     [
+      "group of people",
+      0.06
+     ],
+     [
+      "group of trees",
+      0.05
+     ],
+     [
+      "person",
+      0.036
+     ],
+     [
+      "woman",
+      0.016
+     ]
+    ],
+    "v6_top1": 0.028,
+    "v6_top10": 0.114,
+    "v6_distinct": 421,
+    "v6_top": [
+     [
+      "rock formation",
+      0.028
+     ],
+     [
+      "lone tree",
+      0.02
+     ],
+     [
+      "snow-capped mountain peak",
+      0.014
+     ],
+     [
+      "person in dark clothes",
+      0.008
+     ],
+     [
+      "snowy mountain peak",
+      0.008
+     ]
+    ],
+    "clean_rows": {
+     "n": 185,
+     "v7_top1": 0.086,
+     "v7_top10": 0.341,
+     "v6_top1": 0.016,
+     "v6_top10": 0.108
+    }
+   },
+   "partner (v6 condition)": {
+    "v7_top1": 0.63,
+    "v7_top10": 0.786,
+    "v7_distinct": 109,
+    "v7_top": [
+     [
+      "<empty>",
+      0.63
+     ],
+     [
+      "no other object clearly visible",
+      0.072
+     ],
+     [
+      "not identifiable",
+      0.036
+     ],
+     [
+      "on calm water",
+      0.012
+     ],
+     [
+      "in water",
+      0.01
+     ]
+    ],
+    "v6_top1": 0.16,
+    "v6_top10": 0.748,
+    "v6_distinct": 86,
+    "v6_top": [
+     [
+      "clear sky in daytime",
+      0.16
+     ],
+     [
+      "overcast sky",
+      0.154
+     ],
+     [
+      "sunset sky with clouds",
+      0.114
+     ],
+     [
+      "partly cloudy sky",
+      0.112
+     ],
+     [
+      "daylight in shade",
+      0.06
+     ]
+    ],
+    "clean_rows": {
+     "n": 185,
+     "v7_top1": 0.195,
+     "v7_top10": 0.432,
+     "v6_top1": 0.151,
+     "v6_top10": 0.681
+    }
+   },
+   "activity (v6 action)": {
+    "v7_top1": 0.162,
+    "v7_top10": 0.486,
+    "v7_distinct": 231,
+    "v7_top": [
+     [
+      "standing still",
+      0.162
+     ],
+     [
+      "<empty>",
+      0.088
+     ],
+     [
+      "not identifiable",
+      0.068
+     ],
+     [
+      "standing upright",
+      0.056
+     ],
+     [
+      "floating on water",
+      0.038
+     ]
+    ],
+    "v6_top1": 0.232,
+    "v6_top10": 0.604,
+    "v6_distinct": 109,
+    "v6_top": [
+     [
+      "standing",
+      0.232
+     ],
+     [
+      "reflected",
+      0.088
+     ],
+     [
+      "parked",
+      0.056
+     ],
+     [
+      "blooming",
+      0.046
+     ],
+     [
+      "moored",
+      0.04
+     ]
+    ],
+    "clean_rows": {
+     "n": 185,
+     "v7_top1": 0.086,
+     "v7_top10": 0.319,
+     "v6_top1": 0.184,
+     "v6_top10": 0.643
+    }
+   },
+   "setting (v6 scene_type)": {
+    "v7_top1": 0.054,
+    "v7_top10": 0.222,
+    "v7_distinct": 345,
+    "v7_top": [
+     [
+      "grass field",
+      0.054
+     ],
+     [
+      "plain backdrop",
+      0.05
+     ],
+     [
+      "sandy ground",
+      0.032
+     ],
+     [
+      "city street",
+      0.016
+     ],
+     [
+      "ocean at sunset",
+      0.016
+     ]
+    ],
+    "v6_top1": 0.096,
+    "v6_top10": 0.218,
+    "v6_distinct": 358,
+    "v6_top": [
+     [
+      "plain backdrop",
+      0.096
+     ],
+     [
+      "sandy beach by the sea",
+      0.024
+     ],
+     [
+      "green grassy field",
+      0.018
+     ],
+     [
+      "snowy mountain slope",
+      0.016
+     ],
+     [
+      "calm water surface",
+      0.016
+     ]
+    ],
+    "clean_rows": {
+     "n": 185,
+     "v7_top1": 0.065,
+     "v7_top10": 0.259,
+     "v6_top1": 0.108,
+     "v6_top10": 0.222
+    }
+   }
+  },
+  "reading3_clip_text_cosine(raw, mean of 6 field pairs)": {
+   "v7_mean": 0.745,
+   "v6_mean": 0.687,
+   "paired_diff_v7_minus_v6": 0.058,
+   "diff_95ci_normal": [
+    0.049,
+    0.067
+   ],
+   "diff_sd": 0.063,
+   "share_images_v7_lower": 0.173,
+   "n": 185,
+   "per_field_pair(v7 / v6)": {
+    "main~partner": [
+     0.737,
+     0.641
+    ],
+    "main~activity": [
+     0.733,
+     0.693
+    ],
+    "main~setting": [
+     0.681,
+     0.641
+    ],
+    "partner~activity": [
+     0.805,
+     0.744
+    ],
+    "partner~setting": [
+     0.761,
+     0.696
+    ],
+    "activity~setting": [
+     0.751,
+     0.706
+    ]
+   },
+   "supplementary_excl_rows_with_any_v7_unknown": {
+    "n": 130,
+    "v7_mean": 0.744,
+    "v6_mean": 0.684,
+    "paired_diff": 0.06
+   }
+  },
+  "reading3_secondary_all_rows_empty_encoded_as_is": {
+   "v7_mean": 0.748,
+   "v6_mean": 0.698,
+   "paired_diff_v7_minus_v6": 0.051,
+   "diff_95ci_normal": [
+    0.045,
+    0.056
+   ],
+   "diff_sd": 0.059,
+   "share_images_v7_lower": 0.192,
+   "n": 500,
+   "per_field_pair(v7 / v6)": {
+    "main~partner": [
+     0.759,
+     0.663
+    ],
+    "main~activity": [
+     0.743,
+     0.714
+    ],
+    "main~setting": [
+     0.686,
+     0.67
+    ],
+    "partner~activity": [
+     0.83,
+     0.738
+    ],
+    "partner~setting": [
+     0.732,
+     0.693
+    ],
+    "activity~setting": [
+     0.74,
+     0.708
+    ]
+   },
+   "supplementary_excl_rows_with_any_v7_unknown": {
+    "n": 381,
+    "v7_mean": 0.744,
+    "v6_mean": 0.697,
+    "paired_diff": 0.047
+   }
+  },
+  "reading4_uncertainty_coefficient": {
+   "v7": {
+    "U(partner|main)": {
+     "n": 499,
+     "U": 0.333,
+     "U_shuffled": 0.215,
+     "U_minus_shuffled": 0.118
+    },
+    "U(activity|main)": {
+     "n": 500,
+     "U": 0.47,
+     "U_shuffled": 0.191,
+     "U_minus_shuffled": 0.279
+    },
+    "U(setting|main)": {
+     "n": 500,
+     "U": 0.258,
+     "U_shuffled": 0.184,
+     "U_minus_shuffled": 0.074
+    },
+    "U(main|partner)": {
+     "n": 499,
+     "U": 0.197,
+     "U_shuffled": 0.12,
+     "U_minus_shuffled": 0.078
+    },
+    "U(activity|partner)": {
+     "n": 499,
+     "U": 0.196,
+     "U_shuffled": 0.128,
+     "U_minus_shuffled": 0.068
+    },
+    "U(setting|partner)": {
+     "n": 499,
+     "U": 0.148,
+     "U_shuffled": 0.123,
+     "U_minus_shuffled": 0.025
+    },
+    "U(main|activity)": {
+     "n": 500,
+     "U": 0.444,
+     "U_shuffled": 0.182,
+     "U_minus_shuffled": 0.262
+    },
+    "U(partner|activity)": {
+     "n": 499,
+     "U": 0.312,
+     "U_shuffled": 0.211,
+     "U_minus_shuffled": 0.101
+    },
+    "U(setting|activity)": {
+     "n": 500,
+     "U": 0.248,
+     "U_shuffled": 0.177,
+     "U_minus_shuffled": 0.071
+    },
+    "U(main|setting)": {
+     "n": 500,
+     "U": 0.287,
+     "U_shuffled": 0.205,
+     "U_minus_shuffled": 0.083
+    },
+    "U(partner|setting)": {
+     "n": 499,
+     "U": 0.277,
+     "U_shuffled": 0.232,
+     "U_minus_shuffled": 0.045
+    },
+    "U(activity|setting)": {
+     "n": 500,
+     "U": 0.293,
+     "U_shuffled": 0.217,
+     "U_minus_shuffled": 0.075
+    }
+   },
+   "v6": {
+    "U(condition|primary_object)": {
+     "n": 500,
+     "U": 0.236,
+     "U_shuffled": 0.108,
+     "U_minus_shuffled": 0.127
+    },
+    "U(action|primary_object)": {
+     "n": 497,
+     "U": 0.401,
+     "U_shuffled": 0.196,
+     "U_minus_shuffled": 0.205
+    },
+    "U(scene_type|primary_object)": {
+     "n": 500,
+     "U": 0.246,
+     "U_shuffled": 0.189,
+     "U_minus_shuffled": 0.058
+    },
+    "U(primary_object|condition)": {
+     "n": 500,
+     "U": 0.072,
+     "U_shuffled": 0.035,
+     "U_minus_shuffled": 0.036
+    },
+    "U(action|condition)": {
+     "n": 497,
+     "U": 0.078,
+     "U_shuffled": 0.029,
+     "U_minus_shuffled": 0.049
+    },
+    "U(scene_type|condition)": {
+     "n": 500,
+     "U": 0.066,
+     "U_shuffled": 0.03,
+     "U_minus_shuffled": 0.036
+    },
+    "U(primary_object|action)": {
+     "n": 497,
+     "U": 0.418,
+     "U_shuffled": 0.202,
+     "U_minus_shuffled": 0.216
+    },
+    "U(condition|action)": {
+     "n": 497,
+     "U": 0.267,
+     "U_shuffled": 0.113,
+     "U_minus_shuffled": 0.154
+    },
+    "U(scene_type|action)": {
+     "n": 497,
+     "U": 0.268,
+     "U_shuffled": 0.2,
+     "U_minus_shuffled": 0.067
+    },
+    "U(primary_object|scene_type)": {
+     "n": 500,
+     "U": 0.277,
+     "U_shuffled": 0.222,
+     "U_minus_shuffled": 0.054
+    },
+    "U(condition|scene_type)": {
+     "n": 500,
+     "U": 0.243,
+     "U_shuffled": 0.121,
+     "U_minus_shuffled": 0.122
+    },
+    "U(action|scene_type)": {
+     "n": 497,
+     "U": 0.289,
+     "U_shuffled": 0.223,
+     "U_minus_shuffled": 0.065
+    }
+   },
+   "v7_mean_U_minus_shuffled(12 ordered pairs)": 0.107,
+   "v6_mean_U_minus_shuffled(12 ordered pairs)": 0.099,
+   "n": 500,
+   "note": "n <= 500: plug-in U is biased upward; compare U - shuffled. UNK phrases are one category, empty another."
+  },
+  "reading4_clean_rows": {
+   "v7": {
+    "U(partner|main)": {
+     "n": 184,
+     "U": 0.423,
+     "U_shuffled": 0.341,
+     "U_minus_shuffled": 0.082
+    },
+    "U(activity|main)": {
+     "n": 185,
+     "U": 0.496,
+     "U_shuffled": 0.344,
+     "U_minus_shuffled": 0.152
+    },
+    "U(setting|main)": {
+     "n": 185,
+     "U": 0.361,
+     "U_shuffled": 0.346,
+     "U_minus_shuffled": 0.015
+    },
+    "U(main|partner)": {
+     "n": 184,
+     "U": 0.406,
+     "U_shuffled": 0.323,
+     "U_minus_shuffled": 0.084
+    },
+    "U(activity|partner)": {
+     "n": 184,
+     "U": 0.36,
+     "U_shuffled": 0.323,
+     "U_minus_shuffled": 0.036
+    },
+    "U(setting|partner)": {
+     "n": 184,
+     "U": 0.378,
+     "U_shuffled": 0.322,
+     "U_minus_shuffled": 0.056
+    },
+    "U(main|activity)": {
+     "n": 185,
+     "U": 0.523,
+     "U_shuffled": 0.349,
+     "U_minus_shuffled": 0.174
+    },
+    "U(partner|activity)": {
+     "n": 184,
+     "U": 0.393,
+     "U_shuffled": 0.37,
+     "U_minus_shuffled": 0.023
+    },
+    "U(setting|activity)": {
+     "n": 185,
+     "U": 0.384,
+     "U_shuffled": 0.356,
+     "U_minus_shuffled": 0.028
+    },
+    "U(main|setting)": {
+     "n": 185,
+     "U": 0.413,
+     "U_shuffled": 0.402,
+     "U_minus_shuffled": 0.011
+    },
+    "U(partner|setting)": {
+     "n": 184,
+     "U": 0.448,
+     "U_shuffled": 0.382,
+     "U_minus_shuffled": 0.066
+    },
+    "U(activity|setting)": {
+     "n": 185,
+     "U": 0.417,
+     "U_shuffled": 0.395,
+     "U_minus_shuffled": 0.022
+    }
+   },
+   "v6": {
+    "U(condition|primary_object)": {
+     "n": 185,
+     "U": 0.317,
+     "U_shuffled": 0.192,
+     "U_minus_shuffled": 0.124
+    },
+    "U(action|primary_object)": {
+     "n": 185,
+     "U": 0.497,
+     "U_shuffled": 0.335,
+     "U_minus_shuffled": 0.162
+    },
+    "U(scene_type|primary_object)": {
+     "n": 185,
+     "U": 0.388,
+     "U_shuffled": 0.33,
+     "U_minus_shuffled": 0.058
+    },
+    "U(primary_object|condition)": {
+     "n": 185,
+     "U": 0.119,
+     "U_shuffled": 0.077,
+     "U_minus_shuffled": 0.042
+    },
+    "U(action|condition)": {
+     "n": 185,
+     "U": 0.124,
+     "U_shuffled": 0.072,
+     "U_minus_shuffled": 0.053
+    },
+    "U(scene_type|condition)": {
+     "n": 185,
+     "U": 0.122,
+     "U_shuffled": 0.073,
+     "U_minus_shuffled": 0.049
+    },
+    "U(primary_object|action)": {
+     "n": 185,
+     "U": 0.554,
+     "U_shuffled": 0.37,
+     "U_minus_shuffled": 0.184
+    },
+    "U(condition|action)": {
+     "n": 185,
+     "U": 0.367,
+     "U_shuffled": 0.198,
+     "U_minus_shuffled": 0.169
+    },
+    "U(scene_type|action)": {
+     "n": 185,
+     "U": 0.427,
+     "U_shuffled": 0.378,
+     "U_minus_shuffled": 0.049
+    },
+    "U(primary_object|scene_type)": {
+     "n": 185,
+     "U": 0.444,
+     "U_shuffled": 0.39,
+     "U_minus_shuffled": 0.054
+    },
+    "U(condition|scene_type)": {
+     "n": 185,
+     "U": 0.369,
+     "U_shuffled": 0.233,
+     "U_minus_shuffled": 0.136
+    },
+    "U(action|scene_type)": {
+     "n": 185,
+     "U": 0.439,
+     "U_shuffled": 0.39,
+     "U_minus_shuffled": 0.048
+    }
+   },
+   "v7_mean_U_minus_shuffled(12 ordered pairs)": 0.062,
+   "v6_mean_U_minus_shuffled(12 ordered pairs)": 0.094,
+   "n": 185,
+   "note": "n <= 500: plug-in U is biased upward; compare U - shuffled. UNK phrases are one category, empty another."
+  },
+  "reading6_cost": {
+   "gen_loop_img_per_s": 0.68,
+   "gen_loop_seconds": 739,
+   "images": 500,
+   "log_retried": 335,
+   "log_still_bad": 315,
+   "gpu": "1",
+   "rc": "0",
+   "wall_seconds_incl_load": 821,
+   "wall_img_per_s": 0.609,
+   "note": "3 jobs ran at the same time on GPUs 0 / 1 / 2 (one dataset each); batch 8, greedy, bf16"
+  },
+  "share_rows_with_any_v7_unknown": 0.238,
+  "clip_check_v6_text_vs_cache_text_part": {
+   "C_primary_object": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_condition": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_action": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_scene_type": {
+    "mean": 1.0,
+    "min": 1.0
+   }
+  }
+ },
+ "flickr25k": {
+  "rows": {
+   "n_rows": 500,
+   "all_opt_train": true,
+   "equals_generator_draw(seed 20261202)": true
+  },
+  "format_gate": {
+   "n_rows": 500,
+   "n_unique_ids": 500,
+   "rows_retried": 203,
+   "retried_fixed": 16,
+   "rows_flagged_problems_after_retry": 187,
+   "rows_missing_or_none_field(recheck)": 187,
+   "bad_share": 0.374,
+   "gate_le_1pct": false,
+   "empty_or_none_by_field": {
+    "main": 0,
+    "partner": 187,
+    "activity": 10,
+    "setting": 0
+   },
+   "prompt_sha_ok": true,
+   "prompt_version": {
+    "axes_v7": 500
+   }
+  },
+  "clean_rows(all 4 v7 fields non-empty)": 313,
+  "reading1_unknown_and_backdrop": {
+   "main": {
+    "empty_or_none": 0.0,
+    "unknown_exact": 0.008,
+    "unknown_deviation": 0.0,
+    "deviations": []
+   },
+   "partner": {
+    "empty_or_none": 0.374,
+    "unknown_exact": 0.094,
+    "unknown_deviation": 0.03,
+    "deviations": [
+     [
+      "not identifiable",
+      15
+     ]
+    ]
+   },
+   "activity": {
+    "empty_or_none": 0.02,
+    "unknown_exact": 0.0,
+    "unknown_deviation": 0.074,
+    "deviations": [
+     [
+      "not identifiable",
+      37
+     ]
+    ]
+   },
+   "setting": {
+    "empty_or_none": 0.0,
+    "unknown_exact": 0.0,
+    "unknown_deviation": 0.006,
+    "deviations": [
+     [
+      "not identifiable",
+      3
+     ]
+    ]
+   },
+   "setting_plain_backdrop_v7": 0.14,
+   "setting_contains_backdrop_v7": 0.15,
+   "scene_plain_backdrop_v6": 0.288,
+   "scene_contains_backdrop_v6": 0.29,
+   "v6_note": "v6 prompts have no 'not identifiable' phrases; v6 none-like values are retried by the generator"
+  },
+  "reading2_genericness": {
+   "main (v6 primary_object)": {
+    "v7_top1": 0.088,
+    "v7_top10": 0.366,
+    "v7_distinct": 304,
+    "v7_top": [
+     [
+      "person",
+      0.088
+     ],
+     [
+      "woman",
+      0.086
+     ],
+     [
+      "group of people",
+      0.066
+     ],
+     [
+      "man",
+      0.056
+     ],
+     [
+      "child",
+      0.024
+     ]
+    ],
+    "v6_top1": 0.014,
+    "v6_top10": 0.074,
+    "v6_distinct": 457,
+    "v6_top": [
+     [
+      "person in dark clothes",
+      0.014
+     ],
+     [
+      "group of people",
+      0.012
+     ],
+     [
+      "woman in black clothes",
+      0.008
+     ],
+     [
+      "man with dark hair",
+      0.008
+     ],
+     [
+      "man in black clothes",
+      0.008
+     ]
+    ],
+    "clean_rows": {
+     "n": 313,
+     "v7_top1": 0.121,
+     "v7_top10": 0.412,
+     "v6_top1": 0.013,
+     "v6_top10": 0.086
+    }
+   },
+   "partner (v6 condition)": {
+    "v7_top1": 0.374,
+    "v7_top10": 0.562,
+    "v7_distinct": 214,
+    "v7_top": [
+     [
+      "<empty>",
+      0.374
+     ],
+     [
+      "no other object clearly visible",
+      0.094
+     ],
+     [
+      "not identifiable",
+      0.03
+     ],
+     [
+      "on a wooden surface",
+      0.014
+     ],
+     [
+      "holding a camera",
+      0.01
+     ]
+    ],
+    "v6_top1": 0.178,
+    "v6_top10": 0.706,
+    "v6_distinct": 76,
+    "v6_top": [
+     [
+      "indoor lamp light",
+      0.178
+     ],
+     [
+      "daylight in shade",
+      0.092
+     ],
+     [
+      "dim light",
+      0.09
+     ],
+     [
+      "overcast sky",
+      0.07
+     ],
+     [
+      "clear sky in daytime",
+      0.066
+     ]
+    ],
+    "clean_rows": {
+     "n": 313,
+     "v7_top1": 0.15,
+     "v7_top10": 0.31,
+     "v6_top1": 0.224,
+     "v6_top10": 0.767
+    }
+   },
+   "activity (v6 action)": {
+    "v7_top1": 0.074,
+    "v7_top10": 0.298,
+    "v7_distinct": 324,
+    "v7_top": [
+     [
+      "not identifiable",
+      0.074
+     ],
+     [
+      "standing still",
+      0.056
+     ],
+     [
+      "standing",
+      0.044
+     ],
+     [
+      "standing upright",
+      0.042
+     ],
+     [
+      "<empty>",
+      0.02
+     ]
+    ],
+    "v6_top1": 0.18,
+    "v6_top10": 0.492,
+    "v6_distinct": 154,
+    "v6_top": [
+     [
+      "standing",
+      0.18
+     ],
+     [
+      "sitting",
+      0.056
+     ],
+     [
+      "resting",
+      0.044
+     ],
+     [
+      "smiling",
+      0.04
+     ],
+     [
+      "parked",
+      0.036
+     ]
+    ],
+    "clean_rows": {
+     "n": 313,
+     "v7_top1": 0.064,
+     "v7_top10": 0.281,
+     "v6_top1": 0.15,
+     "v6_top10": 0.518
+    }
+   },
+   "setting (v6 scene_type)": {
+    "v7_top1": 0.14,
+    "v7_top10": 0.294,
+    "v7_distinct": 323,
+    "v7_top": [
+     [
+      "plain backdrop",
+      0.14
+     ],
+     [
+      "tiled wall",
+      0.036
+     ],
+     [
+      "grass field",
+      0.022
+     ],
+     [
+      "wooden surface",
+      0.022
+     ],
+     [
+      "dark background",
+      0.02
+     ]
+    ],
+    "v6_top1": 0.288,
+    "v6_top10": 0.356,
+    "v6_distinct": 310,
+    "v6_top": [
+     [
+      "plain backdrop",
+      0.288
+     ],
+     [
+      "city street",
+      0.014
+     ],
+     [
+      "wooden floor",
+      0.008
+     ],
+     [
+      "cobblestone street",
+      0.008
+     ],
+     [
+      "kitchen with tiled floor",
+      0.008
+     ]
+    ],
+    "clean_rows": {
+     "n": 313,
+     "v7_top1": 0.153,
+     "v7_top10": 0.332,
+     "v6_top1": 0.272,
+     "v6_top10": 0.367
+    }
+   }
+  },
+  "reading3_clip_text_cosine(raw, mean of 6 field pairs)": {
+   "v7_mean": 0.734,
+   "v6_mean": 0.685,
+   "paired_diff_v7_minus_v6": 0.049,
+   "diff_95ci_normal": [
+    0.043,
+    0.055
+   ],
+   "diff_sd": 0.054,
+   "share_images_v7_lower": 0.176,
+   "n": 313,
+   "per_field_pair(v7 / v6)": {
+    "main~partner": [
+     0.72,
+     0.647
+    ],
+    "main~activity": [
+     0.728,
+     0.678
+    ],
+    "main~setting": [
+     0.675,
+     0.617
+    ],
+    "partner~activity": [
+     0.801,
+     0.755
+    ],
+    "partner~setting": [
+     0.754,
+     0.71
+    ],
+    "activity~setting": [
+     0.726,
+     0.704
+    ]
+   },
+   "supplementary_excl_rows_with_any_v7_unknown": {
+    "n": 241,
+    "v7_mean": 0.731,
+    "v6_mean": 0.682,
+    "paired_diff": 0.048
+   }
+  },
+  "reading3_secondary_all_rows_empty_encoded_as_is": {
+   "v7_mean": 0.743,
+   "v6_mean": 0.695,
+   "paired_diff_v7_minus_v6": 0.048,
+   "diff_95ci_normal": [
+    0.043,
+    0.052
+   ],
+   "diff_sd": 0.054,
+   "share_images_v7_lower": 0.18,
+   "n": 500,
+   "per_field_pair(v7 / v6)": {
+    "main~partner": [
+     0.743,
+     0.662
+    ],
+    "main~activity": [
+     0.734,
+     0.694
+    ],
+    "main~setting": [
+     0.684,
+     0.637
+    ],
+    "partner~activity": [
+     0.81,
+     0.755
+    ],
+    "partner~setting": [
+     0.751,
+     0.713
+    ],
+    "activity~setting": [
+     0.736,
+     0.71
+    ]
+   },
+   "supplementary_excl_rows_with_any_v7_unknown": {
+    "n": 406,
+    "v7_mean": 0.741,
+    "v6_mean": 0.693,
+    "paired_diff": 0.047
+   }
+  },
+  "reading4_uncertainty_coefficient": {
+   "v7": {
+    "U(partner|main)": {
+     "n": 499,
+     "U": 0.2,
+     "U_shuffled": 0.154,
+     "U_minus_shuffled": 0.046
+    },
+    "U(activity|main)": {
+     "n": 500,
+     "U": 0.28,
+     "U_shuffled": 0.161,
+     "U_minus_shuffled": 0.119
+    },
+    "U(setting|main)": {
+     "n": 500,
+     "U": 0.205,
+     "U_shuffled": 0.16,
+     "U_minus_shuffled": 0.045
+    },
+    "U(main|partner)": {
+     "n": 499,
+     "U": 0.204,
+     "U_shuffled": 0.156,
+     "U_minus_shuffled": 0.048
+    },
+    "U(activity|partner)": {
+     "n": 499,
+     "U": 0.214,
+     "U_shuffled": 0.153,
+     "U_minus_shuffled": 0.06
+    },
+    "U(setting|partner)": {
+     "n": 499,
+     "U": 0.234,
+     "U_shuffled": 0.156,
+     "U_minus_shuffled": 0.077
+    },
+    "U(main|activity)": {
+     "n": 500,
+     "U": 0.354,
+     "U_shuffled": 0.204,
+     "U_minus_shuffled": 0.15
+    },
+    "U(partner|activity)": {
+     "n": 499,
+     "U": 0.266,
+     "U_shuffled": 0.196,
+     "U_minus_shuffled": 0.07
+    },
+    "U(setting|activity)": {
+     "n": 500,
+     "U": 0.242,
+     "U_shuffled": 0.19,
+     "U_minus_shuffled": 0.052
+    },
+    "U(main|setting)": {
+     "n": 500,
+     "U": 0.266,
+     "U_shuffled": 0.207,
+     "U_minus_shuffled": 0.059
+    },
+    "U(partner|setting)": {
+     "n": 499,
+     "U": 0.298,
+     "U_shuffled": 0.198,
+     "U_minus_shuffled": 0.1
+    },
+    "U(activity|setting)": {
+     "n": 500,
+     "U": 0.248,
+     "U_shuffled": 0.197,
+     "U_minus_shuffled": 0.051
+    }
+   },
+   "v6": {
+    "U(condition|primary_object)": {
+     "n": 500,
+     "U": 0.196,
+     "U_shuffled": 0.09,
+     "U_minus_shuffled": 0.105
+    },
+    "U(action|primary_object)": {
+     "n": 499,
+     "U": 0.292,
+     "U_shuffled": 0.159,
+     "U_minus_shuffled": 0.133
+    },
+    "U(scene_type|primary_object)": {
+     "n": 500,
+     "U": 0.197,
+     "U_shuffled": 0.159,
+     "U_minus_shuffled": 0.038
+    },
+    "U(primary_object|condition)": {
+     "n": 500,
+     "U": 0.072,
+     "U_shuffled": 0.033,
+     "U_minus_shuffled": 0.039
+    },
+    "U(action|condition)": {
+     "n": 499,
+     "U": 0.053,
+     "U_shuffled": 0.025,
+     "U_minus_shuffled": 0.028
+    },
+    "U(scene_type|condition)": {
+     "n": 500,
+     "U": 0.091,
+     "U_shuffled": 0.028,
+     "U_minus_shuffled": 0.063
+    },
+    "U(primary_object|action)": {
+     "n": 499,
+     "U": 0.391,
+     "U_shuffled": 0.224,
+     "U_minus_shuffled": 0.167
+    },
+    "U(condition|action)": {
+     "n": 499,
+     "U": 0.192,
+     "U_shuffled": 0.092,
+     "U_minus_shuffled": 0.1
+    },
+    "U(scene_type|action)": {
+     "n": 499,
+     "U": 0.258,
+     "U_shuffled": 0.214,
+     "U_minus_shuffled": 0.043
+    },
+    "U(primary_object|scene_type)": {
+     "n": 500,
+     "U": 0.241,
+     "U_shuffled": 0.197,
+     "U_minus_shuffled": 0.045
+    },
+    "U(condition|scene_type)": {
+     "n": 500,
+     "U": 0.302,
+     "U_shuffled": 0.093,
+     "U_minus_shuffled": 0.209
+    },
+    "U(action|scene_type)": {
+     "n": 499,
+     "U": 0.235,
+     "U_shuffled": 0.196,
+     "U_minus_shuffled": 0.039
+    }
+   },
+   "v7_mean_U_minus_shuffled(12 ordered pairs)": 0.073,
+   "v6_mean_U_minus_shuffled(12 ordered pairs)": 0.084,
+   "n": 500,
+   "note": "n <= 500: plug-in U is biased upward; compare U - shuffled. UNK phrases are one category, empty another."
+  },
+  "reading4_clean_rows": {
+   "v7": {
+    "U(partner|main)": {
+     "n": 312,
+     "U": 0.247,
+     "U_shuffled": 0.207,
+     "U_minus_shuffled": 0.04
+    },
+    "U(activity|main)": {
+     "n": 313,
+     "U": 0.294,
+     "U_shuffled": 0.216,
+     "U_minus_shuffled": 0.079
+    },
+    "U(setting|main)": {
+     "n": 313,
+     "U": 0.247,
+     "U_shuffled": 0.22,
+     "U_minus_shuffled": 0.027
+    },
+    "U(main|partner)": {
+     "n": 312,
+     "U": 0.288,
+     "U_shuffled": 0.247,
+     "U_minus_shuffled": 0.041
+    },
+    "U(activity|partner)": {
+     "n": 312,
+     "U": 0.291,
+     "U_shuffled": 0.233,
+     "U_minus_shuffled": 0.058
+    },
+    "U(setting|partner)": {
+     "n": 312,
+     "U": 0.353,
+     "U_shuffled": 0.243,
+     "U_minus_shuffled": 0.109
+    },
+    "U(main|activity)": {
+     "n": 313,
+     "U": 0.392,
+     "U_shuffled": 0.28,
+     "U_minus_shuffled": 0.111
+    },
+    "U(partner|activity)": {
+     "n": 312,
+     "U": 0.332,
+     "U_shuffled": 0.268,
+     "U_minus_shuffled": 0.064
+    },
+    "U(setting|activity)": {
+     "n": 313,
+     "U": 0.304,
+     "U_shuffled": 0.261,
+     "U_minus_shuffled": 0.044
+    },
+    "U(main|setting)": {
+     "n": 313,
+     "U": 0.324,
+     "U_shuffled": 0.266,
+     "U_minus_shuffled": 0.057
+    },
+    "U(partner|setting)": {
+     "n": 312,
+     "U": 0.395,
+     "U_shuffled": 0.27,
+     "U_minus_shuffled": 0.126
+    },
+    "U(activity|setting)": {
+     "n": 313,
+     "U": 0.3,
+     "U_shuffled": 0.256,
+     "U_minus_shuffled": 0.043
+    }
+   },
+   "v6": {
+    "U(condition|primary_object)": {
+     "n": 313,
+     "U": 0.204,
+     "U_shuffled": 0.145,
+     "U_minus_shuffled": 0.059
+    },
+    "U(action|primary_object)": {
+     "n": 313,
+     "U": 0.315,
+     "U_shuffled": 0.213,
+     "U_minus_shuffled": 0.102
+    },
+    "U(scene_type|primary_object)": {
+     "n": 313,
+     "U": 0.247,
+     "U_shuffled": 0.209,
+     "U_minus_shuffled": 0.038
+    },
+    "U(primary_object|condition)": {
+     "n": 313,
+     "U": 0.063,
+     "U_shuffled": 0.041,
+     "U_minus_shuffled": 0.022
+    },
+    "U(action|condition)": {
+     "n": 313,
+     "U": 0.049,
+     "U_shuffled": 0.036,
+     "U_minus_shuffled": 0.013
+    },
+    "U(scene_type|condition)": {
+     "n": 313,
+     "U": 0.079,
+     "U_shuffled": 0.037,
+     "U_minus_shuffled": 0.042
+    },
+    "U(primary_object|action)": {
+     "n": 313,
+     "U": 0.427,
+     "U_shuffled": 0.285,
+     "U_minus_shuffled": 0.142
+    },
+    "U(condition|action)": {
+     "n": 313,
+     "U": 0.216,
+     "U_shuffled": 0.161,
+     "U_minus_shuffled": 0.054
+    },
+    "U(scene_type|action)": {
+     "n": 313,
+     "U": 0.323,
+     "U_shuffled": 0.275,
+     "U_minus_shuffled": 0.048
+    },
+    "U(primary_object|scene_type)": {
+     "n": 313,
+     "U": 0.308,
+     "U_shuffled": 0.272,
+     "U_minus_shuffled": 0.036
+    },
+    "U(condition|scene_type)": {
+     "n": 313,
+     "U": 0.319,
+     "U_shuffled": 0.164,
+     "U_minus_shuffled": 0.155
+    },
+    "U(action|scene_type)": {
+     "n": 313,
+     "U": 0.297,
+     "U_shuffled": 0.255,
+     "U_minus_shuffled": 0.042
+    }
+   },
+   "v7_mean_U_minus_shuffled(12 ordered pairs)": 0.067,
+   "v6_mean_U_minus_shuffled(12 ordered pairs)": 0.063,
+   "n": 313,
+   "note": "n <= 500: plug-in U is biased upward; compare U - shuffled. UNK phrases are one category, empty another."
+  },
+  "reading6_cost": {
+   "gen_loop_img_per_s": 0.87,
+   "gen_loop_seconds": 572,
+   "images": 500,
+   "log_retried": 203,
+   "log_still_bad": 187,
+   "gpu": "2",
+   "rc": "0",
+   "wall_seconds_incl_load": 655,
+   "wall_img_per_s": 0.763,
+   "note": "3 jobs ran at the same time on GPUs 0 / 1 / 2 (one dataset each); batch 8, greedy, bf16"
+  },
+  "share_rows_with_any_v7_unknown": 0.188,
+  "clip_check_v6_text_vs_cache_text_part": {
+   "C_primary_object": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_condition": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_action": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "C_scene_type": {
+    "mean": 1.0,
+    "min": 1.0
+   }
+  }
+ }
+}

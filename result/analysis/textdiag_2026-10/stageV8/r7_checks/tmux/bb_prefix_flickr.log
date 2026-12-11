@@ -1,0 +1,86 @@
+TMUX_RUN_START=2026-11-25 02:28:04  SESSION=bb_prefix_flickr
+TMUX_RUN_CMD=bash -c cd\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB\ \&\&\ CUDA_VISIBLE_DEVICES=5\ OMP_NUM_THREADS=8\ timeout\ --kill-after=60\ 5400\ env\ -u\ PYTHONPATH\ /home/yschoi/.conda/envs/dna_hashing/bin/python\ build_prefix_cache.py\ --dataset\ flickr25k\ --full\ --out_dir\ /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f_pfx10\ --workers\ 8 
+flickr25k: donor rows 6500, whitelist 5000 (extra donor rows not read: 1500), this run 5000 rows; aug_seed 2027; image root /home/yschoi/GroundedDNA/dataset/Flickr25k
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 24526.29it/s]
+  batch 0  rows 64/5000  25s
+  batch 20  rows 1344/5000  66s
+  batch 40  rows 2624/5000  116s
+  batch 60  rows 3904/5000  158s
+{
+ "dataset": "flickr25k",
+ "donor": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f",
+ "image_root": "/home/yschoi/GroundedDNA/dataset/Flickr25k",
+ "image_root_realpath": "/home/yschoi/GroundedDNA/dataset/Flickr25k",
+ "image_root_note": "default dataset root",
+ "rows": 5000,
+ "whitelist_rows": 5000,
+ "donor_rows": 6500,
+ "aug_seed": 2027,
+ "prefix_layer_input": 10,
+ "builder_sha256": "6551fb9584896735744ff58ed19e3b4fe99b5c31b1ad02ba42dc12800ca63372",
+ "model_identity": {
+  "snapshot_dir": "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/snapshots/57c216476eefef5ab752ec549e440a49ae4ae5f3",
+  "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+  "weight_file": "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/blobs/ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0",
+  "weight_sha256": "ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0",
+  "tokenizer_files_verified": 5,
+  "transformers_version": "5.8.0",
+  "config_file": "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/blobs/9f7102db4ae77c02982bfec1c16a63039fbc78db",
+  "config_sha256_recorded_not_in_donor": "eaf1c9089a8553c913d27ea66407f8bfc2be9989c80c9f331ddb3d63d4c5e8ad",
+  "loaded_with": "CLIPModel.from_pretrained(snapshot_dir, local_files_only=True)"
+ },
+ "P0": {
+  "residual_maxabs_all_batches": 0.0,
+  "dense_maxabs_first_batch": 0.0
+ },
+ "P1": {
+  "_plain": {
+   "residual_min_cos": 0.9999996,
+   "dense_min_cos": 0.9999996,
+   "global_min_cos": 0.9999998,
+   "residual_mean_cos": 1.0,
+   "dense_mean_cos": 1.0,
+   "residual_min_cos_unrounded_repr": "0.9999996423721313",
+   "dense_min_cos_unrounded_repr": "0.9999996423721313",
+   "global_min_cos_unrounded_repr": "0.9999997615814209"
+  },
+  "_aug0": {
+   "residual_min_cos": 0.9999996,
+   "dense_min_cos": 0.9999997,
+   "global_min_cos": 0.9999996,
+   "residual_mean_cos": 1.0,
+   "dense_mean_cos": 1.0,
+   "residual_min_cos_unrounded_repr": "0.9999995827674866",
+   "dense_min_cos_unrounded_repr": "0.9999997019767761",
+   "global_min_cos_unrounded_repr": "0.9999996423721313"
+  },
+  "_aug1": {
+   "residual_min_cos": 0.9999996,
+   "dense_min_cos": 0.9999997,
+   "global_min_cos": 0.9999998,
+   "residual_mean_cos": 1.0,
+   "dense_mean_cos": 1.0,
+   "residual_min_cos_unrounded_repr": "0.9999996423721313",
+   "dense_min_cos_unrounded_repr": "0.9999997019767761",
+   "global_min_cos_unrounded_repr": "0.9999997615814209"
+  }
+ },
+ "P2_nonfinite": [],
+ "decode_failures": 0,
+ "rows_done": 5000,
+ "thresholds": {
+  "cos_min": 0.999,
+  "p0_maxabs": 0.0001
+ },
+ "verdict": {
+  "P0_pass": true,
+  "P1_pass": true,
+  "P2_pass": true,
+  "P3_pass": true,
+  "pass": true
+ },
+ "seconds": 195.8
+}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=200
+TMUX_RUN_END=2026-11-25 02:31:24

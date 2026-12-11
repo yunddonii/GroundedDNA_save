@@ -1,0 +1,18 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_flickr_V6fK64apG0PSCPDXB_N59_s42.cmd
++++ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/cmdgen_20261203/cmds/td1_flickr_V6fK64apG0PSCPDXBROSMK_N1_s42.cmd
+@@ -7,3 +7,3 @@
+ --tag
+-td1_flickr_V6fK64apG0PSCPDXB_N59_s42
++td1_flickr_V6fK64apG0PSCPDXBROSMK_N1_s42
+ --axis_center
+@@ -105,3 +105,3 @@
+ --stop_after_epoch
+-59
++1
+ --text_code_kl_conf_threshold
+@@ -137 +137,5 @@
+ --routing_plan_detach_pool
++--free_router_readout
++per_slot_lowrank
++--free_router_readout_rank
++192

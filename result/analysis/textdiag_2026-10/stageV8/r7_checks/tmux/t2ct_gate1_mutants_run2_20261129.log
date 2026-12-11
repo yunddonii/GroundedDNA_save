@@ -1,0 +1,31 @@
+TMUX_RUN_START=2026-11-29 16:04:52  SESSION=t2ct_gate1_mutants_run2_20261129
+TMUX_RUN_CMD=/home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_gate1_mutants.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/t2ct_g1mut_run2 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/mutants_gate1_run2.json 
+O3 row comparison off                         rc=1 detected=True :: 3 failed, 42 passed in 138.87s (0:02:18)
+O4 checkpoint comparison off                  rc=1 detected=True :: 1 failed, 44 passed in 137.36s (0:02:17)
+O2 new-row count off                          rc=1 detected=True :: 1 failed, 44 passed in 133.46s (0:02:13)
+O5 sidecar off                                rc=1 detected=True :: 1 failed, 44 passed in 136.28s (0:02:16)
+seed re-allowed (AMEND1 F2 off)               rc=0 detected=False :: 45 passed in 138.85s (0:02:18)
+seed value check off                          rc=1 detected=True :: 2 failed, 43 passed in 136.62s (0:02:16)
+new-key set check off                         rc=1 detected=True :: 2 failed, 43 passed in 136.24s (0:02:16)
+w1 range off                                  rc=1 detected=True :: 2 failed, 43 passed in 141.71s (0:02:21)
+mix-active check off                          rc=1 detected=True :: 2 failed, 43 passed in 137.96s (0:02:17)
+mix-active counts val again (G1-TRAIN-POSITIVE off) rc=1 detected=True :: 1 failed, 44 passed in 137.98s (0:02:17)
+w10 finite check off (G1-FINITE-HEAD)         rc=1 detected=True :: 1 failed, 44 passed in 138.75s (0:02:18)
+w10 bit-identical check off                   rc=1 detected=True :: 1 failed, 44 passed in 138.66s (0:02:18)
+start-PIN identity check off (G1-START-PIN)   rc=1 detected=True :: 1 failed, 44 passed in 137.77s (0:02:17)
+df status ignored (G1-DF-STATUS)              rc=1 detected=True :: 1 failed, 44 passed in 145.57s (0:02:25)
+harness stage without timeout (G1-TIME-BOUND) rc=1 detected=True :: 1 failed, 44 passed in 137.85s (0:02:17)
+runner ignores cell rc                        rc=1 detected=True :: 1 failed, 44 passed in 132.91s (0:02:12)
+runner skips the G-off gate rc                rc=1 detected=True :: 1 failed, 44 passed in 138.40s (0:02:18)
+runner ignores extraction rc                  rc=0 detected=False :: 45 passed in 138.23s (0:02:18)
+runner ignores harness rc                     rc=1 detected=True :: 1 failed, 44 passed in 138.95s (0:02:18)
+runner skips the PIN after                    rc=1 detected=True :: 1 failed, 44 passed in 138.60s (0:02:18)
+runner skips GPU idle check                   rc=1 detected=True :: 1 failed, 44 passed in 145.29s (0:02:25)
+runner skips disk floor                       rc=1 detected=True :: 3 failed, 42 passed in 159.92s (0:02:39)
+runner allows an existing out dir             rc=1 detected=True :: 1 failed, 44 passed in 149.66s (0:02:29)
+runner skips the run-dir absence check        rc=1 detected=True :: 1 failed, 44 passed in 138.56s (0:02:18)
+runner skips run checks                       rc=1 detected=True :: 1 failed, 44 passed in 141.14s (0:02:21)
+DETECTED 23/25
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=3676
+TMUX_RUN_END=2026-11-29 17:06:08

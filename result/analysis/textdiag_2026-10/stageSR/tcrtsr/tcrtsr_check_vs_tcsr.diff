@@ -1,0 +1,169 @@
+1c1,7
+< """TCSR checks (no model code here).
+---
+> """TCRTSR checks (no model code). Copy of stageSR/tcsr/tcsr_check.py (0a769601) with three changes, see tcrtsr_check_vs_tcsr.diff:
+> (1) the epoch is the entry's own manifest field ("epoch": 44, 19 or 4) instead of the constant 44 (entry and verify);
+> (2) the manifest schema is tcrtsr_manifest/1 and a new entry's reference kind may be "new_run";
+> (3) a new command `static` checks EVERY entry before any extraction (supervision 41f9502c / 26886a69 / 7be57596): for each entry
+>     file bytes sha == runtime sidecar sha == manifest sha == PIN sha (checkpoint), runtime / args / config / reference files equal
+>     to their manifest and PIN records, runtime epoch == entry epoch, output absent. It reports every failure (it does not stop at
+>     the first) and exits 1 if any entry fails, so a stale record in a LATER entry stops the run with zero extractions.
+3,5c9,10
+<   entry  MANIFEST MANIFEST_SHA I           before extraction I: checkpoint bytes sha == manifest == run runtime record;
+<                                            runtime / args / config / reference files hash to the manifest; epoch 44;
+<                                            output absent. Exit 0 ok, 1 refused.
+---
+>   static MANIFEST MANIFEST_SHA PINS_TXT     all entries, before extraction 1. Exit 0 ok, 1 refused.
+>   entry  MANIFEST MANIFEST_SHA I            before extraction I (same identity items for entry I). Exit 0 ok, 1 refused.
+7,14c12,15
+<                                            after extraction I (sr_codes sidecar + sr_score --compat json):
+<     every entry (GATE): wrapper mode BIOG, device cpu, same run / epoch dir, checkpoint sha, epoch 44, n_query 1000 /
+<       n_gallery 9000, legacy mAP@R (extraction) == compat (scorer) within 1e-9, imported sources all pinned with equal sha;
+<     CTRL (GATE): every array of the new code file equals the attempt-2 code file (same keys, bitwise), and the legacy value
+<       equals the attempt-2 sidecar's within 1e-9 -- the current tree reproduces a validated SR extraction;
+<     BASE (REPORT ONLY): difference to the 10-30 stored BIOG record (predates the wrapper / projection edits);
+<     TC: historical comparison NA (no stored BIOG record).
+<     Writes OUT; exit 0 = every gate item passed, 1 = otherwise.
+---
+>     every entry (GATE): wrapper mode BIOG, device cpu, same run / epoch dir, checkpoint sha, epoch == entry epoch,
+>       n_query 1000 / n_gallery 9000, legacy mAP@R (extraction) == compat (scorer) within 1e-9, imported sources all pinned;
+>     CTRL (GATE): every array equals the attempt-2 code file (bitwise) and the legacy value equals the attempt-2 sidecar's;
+>     new runs: no historical reference (report "new run").
+25c26,27
+< N_Q, N_G, EPOCH = 1000, 9000, 44
+---
+> N_Q, N_G = 1000, 9000
+> SCHEMA = "tcrtsr_manifest/1"
+28c30
+< class TCSRError(RuntimeError):
+---
+> class TCRTSRError(RuntimeError):
+50c52
+<         raise TCSRError("manifest sha256 differs from the fixed value")
+---
+>         raise TCRTSRError("manifest sha256 differs from the fixed value")
+52,53c54,55
+<     if m.get("schema") != "tcsr_manifest/1" or not m.get("entries"):
+<         raise TCSRError("manifest schema / entries invalid")
+---
+>     if m.get("schema") != SCHEMA or not m.get("entries"):
+>         raise TCRTSRError("manifest schema / entries invalid")
+56a59,65
+> def entry_epoch(e):
+>     ep = e.get("epoch")
+>     if not isinstance(ep, int) or isinstance(ep, bool) or ep < 0:
+>         raise TCRTSRError(f"{e.get('name')}: invalid epoch {ep!r}")
+>     return ep
+> 
+> 
+58a68
+>     ep = entry_epoch(e)
+66,67c76,77
+<     if int(rt.get("checkpoint_epoch_zero_based", -1)) != EPOCH:
+<         bad.append("runtime epoch is not 44")
+---
+>     if int(rt.get("checkpoint_epoch_zero_based", -1)) != ep:
+>         bad.append(f"runtime epoch is not {ep}")
+75,78c85
+<     elif ref.get("kind") == "historical_BIOG_report_only":
+<         if sha(ref["record"]) != ref["record_sha256"]:
+<             bad.append("BASE stored record changed")
+<     elif ref.get("kind") != "none":
+---
+>     elif ref.get("kind") != "new_run":
+84a92,138
+> def pins_txt(path):
+>     d = {}
+>     for line in open(path):
+>         line = line.rstrip("\n")
+>         if line:
+>             h, p = line.split("  ", 1)
+>             if p in d and d[p] != h:
+>                 raise TCRTSRError(f"two different PIN hashes for {p}")
+>             d[p] = h
+>     return d
+> 
+> 
+> def static_check(m, pins):
+>     """Every entry, before any extraction: manifest == file == runtime sidecar == PIN, plus entry_check. Returns {name: [problems]}."""
+>     out = {}
+>     seen = {}
+>     for e in m["entries"]:
+>         bad = []
+>         try:
+>             bad += entry_check(e)
+>         except (OSError, ValueError, KeyError, TCRTSRError) as ex:
+>             bad.append(f"entry check error: {type(ex).__name__}: {ex}")
+>         for path_k, sha_k in (("checkpoint", "checkpoint_sha256"), ("runtime", "runtime_sha256"), ("args", "args_sha256"),
+>                               ("config", "config_sha256")):
+>             p = e.get(path_k)
+>             if p not in pins:
+>                 bad.append(f"{path_k} not pinned")
+>             elif pins[p] != e.get(sha_k):
+>                 bad.append(f"{path_k}: PIN sha differs from the manifest")
+>             if p in seen and seen[p] != e.get(sha_k):
+>                 bad.append(f"{path_k}: another entry expects a different sha for the same path")
+>             seen.setdefault(p, e.get(sha_k))
+>         ref = e.get("reference") or {}
+>         if ref.get("kind") == "attempt2_code_gate":
+>             for path_k, sha_k in (("code", "code_sha256"), ("sidecar", "sidecar_sha256")):
+>                 if pins.get(ref.get(path_k)) != ref.get(sha_k):
+>                     bad.append(f"CTRL {path_k}: PIN sha differs from the manifest")
+>         out[e["name"]] = bad
+>     names = [e["name"] for e in m["entries"]]
+>     if len(set(names)) != len(names):
+>         out["_manifest"] = ["duplicate entry names"]
+>     outs = [e["out_npz"] for e in m["entries"]]
+>     if len(set(outs)) != len(outs):
+>         out.setdefault("_manifest", []).append("duplicate output paths")
+>     return out
+> 
+> 
+100a155
+>     ep = entry_epoch(e)
+108c163
+<         "epoch_44": side.get("epoch") == EPOCH,
+---
+>         "epoch_equal": side.get("epoch") == ep,
+124,129d178
+<     elif ref.get("kind") == "historical_BIOG_report_only":
+<         st = ref["eval_mAP_at_R"]
+<         report["historical_BIOG"] = {"stored": st, "legacy_in_extraction": v_leg,
+<                                      "diff": None if v_leg is None else v_leg - st,
+<                                      "equal_within_tol": v_leg is not None and abs(v_leg - st) <= TOL,
+<                                      "note": ref.get("note")}
+131,132c180,181
+<         report["historical"] = "NA (no stored BIOG record)"
+<     return {"name": e["name"], "values": {"legacy_in_extraction": v_leg, "sr_compat": v_cmp}, "gate": gate,
+---
+>         report["historical"] = "new run (no stored reference)"
+>     return {"name": e["name"], "epoch": ep, "values": {"legacy_in_extraction": v_leg, "sr_compat": v_cmp}, "gate": gate,
+139a189,200
+>         if cmd == "static":
+>             man, msha, pins_p = argv[1], argv[2], argv[3]
+>             m = load_manifest(man, msha)
+>             res = static_check(m, pins_txt(pins_p))
+>             bad = {k: v for k, v in res.items() if v}
+>             for k, v in res.items():
+>                 print(f"[tcrtsr-check] static {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
+>             if bad:
+>                 print(f"[tcrtsr-check] static: {len(bad)} of {len(res)} entries refused; nothing may run", file=sys.stderr)
+>                 return 1
+>             print(f"[tcrtsr-check] static: all {len(res)} entries ok")
+>             return 0
+145c206
+<                 print(f"[tcsr-check] {e['name']}: refused: {bad}", file=sys.stderr)
+---
+>                 print(f"[tcrtsr-check] {e['name']}: refused: {bad}", file=sys.stderr)
+147c208
+<             print(f"[tcsr-check] {e['name']}: identity ok")
+---
+>             print(f"[tcrtsr-check] {e['name']}: identity ok")
+161,163c222,224
+<         raise TCSRError(f"unknown command {cmd!r}")
+<     except (TCSRError, OSError, ValueError, KeyError, IndexError) as ex:
+<         print(f"[tcsr-check] refused: {type(ex).__name__}: {ex}", file=sys.stderr)
+---
+>         raise TCRTSRError(f"unknown command {cmd!r}")
+>     except (TCRTSRError, OSError, ValueError, KeyError, IndexError) as ex:
+>         print(f"[tcrtsr-check] refused: {type(ex).__name__}: {ex}", file=sys.stderr)

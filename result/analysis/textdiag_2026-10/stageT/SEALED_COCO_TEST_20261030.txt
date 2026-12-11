@@ -1,0 +1,3 @@
+# 2026-10-30 14:46:17 KST: COCO official-test scoring of PDS refit + Deploy-time Sparse OT (addendum TEST-COCO) completed automatically at 2026-10-30 03:35:59 (test_coco3 rc 0), before the user's 10-29 night decision (structure not yet fixed; explore first) could be applied. The values were NOT opened by the agent. Sealed until the unified structure is chosen on val only. sha256 of the result files:
+4952b7c9b433b1026d43510d201d3524365fb556379364387d9c014f593fa493  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT/out/test_coco_refit_pds_q10.json
+04ff3ca9ed686374de6c09d9443752aaac424cc61dfcbe89910ecdcfb3885bec  /data/yschoi/gdna_p3exec_authority/runs/test_coco3.log

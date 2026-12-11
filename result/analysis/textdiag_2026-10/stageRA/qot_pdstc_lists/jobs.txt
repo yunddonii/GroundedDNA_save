@@ -1,0 +1,9 @@
+coco D /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco Q10 /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco Q40 /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco D /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco Q10 /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco Q40 /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco D /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco Q10 /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco Q40 /home/yschoi/GroundedDNA/result/261029+mscoco_setting1_td1_coco_V6c1fK64apG0PSPDTSTC_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044

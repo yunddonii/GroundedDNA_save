@@ -1,0 +1,251 @@
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_r6/compare_step.py	2026-11-19 04:38:03.512657730 +0900
++++ compare_step.py	2026-11-19 04:57:13.571849443 +0900
+@@ -58,7 +58,12 @@
+ # CURRENT unchanged under it, checked against G1V10 + these keys; TXD / TXS use the G1V11 run as parser reference.
+ NEWKEYS5 = {"text_hash_ntxent_view": "aug", "text_hash_relation_alpha": "0.5"}
+ ROUND5 = {"TXD", "TXS"}
++# (2026-11-19, round 6) the source gained --routing_dustbin_kappa and --null_to_global; G1V12 = CURRENT unchanged under it, checked against
++# G1V11 + these keys; NUL / NULG use the G1V12 run as parser reference.
++NEWKEYS6 = {"routing_dustbin_kappa": "None", "null_to_global": "False"}
++ROUND6 = {"NUL", "NULG"}
+ _TXNPZ = {g: _RELF({"coco_T10W15": "coco", "nus_base": "nus", "flickr25k_base": "flickr25k"}[g]) for g in ("coco_T10W15", "nus_base", "flickr25k_base")}
++ARMFLAGS.update({"G1V12": {}, "NUL": {"routing_dustbin_kappa": "1.0"}, "NULG": {"routing_dustbin_kappa": "1.0", "null_to_global": "True"}})
+ ARMFLAGS.update({"G1V11": {},
+                  "TXD": {g: {"text_hash_ntxent_view": "clean", "caption_relation_npz": p} for g, p in _TXNPZ.items()},
+                  "TXS": {g: {"text_hash_ntxent_view": "clean", "caption_relation_npz": p, "text_hash_ntxent_target": "relation",
+@@ -78,7 +83,14 @@
+         "RLX": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_caption_relation_excluded", ">0")],
+         "RLO": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0"), ("train_loss_cibhash_ntxent", "!=cur")],
+         "CIR": [("train_loss_caption_relation", ">0"), ("train_caption_relation_coverage", ">0")],
+-        "G1V11": [("*", "ALL==cur")],
++        "G1V11": [("*", "ALL==cur")], "G1V12": [("*", "ALL==cur")],
++        # (2026-11-19, audit_R6_code_launch item 2) consistency gates only: the null statistics are present, finite and in [0, 1] on every
++        # epoch; their size (zero null, distill equal to CURRENT) is ACTIVITY, logged as a warning by 'act', never a failure.
++        "NUL": [(c, g) for c in ("train_routing_null_share", "train_routing_null_share_student", "train_routing_null_eligible_frac",
++                                 "train_routing_empty_local_frac") for g in ("in01",)] + [("train_routing_null_share", "act"), ("train_loss_plan_distill", "act_cur")],
++        "NULG": [(c, g) for c in ("train_routing_null_share", "train_routing_null_share_student", "train_routing_null_eligible_frac",
++                                  "train_routing_empty_local_frac", "train_routing_null_global_weight") for g in ("in01",)]
++                + [("train_routing_null_share", "act"), ("train_routing_null_global_weight", "act"), ("train_loss_plan_distill", "act_cur")],
+         "TXD": [("train_loss_text_hash_ntxent_add", "!=cur"), ("train_text_hash_clean_discriminative", ">0"), ("train_loss_caption_relation", "==0")],
+         "TXS": [("train_loss_text_hash_ntxent_add", "!=cur"), ("train_text_hash_clean_discriminative", ">0"), ("train_loss_caption_relation", "==0")]}
+ # lines the cell log must contain (relation arms): binding, the first clean forward's state / RNG check, the first-batch report
+@@ -191,6 +203,16 @@
+         assert not any(k in ref for k in NEWKEYS3), "a declared round-3 key already exists in the G1V9 args"
+         ref.update(NEWKEYS3)
+         want = dict(cur); want.update({k: ref[k] for k in ref if k not in cur}); return want
++    if arm == "G1V12":                                              # (2026-11-19) checked against the G1V11 run (identity verified) + the round-6 keys
++        assert os.path.isfile(os.path.join(OUT, "G1V11_smoke", "smoke_ok.json")), "G1V11 has not passed"
++        ref = B.args_of(B.rdir(G.smoke_tag("G1V11")))
++        assert not any(k in ref for k in NEWKEYS6), "a declared round-6 key already exists in the G1V11 args"
++        ref.update(NEWKEYS6)
++        want = dict(cur); want.update({k: ref[k] for k in ref if k not in cur}); return want
++    if arm in ROUND6:                                               # round-6 arms: the G1V12 run (identity verified) is the parser reference
++        assert os.path.isfile(os.path.join(OUT, "G1V12_smoke", "smoke_ok.json")), "G1V12 has not passed: no parser reference for this arm"
++        ref = B.args_of(B.rdir(G.smoke_tag("G1V12")))
++        want = dict(cur); want.update({k: ref[k] for k in ref if k not in cur}); want.update(ARMFLAGS[arm]); return want
+     if arm == "G1V11":                                              # (2026-11-19) checked against the G1V10 run (identity verified) + the round-5 keys
+         assert os.path.isfile(os.path.join(OUT, "G1V10_smoke", "smoke_ok.json")), "G1V10 has not passed"
+         ref = B.args_of(B.rdir(G.smoke_tag("G1V10")))
+@@ -235,6 +257,22 @@
+         elif op == "!=cur":
+             ok[f"{tag} {col} at epoch 0 differs from CURRENT (the change is live)"] = bool(rs) and bool(cur) and val(rs[0], col) is not None and val(cur[0], col) is not None \
+                 and val(rs[0], col) != val(cur[0], col)
++        elif op == "in01":                                         # (2026-11-19, R6) consistency gate
++            def _ok01(x):
++                try:
++                    v = float(x)
++                except (TypeError, ValueError):
++                    return False
++                return v == v and 0.0 <= v <= 1.0
++            ok[f"{tag} {col} present, finite and in [0, 1] on every epoch"] = bool(rs) and all(_ok01(val(r, col)) for r in rs)
++        elif op in ("act", "act_cur"):                              # (2026-11-19, R6) activity: printed, never a gate
++            vals = [val(r, col) for r in rs]
++            msg = f"[activity] {tag} {col} per epoch: {vals}"
++            if op == "act_cur" and cur:
++                msg += f"; CURRENT epoch 0: {val(cur[0], col)}"
++            if op == "act" and vals and all(v is not None and float(v) == 0.0 for v in vals):
++                msg += "  WARNING: zero on every epoch (mechanism inactive, not a failure)"
++            print(msg, flush=True)
+         elif op == "ALL==cur":
+             tr = [k for k in cur[0] if k.startswith("train_")] if cur else []
+             diff = [(e, k, rs[e].get(k), cur[e].get(k)) for e in range(len(rs)) for k in tr if e < len(cur) and rs[e].get(k) != cur[e].get(k)]
+--- out/R6_pins_pre_fix/null_stats.py	2026-11-19 04:57:13.543851994 +0900
++++ null_stats.py	2026-11-19 04:57:53.188239042 +0900
+@@ -1,33 +1,84 @@
+-"""(2026-11-19, stage V8 R6; PREREGISTRATION_R6_NULL.md / DESIGN_R6_NULL_GLOBAL.md C3) deployment null statistics of a finished NUL / NULG
+-checkpoint: the caption-free (student-routed) forward on the held-out validation rows (same carve as the trainer / offline_mideval),
+-reading the model's own outputs routing_null_share, routing_null_eligible_frac, routing_empty_local_frac, routing_local_mass_share
+-(and routing_null_global_weight for NULG). Scoring-time read like the other scorers; no training forward, no test split.
+-Usage: null_stats.py --result_dir RUN_OR_EPOCH_CKPT_DIR --out OUT.json   (CUDA_VISIBLE_DEVICES selects the device)"""
++"""(2026-11-19, stage V8 R6; PREREGISTRATION_R6_NULL.md; supervision audit_R6_code_launch items 2-3) deployment routing statistics of a
++finished checkpoint: the caption-free (student-routed) forward on the held-out validation rows (same carve as the trainer /
++offline_mideval). Scoring-time read like the other scorers; no training forward, no test split.
++  arm mode (NUL / NULG checkpoint): plan = out["routing_matrix_with_null"] [B, N, 5] (4 locals + null);
++  --baseline (CURRENT checkpoint, no dustbin): plan = out["local_routing_matrix"] [B, N, 4], null = 0.
++Per image: total = local mass (+ null mass); null share = null / total; per-axis local share over the total (CURRENT: local4 total;
++NUL / NULG: local4 + null total) AND per-axis share renormalised over the four locals only (comparable across arms); near-empty local
++axis = share < 1e-3 (not exactly 0). Fail-closed (exit 2, INVALID, nothing written): any non-finite value, a share outside [0, 1], a
++wrong shape, a routing mode other than free_router, or a row count different from the carve. Cross-check: the model's own
++routing_null_share equals the recomputed one (arm mode).
++Usage: null_stats.py [--baseline] --result_dir CKPT_DIR --out OUT.json"""
+ import argparse, json, os, sys
+ 
+-WT = "/home/yschoi/gdna_textdiag"
+-sys.path.insert(0, WT); sys.path.insert(0, os.path.join(WT, "scripts"))
+-import numpy as np, torch                                   # noqa: E402
+-import model_siglip2 as MS                                  # noqa: E402
+-import dataloaders as DL                                    # noqa: E402
+-import train_siglip2 as TR                                  # noqa: E402
+-import val_split as VS                                      # noqa: E402
+-from dna_utils.runtime_state import apply_inference_epoch   # noqa: E402
+-from slot_role_probe import parse_args_txt                  # noqa: E402
+-for _m in (MS, DL, TR, VS):
+-    assert _m.__file__.startswith(WT + "/"), _m.__file__
++import numpy as np
++
++EMPTY = 1e-3
++
++
++class Invalid(ValueError):
++    pass
++
++
++def summarize(local, null, expected_rows):
++    """local [R, N, 4] and null [R, N] plan masses (numpy, float64) -> statistics dict; raises Invalid on any inconsistency."""
++    local = np.asarray(local, dtype=np.float64); null = np.asarray(null, dtype=np.float64)
++    if local.ndim != 3 or local.shape[-1] != 4 or null.shape != local.shape[:2]:
++        raise Invalid(f"shapes local {local.shape} null {null.shape}")
++    if local.shape[0] != int(expected_rows):
++        raise Invalid(f"rows {local.shape[0]} != expected {expected_rows}")
++    if not (np.isfinite(local).all() and np.isfinite(null).all()) or (local < 0).any() or (null < 0).any():
++        raise Invalid("non-finite or negative plan mass")
++    lm = local.sum(axis=1)                                    # [R, 4]
++    nm = null.sum(axis=1)                                     # [R]
++    tot = lm.sum(-1) + nm
++    if (tot <= 0).any():
++        raise Invalid("an image with zero total plan mass")
++    ns = nm / tot; share = lm / tot[:, None]; share_loc = lm / lm.sum(-1, keepdims=True).clip(1e-300)
++    for name, x in (("null share", ns), ("local share", share), ("local-only share", share_loc)):
++        if not (np.isfinite(x).all() and (x >= -1e-12).all() and (x <= 1 + 1e-9).all()):
++            raise Invalid(f"{name} outside [0, 1] or non-finite")
++    near_empty = (share < EMPTY)
++    out = {"n_rows": int(local.shape[0]),
++           "null_share": {"mean": float(ns.mean()), "median": float(np.median(ns)), "q10": float(np.quantile(ns, .1)),
++                          "q90": float(np.quantile(ns, .9)), "max": float(ns.max()), "frac_images_gt_0.01": float((ns > 0.01).mean()),
++                          "frac_images_zero": float((ns == 0).mean())},
++           "near_empty_local_rate": float(near_empty.mean()), "near_empty_local_rate_per_axis": near_empty.mean(0).tolist(),
++           "local_share_of_total_per_axis": share.mean(0).tolist(), "local_share_renormalised_per_axis": share_loc.mean(0).tolist()}
++    m = out["null_share"]["mean"]
++    out["mechanism"] = ("inactive in this setting (deployment mean null < .01)" if m < 0.01 else
++                        "degenerate (mean null > .5 or near-empty local rate > .05)" if (m > 0.5 or out["near_empty_local_rate"] > 0.05)
++                        else "active")
++    return out
+ 
+ 
+ def main():
+     ap = argparse.ArgumentParser(); ap.add_argument("--result_dir", required=True); ap.add_argument("--out", required=True)
+-    a = ap.parse_args(); assert not os.path.exists(a.out), "written once"
++    ap.add_argument("--baseline", action="store_true", help="CURRENT checkpoint without a dustbin (local plan only)")
++    a = ap.parse_args()
++    if os.path.exists(a.out):
++        print("refused: written once"); return 2
++    WT = "/home/yschoi/gdna_textdiag"
++    sys.path.insert(0, WT); sys.path.insert(0, os.path.join(WT, "scripts"))
++    import torch
++    import model_siglip2 as MS
++    import dataloaders as DL
++    import train_siglip2 as TR
++    import val_split as VS
++    from dna_utils.runtime_state import apply_inference_epoch
++    from slot_role_probe import parse_args_txt
++    for _m in (MS, DL, TR, VS):
++        assert _m.__file__.startswith(WT + "/"), _m.__file__
+     args = parse_args_txt(os.path.join(a.result_dir, "args.txt"))
+-    assert getattr(args, "routing_dustbin_kappa", None) not in (None, "None"), "not a dustbin run"
++    kappa = getattr(args, "routing_dustbin_kappa", None); kappa = None if kappa in (None, "None") else float(kappa)
++    if a.baseline != (kappa is None):
++        print(f"INVALID: --baseline {a.baseline} but routing_dustbin_kappa {kappa}"); return 2
+     dev = "cuda" if torch.cuda.is_available() else "cpu"; args.device = dev; args.lambda_mec = 0.0
+     model = MS.SigLIP2SemanticOTModel(args)
+     ckpt = os.path.join(a.result_dir, "model_state_dict.pth")
+     res = model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=False), strict=False)
+-    assert not res.unexpected_keys and not any("free_router" in k for k in res.missing_keys), (res.missing_keys, res.unexpected_keys)
++    if res.unexpected_keys or any("free_router" in k for k in res.missing_keys):
++        print(f"INVALID: state dict {res.missing_keys} {res.unexpected_keys}"); return 2
+     apply_inference_epoch(model, ckpt, args); model.to(dev).eval()
+     trainset, _, _ = DL.load_dataset(args.dataset_dir, args.dataset, setting="setting1", train_transform=TR.get_transform("train"),
+                                      test_transform=TR.get_transform("test"), load_train=True, load_database=False, load_test=False,
+@@ -35,32 +86,42 @@
+                                      siglip2_feature_cache_dir=args.siglip2_feature_cache_dir, force_pixel_decode=False)
+     _, val_idx, _ = VS.carve_val_indices(VS.get_train_labels(trainset), ratio=float(args.val_split_ratio), seed=int(getattr(args, "val_split_seed", 42)))
+     dl = torch.utils.data.DataLoader(torch.utils.data.Subset(trainset, val_idx.tolist()), batch_size=args.batch_size, shuffle=False, num_workers=0)
+-    keys = ("routing_null_share", "routing_null_eligible_frac", "routing_empty_local_frac", "routing_local_mass_share", "routing_null_global_weight")
+-    acc = {k: [] for k in keys}; modes = set()
++    L, Nl, own, gw, modes = [], [], [], [], set()
+     with torch.no_grad():
+         for batch in dl:
+             o = model(pixel_values=None, part_input_ids=None, part_attention_mask=None, return_routing=True,
+                       cached_visual_tokens_raw=batch["cached_visual_tokens_raw"].to(dev), cached_visual_global=batch["cached_visual_global"].to(dev),
+                       cached_text_part_raw=None, cached_has_text=None)
+             modes.add(o["routing_mode"])
+-            for k in keys:
+-                if o.get(k) is not None:
+-                    acc[k].append(o[k].detach().float().cpu().numpy())
+-    assert modes == {"free_router"}, modes
+-    ns = np.concatenate(acc["routing_null_share"])
+-    out = {"result_dir": a.result_dir, "n_rows": int(len(ns)), "routing_modes": sorted(modes), "kappa": float(args.routing_dustbin_kappa),
+-           "null_share": {"mean": float(ns.mean()), "median": float(np.median(ns)), "q10": float(np.quantile(ns, .1)), "q90": float(np.quantile(ns, .9)),
+-                          "max": float(ns.max()), "frac_images_gt_0.01": float((ns > 0.01).mean()), "frac_images_zero": float((ns == 0).mean())},
+-           "eligible_frac_mean": float(np.concatenate(acc["routing_null_eligible_frac"]).mean()),
+-           "empty_local_rate": float(np.concatenate(acc["routing_empty_local_frac"]).mean()),
+-           "local_mass_share_mean_per_axis": np.concatenate(acc["routing_local_mass_share"]).mean(0).tolist()}
+-    if acc["routing_null_global_weight"]:
+-        out["null_global_weight_mean"] = float(np.concatenate(acc["routing_null_global_weight"]).mean())
+-    m = out["null_share"]["mean"]
+-    out["mechanism"] = ("inactive in this setting (deployment mean null < .01)" if m < 0.01 else
+-                        "degenerate (mean null > .5 or empty-local rate > .05)" if (m > 0.5 or out["empty_local_rate"] > 0.05) else "active")
+-    json.dump(out, open(a.out, "w"), indent=1); print(json.dumps(out))
++            if kappa is None:
++                lp = o["local_routing_matrix"]; L.append(lp.double().cpu().numpy()); Nl.append(np.zeros(lp.shape[:2]))
++            else:
++                p5 = o["routing_matrix_with_null"]
++                if p5 is None or p5.shape[-1] != 5:
++                    print("INVALID: no 5-column plan"); return 2
++                L.append(p5[..., :4].double().cpu().numpy()); Nl.append(p5[..., 4].double().cpu().numpy())
++                own.append(o["routing_null_share"].double().cpu().numpy())
++                if o.get("routing_null_global_weight") is not None:
++                    gw.append(o["routing_null_global_weight"].double().cpu().numpy())
++    if modes != {"free_router"}:
++        print(f"INVALID: routing modes {modes}"); return 2
++    try:
++        out = summarize(np.concatenate(L), np.concatenate(Nl), len(val_idx))
++        if own:
++            ow = np.concatenate(own); rec = out["null_share"]
++            if not np.isfinite(ow).all() or abs(float(ow.mean()) - rec["mean"]) > 1e-5:
++                raise Invalid(f"model routing_null_share mean {float(ow.mean())} != recomputed {rec['mean']}")
++        if gw:
++            g = np.concatenate(gw)
++            if not (np.isfinite(g).all() and (g >= 0).all() and (g <= 1).all()):
++                raise Invalid("null_global_weight non-finite or outside [0, 1]")
++            out["null_global_weight_mean"] = float(g.mean())
++    except Invalid as e:
++        print(f"INVALID: {e}"); return 2
++    out.update({"result_dir": a.result_dir, "mode": "baseline (CURRENT, local4 total)" if kappa is None else "arm (local4 + null total)",
++                "kappa": kappa, "routing_modes": sorted(modes)})
++    json.dump(out, open(a.out, "w"), indent=1); print(json.dumps(out)); return 0
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    sys.exit(main())
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pre_r6/make_pins.sh	2026-11-19 04:38:03.512657730 +0900
++++ make_pins.sh	2026-11-19 04:58:34.424481017 +0900
+@@ -5,7 +5,7 @@
+ ARM=$1; WT=/home/yschoi/gdna_textdiag; TD=$WT/result/analysis/textdiag_2026-10; O=$TD/stageV8; P=$O/PINS_$ARM.txt
+ [ ! -e $P ] || { echo "$P exists"; exit 1; }
+ ls $O/cmds/*PS${ARM}SMK*_s42.cmd > /dev/null
+-{ for f in $WT/model_siglip2.py $WT/loss_siglip2.py $WT/train_siglip2.py $WT/config.py $WT/models/semantic_router.py $WT/dataloaders.py $WT/tests/test_cibhash_visual_token_stage.py $WT/tests/test_caption_relation.py $WT/dna_utils/caption_relation.py $WT/tests/test_codon_bihalf.py $WT/tests/test_caption_relation_exclude.py $WT/tests/test_rla_local_off.py $WT/tests/test_cibhash_slot_norm.py $O/PREREGISTRATION_R3_BHC.md $O/PREREGISTRATION_R3_COMBO.md $O/PREREGISTRATION_R3_RLO.md $WT/tests/test_codon_relation.py $O/PREREGISTRATION_R4_CIR.md $WT/tests/test_text_hash_clean.py $O/PREREGISTRATION_R5_TXDS.md $O/compare_combo.py \
++{ for f in $WT/model_siglip2.py $WT/loss_siglip2.py $WT/train_siglip2.py $WT/config.py $WT/models/semantic_router.py $WT/dataloaders.py $WT/tests/test_cibhash_visual_token_stage.py $WT/tests/test_caption_relation.py $WT/dna_utils/caption_relation.py $WT/tests/test_codon_bihalf.py $WT/tests/test_caption_relation_exclude.py $WT/tests/test_rla_local_off.py $WT/tests/test_cibhash_slot_norm.py $O/PREREGISTRATION_R3_BHC.md $O/PREREGISTRATION_R3_COMBO.md $O/PREREGISTRATION_R3_RLO.md $WT/tests/test_codon_relation.py $O/PREREGISTRATION_R4_CIR.md $WT/tests/test_text_hash_clean.py $O/PREREGISTRATION_R5_TXDS.md $WT/tests/test_routing_dustbin.py $WT/tests/test_null_stats.py $O/PREREGISTRATION_R6_NULL.md $O/DESIGN_R6_NULL_GLOBAL.md $O/null_stats.py $O/run_null_stats.sh $O/compare_combo.py \
+    $TD/stagePCM/relation/pcm_rel_coco.npz $TD/stagePCM/relation/pcm_rel_coco.json $TD/stagePCM/relation/pcm_rel_nus.npz $TD/stagePCM/relation/pcm_rel_nus.json $TD/stagePCM/relation/pcm_rel_flickr25k.npz $TD/stagePCM/relation/pcm_rel_flickr25k.json \
+    $TD/stageV6/fixed_sgp_lr05/storage_entry.py $TD/stageV6/cmds_lam/td1_coco_V6c1fK64apG0PSLT10W15_N44_s42.cmd $TD/stageV6/cmds_v6f/td1_nus_V6fK64apG0PS_N9_s42.cmd $TD/stageV6/cmds_v6f/td1_flickr_V6fK64apG0PS_N9_s42.cmd \
+    $TD/stageRA/postbio_score.py $TD/stagePD/codon_word_decoding.py $TD/stagePD/offline_mideval.py $TD/stageRA/codon_distance_sharing.py $TD/stageRA/collision_decomp.py $TD/precheck/global_stratified.py \

@@ -1,0 +1,25 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/closure/roscore_tool_closure.py	2026-12-03 08:51:49.892161259 +0900
++++ closure/roscore_seed_tool_closure.py	2026-12-03 12:21:03.409562675 +0900
+@@ -1,4 +1,6 @@
+-"""(2026-12-03, RO / TSOT scoring package; copy of stageT2CT/score/closure/t2score_tool_closure.py, diff in
++"""(2026-12-03, CPD + RO seed-expansion scoring; copy of stageRO/score/closure/roscore_tool_closure.py af08892e, diff
++roscore_seed_tool_closure_vs_roscore_tool_closure.diff: the tool list is run_roscore_seeds.sh's.) Original header follows.
++(2026-12-03, RO / TSOT scoring package; copy of stageT2CT/score/closure/t2score_tool_closure.py, diff in
+ roscore_tool_closure_vs_t2score_tool_closure.diff: the tool list is run_roscore.sh's, and a tool whose imports sit in a loader function
+ (ro_primary.mods, t2_near._mods, ro_table.tcsr) has that function called after the module import -- it only extends sys.path and
+ imports modules, reads no data.) Static import closure of the tool processes run_roscore.sh starts (all but the extraction, whose
+@@ -19,9 +21,11 @@
+ TD = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10"
+ ENVROOT = "/home/yschoi/.conda/envs/dna_hashing"
+ # (tool path relative to TD, runner flag -I?, loader function to call or "") as run_roscore.sh starts them (cwd = TD)
+-TOOLS = [("stageRO/score/ro_check.py", True, ""), ("stageSR/sr_score.py", False, ""), ("stageSR/sr_score.py", True, ""),
+-         ("stageRO/score/t2_near.py", True, "_mods"), ("stageRO/score/ro_primary.py", True, "mods"), ("stageRO/score/ro_mech.py", True, ""),
+-         ("stageRO/score/ro_table.py", True, "tcsr"), ("stageRO/score/ro_verdict.py", True, ""), ("stageTCX/score/tcx_output_cap.py", True, "")]
++TOOLS = [("stageRO/score_seeds/ro_seed_check.py", True, ""), ("stageSR/sr_score.py", False, ""), ("stageSR/sr_score.py", True, ""),
++         ("stageRO/score_seeds/t2_near.py", True, "_mods"), ("stageRO/score_seeds/ro_primary.py", True, "mods"),
++         ("stageRO/score_seeds/ro_mech.py", True, ""), ("stageRO/score_seeds/ro_seed_table.py", True, "tcsr"),
++         ("stageRO/score_seeds/ro_seed_verdict.py", True, ""), ("stageRO/score_seeds/ro_seed_summary.py", True, ""),
++         ("stageTCX/score/tcx_output_cap.py", True, "")]
+ PROBE = r'''
+ import importlib.util, json, os, sys
+ p = sys.argv[1]

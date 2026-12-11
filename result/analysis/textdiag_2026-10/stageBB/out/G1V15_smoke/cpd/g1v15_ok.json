@@ -1,0 +1,62 @@
+{
+ "pass": true,
+ "arm": "cpd",
+ "checks": {
+  "log.csv: same header, >= 2 epoch rows, every cell equal": true,
+  "log.csv: real schema, exactly epochs 0 and 1, full rows, finite train_* / val_* (both runs)": true,
+  "config: both tags are single strings": true,
+  "config: new keys = the 6 declared parser keys (cpd)": true,
+  "config: the new keys at their defaults (value and type)": true,
+  "config: 'date' = each run directory's own date prefix": true,
+  "config: every shared key equal (run-location keys up to tag and date)": true,
+  "checkpoint: same keys, every tensor equal": true,
+  "checkpoint: no clip_text_suffix.* key": true,
+  "checkpoint: clip_vision_suffix.* count = 0 (cpd)": true,
+  "criterion state: present in both, same keys, every tensor equal": true,
+  "model and criterion floating tensors finite (both runs; no sentinel declared)": true,
+  "runtime sidecar: same epoch and effective epsilon": true,
+  "runtime sidecar: epoch 1 and a finite positive epsilon (both runs)": true,
+  "training log: no [clip-text-suffix] / text-prefix loader line": true,
+  "training log: the [clip-suffix] lines are the same list": true,
+  "training log: the [optimizer] lines are the same list": true
+ },
+ "info": {
+  "log_rows": 2,
+  "log_differences_first3": [],
+  "log_problems_new": [],
+  "log_problems_ref": [],
+  "config_extra": [
+   "clip_suffix_lr",
+   "clip_text_suffix",
+   "clip_text_suffix_lr",
+   "clip_vision_suffix",
+   "train_clip_text_blocks",
+   "train_clip_vision_blocks"
+  ],
+  "config_missing": [],
+  "config_unequal": [],
+  "config_loc_unequal": [],
+  "tags": [
+   "td1_flickr_V6fK64apG0PSG1V15CPDSMK_s42",
+   "td1_flickr_V6fK64apG0PSCPDSMK_s42"
+  ],
+  "checkpoint_tensors": 61,
+  "checkpoint_unequal_first3": [],
+  "vision_suffix_tensors": 0,
+  "checkpoint_nonfinite": [
+   [],
+   []
+  ],
+  "criterion_tensors": 7,
+  "criterion_unequal_first3": [],
+  "criterion_nonfinite": [
+   [],
+   []
+  ],
+  "text_suffix_lines": [],
+  "clip_suffix_lines": 0,
+  "optimizer_lines": 0
+ },
+ "new": "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSG1V15CPDSMK_s42+bs+64+e+60+proj_lr+0.001",
+ "ref": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDSMK_s42+bs+64+e+60+proj_lr+0.001"
+}

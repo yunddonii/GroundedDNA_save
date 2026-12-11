@@ -1,0 +1,42 @@
+# SIB revision r2 seed-42 pins (2026-11-03 18:29 KST; decision_ia_completed_sib_review_20261103 section 3: corrected negative-relation contract). r1 invalid: stageSIB/INVALID_r1_manifest.txt (r1 pins unchanged).
+Contract r2: features = float32 unit vectors stored in the graph and read unchanged at runtime; qcos = round(float64 dot, 1e-7) at fit and runtime (sib_core.qcos); F_right(c) = #knots <= c / len (explicit right CDF, ties included); negative iff F_right <= .5; positive = reciprocal top-8 (stable tie break by trainset position) AND F_right >= .995; unknown otherwise. Everything else as r1 (accepted: local lambda_cib*4/5; each edge <= once per epoch).
+Arms / tags: SIB0r2 (beta 0), SIBb01r2 (beta .1); COCO T10W15 N44, NUS N9, Flickr N9; seed 42; from scratch; final epochs e044 / e009; same overlay (sha below) as r1.
+Expected: GPUs 0-3, ~65-75 min training + ~15 min scoring -> summary ~20:15 KST.
+## graphs
+98b421d51c59018df449e0edf71e7cbdb16226830d386badf11cdddd6925bdbf  stageSIB/r2/graph/graph_coco_s42.npz
+e226f1043970a32f519ec22b8feb17e1e92ccfcb8de4e565af63fb0803c56d17  stageSIB/r2/graph/graph_nus_s42.npz
+de41da8dc0710998354699dbd3e9018f248e5c428579fdfc39940f4e6dd0442b  stageSIB/r2/graph/graph_flickr25k_s42.npz
+## source sha256
+02235e9687ab10540582ec4119456c09585833e66a92dccf54f18ae5a046559b  stageSIB/r2/sib_core.py
+7f679baac559aa0d97223fb02ab1f90b5e28d4545ca5cae70fc33af44a0bd295  stageSIB/r2/sib_entry.py
+3ce6b5cb88d2af4d02929bb3b509a39c5c33c08c899bb650a072290fe723c617  stageSIB/r2/sib_graph.py
+5b3cae8ab1a3975670ae79a8d02522baf26df0f124dfeda498a6ccfc01ffa700  stageSIB/r2/make_cmds.py
+3c5bb81166c4fe749e8daf827175269891cb45857699c41c1a23a98c38146511  stageSIB/r2/run_sib.sh
+12d94e786c03458b0ab041e62dbb7114477c96745c1010550908c6b604c22162  stageSIB/r2/summarize_sib.py
+c55c1330cc053d09a93f243c037ebcfd73d1b64f26e8aa52fe7ba0bf64b9bd43  stageSIB/r2/smoke_sib_unit.py
+be7d710e06308a7037e3ec36d34f44e25c2991759d4be4f5a3a75824c1ada395  stageSIB/r2/smoke_sib_model.py
+755a15e16e6053155a02c664729b4d9c22fb7e86c182b94e2cdef10b03626775  stageSIB/overlay/train_siglip2.py
+7605bf90fc7d4d8212c87c03d656944f8a20a109d9e2376db9090a4ee6422f78  stageSIB/build_overlay.py
+f632e81e3ac29ae36a218bc07f54544b38862db36c5d7612b63715d255919256  stageSIB/check_negmask.py
+d40a2b85446960a215351d4af3a9e8f598955582ef61fda9e168fd6db8dd81f7  stageCK/compact_save.py
+758184946fae0e7cd592eaa67bc889e3e3a3be7c94f996c862867e7e63944ce4  stageIA/view_diag.py
+c2a9acc27450f4c1ec6af72f567646f842ceff2458afd1eafd39fa72816f3123  stageIA/ia_entry.py
+4faf827171f2c02b07785e7cf67f38e50ec40f1c36167498796956fb561586f9  stageL/run_queue_main.sh
+6084153384d059f612535ebb0980f23836f825d45cb15c3a1675172ebe970a89  /home/yschoi/gdna_textdiag/model_siglip2.py
+cc99c367d7715161bace6c71ed8e531a548bc240e8286809dd7a711b54cc1b99  /home/yschoi/gdna_textdiag/loss_siglip2.py
+1f6bb1a02d432bb78a9615d4fd1c6ecdec26b47982bf168f8f7de8c33610bb7c  /home/yschoi/gdna_textdiag/train_siglip2.py
+## commands
+803f5e9fafec1a20 stageSIB/r2/cmds/td1_coco_V6c1fK64apG0PSLT10W15SIB0r2_N44_s42.cmd
+12ae7ce84aa34f62 stageSIB/r2/cmds/td1_coco_V6c1fK64apG0PSLT10W15SIBb01r2_N44_s42.cmd
+d9447161b9e843c8 stageSIB/r2/cmds/td1_flickr_V6fK64apG0PSSIB0r2_N9_s42.cmd
+a8b3ae36b973a7bd stageSIB/r2/cmds/td1_flickr_V6fK64apG0PSSIBb01r2_N9_s42.cmd
+cba6b9bd3d78552e stageSIB/r2/cmds/td1_nus_V6fK64apG0PSSIB0r2_N9_s42.cmd
+a640ba12486e0ca8 stageSIB/r2/cmds/td1_nus_V6fK64apG0PSSIBb01r2_N9_s42.cmd
+## launch
+tmux_run.sh sib_r2_s42 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSIB/r2/run_sib.sh all "0 1 2 3"
+## smoke r2: unit x3 datasets all true (q64/JS/masking/sampler + tie example knots [0,1,1,1]: F_right(1)=1 not negative, F_right(0)=.25 negative; relation == direct right-CDF on 20 random batches x 4 axes; identical-caption pairs never negative; feat float32, knots float64); model smoke PASS on the r2 graph (EMA/revival +1/+0, routing text + student plan, beta components equal, total diff .1R 6e-8, eval repeat identical, BIOG 1.0/15); Flickr 1-epoch b01 GPU smoke rc 0 (r2 graph, r2 core, run dir in worktree result/). Default-off parity: same overlay as r1 (54/54 x 2 epochs).
+## post-run (2026-11-03 19:34 KST)
+run: tmux sib_r2_s42 rc=0, 3862 s, end 2026-11-03 19:34:08; trained 6/6; scored 24/24 + viewdiag 6/6; summarize_sib.py (r2, completion guards) rc 0
+SUMMARY sha256 43c5bddc2801f23f
+## summary-only correction (2026-11-03 19:49 KST; decision_sib_pev_completed_20261103 section 3)
+summarize_sib.py 12d94e78 -> 5153f939be12f48c: finite tuple5 / local12 / biog15 required for CURRENT and both arms' view diagnostics (missing / non-finite -> INCOMPLETE). Re-summary of existing outputs only: rc 0, SUMMARY_SIB_s42.md byte-identical (sha 43c5bddc...); NaN injected into SIBb01r2 NUS local12 (scratch copy) -> 'SIBb01r2: INCOMPLETE', rc 1. No retraining.

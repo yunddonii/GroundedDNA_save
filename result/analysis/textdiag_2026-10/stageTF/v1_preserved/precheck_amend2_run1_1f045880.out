@@ -1,0 +1,66 @@
+[FAIL] A0 exactly one block-4e window branch in semantic_router.py  (router sha 94cfcf233ac9)
+[FAIL] A1 block 4e free names = the ones supplied  (block sha 23cd5b1756d1, free ['M', 'adaptive_topp_full_range', 'adaptive_topp_max', 'adaptive_topp_min', 'adaptive_topp_use_entropy', 'target_row_sum'])
+[PASS] A2 uniform row, window D (.65/.99) -> k 4
+[PASS] A3 uniform row, window S (.55/.90) -> k 4
+[PASS] A4 uniform row, stage-TW window (.4/.8) -> k 3 (why the inherited gate never fired in TW)
+[PASS] A5 q (.7,.2,.05,.05), window S -> k 1
+[PASS] A6 q (.7,.2,.05,.05), window D -> k 2
+[PASS] A7 bypass (no window) -> k 4, distinguishable from window D (k 2)
+[PASS] A8 max 1.0 (outside the mask condition) -> mask off, k 4
+[info] uniform-row k under the NUS windows S / D / BU0: {(0.35, 0.75): 3, (0.45, 0.85): 3, (0.4, 0.8): 3} (D: tau = .75 = prev_cum, a float tie; not asserted)
+[info] q-row k under the BU0 COCO/Flickr window (.6/.95): 2
+[PASS] B0 router module is the production file
+[PASS] B1D router forward, uniform rows, window D: premask uniform and every row k 4  (20 rows)
+[PASS] B1S router forward, uniform rows, window S: premask uniform and every row k 4  (20 rows)
+[PASS] B2 router forward, uniform rows, stage-TW window: every row k 3
+[PASS] C1 preserved D log (val 4.0 / 4.0): val item PASS, strict<4 reported false, rows at 4 = [0, 1]
+[PASS] C2 preserved D log: every check_log item PASS  ([])
+[PASS] C3 val k '4.5' in row 1 -> val item FAIL
+[PASS] C3 val k '0.5' in row 1 -> val item FAIL
+[PASS] C3 val k 'nan' in row 1 -> val item FAIL
+[PASS] C3 val k 'inf' in row 1 -> val item FAIL
+[PASS] C3 val k '' in row 1 -> val item FAIL
+[PASS] C4 train k 4.0 in row 1 -> train (empirical) item FAIL
+[PASS] C5 val k 3.99 -> val item PASS, strict<4 true
+[PASS] C6 preserved D args: every check_args item PASS  ([])
+[PASS] C7 window min > max -> window item FAIL
+[PASS] C8 window max 1.0 -> window item FAIL
+[PASS] C9 routing_adaptive_topp False -> its item FAIL
+[PASS] td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42
+[PASS] td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42
+PASS /tmp/claude-1003/s/188552557628/scratchpad/amend2_pre_1/v2_smoke_check.json
+[PASS] D1 v2 checker on the preserved smokes: rc 0, pass, both entries every item true
+[PASS] D2 v1 checker copy is the pre-AMEND2 bytes (84f515d2)
+[PASS] td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42
+[FAIL] td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42  failed: ['log: mechanism: val_routing_mean_effective_k finite, >= 1 and < 4 in every row (mask active)']
+FAIL /tmp/claude-1003/s/188552557628/scratchpad/amend2_pre_1/v1_smoke_check.json
+[PASS] D3 v1 checker reproduces the FAIL: rc 1, only the TFD v1 val item false
+[PASS] D4 v1 replay JSON = the original out/smoke/smoke_check.json (parsed and bytes)
+[PASS] E1 entry() calls check_log once; main() calls entry() for smoke and for cells (2 sites); check_log has no mode argument
+[PASS] F0 gate heredoc extracted from run_tf.sh
+[PASS] F1 valid record admitted (rc 0)
+[PASS] F2 mutated 'pin' refused (rc != 0)
+[PASS] F2 mutated 'version' refused (rc != 0)
+[PASS] F2 mutated 'passfalse' refused (rc != 0)
+[PASS] F2 mutated 'origpin' refused (rc != 0)
+[PASS] F2 mutated 'checker' refused (rc != 0)
+[PASS] F2 mutated 'recheckjson' refused (rc != 0)
+[PASS] F2 mutated 'origfail' refused (rc != 0)
+[PASS] F2 mutated 'cells' refused (rc != 0)
+[PASS] F2 mutated 'tags' refused (rc != 0)
+[PASS] F2 mutated 'recheckpassfalse' refused (rc != 0)
+[PASS] G1 step a on the real preserved evidence: rc 0 (unchanged)  ([rechk] original evidence unchanged)
+[PASS] G2 step a on a copy with cells.txt changed: rc 1
+[FAIL] G3 step b on the real original PIN: rc 0, differing paths only among the declared AMEND2 files  (differing ['check_tf.py', 'run_tf.sh'])
+[PASS] G4 step b with gen_tf.py's pinned hash altered: rc 1
+[PASS] H1 chain_tf_cont.sh steps 2-6 = chain_tf.sh steps 2-6 (identical lines)  (10 lines)
+[PASS] H1b run() helper identical in both chains
+[PASS] H2 chain_tf_cont.sh has no smoke step and no run_tf.sh smoke call
+[PASS] H3 downstream outputs, key marker and recheck dir absent now; no BU0TFS / BU0TFD N59 run dir; no TF_RESULTS  ([])
+[PASS] H4 gen_tf.py --check rc 0 (the cells preflight construction check)  (check OK 20 commands)
+[PASS] I1 every PINS_TWSR source unchanged (step 4 refuses any change)  (70 sources; changed [])
+[PASS] I2 every attempt-2 data file present and unchanged  (33 files; bad [])
+[PASS] I3 the 48 fixed PINS_BI cache paths re-hash to their record  (48; bad [])
+[PASS] I4 REFDATA / TOOLS / OWN files present  ([])
+FAIL: 53 of 56 checks passed; scratch /tmp/claude-1003/s/188552557628/scratchpad/amend2_pre_1
+rc=1

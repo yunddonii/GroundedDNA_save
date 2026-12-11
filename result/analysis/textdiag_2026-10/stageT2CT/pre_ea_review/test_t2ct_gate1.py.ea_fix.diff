@@ -1,0 +1,107 @@
+--- pre_ea_review/test_t2ct_gate1.py.pre_ea_4e9c0fc4.txt	2026-11-29 15:07:33.522944566 +0900
++++ tests/test_t2ct_gate1.py	2026-11-29 16:00:45.215053855 +0900
+@@ -196,8 +196,10 @@
+     r = subprocess.run(["/home/yschoi/.conda/envs/dna_hashing/bin/python", "-I", "gen_t2ct.py", "--check"], cwd=HERE,
+                        capture_output=True, text=True, timeout=300, env=env)
+     assert r.returncode == 0 and "FAIL" not in r.stdout, r.stdout[-2000:]
+-    cp = tmp_path / "copy"
+-    shutil.copytree(HERE, cp, ignore=shutil.ignore_patterns("out", "__pycache__", "tests", "suite_*"))
++    cp = tmp_path / "copy"                       # (incident 11-29) copy ONLY what the generator reads, never this directory
++    cp.mkdir()
++    shutil.copy(os.path.join(HERE, "gen_t2ct.py"), cp / "gen_t2ct.py")
++    shutil.copytree(os.path.join(HERE, "cmds"), cp / "cmds")
+     f = cp / "cmds" / f"{TMECH}.cmd"
+     f.write_text(f.read_text().replace("--codon_input_mix top2_weighted", "--codon_input_mix top1"))
+     r2 = subprocess.run(["/home/yschoi/.conda/envs/dna_hashing/bin/python", "-I", "gen_t2ct.py", "--check"], cwd=cp,
+@@ -344,3 +346,91 @@
+     assert rc == code, (case, rc, log[-1500:])
+     assert not (rig["FIX"] / "sr_called").exists()
+     assert not any(p.name.endswith(TMECH + SUF) for p in rig["R"].iterdir())
++
++
++# ------------------------------------------------------------------ v2 (supervision ea, 2026-11-29)
++
++def test_log_mix_active_needs_a_positive_train_value(tmp_path):
++    """G1-TRAIN-POSITIVE: train img changed all 0 with val > 0 must fail."""
++    f = lambda n, i: ("0.3" if n.startswith("val_codon_mix_img_changed") else ("0.0" if "_changed_" in n else good_mix(n, i)))
++    d = make_run(str(tmp_path / "r"), tag=TMECH, mix="top2_weighted", mixcols=f)
++    ok, info = C.check_log(os.path.join(d, "log.csv"), "gmech")
++    assert not ok["at least one TRAIN img changed > 0 (mix-active evidence; val not counted)"]
++    assert info["max_val_img_changed (diagnostic only)"] == 0.3
++
++
++class _Head:
++    def __init__(self, w, nan=False):
++        self.w, self.nan = w, nan
++
++    def decode_codeword(self, x):
++        y = (x[:, :12].reshape(-1, 3, 4) * self.w)
++        if self.nan:
++            y = y.clone()
++            y[0, 0, 0] = float("nan")
++        return y
++
++
++def _w10_fixture(nan_in=None, other_w=False, wrong_raw=False):
++    import numpy as np
++    import torch
++    g = torch.Generator().manual_seed(0)
++    top1, mix = torch.randn(6, 5, 12, generator=g), torch.randn(6, 5, 12, generator=g)
++    h2 = [_Head(1.0, nan=(nan_in == "top2")) for _ in range(5)]
++    h1 = [_Head(1.5 if other_w else 1.0, nan=(nan_in == "top1")) for _ in range(5)]
++    r1 = np.stack([top1[:, m, :12].reshape(-1, 3, 4).argmax(-1).numpy() for m in range(5)], 1).astype(np.int8)
++    r2 = np.stack([mix[:, m, :12].reshape(-1, 3, 4).argmax(-1).numpy() for m in range(5)], 1).astype(np.int8)
++    if wrong_raw:
++        r1 = r1.copy()
++        r1[0, 1, 0] = (r1[0, 1, 0] + 1) % 4
++    return h2, h1, top1, mix, r1, r2
++
++
++def test_w10_positive_and_negatives():
++    """G1-FINITE-HEAD: finite + bit-identical logits + argmax; a NaN head output or different weights must fail."""
++    H = _mod("gmech_harness_t", os.path.join(HERE, "gmech_harness.py"))
++    ok, _ = H.w10_items(*_w10_fixture())
++    assert all(ok.values()), ok
++    fin = "W logits finite (top-1 token in both models, mixed token, and their difference)"
++    ok, _ = H.w10_items(*_w10_fixture(nan_in="top2"))
++    assert not ok[fin]
++    ok, _ = H.w10_items(*_w10_fixture(nan_in="top1"))
++    assert not ok[fin]
++    ok, _ = H.w10_items(*_w10_fixture(other_w=True))
++    assert not ok["W w=(1,0): the two models' head logits on the top-1 token are bit-identical"]
++    ok, _ = H.w10_items(*_w10_fixture(wrong_raw=True))
++    assert not ok["W w=(1,0): argmax of those logits = the top1 model's local raw codons (query)"]
++
++
++def test_runner_pin_rewritten_during_the_run_is_refused(rig):
++    """G1-START-PIN: a pinned source changed AND the PIN rewritten to match must still end rc 12 with no GATE1_OK."""
++    T = rig["T"]
++    stub = rig["BIN"] / "harness_stub"
++    old = f'[ -e {rig["FIX"]}/mutate_pin ] && echo "# changed" >> {T}/gen_t2ct.py'
++    assert old in stub.read_text()
++    stub.write_text(stub.read_text().replace(old,
++        f'[ -e {rig["FIX"]}/mutate_pin ] && {{ echo "# changed" >> {T}/gen_t2ct.py; '
++        f'(cd {T} && sha256sum gen_t2ct.py check_t2ct.py cmds/*.cmd > {T}/PINS_T2CT_GATE1.txt); }}'))
++    (rig["FIX"] / "mutate_pin").write_text("1")
++    rc, log = go(rig)
++    assert rc == 12 and "PIN file changed during the run" in log and not (T / "out" / "gate1" / "GATE1_OK.json").exists(), log[-2000:]
++
++
++def test_runner_df_nonzero_with_a_numeric_line_is_refused(rig):
++    """G1-DF-STATUS: df printing a number but exiting nonzero must refuse (rc 6)."""
++    (rig["BIN"] / "df").write_text("#!/usr/bin/env bash\necho Avail; echo 200000000; exit 1\n")
++    rc, log = go(rig)
++    assert rc == 6 and "df failed" in log, log[-1500:]
++
++
++def test_runner_every_external_stage_is_time_bounded():
++    """G1-TIME-BOUND: every python / extraction / harness call of the runner sits under timeout; so do the checksum, df and du helpers."""
++    txt = open(os.path.join(HERE, "run_t2ct_gate1.sh")).read()
++    body = txt.split("ARG=${1:-}", 1)[1].replace("\\\n", " ")           # join backslash-continued command lines first
++    calls = [ln for ln in body.splitlines() if any(k in ln for k in ("$PY ", "$SR_PY", "$HARNESS_PY", "$TRAIN_PY"))
++             and not ln.lstrip().startswith("#")]
++    assert calls and all("timeout" in ln for ln in calls), [ln for ln in calls if "timeout" not in ln]
++    for fn in ("pins()", "floor()", "size_ok()"):
++        seg = txt.split(fn, 1)[1].split("\n", 3)
++        assert "timeout" in "\n".join(seg[:3]), fn
++    assert 'timeout --kill-after=60 "$tmo"' in txt                     # the training cells

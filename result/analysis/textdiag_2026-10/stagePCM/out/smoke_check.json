@@ -1,0 +1,51 @@
+{
+ "pass": true,
+ "runs": {
+  "PCM0": {
+   "one run dir on the /data route": true,
+   "no run dir on /home": true,
+   "cell rc 0": true,
+   "args equal the parent except tag, paths, stop_after_epoch 1, eval_every 1": true,
+   "2 log rows": true,
+   "train finite": true,
+   "eval finite on both rows": true,
+   "compact final (< 100 MiB)": true,
+   "PCM0: pcm_stats present": true,
+   "PCM0: pcm_stats epochs, paths, axes, calls complete and finite": true,
+   "entry record: mode, bound": true,
+   "gradient ratio new / old within [.1, 10] on both paths (a size check, not a tuning step)": true,
+   "PCM0: exactly 2 forwards on the first train batch": true,
+   "PCM0: forward 1 == clean, != aug0, != aug1": true,
+   "PCM0: forward 2 == aug1, != clean, != aug0": true,
+   "PCM0: clean != aug0 in >= 1 row": true,
+   "PCM0: every train batch has exactly 2 forwards": true,
+   "PCM0: train batches 140, forwards 280": true,
+   "PCM0: probe left RNG unchanged": true,
+   "PCM0: EMA counter +1 per forward": true
+  },
+  "PCM1": {
+   "one run dir on the /data route": true,
+   "no run dir on /home": true,
+   "cell rc 0": true,
+   "args equal the parent except tag, paths, stop_after_epoch 1, eval_every 1": true,
+   "2 log rows": true,
+   "train finite": true,
+   "eval finite on both rows": true,
+   "compact final (< 100 MiB)": true,
+   "PCM1: pcm_stats present": true,
+   "PCM1: pcm_stats epochs, paths, axes, calls complete and finite": true,
+   "entry record: mode, bound": true,
+   "p1 heads saved": true,
+   "p1 head weights moved from their zero init (optimizer really updates them)": true,
+   "gradient ratio new / old within [.1, 10] on both paths (a size check, not a tuning step)": true,
+   "PCM1: exactly 2 forwards on the first train batch": true,
+   "PCM1: forward 1 == clean, != aug0, != aug1": true,
+   "PCM1: forward 2 == aug1, != clean, != aug0": true,
+   "PCM1: clean != aug0 in >= 1 row": true,
+   "PCM1: every train batch has exactly 2 forwards": true,
+   "PCM1: train batches 140, forwards 280": true,
+   "PCM1: probe left RNG unchanged": true,
+   "PCM1: EMA counter +1 per forward": true
+  }
+ }
+}

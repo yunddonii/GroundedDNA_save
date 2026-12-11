@@ -1,0 +1,10 @@
+{
+ "arm": "SDC",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "ed64b21ac30de2652b342af6620c5f19276e3886a5e156575e2c85df3eb4e1d2",
+  "compare.json": "9a6036a7eb1e8aa4404ca14a7f0dcd49c9088dda36440a0bcee5ec058fe13382"
+ },
+ "screen_state": "FAIL"
+}

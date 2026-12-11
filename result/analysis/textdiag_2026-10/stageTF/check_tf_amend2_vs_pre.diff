@@ -1,0 +1,40 @@
+--- v1_preserved/check_tf_pre_amend2_84f515d2.py	2026-12-11 17:49:22.751895150 +0900
++++ check_tf.py	2026-12-11 19:52:42.537369334 +0900
+@@ -10,9 +10,13 @@
+ stop and exactly routing_adaptive_topp_min / _max, which must equal the ARM's window for the dataset (BU0: the old window) and satisfy
+ 0 < min <= max < 1; routing_adaptive_topp True, router_type sinkhorn, plan_distill_target postmask and lambda_bu 0.0 as in BU0; log header
+ = BU0 header; rows 0..stop in order; every train_* value finite.
+-Mechanism items (the mask is active and the window changed something): epoch-0 train_routing_mean_effective_k finite, within [1, 4] and
+-!= BU0's epoch-0 value; train_ and val_routing_mean_effective_k finite, >= 1 and < 4 in every row (with the mask off every patch keeps
+-all 4 slots). The stage-TW cap k <= 3 does not hold for these windows and is not checked.
++Mechanism items (the window changed something): epoch-0 train_routing_mean_effective_k finite, within [1, 4] and != BU0's epoch-0
++value; train_routing_mean_effective_k finite, >= 1 and < 4 in every row (an empirical campaign gate, not a property of every enabled
++mask); val_routing_mean_effective_k finite and within [1, 4] INCLUSIVE in every row. The stage-TW cap k <= 3 is not checked.
++AMEND2 (2026-12-11, PREREGISTRATION_TF_AMEND2.md; made AFTER the two smoke epochs were seen and BEFORE any of the 18 cells): the original
++val item "< 4 in every row (mask active)" is replaced by the inclusive [1, 4] item, because an enabled block-4e mask keeps all 4 slots on a
++uniform row (window .65 / .99: tau .905 > prev_cum .75). Strict val k < 4 per row and the rows at k = 4 are reported in info only. The
++same check_log serves smoke and cells. Pre-AMEND2 version: v1_preserved/check_tf_pre_amend2_84f515d2.py.
+ exit 0 only if every item of every entry passes; an exception inside an entry is a failed item (never ignored)."""
+ import argparse
+ import csv
+@@ -147,10 +151,16 @@
+         ok["mechanism: epoch-0 train_routing_mean_effective_k finite and within [1, 4]"] = in_k_range(v)
+         ok["mechanism: epoch-0 train_routing_mean_effective_k differs from BU0's"] = in_k_range(v) and finite(b) and \
+             float(v) != float(b)
+-        for p in ("train_", "val_"):
+-            c = p + "routing_mean_effective_k"
+-            ok[f"mechanism: {c} finite, >= 1 and < 4 in every row (mask active)"] = bool(body) and \
+-                all(in_k_range(r[col[c]]) and float(r[col[c]]) < float(M_LOCAL) for r in body)
++        c = "train_routing_mean_effective_k"
++        ok[f"mechanism: {c} finite, >= 1 and < 4 in every row (empirical gate)"] = bool(body) and \
++            all(in_k_range(r[col[c]]) and float(r[col[c]]) < float(M_LOCAL) for r in body)
++        c = "val_routing_mean_effective_k"
++        ok[f"mechanism: {c} finite and within [1, 4] inclusive in every row (AMEND2)"] = bool(body) and \
++            all(in_k_range(r[col[c]]) for r in body)
++        vals = [r[col[c]] for r in body]
++        info["val_routing_mean_effective_k_report"] = {
++            "values": vals, "strict_below_4_every_row": bool(body) and all(in_k_range(v) and float(v) < float(M_LOCAL) for v in vals),
++            "rows_at_4": [r[ei] for r in body if in_k_range(r[col[c]]) and float(r[col[c]]) == float(M_LOCAL)]}
+         info["epoch0_train_routing_mean_effective_k"] = {"arm": v, "bu0": b}
+     return ok, info
+ 

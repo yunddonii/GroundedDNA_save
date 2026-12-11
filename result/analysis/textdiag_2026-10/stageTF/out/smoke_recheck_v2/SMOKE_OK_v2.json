@@ -1,0 +1,68 @@
+{
+ "version": "tf_smoke_ok_v2",
+ "pass": true,
+ "written_at": "2026-12-11 20:05:26 KST",
+ "key": "TF_preserved_smoke_recheck_and_steps2_6_once_20261211",
+ "new_pins_sha256": "59d0ce533d5cc1e2adcdcfb036fbb8936e9100c381fb7cb687c0223e2b61f8fd",
+ "new_pins_copy_sha256": "59d0ce533d5cc1e2adcdcfb036fbb8936e9100c381fb7cb687c0223e2b61f8fd",
+ "original_pins_sha256": "2ab7e6226f734e1f8010e5134d1cc75d3b7e95de3285bf04d3800de651cd5645",
+ "checker_sha256": "20b4e79aa0f818a3171c84b9b8e959c651cef1fa03cd2c7aa80be7cc06f9c587",
+ "recheck_check_sha256": "478be90e568b958d438de0643891f2913da0928547855f58eb81e4677eeccd43",
+ "original_fail_check_sha256": "7d3010f46fe1f816d6f8baaceb35607f222d2ea6b3b1915d1456cd03c814deb6",
+ "original_cells_txt_sha256": "5279a211d9f1b70e964283c92e9f53cc127619cb358a3da9e2ea3ca07c3cdc70",
+ "original_timings_sha256": "093f5116c72e52f1715defdb3b462fcf100b0c6e576d887976beaae44dfadf46",
+ "original_gpu_map_sha256": "f1d27f4060ac0c878989cc88f455b76300892b467c888764b59ea04d5cacb1d4",
+ "orig_evidence_sha256": "b0e389229b4c614b4a7155bf995fbe11224128f744657c7de260f622e1c61ef2",
+ "orig_evidence_after_sha256": "b0e389229b4c614b4a7155bf995fbe11224128f744657c7de260f622e1c61ef2",
+ "old_pin_diff_sha256": "bd897e4e50dd7d92a07a5afe0dffd6ecf2c372f7b7a7bff7073e0ea0164cef55",
+ "recheck_script_sha256": "329ae92ef3ec6d8b361f68717abee9a0db1d368c3898fbec5302b24157b8df1a",
+ "amend2_sha256": "2331121a622c71b96b56273bd63281905564107ecb3d403b2c38af0c36583634",
+ "tags": [
+  "td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42",
+  "td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42"
+ ],
+ "runs": {
+  "td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42": {
+   "run_dir": "/home/yschoi/GroundedDNA/result/261211+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+   "args_sha256": "52f8a077e6fd48b69c174e99cf9853915831d0e32baacf3b724212ae44b65706",
+   "log_csv_sha256": "a8df877961099bc227456c12d55cf19c38ad4a6ce4556e3a47ad8d66e73c195d",
+   "cell_log_sha256": "47efcf3a67681baaac4af925abfab103ca7f6406b8c2915077ea565c3ad8b940",
+   "val_routing_mean_effective_k": {
+    "values": [
+     "3.985632558822632",
+     "3.975132591247559"
+    ],
+    "strict_below_4_every_row": true,
+    "rows_at_4": []
+   }
+  },
+  "td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42": {
+   "run_dir": "/home/yschoi/GroundedDNA/result/261211+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+   "args_sha256": "fd56d70a845c449afb3f553b690b57e0e33b1bdeb44b46322fd281f29c45ce32",
+   "log_csv_sha256": "6b17d334edee3c7fa0f0564f1cca60b93d553083f6ff0485adeca1add97dbd3d",
+   "cell_log_sha256": "001231b38946368ec2f14a076f373599df6b21abb850337fae662b622f9cfbc8",
+   "val_routing_mean_effective_k": {
+    "values": [
+     "4.0",
+     "4.0"
+    ],
+    "strict_below_4_every_row": false,
+    "rows_at_4": [
+     "0",
+     "1"
+    ]
+   }
+  }
+ },
+ "cap_bytes": 2147483648,
+ "sizes": [
+  [
+   "58262289",
+   "/home/yschoi/GroundedDNA/result/261211+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42+bs+64+e+60+proj_lr+0.001"
+  ],
+  [
+   "58262269",
+   "/home/yschoi/GroundedDNA/result/261211+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42+bs+64+e+60+proj_lr+0.001"
+  ]
+ ]
+}

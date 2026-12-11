@@ -1,0 +1,7 @@
+# 2026-12-05 17:15:51 KST
+BU0CJ1 smoke e0: train_loss 4.534486 weighted sum 4.534486 diff +9.0e-08 n_terms 11 lambda_codon_joint 0.03
+BU0CJ1 smoke e1: train_loss 4.329941 weighted sum 4.329941 diff +8.4e-10 n_terms 11 lambda_codon_joint 0.03
+BU0 ref e0: train_loss 4.526172 weighted sum 4.526172 diff +4.0e-08 n_terms 11 lambda_codon_joint 0.02
+BU0 ref e1: train_loss 4.347369 weighted sum 4.347369 diff +5.1e-08 n_terms 11 lambda_codon_joint 0.02
+terms: ['anchor_distill', 'cibhash_ntxent', 'codon_joint', 'dna', 'plan_distill', 'quant', 'text_code_kl', 'text_hash_ntxent', 'vq', 'wasserstein', 'xmodal_commit']
+rc=0

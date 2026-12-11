@@ -1,0 +1,76 @@
+--- /dev/null	2026-11-10 04:58:58.521274034 +0900
++++ src_20261203/tests/ro_tsot_bitid_dump.py	2026-12-03 02:38:53.051697076 +0900
+@@ -0,0 +1,73 @@
++"""(2026-12-03, stageRO) helper for tests/test_ro_tsot.py: run ONE tree's code (the edited snapshot or the unmodified pristine
++copy) on fixed CPU inputs and save every observable: the caption-routed training forward (outputs), the loss dict, the gradient
++of every parameter after loss.backward(), the state_dict, the caption-free training forward and the eval (deployment) forward.
++Not a test module (no test_ prefix). Usage: python ro_tsot_bitid_dump.py TREE OUT.pt CONFIG [explicit]"""
++import os
++import sys
++
++TREE, OUT, CFG = sys.argv[1], sys.argv[2], sys.argv[3]
++EXPLICIT = len(sys.argv) > 4 and sys.argv[4] == "explicit"
++_here = os.path.dirname(os.path.abspath(__file__))
++sys.path[:] = [TREE] + [p for p in sys.path if os.path.abspath(p or ".") not in (_here, os.path.abspath(os.getcwd()))]
++os.chdir(TREE)
++
++import torch  # noqa: E402
++
++torch.set_num_threads(1)
++import model_siglip2 as MS  # noqa: E402
++from config import Config  # noqa: E402
++from loss_siglip2 import DNACodonHashLoss  # noqa: E402
++from tests.test_train_routing_mode import _B, _D_PROJ, _H_VIS, _build, _forward, _model_args  # noqa: E402
++
++assert os.path.realpath(MS.__file__).startswith(os.path.realpath(TREE) + "/"), MS.__file__
++
++BASE = dict(axis_center="none", routing_adaptive_topp=True, routing_adaptive_topp_min=0.6, routing_adaptive_topp_max=0.95,
++            free_router="anchors", sinkhorn_lambda_a=1.0, sinkhorn_lambda_b=1.0, sinkhorn_epsilon_init=1.0,
++            sinkhorn_epsilon_final=0.1, sinkhorn_schedule_horizon=5, lambda_wasserstein=0.15, adapter_dropout=0.0)
++CONFIGS = {
++    "curb": dict(BASE),
++    "cpd": dict(BASE, routing_plan_detach_pool=True),
++    "sot": dict({k: v for k, v in BASE.items() if not k.startswith("routing_adaptive_topp")}, routing_sparse_ot_gamma_per_eps=400.0),
++}
++LOSS_ARGV = ["--hash_target_mode", "siglip_cos", "--free_router", "anchors", "--lambda_plan_distill", "1.0",
++             "--plan_distill_target", "postmask", "--lambda_anchor_distill", "1.0", "--lambda_wasserstein", "0.15",
++             "--routing_adaptive_topp"]
++
++
++def inputs(N=16, seed=1234):
++    g = torch.Generator().manual_seed(seed)
++    return {"cached_visual_tokens_raw": torch.randn(_B, N, _H_VIS, generator=g),
++            "cached_visual_global": torch.randn(_B, _D_PROJ, generator=g),
++            "cached_text_part_raw": torch.randn(_B, MS.NUM_SEMANTIC_PARTS, _D_PROJ, generator=g)}
++
++
++def det(x):
++    if isinstance(x, torch.Tensor):
++        return x.detach().clone()
++    if isinstance(x, dict):
++        return {k: det(v) for k, v in x.items()}
++    if isinstance(x, (list, tuple)):
++        return type(x)(det(v) for v in x)
++    return x
++
++
++kw = dict(CONFIGS[CFG])
++if EXPLICIT:            # the new flags passed explicitly at their defaults (edited tree only)
++    kw.update(free_router_readout="shared", free_router_readout_rank=192, routing_sparse_ot_teacher_only=False)
++m = _build(_model_args(**kw), seed=0)
++rng_after_build = torch.rand(4)
++m.set_current_epoch(4)
++crit = DNACodonHashLoss(Config.build_parser().parse_args(LOSS_ARGV))
++inp = inputs()
++out_train = _forward(m, inp, with_text=True)
++res = crit(outputs=out_train, outputs_notext=None, epoch=4)
++res["loss"].backward()
++grads = {n: (None if p.grad is None else p.grad.detach().clone()) for n, p in m.named_parameters()}
++out_train_notext = _forward(m, inputs(seed=99), with_text=False)
++m.eval()
++with torch.no_grad():
++    out_eval = _forward(m, inp, with_text=False)
++torch.save({"config": CFG, "explicit": EXPLICIT, "rng_after_build": rng_after_build, "out_train": det(out_train),
++            "loss": det(res), "grads": grads, "state_dict": det(m.state_dict()), "out_train_notext": det(out_train_notext),
++            "out_eval": det(out_eval)}, OUT)
++print("dumped", CFG, "explicit" if EXPLICIT else "implicit", "from", TREE)

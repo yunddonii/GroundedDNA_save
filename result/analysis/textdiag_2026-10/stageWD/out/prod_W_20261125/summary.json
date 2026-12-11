@@ -1,0 +1,151 @@
+{
+ "status": "complete",
+ "launcher_sha256": "0349d56fa0944539795264fdda22cea5782804c17c29c494a99cb418f2ff816c",
+ "pins": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/PINS_WD.json",
+ "pins_sha256": "c3cbb258089fa046e17fe7022e305a8e7f6988b3f5f82f24bbf4fcfae7ba9fcf",
+ "timeout_s": 900,
+ "started": "2026-11-25 02:57:42 KST",
+ "items": [
+  {
+   "key": "CPD_nus_e004",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 --epoch 4 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/nus.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_nus_e004.json",
+   "seconds": 29.5,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_nus_e004.json",
+   "out_sha256": "b326ab4f78047bf8fe1cca3f69bb41b66c450fb4b7af76149c1c405e17baab82"
+  },
+  {
+   "key": "CPD_nus_e009",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 --epoch 9 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/nus.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_nus_e009.json",
+   "seconds": 30.5,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_nus_e009.json",
+   "out_sha256": "1478c814db7232f02bdedcf13ad1123ea3af8aedc1747127122d02309b26c546"
+  },
+  {
+   "key": "CPD_flickr25k_e004",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 --epoch 4 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/flickr25k.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_flickr25k_e004.json",
+   "seconds": 30.4,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_flickr25k_e004.json",
+   "out_sha256": "82ff406f7912db4228dcd93ec2bc14bd457a4baa74634f2046973df5ece088c8"
+  },
+  {
+   "key": "CPD_flickr25k_e009",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 --epoch 9 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/flickr25k.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_flickr25k_e009.json",
+   "seconds": 30.3,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_flickr25k_e009.json",
+   "out_sha256": "cc695dd8d58b0c9d4bffd85eab27f4ea314811e407bced5e87ff1832529e8c5b"
+  },
+  {
+   "key": "CPD_coco_e004",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 --epoch 4 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/coco.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_coco_e004.json",
+   "seconds": 31.9,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_coco_e004.json",
+   "out_sha256": "8009b560f083644a20c6d75dabcb379b1e33fed08b6e9755c4b2e4bc9e637361"
+  },
+  {
+   "key": "CPD_coco_e019",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019 --epoch 19 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/coco.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_coco_e019.json",
+   "seconds": 23.7,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_coco_e019.json",
+   "out_sha256": "f65418a7c574ff5484b6e3bf3b79c200d9fc19342adf87ef2c2fa657534df3b2"
+  },
+  {
+   "key": "CPD_coco_e044",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044 --epoch 44 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/coco.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_coco_e044.json",
+   "seconds": 23.8,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CPD_coco_e044.json",
+   "out_sha256": "a7867fc406f3e8885007f5bff997585162f36b55e9c08832b03f5a6d435672ea"
+  },
+  {
+   "key": "CURRENT_nus_e004",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 --epoch 4 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/nus.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_nus_e004.json",
+   "seconds": 25.4,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_nus_e004.json",
+   "out_sha256": "5cd024dd50d35855c49d64ed75799800d1f1783da4170fab2be523b99c8004c7"
+  },
+  {
+   "key": "CURRENT_nus_e009",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 --epoch 9 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/nus.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_nus_e009.json",
+   "seconds": 26.5,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_nus_e009.json",
+   "out_sha256": "2e6cee14feeb4cbbf68ad0d50b9c4796d9ed2f2394981354233f4e74aeba8cff"
+  },
+  {
+   "key": "CURRENT_flickr25k_e004",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 --epoch 4 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/flickr25k.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_flickr25k_e004.json",
+   "seconds": 25.9,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_flickr25k_e004.json",
+   "out_sha256": "5010332b5b16d3737f4652b7e68f53ddd4e24c9fc530a176e9567fc7edfcd563"
+  },
+  {
+   "key": "CURRENT_flickr25k_e009",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009 --epoch 9 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/flickr25k.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_flickr25k_e009.json",
+   "seconds": 27.1,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_flickr25k_e009.json",
+   "out_sha256": "f3ef6b06ed8f933fcc9a482923d41ed522d4aa1895de288b58f9b88cbab4255f"
+  },
+  {
+   "key": "CURRENT_coco_e004",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004 --epoch 4 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/coco.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_coco_e004.json",
+   "seconds": 26.2,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_coco_e004.json",
+   "out_sha256": "1fd600d6ee606098f92e69579dd33bd7123066a36daf5cc5b167dde2857e4a77"
+  },
+  {
+   "key": "CURRENT_coco_e019",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e019 --epoch 19 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/coco.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_coco_e019.json",
+   "seconds": 27.5,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_coco_e019.json",
+   "out_sha256": "f4714e232ab2498d8ab44a356ff4078dc2d68f2a7b6518316cd3dd64da177986"
+  },
+  {
+   "key": "CURRENT_coco_e044",
+   "ckpt_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "status": "ok",
+   "rc": 0,
+   "cmd": "timeout --kill-after=60 900 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/wdiag.py measure --production --ckpt_dir /home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044 --epoch 44 --batches /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/coco.json --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_coco_e044.json",
+   "seconds": 28.9,
+   "out": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125/CURRENT_coco_e044.json",
+   "out_sha256": "b0a8880da36a40c01a43a1768644ef09a362165b22bf73ee31213ea135bfa464"
+  }
+ ],
+ "ended": "2026-11-25 03:04:11 KST"
+}

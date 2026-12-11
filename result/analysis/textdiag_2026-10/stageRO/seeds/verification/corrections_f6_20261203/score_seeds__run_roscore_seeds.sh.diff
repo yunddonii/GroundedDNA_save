@@ -1,0 +1,30 @@
+--- verification/submitted_c86b0cb2/run_roscore_seeds.sh	2026-12-03 12:20:20.921443494 +0900
++++ run_roscore_seeds.sh	2026-12-03 13:16:10.823505215 +0900
+@@ -10,6 +10,10 @@
+ #     exist. A failed stream (incl. a failed base reproduction control or mechanism stream) = no verdict for that seed (NOT ESTABLISHED),
+ #     hence no 3-seed summary; partial artifacts kept; exit 20.
+ # Exit / stream codes as run_roscore.sh; 16 = a seed verdict or the summary failed.
++# (f6 correction 2, 2026-12-03) Preflight also re-runs the ONE shared completion check (seeds/seed_completion.py verify) against the
++# completion record and the PIN's "completion" section: the record COMPLETE, the PIN names it (path, sha) with the same evidence, every
++# bound file (stored launch plan, exec / cmd manifests, each planned lane's status and tmux cmd / status) unchanged, and the check
++# recomputed now COMPLETE. Refused -> exit 6 with zero extractions and no out/ (training NOT ESTABLISHED: technical, not scientific).
+ set -u
+ R=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds
+ V42=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/RO_VERDICT_CPDXB.json
+@@ -23,12 +27,16 @@
+ MAN=$R/ro_seed_manifest.json
+ MAN_SHA=@MAN_SHA@
+ OUT=$R/out
++SEEDS=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds
++SC=$SEEDS/seed_completion.py
++COMP=$SEEDS/completion/SEED_COMPLETION.json
+ export CUDA_VISIBLE_DEVICES= GDNA_NUM_SEMANTIC_PARTS=5 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+ cd "$TD" || exit 2
+ [ "$MAN_SHA" != "@MAN_SHA""@" ] || { echo "[roscore] manifest sha placeholder not filled"; exit 2; }
+ timeout 1800 sha256sum -c --quiet "$PINS" || { echo "[roscore] pins broken"; exit 3; }
+ [ "$(sha256sum "$MAN" | cut -d' ' -f1)" = "$MAN_SHA" ] || { echo "[roscore] manifest sha differs from the fixed value"; exit 2; }
+ [ ! -e "$OUT" ] || { echo "[roscore] $OUT exists; runs once"; exit 4; }
++timeout 600 "$PY" -I "$SC" verify --seeds-dir "$SEEDS" --record "$COMP" --pins-json "$PINSJ" || { echo "[roscore] training completion NOT ESTABLISHED or its evidence changed (seed_completion verify refused); zero extractions"; exit 6; }
+ timeout 1800 "$PY" -I "$R/ro_seed_check.py" static "$MAN" "$MAN_SHA" "$PINS" || { echo "[roscore] static identity refused; zero extractions"; exit 5; }
+ mkdir -p "$OUT" || exit 2
+ echo "[roscore] preflight ok; start $(date '+%F %T %Z')"

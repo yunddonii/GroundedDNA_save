@@ -1,0 +1,73 @@
+--- verification/submitted_8e1c039f/ro_table.py	2026-12-03 08:58:17.296774042 +0900
++++ ro_table.py	2026-12-03 09:33:34.147412145 +0900
+@@ -12,11 +12,13 @@
+                   (effective queries) and missingness (axis coverage, queries without a judged gallery item) shown
+   legacy_map      legacy val mAP@R (extraction sidecar, verify gate passed for both) arm >= base - .008
+   gf_tie_map      final-GF tie-aware mAP@R (R 5000; ro_primary) arm >= base - .008
+-  p_shared_d0     P(>= 1 shared label | d = 0) (ro_primary) arm >= base - .01
++  p_shared_d0     label-overlap proxy P(>= 1 shared label | d = 0) (ro_primary; unlabelled gallery items stay in its denominator; not
++                  confirmed-negative precision) arm >= base - .01
+   s10             COCO only: the paired s@10 interval (cs_score convention) is not entirely < 0
+   dataset met     primary AND every applicable guard item True. Flickr: every SR axis is PROVISIONAL (sr_axes.PROVISIONAL); the table
+                   gives BOTH readings, never choosing: (R1) the provisional SR guards are evaluated as computed; (R2) the provisional
+-                  SR guards are not evaluable -> NA -> Flickr cannot be met. COCO / NUS: R1 = R2.
++                  SR guards are not evaluable -> NA -> Flickr cannot be met. COCO / NUS: R1 = R2. R2 is BINDING (supervision decision,
++                  audit_RO_TSOT_score_package_20261203, before any arm metric); R1 is descriptive sensitivity only.
+ Descriptive (no item): near-sharing counts (t2_near, pass gate), P(d10 = 0), distinct gallery code rate, primary counts / shares / totals,
+ mechanism readouts (deployed student-anchor pairwise cosine, teacher anchor cosine, plan agreement pre / post mask with coverage).
+ Usage: ro_table.py --dataset DS --epoch EP --base NAME --score_dir D --near_dir D --primary_dir D --verify_dir D --mech_dir D --out OUT.md
+@@ -38,6 +40,10 @@
+ PROVISIONAL_SR = {"flickr"}
+ TOL = {"own_precision": 0.01, "own_E1_ratio": 0.90, "A_ap": 0.01, "legacy_map": 0.008}
+ SR_ITEMS = ("own_precision", "own_E1", "A_ap")
++DISPLAY = {"p_shared_d0": "label-overlap proxy P(>=1 shared label \\| d=0)"}
++SCOPE = ("Scope: passing a point-tolerance guard, or an s@10 interval that includes zero, is not proof of equivalence. The query bootstrap "
++         "is not training-seed uncertainty. The label-overlap proxy keeps unlabelled gallery items in its denominator; it is not "
++         "confirmed-negative precision.")
+ 
+ 
+ class TableError(RuntimeError):
+@@ -144,7 +150,8 @@
+     it["legacy_map"] = item_diff(ver_arm["values"]["legacy_in_extraction"], ver_base["values"]["legacy_in_extraction"], TOL["legacy_map"])
+     g = prim["guards_from_codes"]
+     it["gf_tie_map"] = dict(g["gf_tie_map"])
+-    it["p_shared_d0"] = dict(g["p_shared_d0"])
++    it["p_shared_d0"] = {**g["p_shared_d0"], "label": "label-overlap proxy P(>= 1 shared label | d = 0); unlabelled gallery items stay in "
++                                                       "the denominator; not confirmed-negative precision"}
+     it["s10"] = dict(g["s10"])
+     it["report_only"] = {"A_ap": {ax: {"arm": score["models"][an]["A"].get(ax, {}).get("ap"), "base": score["models"][bn]["A"].get(ax, {}).get("ap")}
+                                   for ax in A_REPORT_ONLY[ds]},
+@@ -172,7 +179,8 @@
+ def render(ds, ep, base, T):
+     L = [f"# RO / TSOT table — {base} family, {ds}, e{ep:03d} (seed 42; validation)", "",
+          "Own-base comparisons only (arm - own base). NA = undefined / unsupported = not met. "
+-         + ("Flickr SR axes are PROVISIONAL: R1 evaluates them, R2 treats them as not evaluable." if ds in PROVISIONAL_SR else ""), ""]
++         + ("Flickr SR axes are PROVISIONAL: R2 (BINDING) treats them as not evaluable, so Flickr is not evaluable for the semantic "
++            "verdict (not evidence of worsening); R1 evaluates them as descriptive sensitivity only." if ds in PROVISIONAL_SR else ""), ""]
+     for at in ARM_TYPES:
+         it = T["arms"][at]
+         p = it["primary"]
+@@ -184,11 +192,11 @@
+                 L.append(f"| {k} | {ax} | {fmt(v.get('arm'))} | {fmt(v.get('base'))} | {fmt(v.get('threshold'))} | {mark(v['met'])} |")
+         for k in ("legacy_map", "gf_tie_map", "p_shared_d0"):
+             v = it[k]
+-            L.append(f"| {k} | - | {fmt(v.get('arm'))} | {fmt(v.get('base'))} | {fmt(v.get('threshold'))} | {mark(v['met'])} |")
++            L.append(f"| {DISPLAY.get(k, k)} | - | {fmt(v.get('arm'))} | {fmt(v.get('base'))} | {fmt(v.get('threshold'))} | {mark(v['met'])} |")
+         s = it["s10"]
+         L.append(f"| s10 interval | - | {fmt(s.get('arm'))} | {fmt(s.get('base'))} | not all < 0 | {mark(s['met'])} |")
+-        L += ["", f"- dataset met (R1): {fmt(it['dataset_met_R1'])}; failed: {', '.join(it['failed_R1']) or '-'}",
+-              f"- dataset met (R2): {fmt(it['dataset_met_R2'])}; failed: {', '.join(it['failed_R2']) or '-'}", ""]
++        L += ["", f"- dataset met (R2, binding): {fmt(it['dataset_met_R2'])}; failed: {', '.join(it['failed_R2']) or '-'}",
++              f"- dataset met (R1, descriptive sensitivity only): {fmt(it['dataset_met_R1'])}; failed: {', '.join(it['failed_R1']) or '-'}", ""]
+     L += ["## Descriptive (no item)", "", "| row | P(d10 = 0) | distinct gallery code rate | pc_dep | pc_T | ct | agree_pre | agree_post | post coverage |",
+           "|---|---|---|---|---|---|---|---|---|"]
+     for nm, d in T["descriptive_rows"].items():
+@@ -196,7 +204,7 @@
+         L.append(f"| {nm} | {fmt(d.get('P_d10_eq_0'))} | {fmt(d.get('distinct_gallery_code_rate'))} | {fmt(m.get('pc_dep'))} | {fmt(m.get('pc_T'))} | "
+                  f"{fmt(m.get('ct'))} | {fmt(m.get('agree_pre'))} | {fmt(m.get('agree_post'))} | {fmt(m.get('post_valid_row_coverage_pooled'))} |")
+     L += ["", "agree_pre = vs routing_matrix_premask (pre-sparse entropic teacher plan); agree_post = vs the postmask target the loss uses "
+-              "(TSOT: sparse UOT plan). A lower anchor cosine, fewer exact ties or a higher agreement is not success by itself."]
++              "(TSOT: sparse UOT plan). A lower anchor cosine, fewer exact ties or a higher agreement is not success by itself.", "", SCOPE]
+     return "\n".join(L) + "\n"
+ 
+ 

@@ -1,0 +1,140 @@
+--- src_20261203_pristine/model_siglip2.py	2026-11-29 13:25:06.561185145 +0900
++++ src_20261203/model_siglip2.py	2026-12-03 02:46:01.196614400 +0900
+@@ -2179,27 +2179,67 @@
+     cross-attention read: a_m = q_m + sum_n softmax_n(<q_m, W_k LN(k_n)> / sqrt(D)) W_v LN(k_n).
+     W_v starts as the identity, so at step 0 each anchor is its query plus an
+     attention-pooled key. The unchanged Sinkhorn router turns the anchors into
+-    a transport plan; the student is trained only by the plan-distillation loss."""
++    a transport plan; the student is trained only by the plan-distillation loss.
+ 
+-    def __init__(self, dim: int, num_local: int) -> None:
++    (2026-12-03, arm RO; stageRO/DESIGN_RO_TSOT.md) readout 'per_slot_lowrank' replaces the shared value map W_v by
++    a per-slot low-rank map: a_m = q_m + W_o[m] @ W_c[m] @ u_m, u_m = sum_n attn_mn LN(k_n), with W_c [L, r, D] and
++    W_o [L, D, r]; queries, W_k, LayerNorm and the attention are unchanged and there is no W_v. Init: one
++    orthonormal U [D, r] drawn from the same dedicated generator AFTER the queries / W_k draws (so those are
++    byte-identical to the shared mode and no global RNG is consumed); W_c[m] = U^T, W_o[m] = U for every m (identical
++    initial readout matrices across slots -- queries and inputs differ; a rank-r projection instead of the identity, read as one
++    bundle with the rank and the parameter count, Amendment 1). 'shared' (default) is the unchanged module."""
++
++    READOUT_KEYS = {"shared": ("w_v",), "per_slot_lowrank": ("w_c", "w_o")}
++
++    def __init__(self, dim: int, num_local: int, readout: str = "shared", rank: int = 192) -> None:
+         super().__init__()
+         self.dim = int(dim); self.num_local = int(num_local)
++        self.readout = str(readout)
++        if self.readout not in self.READOUT_KEYS:
++            raise ValueError(f"--free_router_readout must be shared|per_slot_lowrank, got {self.readout!r}")
+         # Every parameter comes from a dedicated generator (LayerNorm init is
+         # deterministic), so building the student consumes NO global RNG: the
+         # data order and every other initialisation match the base run.
+         g = torch.Generator().manual_seed(20261013)
+         self.queries = nn.Parameter(torch.randn(num_local, dim, generator=g) * dim ** -0.5)
+         self.w_k = nn.Parameter(torch.randn(dim, dim, generator=g) * dim ** -0.5)
+-        self.w_v = nn.Parameter(torch.eye(dim))
++        if self.readout == "shared":
++            self.w_v = nn.Parameter(torch.eye(dim))
++        else:
++            self.rank = int(rank)
++            if not 1 <= self.rank <= self.dim:
++                raise ValueError(f"--free_router_readout_rank must be in [1, {self.dim}] (got {self.rank})")
++            _q, _r = torch.linalg.qr(torch.randn(dim, self.rank, generator=g).double())    # reduced QR: [D, r], [r, r]
++            _u = (_q * torch.sign(torch.diagonal(_r)).unsqueeze(0)).to(torch.float32)      # sign-fixed, orthonormal columns
++            self.w_c = nn.Parameter(_u.t().unsqueeze(0).repeat(num_local, 1, 1).contiguous())   # [L, r, D]
++            self.w_o = nn.Parameter(_u.unsqueeze(0).repeat(num_local, 1, 1).contiguous())       # [L, D, r]
+         self.norm = nn.LayerNorm(dim)
+ 
++    def _load_from_state_dict(self, state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs):
++        # (2026-12-03, arm RO) a checkpoint of the other readout mode fails loudly, also under strict=False (torch raises
++        # every error_msgs entry regardless of strict). Shared mode: only per-slot tensors are refused, so every load that
++        # passed before still passes. Per-slot mode: a checkpoint holding a student must hold W_c and W_o.
++        other = "per_slot_lowrank" if self.readout == "shared" else "shared"
++        held_other = [prefix + k for k in self.READOUT_KEYS[other] if prefix + k in state_dict]
++        lacks_own = []
++        if self.readout != "shared" and any(k.startswith(prefix) for k in state_dict):
++            lacks_own = [prefix + k for k in self.READOUT_KEYS[self.readout] if prefix + k not in state_dict]
++        if held_other or lacks_own:
++            error_msgs.append(f"[free_router] readout mismatch: the model is built with --free_router_readout {self.readout}, "
++                              f"the checkpoint holds {held_other} and lacks {lacks_own}")
++        super()._load_from_state_dict(state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs)
++
+     def forward(self, keys: torch.Tensor, mask: Optional[torch.Tensor] = None) -> torch.Tensor:
+         x = self.norm(keys.to(self.queries.dtype))                             # [B, N, D]
+         logits = torch.einsum("md,bnd->bmn", self.queries, F.linear(x, self.w_k)) / math.sqrt(self.dim)  # [B, L, N]
+         if mask is not None:
+             logits = logits.masked_fill(~mask.to(torch.bool).unsqueeze(1), -float("inf"))
+         attn = logits.softmax(dim=-1)                                          # [B, L, N]
+-        return self.queries.unsqueeze(0) + torch.bmm(attn, F.linear(x, self.w_v))   # [B, L, D]
++        if self.readout == "shared":
++            return self.queries.unsqueeze(0) + torch.bmm(attn, F.linear(x, self.w_v))   # [B, L, D]
++        u = torch.bmm(attn, x)                                                 # [B, L, D]
++        c = torch.einsum("lrd,bld->blr", self.w_c, u)                          # [B, L, r]
++        return self.queries.unsqueeze(0) + torch.einsum("ldr,blr->bld", self.w_o, c)   # [B, L, D]
+ 
+ 
+ def _clip_suffix_load_check(module, incompatible_keys) -> None:
+@@ -2918,8 +2958,14 @@
+                     raise ValueError("--routing_space clip_dense requires --free_router anchors (deployment anchors must live in the CLIP space)")
+                 if str(getattr(args, "axis_center", "none") or "none") != "none":
+                     raise ValueError("--routing_space clip_dense requires --axis_center none")
++        # (2026-12-03, arm RO) --free_router_readout / --free_router_readout_rank; 'shared' (default) = the unchanged student.
++        self.free_router_readout: str = str(getattr(args, "free_router_readout", "shared") or "shared")
++        if self.free_router_readout != "shared" and self.free_router_mode != "anchors":
++            raise ValueError(f"--free_router_readout {self.free_router_readout} requires --free_router anchors")
++        _rk = getattr(args, "free_router_readout_rank", None)
+         self.free_router: Optional[FreeAnchorRouter] = (
+-            FreeAnchorRouter(int(proj_dim) if self.routing_space == "clip_dense" else self.d_model, NUM_LOCAL_PARTS)
++            FreeAnchorRouter(int(proj_dim) if self.routing_space == "clip_dense" else self.d_model, NUM_LOCAL_PARTS,
++                             readout=self.free_router_readout, rank=192 if _rk is None else int(_rk))
+             if self.free_router_mode == "anchors" else None)
+         self._free_router_stage2: bool = False   # trainer: from --free_router_freeze_epoch on
+         # (2026-10-14) offline student experiments only: when True, the caption-free routing uses the
+@@ -3206,6 +3252,11 @@
+         # (2026-10-29, addendum SOT) sparse (quadratic) UOT plan downstream, gamma = this x the current epsilon.
+         _sot = getattr(args, "routing_sparse_ot_gamma_per_eps", None)
+         self.routing_sparse_ot_gamma_per_eps = None if _sot is None else float(_sot)
++        # (2026-12-03, arm TSOT) the sparse plan only in caption-routed (routing_mode == "text") router calls; every
++        # caption-free call keeps the base kwargs (entropic plan + the routing mask). False (default) = unchanged.
++        self.routing_sparse_ot_teacher_only: bool = bool(getattr(args, "routing_sparse_ot_teacher_only", False))
++        if self.routing_sparse_ot_teacher_only and self.routing_sparse_ot_gamma_per_eps is None:
++            raise ValueError("--routing_sparse_ot_teacher_only requires --routing_sparse_ot_gamma_per_eps")
+         self.sinkhorn_lambda_b      = getattr(args, "sinkhorn_lambda_b",      None)
+         # v56: optional learnable null/background centroid
+         self.use_null_centroid      = bool(getattr(args, "use_null_centroid", False))
+@@ -5970,6 +6021,7 @@
+             "visual_mask":      visual_attention_mask,
+             "part_mask":        route_part_mask_used_aug,
+         }
++        _tsot_gamma: Optional[float] = None      # (2026-12-03, arm TSOT) set below only with --routing_sparse_ot_teacher_only
+         # (2026-11-19, R6) dustbin eligibility, computed ONCE per image from the image-only student anchors (available in
+         # training and deployment) and passed unchanged to every router call of this forward (teacher, student, deployment):
+         # b_n = best local cost to the student anchors, c_null = mean_valid(b) + kappa * std_valid(b) (correction 0),
+@@ -6190,7 +6242,11 @@
+             if self.routing_sparse_ot_gamma_per_eps is not None:
+                 # (2026-10-29, addendum SOT) gamma follows the epsilon schedule; the router refuses masks with it.
+                 _eps_g = cur_eps if cur_eps is not None else float(self.router.epsilon)
+-                router_kwargs["sparse_ot_gamma"] = self.routing_sparse_ot_gamma_per_eps * float(_eps_g)
++                if self.routing_sparse_ot_teacher_only:
++                    # (2026-12-03, arm TSOT) not a base kwarg: only the caption-routed call below receives it.
++                    _tsot_gamma = self.routing_sparse_ot_gamma_per_eps * float(_eps_g)
++                else:
++                    router_kwargs["sparse_ot_gamma"] = self.routing_sparse_ot_gamma_per_eps * float(_eps_g)
+         elif self.router_type == "attention":
+             # v107a-attn: forward the confidence-adaptive top-p kwargs to the
+             # attention router (analogous to sinkhorn router's adaptive_topp).
+@@ -6280,6 +6336,16 @@
+             # no text_part_tokens / part_mask / topp kwargs apply. It
+             # returns {routing_matrix, semantic_tokens, ot_cost}.
+             r_out = self.router(visual_tokens_for_routing)
++        elif _tsot_gamma is not None and routing_mode == "text":
++            # (2026-12-03, arm TSOT) caption-routed call only: the quadratic UOT plan replaces the confidence-adaptive
++            # top-p mask (routing_matrix / pooling / ot_cost / the postmask distillation target come from it;
++            # routing_matrix_premask stays the entropic plan). router_kwargs itself keeps the base kwargs, so the
++            # student call below and every caption-free forward (eval, extraction, codebook-mean, student-routed)
++            # route exactly as without the flag.
++            _tkw = {k: v for k, v in router_kwargs.items()
++                    if k not in ("adaptive_topp_min", "adaptive_topp_max", "adaptive_topp_use_entropy")}
++            _tkw["sparse_ot_gamma"] = _tsot_gamma
++            r_out = self.router(**_tkw)
+         else:
+             r_out = self.router(**router_kwargs)
+         if self.free_router is not None and route_with_text and self.training:

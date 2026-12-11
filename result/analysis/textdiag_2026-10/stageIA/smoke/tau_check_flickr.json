@@ -1,0 +1,108 @@
+{
+ "rows": "half A [:32], clean view",
+ "taus": [
+  0.1,
+  0.01
+ ],
+ "key_pairwise_cos_mean_within_image": 0.8208888173103333,
+ "fresh_init_student": {
+  "cos": {
+   "cos_mean": 0.9027997255325317,
+   "cos_std_over_patches": 0.050416361540555954,
+   "cos_max_minus_min_over_patches": 0.2500082552433014
+  },
+  "tau_0.1": {
+   "effective_patches": 177.8350067138672,
+   "entropy_nats": 5.179966449737549,
+   "max_weight": 0.011004750616848469,
+   "effective_patches_per_axis": [
+    177.77,
+    177.87,
+    177.91,
+    177.8
+   ]
+  },
+  "tau_0.01": {
+   "effective_patches": 36.509361267089844,
+   "entropy_nats": 3.1110522747039795,
+   "max_weight": 0.1619361937046051,
+   "effective_patches_per_axis": [
+    36.5,
+    36.52,
+    36.39,
+    36.62
+   ]
+  }
+ },
+ "epoch1_ia_student": {
+  "cos": {
+   "cos_mean": 0.3623678386211395,
+   "cos_std_over_patches": 0.031049346551299095,
+   "cos_max_minus_min_over_patches": 0.11903724819421768
+  },
+  "tau_0.1": {
+   "effective_patches": 185.9572296142578,
+   "entropy_nats": 5.223669528961182,
+   "max_weight": 0.007913703098893166,
+   "effective_patches_per_axis": [
+    179.39,
+    188.48,
+    187.09,
+    188.87
+   ]
+  },
+  "tau_0.01": {
+   "effective_patches": 77.5426025390625,
+   "entropy_nats": 4.251691818237305,
+   "max_weight": 0.04438084363937378,
+   "effective_patches_per_axis": [
+    68.76,
+    76.93,
+    80.54,
+    83.94
+   ]
+  }
+ },
+ "raw_caption_target": {
+  "cos": {
+   "cos_mean": 0.24506554007530212,
+   "cos_std_over_patches": 0.027542568743228912,
+   "cos_max_minus_min_over_patches": 0.11780308187007904
+  },
+  "tau_0.1": {
+   "effective_patches": 185.11888122558594,
+   "entropy_nats": 5.21789026260376,
+   "max_weight": 0.010267922654747963,
+   "effective_patches_per_axis": [
+    173.05,
+    189.41,
+    193.25,
+    184.77
+   ]
+  },
+  "tau_0.01": {
+   "effective_patches": 69.83998107910156,
+   "entropy_nats": 3.686846971511841,
+   "max_weight": 0.16248750686645508,
+   "effective_patches_per_axis": [
+    29.75,
+    81.93,
+    92.4,
+    75.28
+   ]
+  }
+ },
+ "CURRENT_parent_deploy_plan_column_normalised": {
+  "effective_patches": 152.5022430419922,
+  "entropy_nats": 4.999233245849609,
+  "max_weight": 0.011679445393383503,
+  "effective_patches_per_axis": [
+   147.09,
+   148.87,
+   163.21,
+   150.84
+  ]
+ },
+ "ia_run": "/home/yschoi/gdna_textdiag/result/261103+flickr25k_setting1_td1_flickr_IASMK1_s42+bs+64+e+60+proj_lr+0.001/",
+ "parent": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009"
+}

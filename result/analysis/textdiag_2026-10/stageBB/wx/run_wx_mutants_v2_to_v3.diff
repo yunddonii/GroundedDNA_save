@@ -1,0 +1,29 @@
+16c16
+<     ("X01", WX, "static checkpoint / file bytes", '            if not os.path.isfile(e[k]) or sha256(e[k]) != e[f"{k}_sha256"]:\n', '            if False:\n'),
+---
+>     ("X01", WX, "static checkpoint / file bytes (v3 line)", '            if not e.get(k) or not os.path.isfile(e[k]) or sha256(e[k]) != e.get(f"{k}_sha256"):\n', '            if False:\n'),
+39c39,60
+<     ("X24", WX, "state digest", '            h[k] = hashlib.sha256(v.detach().cpu().contiguous().numpy().tobytes()).hexdigest()\n', '            h[k] = "x"\n'),
+---
+>     ("X24", WX, "state digest parameters (v3 form)", '    h = {f"param:{k}": _tensor_digest(v) for k, v in m.named_parameters()}\n', '    h = {}\n'),
+>     # ---- v3 (supervision fa18c088 W2a / W2b / W3 and the main gates) ----
+>     ("Y01", WX, "config bytes = manifest", '    if not os.path.isfile(entry["config"]) or sha256(entry["config"]) != entry["config_sha256"]:\n', '    if False:\n'),
+>     ("Y02", WX, "config is a non-empty str-key dict", '    if not isinstance(cfg, dict) or not cfg or not all(isinstance(k, str) for k in cfg):\n', '    if False:\n'),
+>     ("Y03", WX, "args keys present in config", '    if missing:\n', '    if False:\n'),
+>     ("Y04", WX, "only the training-end extra keys", '    if set(extra) - CFG_EXTRA_OK:\n', '    if False:\n'),
+>     ("Y05", WX, "args.txt = printed config", '    if bad_raw:\n', '    if False:\n'),
+>     ("Y06", WX, "loader keys = args keys", '    if set(vals) != set(raw):\n', '    if False:\n'),
+>     ("Y07", WX, "loader values = config", '    if bad:\n        probs.append(f"loader (sign-restored)', '    if False:\n        probs.append(f"loader (sign-restored)'),
+>     ("Y08", WX, "bool / None by identity", '        return lv is cv\n', '        return True\n'),
+>     ("Y09", WX, "numbers by value incl. sign", '        return isinstance(lv, (int, float)) and not isinstance(lv, bool) and math.isfinite(float(cv)) and float(lv) == float(cv)\n', '        return True\n'),
+>     ("Y10", WX, "the rest by str", '    return str(lv) == str(cv)\n', '    return True\n'),
+>     ("Y11", WX, "loader override value", '(vals.get(k) == LOADER_OVERRIDES[k] if k in LOADER_OVERRIDES', '(True if k in LOADER_OVERRIDES'),
+>     ("Y12", WX, "a loader failure refuses", '            p = [f"loader failed: {type(ex).__name__}: {ex}"]\n', '            p = []\n'),
+>     ("Y13", WX, "static checks the train list bytes", '"opt_rows",\n                  "train_list"):\n', '"opt_rows"):\n'),
+>     ("Y14", WX, "train list in the read set", '        if e.get("train_list") and e["train_list"] not in rs:', '        if False:'),
+>     ("Y15", WX, "loader reads the manifest train list", '    if tl != entry.get("train_list") or not os.path.isfile(tl) or sha256(tl) != entry.get("train_list_sha256"):\n', '    if False:\n'),
+>     ("Y16", WX, "selected rows digest keeps the order", '    r = np.asarray(rows, dtype=np.int64)\n', '    r = np.sort(np.asarray(rows, dtype=np.int64))\n'),
+>     ("Y17", WX, "digest covers non-persistent buffers", '    h.update({f"buffer:{k}": _tensor_digest(v) for k, v in m.named_buffers()})\n', '    h.update({f"buffer:{k}": _tensor_digest(v) for k, v in m.named_buffers() if k in m.state_dict()})\n'),
+>     ("Y18", WX, "digest includes dtype / shape", '    h = hashlib.sha256(f"{t.dtype}|{tuple(t.shape)}|".encode())\n', '    h = hashlib.sha256()\n'),
+>     ("Y19", WX, "main static refuses a config failure", '        return 1 if any(bad.values()) or any(cfg.values()) else 0\n', '        return 1 if any(bad.values()) else 0\n'),
+>     ("Y20", WX, "main real runs the config preflight", '    bad = static_check({"entries": e})[a.entry] + config_preflight({"entries": e})[a.entry]\n', '    bad = static_check({"entries": e})[a.entry]\n'),

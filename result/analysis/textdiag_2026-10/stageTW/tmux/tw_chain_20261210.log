@@ -1,0 +1,61 @@
+TMUX_RUN_START=2026-12-10 20:02:18  SESSION=tw_chain_20261210
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/chain_tw.sh 0 0\ 1\ 2\ 3\ 4\ 5 0\ 1\ 2 
+[chain] TW chain start 2026-12-10 20:02:18 KST; chain sha deaf90c96e32bfc93e340fd56d9828d2d89eae6d5d6b94bee79259b7a65d8928
+[chain] step 1 smoke start 2026-12-10 20:02:18 KST
+[tw] /home free 41612 MiB (floor 21500)
+[tw] smoke start 2026-12-10 20:02:34 KST; pins ec239b79181ce9aca085200fbba82b4d1ba879d5896df5bdc97c868cce9c5e5b; runner e51053fd2dab8cfe8e79997121bb6f28f6bd554ad30599a331e16c3d8559bf98; GPUs 0
+[tw] td1_flickr_V6fK64apG0PSBU0TW_smoke1_s42 rc=0 63 s 2026-12-10 20:03:37
+[tw] smoke ok 2026-12-10 20:03:57 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/out/smoke/SMOKE_OK.json
+[chain] step 1 smoke rc=0 2026-12-10 20:03:57 KST
+[chain] step 2 cells start 2026-12-10 20:03:57 KST
+[tw] /home free 41557 MiB (floor 27600)
+[tw] cells start 2026-12-10 20:04:13 KST; pins ec239b79181ce9aca085200fbba82b4d1ba879d5896df5bdc97c868cce9c5e5b; runner e51053fd2dab8cfe8e79997121bb6f28f6bd554ad30599a331e16c3d8559bf98; GPUs 0 1 2 3 4 5
+[tw] td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s43 rc=0 3401 s 2026-12-10 21:00:54
+[tw] td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s44 rc=0 3474 s 2026-12-10 21:02:07
+[tw] td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s42 rc=0 3498 s 2026-12-10 21:02:31
+[tw] td1_nus_V6fK64apG0PSBU0TW_N59_s44 rc=0 3608 s 2026-12-10 21:04:21
+[tw] td1_nus_V6fK64apG0PSBU0TW_N59_s43 rc=0 3630 s 2026-12-10 21:04:43
+[tw] td1_nus_V6fK64apG0PSBU0TW_N59_s42 rc=0 3686 s 2026-12-10 21:05:39
+[tw] td1_flickr_V6fK64apG0PSBU0TW_N59_s44 rc=0 1722 s 2026-12-10 21:33:03
+[tw] td1_flickr_V6fK64apG0PSBU0TW_N59_s43 rc=0 1756 s 2026-12-10 21:33:59
+[tw] td1_flickr_V6fK64apG0PSBU0TW_N59_s42 rc=0 1733 s 2026-12-10 21:34:32
+[tw] cells ok 2026-12-10 21:34:57 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/out/cells/CELLS_OK.json
+[tw] table written 2026-12-10 21:34:59 KST: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/out/table/TABLE_TW.md
+[chain] step 2 cells rc=0 2026-12-10 21:34:59 KST
+[chain] step 3 probe start 2026-12-10 21:34:59 KST
+[twp] start 2026-12-10 21:35:16 KST GPUs 0 1 2
+[twp] end 2026-12-10 21:42:04 KST: json 36 of 36, rc-0 probes 36
+[twp] table written 2026-12-10 21:42:24 KST: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/out/probe_table/PROBE_TW.md
+[chain] step 3 probe rc=0 2026-12-10 21:42:24 KST
+[chain] step 4 sr_manifest start 2026-12-10 21:42:24 KST
+[tw-sr-manifest] 36 entries -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/tw_sr_manifest.json sha256 8145037a16d0d8820114cfcc59b26e959dbcc9cee58e83ca9a5527427bb63f6d
+[chain] step 4 sr_manifest rc=0 2026-12-10 21:42:27 KST
+[chain] step 5 sr_pins start 2026-12-10 21:42:27 KST
+[tw-sr-pins] 308 entries (70 sources, 229 data, 8 own, + JSON); sources changed since PINS_BI (all equal to PINS_TR): ['/home/yschoi/gdna_textdiag/config.py', '/home/yschoi/gdna_textdiag/model_siglip2.py', '/home/yschoi/gdna_textdiag/models/semantic_router.py', '/home/yschoi/gdna_textdiag/train_siglip2.py']
+[tw-sr-pins] PINS_TWSR.txt f1c6af102373a73fd67c44e3516bb1410e9b6ae6f7e181842749562b8fd5bbf2  PINS_TWSR.json abeac75d31189b26a3f9e99270beada6794dddfcaa844955ed75439ad432e473  manifest 8145037a16d0d8820114cfcc59b26e959dbcc9cee58e83ca9a5527427bb63f6d
+[chain] step 5 sr_pins rc=0 2026-12-10 21:42:30 KST
+[chain] step 6 sr_run start 2026-12-10 21:42:30 KST (log sr/run_tw_sr.log)
+[chain] step 6 sr_run rc=0 2026-12-10 22:13:01 KST
+[t2sr-check] static BU0TW_flickr_s43_e059: ok
+[t2sr-check] static BU0TW_flickr_s44_e059: ok
+[t2sr-check] static: all 36 entries ok
+[twsr] preflight ok; start 2026-12-10 21:42:44 KST
+[twsr] stream coco_e44 rc=0
+[twsr] stream coco_e59 rc=0
+[twsr] stream nus_e9 rc=0
+[twsr] stream nus_e59 rc=0
+[twsr] stream flickr_e9 rc=0
+[twsr] stream flickr_e59 rc=0
+[twsr] post-run pins rc=0
+[tcx-cap] 288 files, total 136165850 bytes, cap 2147483648, missing 0 -> ok
+[tcx-cap] 144 files, total 497719 bytes, cap 209715200, missing 0 -> ok
+[twsr] output bytes 136864841
+[twsr] all done 2026-12-10 22:13:01 KST
+[chain] step 7 sr_report start 2026-12-10 22:13:01 KST
+[tw-sr-results] /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/TW_SR_RESULTS_20261210.json 75a1ca23f3c265a9993c5b6d3dc4c7f3bdd642bf57ad29682a1403f0e469ce9c
+[tw-sr-results] /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/TW_SR_RESULTS_20261210.md d52c0e8a3c5f277b89cad9f1928ea21d2ef502019b64ca2fa62ba51c384d1b30
+[chain] step 7 sr_report rc=0 2026-12-10 22:13:01 KST
+[chain] TW chain done 2026-12-10 22:13:01 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=7843
+TMUX_RUN_END=2026-12-10 22:13:01

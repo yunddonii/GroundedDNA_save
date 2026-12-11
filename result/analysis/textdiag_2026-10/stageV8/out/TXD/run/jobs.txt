@@ -1,0 +1,15 @@
+coco mideval TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+coco decoding TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+coco near TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+coco collision TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+coco usage TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+nus mideval TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+nus decoding TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+nus near TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+nus collision TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+nus usage TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+flickr25k mideval TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+flickr25k decoding TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+flickr25k near TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+flickr25k collision TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD
+flickr25k usage TXD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out TXD

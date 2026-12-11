@@ -1,0 +1,159 @@
+4a5
+> #   run_lr05.sh resume "<gpuA> <gpuB>"  amendment r2 (decision_sgp_decoder_order_20261105): smoke completion check -> label-only probe -> A0 decoder diagnostic (PYTHONHASHSEED 0, 1, 6; first pass stops) -> B0 decoder hash 0 -> B1 and A1 cells -> checks -> 8 scorer calls (decoder hash 0) -> summary -> status lines
+13a15
+> B0D="/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009"
+21a24,29
+> # one decoder call with PYTHONHASHSEED on this command only; an existing output is reused only if its log starts with the same hash line, otherwise refused (never a silent stale reuse)
+> dec_hs() { local hs=$1 d=$2 o=$3 n=flickr25k_base_s42 r; mkdir -p "$o" "$K/out/diag"
+>   if [ -s "$o/$n.json" ]; then head -1 "$o/$n.log" 2>/dev/null | grep -qx "\[hash\] PYTHONHASHSEED=$hs" || { echo "refusing stale decoder output without hash $hs: $o/$n.json"; return 1; }; return 0; fi
+>   echo "[hash] PYTHONHASHSEED=$hs" > "$o/$n.log"
+>   timeout 3600 nice -n 10 env PYTHONHASHSEED=$hs $ENVR $PY stageRA/postbio_score.py --mode BIOG -- stagePD/codon_word_decoding.py --slot2_field C_condition --slot3_field C_action --result_dir "$d" --caption_file $REF/$CAPF --out "$o/$n.json" >> "$o/$n.log" 2>&1; r=$?
+>   echo "$hs|$r|$d" >> "$K/out/diag/decoder_calls.txt"; return $r; }
+22a31
+>   if [ "$k" = decoding ] && [ -n "${DEC_HS:-}" ]; then dec_hs "$DEC_HS" "$d" "$o"; return $?; fi
+33c42
+< export -f rdir score; export PY RR K ENVR REF CAPF TA TB A0D TD
+---
+> export -f rdir score dec_hs; export PY RR K ENVR REF CAPF TA TB A0D TD
+72c81,98
+< *) echo "usage: run_lr05.sh smoke <gpu> | all \"<gpuA> <gpuB>\""; exit 2;;
+---
+> resume)
+>   note() { local now; now=$(date '+%Y-%m-%d %H:%M KST'); printf '\n=== %s — [status only, no scientific claim] fixed_sgp_lr05 r2: %s ===\n' "$now" "$1" >> $REPLY; printf '%s\n' "- $now: fixed_sgp_lr05 r2: $1" >> $STATE; }
+>   read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 2 ] || { echo "give 2 GPUs"; exit 2; }
+>   floorm 4100 resume || exit 1; gpufree "${G[@]}" || exit 1
+>   ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; rc=1; }
+>   { grep -qx "0|$TS" $K/out/cells.txt && ls -d $RR/*_$TS+bs+64+e+60+proj_lr+0.0005 >/dev/null 2>&1; } || { echo "smoke completion not found"; rc=1; }
+>   mkdir -p $K/out/diag; pass=""
+>   if [ $rc -eq 0 ]; then for hs in 0 1 6; do timeout 900 env PYTHONHASHSEED=$hs $ENVR $PY $K/vocab_probe_lr05.py --result_dir "$A0D" --caption_file $REF/$CAPF --slot2 C_condition --slot3 C_action --out $K/out/diag/vocab_probe_hs$hs.json > $K/out/diag/vocab_probe_hs$hs.log 2>&1 || { echo "label probe failed: hash $hs"; rc=1; break; }; done; fi
+>   if [ $rc -eq 0 ]; then for hs in 0 1 6; do dec_hs $hs "$A0D" $K/out/diag/hs$hs/decoding || { echo "decoder call failed: hash $hs"; rc=1; break; }
+>       if env -u PYTHONPATH $PY $K/summarize_lr05.py --parity-diag $hs; then pass=$hs; break; fi; done
+>     if [ $rc -eq 0 ] && [ -z "$pass" ]; then rc=1; note "A0 diagnostic: no hash of 0, 1, 6 reproduced the stored decoder output -> not resolved by this check; STOP (no training); $K/out/diag"; elif [ $rc -eq 0 ]; then note "A0 diagnostic: hash $pass reproduced the stored decoder output within 1e-6 (codon + codeword, 4 axes); gate passed; final comparison stays hash 0; continuing to B0 decoder and the 2 cells"; else note "A0 diagnostic: technical failure; STOP (no training); see lr05r2_cells.log"; fi; fi
+>   if [ $rc -eq 0 ]; then dec_hs 0 "$B0D" $K/out/hs0/B0/decoding || { echo "B0 decoder failed"; rc=1; }; fi
+>   if [ $rc -eq 0 ]; then floorm 4100 cells && gpufree "${G[@]}" || rc=1; fi
+>   if [ $rc -eq 0 ]; then cell ${G[0]} $TB 3600 & p1=$!; cell ${G[1]} $TA 3600 & p2=$!; wait $p1 || rc=1; wait $p2 || rc=1; env -u PYTHONPATH $PY $K/summarize_lr05.py --check-cells || rc=1; fi
+>   if [ $rc -eq 0 ]; then export DEC_HS=0; floorm 4100 scoring && batch new B1 A1 || rc=1; fi
+>   if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $K/summarize_lr05.py || rc=1; fi
+>   note "runner finished rc=$rc; summary (if rc 0): stageV6/fixed_sgp_lr05/SUMMARY_FIXED_SGP_LR05.md; log /data/yschoi/gdna_p3exec_authority/runs/lr05r2_cells.log";;
+> *) echo "usage: run_lr05.sh smoke <gpu> | all \"<gpuA> <gpuB>\" | resume \"<gpuA> <gpuB>\""; exit 2;;
+16c16,18
+< TAG = {"A0": A0T, "B1": TB, "A1": TA}
+---
+> TAG = {"A0": A0T, "B1": TB, "A1": TA, "B0": B0T}
+> B0N = "flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42__e009.json"
+> IDENT = ("caption_file", "caption_sha256", "n_train", "n_heldout", "axes", "vocab_sizes", "vocab_head", "alpha", "min_support", "dataset")
+54a57,133
+> def log_ok(json_path, hs):
+>     """The decoder's own log starts with its hash line and shows that the BIOG path fired."""
+>     lp = json_path[:-5] + ".log"
+>     if not os.path.exists(lp):
+>         return False
+>     t = open(lp).read()
+>     return t.startswith(f"[hash] PYTHONHASHSEED={hs}\n") and re.search(r"mode BIOG: deployment forwards [1-9]", t) is not None
+> 
+> 
+> def parity_diag(hs):
+>     """Amendment r2 gate: this hash's A0 decoder output reproduces the stored one (codon AND codeword own_slot, 4 axes, 1e-6), same identity fields, equal label-only vocabulary membership, gstrat parity. Writes diag/gate.json on a pass."""
+>     p = os.path.join(OUT, "diag", f"hs{hs}", "decoding", f"{G}_s{S}.json"); bad = []
+>     if not os.path.exists(p):
+>         print(f"A0 diagnostic hash {hs}: output missing"); return False
+>     f = json.load(open(p)); s = json.load(open(os.path.join(RA, "postbio", "decoding_BIOG", "flickr25k", A0N)))
+>     if not log_ok(p, hs):
+>         bad.append("log: hash line / BIOG line")
+>     if A0T not in str(f.get("result_dir")) or not str(f.get("result_dir")).endswith("e009") or f.get("result_dir") != s.get("result_dir"):
+>         bad.append("result_dir")
+>     bad += [f"identity {k}" for k in IDENT if f.get(k) != s.get(k)]
+>     val = {}
+>     for lv in ("codon", "codeword"):
+>         x, y = f[lv]["own_slot"], s[lv]["own_slot"]
+>         if len(x) != 4 or len(y) != 4:
+>             bad.append(f"{lv} own_slot length"); continue
+>         d = max(abs(float(a) - float(b)) for a, b in zip(x, y)); val[lv] = {"fresh": x, "stored": y, "max_diff": d}
+>         if not d <= 1e-6:
+>             bad.append(f"{lv} own_slot |diff| {d:.3e}")
+>     try:
+>         probes = {h: json.load(open(os.path.join(OUT, "diag", f"vocab_probe_hs{h}.json"))) for h in (0, 1, 6)}
+>         ms = {h: {ax: d["membership_sha256"] for ax, d in pr["axes"].items()} for h, pr in probes.items()}
+>         if len({json.dumps(m, sort_keys=True) for m in ms.values()}) != 1:
+>             bad.append("vocabulary membership differs across hashes")
+>     except (OSError, KeyError, ValueError) as e:
+>         bad.append(f"label probe: {e}")
+>     try:
+>         fg = json.load(open(os.path.join(OUT, "A0", "near", "gstrat", f"{G}_s{S}.json"))); sg = json.load(open(os.path.join(RA, "postbio", "BIOG", "cb2", A0N)))
+>         lf, ls = fg["codon"]["lexical"], sg["codon"]["lexical"]
+>         gd = max([abs(float(lf["S"]["value"]) - float(ls["S"]["value"]))] + [abs(float(lf["per_axis"][a]["lift_own"]) - float(ls["per_axis"][a]["lift_own"])) for a in AX])
+>         val["gstrat_max_diff"] = gd
+>         if not gd <= 1e-6:
+>             bad.append(f"gstrat |diff| {gd:.3e}")
+>     except (OSError, KeyError, ValueError) as e:
+>         bad.append(f"gstrat: {e}")
+>     print(f"A0 diagnostic hash {hs}: {val}; failures {bad}")
+>     if bad:
+>         return False
+>     json.dump({"reproduced_by_hash": hs, **val}, open(os.path.join(OUT, "diag", "gate.json"), "w"), indent=1)
+>     return True
+> 
+> 
+> def hs0_paths():
+>     n = f"{G}_s{S}.json"
+>     return {"B0": os.path.join(OUT, "hs0", "B0", "decoding", n), "A0": os.path.join(OUT, "diag", "hs0", "decoding", n), "B1": os.path.join(OUT, "B1", "decoding", n), "A1": os.path.join(OUT, "A1", "decoding", n)}
+> 
+> 
+> def apply_hs0(W):
+>     """Replace every arm's decoding AP by its PYTHONHASHSEED = 0 output, explicitly including the stored B0. Returns (problems, provenance)."""
+>     problems, prov, ref = [], {}, None
+>     for k, p in hs0_paths().items():
+>         if not os.path.exists(p):
+>             problems.append(f"{k}: missing {p}"); continue
+>         d = json.load(open(p))
+>         if not log_ok(p, 0):
+>             problems.append(f"{k}: log lacks the hash-0 / BIOG line")
+>         if TAG[k] not in str(d.get("result_dir")) or not str(d.get("result_dir")).endswith("e009"):
+>             problems.append(f"{k}: result_dir {d.get('result_dir')}")
+>         ids = json.dumps([d.get(x) for x in IDENT], sort_keys=True); ref = ref or ids
+>         if ids != ref:
+>             problems.append(f"{k}: caption / row / axis / vocabulary identity differs")
+>         own = (d.get("codon") or {}).get("own_slot")
+>         if not (SR.finite(own) and len(own) == 4):
+>             problems.append(f"{k}: own_slot not 4 finite values"); continue
+>         prov[k] = {"unhashed_or_stored": W[k]["dec"], "hash0": own}; W[k]["dec"] = own
+>     return problems, prov
+> 
+> 
+96a176,177
+>     if "--parity-diag" in sys.argv:
+>         sys.exit(0 if parity_diag(int(sys.argv[sys.argv.index("--parity-diag") + 1])) else 1)
+107a189,194
+>     if not os.path.exists(os.path.join(OUT, "diag", "gate.json")):
+>         print("INCOMPLETE: no diagnostic gate pass"); sys.exit(1)
+>     gate = json.load(open(os.path.join(OUT, "diag", "gate.json")))
+>     pr0, prov = apply_hs0(W)
+>     if pr0:
+>         print("INCOMPLETE:", pr0); sys.exit(1)
+117c204,206
+<          "Interaction limit: A0 was trained under amend19 and A1 under amend21; the source diff is default-off by code review, and no SGP training parity run exists.", "",
+---
+>          "Interaction limit: A0 was trained under amend19 and A1 under amend21; the source diff is default-off by code review, and no SGP training parity run exists.",
+>          "Decoding AP of ALL four arms below: PYTHONHASHSEED = 0 on the decoder only (amendment r2; fixed in advance). Other endpoints: B0 stored, A0 fresh without a hash, B1 / A1 fresh.",
+>          f"Diagnostic: hash {gate['reproduced_by_hash']} reproduced the stored A0 decoder output (codon max |diff| {gate['codon']['max_diff']:.1e}, codeword {gate['codeword']['max_diff']:.1e}). A fixed hash makes this comparison reproducible; AP itself stays tie-order dependent.", "",
+123a213,215
+>     L += ["", "## Decoder provenance (codon AP, 4 axes)", "", "| arm | earlier value (B0 stored; A0 fresh, no hash) | hash 0 (used) |", "|---|---|---|"]
+>     for k in ("B0", "A0"):
+>         L.append(f"| {k} | " + " / ".join(f"{v:.5f}" for v in prov[k]["unhashed_or_stored"]) + " | " + " / ".join(f"{v:.5f}" for v in prov[k]["hash0"]) + " |")
+139c231
+<     json.dump({"W": W, "D": D, "pairs": cp, "guard_A1_B1": g1, "guard_A1_B0": g0, "advance": adv, "pass": passed}, open(os.path.join(HERE, "summary_lr05.json"), "w"), indent=1, default=float)
+---
+>     json.dump({"W": W, "D": D, "pairs": cp, "guard_A1_B1": g1, "guard_A1_B0": g0, "advance": adv, "pass": passed, "decoder_provenance": prov, "gate": gate}, open(os.path.join(HERE, "summary_lr05.json"), "w"), indent=1, default=float)
+62a63,74
+> 
+> ## Amendment r2 (written 2026-11-05 11:43:09 KST, after the A0 parity stop and before any further call; decision_sgp_decoder_order_20261105)
+> State at this point: route smoke PASS; A0 x 4 scored (no hash set); parity failed on decoding AP only (primary -.00135, scene -1.9e-6; gstrat exact); stopped before training. 0 / 2 cells, 4 scorer calls. The failed status, logs and outputs are kept.
+> Hypothesis under test (strong, not yet confirmed): vocabulary tie order in stagePD/codon_word_decoding.py (string set -> Counter -> stable sort by count) follows PYTHONHASHSEED, and heldout_codon_decoding.label_ranking_ap (stable argsort) breaks score ties by it.
+> Diagnostic gate (at most 3 extra A0 decoder calls, in the order PYTHONHASHSEED = 0, 1, 6, stopping at the first pass): one call must reproduce the stored A0 output: codon own_slot on all four axes within 1e-6 AND codeword own_slot on all four axes within 1e-6
+> (a codeword difference without explanation = STOP). Also identical: caption file and sha, n_train, n_heldout, axes, vocab sizes and head, alpha, min_support, the A0 e009 checkpoint, the BIOG path having fired in that call's log. A label-only probe (no model) records each hash's vocabulary order and membership digests; membership must be equal. The gstrat parity (S4, own lift) stays required.
+> If none reproduces: "not resolved by this check"; STOP. That does not show the hash dependency is absent. No further hash, cell or tolerance.
+> Final comparison: PYTHONHASHSEED = 0 on the decoder of all four arms, fixed now regardless of which hash reproduces the stored value. A0 reuses the hash-0 diagnostic call; B0 gets one hash-0 decoder call; B1 / A1 decoder calls use hash 0. All four-axis AP and interaction readings use these outputs. The stored B0 decoder and the unhashed A0 decoder are kept and shown beside them. Every other endpoint keeps its source: B0 stored, A0 fresh unhashed, B1 / A1 fresh.
+> PYTHONHASHSEED is set only on the decoder command (and the label-only probe), never on training or any other scorer and never exported to the shell. The pinned scorer is not edited. Hash-0 and diagnostic outputs have their own paths; a decoder output whose log does not start with its hash line is refused, not reused.
+> Budget: 16 scorer calls in total including the 4 used (12 + at most 3 A0 diagnostic + 1 B0 decoder). Cells: only the 2 already authorized. The smoke is not repeated (same source; its completion is checked). Recipe, all guards, gain conditions, dataset, seed and the failure rule are unchanged. No official-test access.
+> Execution: new status / session / monitor names (lr05r2_cells, lr05r2_monitor; old status kept). The monitor starts before the diagnostic, counts the retained smoke and all /data output, keeps the same alert (4,500 / 1,800 MiB) and pause (4,100 / 2,000 MiB) limits, and pauses only python processes carrying this run's environment marker LR05R2_RUN=1, not anything matched by tag.
+> Limits of the reading: .00135 is one observed difference in one condition; it is neither an error bound for other datasets or axes nor a guard tolerance. A fixed hash makes the comparison reproducible, but AP stays tie-order dependent; a tie-aware AP would be a separate metric version. Past verdicts are not asserted unchanged without re-evaluation.

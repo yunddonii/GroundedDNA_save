@@ -1,0 +1,102 @@
+2,14c2,14
+< # (2026-12-10) Build stageTW/PINS_TW.txt once, on the frozen TR tree (derived from stageTR/make_pins_tr.sh). Path set (hashes computed now):
+< #   (a) every path of stageTR/PINS_TR.txt (source, caches, earlier command files and stage tools);
+< #   (b) the stage TW inputs: prereg, generator / checker / table / runner / chain / this builder, cmds/*.cmd, probe/*.py + run_probe_tw.sh,
+< #       sr/*.py + sr/*.sh + sr/*.diff (the SR manifest / PINS_TWSR do not exist yet; they are built in the chain and pinned by PINS_TWSR);
+< #   (c) the probe loader closure not already in (a): stageRA/router_probe.py (traced 12-10: 24 files, the other 22 are in PINS_TR);
+< #   (d) the SR inputs read before PINS_TWSR exists: stageBI/PINS_BI.json, stageSR/PINS_SR_attempt2_20261125.json, every source of
+< #       PINS_BI.json "sources" (current bytes), the stageBI stored BU0 codes + sidecars (bridge reference, 18 + 18) and the stageBI F2 score
+< #       JSONs (the BU0 cross-check input of tw_sr_results.py, 18);
+< #   (e) the BU0 base runs (9): run args.txt, log.csv, config.pt and, at P and L, epoch_ckpt/e<ep>/model_state_dict.pth + .runtime.json +
+< #       args.txt.
+< # A path listed in (b)-(e) that is already in (a) is kept once (counted, not an error). Excluded: out/, tmux records, __pycache__.
+< # Refuses an existing PINS_TW.txt, a missing / dangling / non-regular path, a duplicate path or an empty list; writes a temporary file,
+< # verifies it with sha256sum --check, then links it in place. Any failure exits nonzero and leaves no PINS_TW.txt.
+---
+> # (2026-12-11) Build stageTF/PINS_TF.txt once, on the frozen TR tree (derived from stageTW/make_pins_tw.sh). Path set (hashes computed now):
+> #   (a) every path of stageTW/PINS_TW.txt (source, caches, stage-TR / TW tools and inputs, the BU0 base runs at P and L);
+> #   (b) the stage TF inputs: prereg, generator / checker / table / runner / chain / this builder, their diffs, cmds/*.cmd, precheck/*,
+> #       sr/*.py + sr/*.sh + sr/*.diff + sr/precheck/* (the SR manifest / PINS_TFSR do not exist yet; built in the chain, pinned by PINS_TFSR);
+> #   (c) the SR v2.2 files: stageSR/sr_score_v22.py, sr_axes_v22.py, sr_contract_v22.py, v22_check/run_sandboxed.sh;
+> #   (d) the stage-TW SR inputs read before PINS_TFSR exists: the stored BU0 codes + sidecars (bridge, 18 + 18), the BU0TW codes + sidecars
+> #       (reference, 18 + 18), TW_SR_RESULTS_20261210.json, the Q2 rescore JSON, TABLE_TW.json, PROBE_TW.json, PINS_TWSR.json / .txt,
+> #       run_tw_sr.log (the v2.2 train-admission evidence);
+> # A path listed in (b)-(d) that is already in (a) is kept once (counted, not an error). Excluded: out/, tmux records, __pycache__, disk/,
+> # v1_preserved/ and sr/v1_preserved/ (superseded copies, kept for the record).
+> # v2 (2026-12-11, PREREGISTRATION_TF_AMEND1.md): adds PREREGISTRATION_TF_AMEND1.md to (b); v1 kept as v1_preserved/make_pins_tf_v1_d274afb7.sh.
+> # Refuses an existing PINS_TF.txt, a missing / dangling / non-regular path, a duplicate path or an empty list; writes a temporary file,
+> # verifies it with sha256sum --check, then links it in place. Any failure exits nonzero and leaves no PINS_TF.txt.
+17,20c17,18
+< L=$TD/stageTW
+< R=/home/yschoi/GroundedDNA/result
+< PY=/home/yschoi/.conda/envs/dna_hashing/bin/python
+< OUT=$L/PINS_TW.txt
+---
+> L=$TD/stageTF
+> OUT=$L/PINS_TF.txt
+22,24c20,22
+< TMP=$(mktemp "$L/.PINS_TW.XXXXXX")
+< LIST=$(mktemp "$L/.PINS_TW_paths.XXXXXX")
+< ADD=$(mktemp "$L/.PINS_TW_add.XXXXXX")
+---
+> TMP=$(mktemp "$L/.PINS_TF.XXXXXX")
+> LIST=$(mktemp "$L/.PINS_TF_paths.XXXXXX")
+> ADD=$(mktemp "$L/.PINS_TF_add.XXXXXX")
+26c24
+< awk '{print $2}' "$TD/stageTR/PINS_TR.txt" > "$LIST"
+---
+> awk '{print $2}' "$TD/stageTW/PINS_TW.txt" > "$LIST"
+28c26,29
+<   for f in PREREGISTRATION_TW.md gen_tw.py check_tw.py table_tw.py run_tw.sh chain_tw.sh make_pins_tw.sh; do echo "$L/$f"; done
+---
+>   for f in PREREGISTRATION_TF.md PREREGISTRATION_TF_AMEND1.md gen_tf.py check_tf.py check_tf_vs_tw.diff table_tf.py table_tf_vs_tw.diff run_tf.sh \
+>            run_tf_vs_tw.diff chain_tf.sh chain_tf_vs_tw.diff make_pins_tf.sh make_pins_tf_vs_tw.diff; do
+>     echo "$L/$f"
+>   done
+30c31
+<   find "$L/probe" -maxdepth 1 -type f \( -name '*.py' -o -name 'run_probe_tw.sh' \) | sort
+---
+>   find "$L/precheck" -maxdepth 1 -type f \( -name '*.py' -o -name '*.out' \) | sort
+32,35c33,34
+<   echo "$TD/stageRA/router_probe.py"
+<   echo "$TD/stageBI/PINS_BI.json"
+<   echo "$TD/stageSR/PINS_SR_attempt2_20261125.json"
+<   "$PY" -I -c 'import json,sys; print("\n".join(sorted(json.load(open(sys.argv[1]))["sources"])))' "$TD/stageBI/PINS_BI.json"
+---
+>   find "$L/sr/precheck" -maxdepth 1 -type f \( -name '*.py' -o -name '*.out' \) | sort
+>   for f in sr_score_v22.py sr_axes_v22.py sr_contract_v22.py v22_check/run_sandboxed.sh; do echo "$TD/stageSR/$f"; done
+38,54c37,40
+<     for e in $P 059; do for s in 42 43 44; do
+<       echo "$TD/stageBI/out/codes/$ds/e$e/BU0_${ds}_s$s.npz"
+<       echo "$TD/stageBI/out/codes/$ds/e$e/BU0_${ds}_s$s.json"
+<       echo "$TD/stageBI/out/score/F2/$ds/e$e/${ds}_BU0TKE_vs_BU0_s$s.json"
+<     done; done
+<   done
+<   for f in td1_coco_V6c1fK64apG0PSLT10W15 td1_nus_V6fK64apG0PS td1_flickr_V6fK64apG0PS; do
+<     case $f in *coco*) P=044 ;; *) P=009 ;; esac
+<     for s in 42 43 44; do
+<       mapfile -t m < <(ls -d $R/*_${f}BU0_N59_s${s}+bs+64+e+60+proj_lr+0.001 2>/dev/null)
+<       [ ${#m[@]} -eq 1 ] || { echo "[pins] BU0 run dir for $f s$s: ${#m[@]}" >&2; exit 4; }
+<       d=${m[0]}
+<       echo "$d/args.txt"; echo "$d/log.csv"; echo "$d/config.pt"
+<       for e in $P 059; do
+<         echo "$d/epoch_ckpt/e$e/model_state_dict.pth"; echo "$d/epoch_ckpt/e$e/model_state_dict.pth.runtime.json"; echo "$d/epoch_ckpt/e$e/args.txt"
+<       done
+<     done
+---
+>     for e in $P 059; do for a in BU0 BU0TW; do for s in 42 43 44; do
+>       echo "$TD/stageTW/sr/out/codes/$ds/e$e/${a}_${ds}_s$s.npz"
+>       echo "$TD/stageTW/sr/out/codes/$ds/e$e/${a}_${ds}_s$s.json"
+>     done; done; done
+55a42,48
+>   echo "$TD/stageTW/sr/TW_SR_RESULTS_20261210.json"
+>   echo "$TD/stageTW/analysis_20261210/out_q2/q2_flickr_rescore.json"
+>   echo "$TD/stageTW/out/table/TABLE_TW.json"
+>   echo "$TD/stageTW/out/probe_table/PROBE_TW.json"
+>   echo "$TD/stageTW/sr/PINS_TWSR.json"
+>   echo "$TD/stageTW/sr/PINS_TWSR.txt"
+>   echo "$TD/stageTW/sr/run_tw_sr.log"
+68c61
+< echo "[pins] wrote $OUT: $N paths ($(awk 'END{print NR}' "$TD/stageTR/PINS_TR.txt") from PINS_TR, $NA added of which $KEPT already in PINS_TR), sha256 $(sha256sum "$OUT" | cut -c1-64)"
+---
+> echo "[pins] wrote $OUT: $N paths ($(awk 'END{print NR}' "$TD/stageTW/PINS_TW.txt") from PINS_TW, $NA added of which $KEPT already in PINS_TW), sha256 $(sha256sum "$OUT" | cut -c1-64)"

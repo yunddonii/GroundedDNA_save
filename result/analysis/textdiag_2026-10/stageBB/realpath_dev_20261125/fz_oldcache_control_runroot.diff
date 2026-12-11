@@ -1,0 +1,52 @@
+--- a/fz_oldcache_control.py
++++ b/fz_oldcache_control.py
+@@ -22,7 +22,7 @@
+ The existing scorers are then run on the control directory exactly as on any checkpoint directory (run_bb.sh score_dir); the
+ difference FZ(new path) - FZ(old path) is the prefix-path effect with identical trained weights. The general load hook is unchanged.
+ The runtime sidecar of the source checkpoint is mandatory (exists, names the eXXX epoch and the checkpoint's sha256).
+-Usage: fz_oldcache_control.py --ckpt_dir <FZ run>/epoch_ckpt/eXXX --out_dir <new empty dir>"""
++Usage: fz_oldcache_control.py --ckpt_dir <FZ run>/epoch_ckpt/eXXX | <FZ run root> --out_dir <new empty dir>"""
+ import argparse, hashlib, json, os, re, shutil, sys
+ 
+ WT = "/home/yschoi/gdna_textdiag"
+@@ -71,6 +71,27 @@
+             "sinkhorn_schedule_horizon": r.sinkhorn_schedule_horizon, "checkpoint_sha256": r.checkpoint_sha256}
+ 
+ 
++
++def source_location_problem(ckpt_dir, src, rtj):
++    """None when the source sidecar belongs to this checkpoint location, else the reason. Two accepted forms:
++    (a) an epoch directory .../epoch_ckpt/eXXX whose sidecar epoch is XXX (unchanged rule);
++    (b) (2026-11-25, stage BB smokes keep only the final checkpoint) a run root holding args.txt, whose sidecar names THIS checkpoint
++        file (checkpoint_path, realpath) and an integer epoch. Anything else is refused."""
++    ep = rtj.get("checkpoint_epoch_zero_based")
++    m_ep = re.fullmatch(r"e(\d{3})", os.path.basename(os.path.normpath(ckpt_dir)))
++    if m_ep is not None:
++        if not isinstance(ep, int) or ep != int(m_ep.group(1)):
++            return f"sidecar epoch {ep} does not match the checkpoint directory {ckpt_dir}"
++        return None
++    if not os.path.isfile(os.path.join(ckpt_dir, "args.txt")):
++        return f"{ckpt_dir} is neither an eXXX epoch directory nor a run root with args.txt"
++    if os.path.realpath(str(rtj.get("checkpoint_path", ""))) != os.path.realpath(src):
++        return f"the run-root sidecar names {rtj.get('checkpoint_path')!r}, not {src}"
++    if not isinstance(ep, int) or ep < 0:
++        return f"the run-root sidecar has no integer epoch ({ep!r})"
++    return None
++
++
+ def main():
+     ap = argparse.ArgumentParser(); ap.add_argument("--ckpt_dir", required=True); ap.add_argument("--out_dir", required=True)
+     a = ap.parse_args()
+@@ -85,9 +106,9 @@
+     rt = src + ".runtime.json"
+     if not os.path.isfile(rt):
+         raise SystemExit(f"refusing: runtime sidecar missing: {rt}")
+-    rtj = json.load(open(rt)); m_ep = re.fullmatch(r"e(\d{3})", os.path.basename(os.path.normpath(a.ckpt_dir)))
+-    if m_ep is None or int(rtj.get("checkpoint_epoch_zero_based", -1)) != int(m_ep.group(1)):
+-        raise SystemExit(f"refusing: sidecar epoch {rtj.get('checkpoint_epoch_zero_based')} does not match the checkpoint directory {a.ckpt_dir}")
++    rtj = json.load(open(rt)); why = source_location_problem(a.ckpt_dir, src, rtj)
++    if why:
++        raise SystemExit(f"refusing: {why}")
+     if rtj.get("checkpoint_sha256") != sha(src):
+         raise SystemExit("refusing: the sidecar's checkpoint_sha256 differs from the checkpoint file")
+     sys.path.insert(0, os.environ.get("BB_SOURCE_TREE", WT))

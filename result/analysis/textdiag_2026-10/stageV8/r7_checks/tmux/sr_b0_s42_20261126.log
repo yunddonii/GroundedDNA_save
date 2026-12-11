@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-11-26 18:33:17  SESSION=sr_b0_s42_20261126
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag3/b0/run_b0.sh 
+[b0] preflight ok; start 2026-11-26 18:33:19 KST
+[b0] b0_target rc=0 30s end 2026-11-26 18:33:49 KST
+[b0] post-run pins rc=0
+[b0] output bytes 59341
+[b0] imported tree files 27; unpinned 0; hash differs from pin 0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=34
+TMUX_RUN_END=2026-11-26 18:33:51

@@ -1,0 +1,254 @@
+{
+ "dataset": "coco",
+ "score": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/score/coco/e059/coco_TF_vs_BU0_s44.json",
+  "sha256": "c45047b2619a870499706aa356fa75087cd02a75d48de17e38e0cc7dee0c42aa"
+ },
+ "sidecar": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/score/coco/e059/coco_TF_vs_BU0_s44.json.contract.json",
+  "sha256": "dba6fe5ebf999caa11e52bb07912371d86d6f52bab5397a4827bafe8a12cbc9b"
+ },
+ "inputs": {
+  "BU0TFS_s44": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/coco/e059/BU0TFS_coco_s44.npz",
+   "sha256": "1a51b16523513d62876f76aba4a78bb1bff24608c384d3c274cbddad1829778d"
+  },
+  "BU0TFD_s44": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/coco/e059/BU0TFD_coco_s44.npz",
+   "sha256": "6a74ceedf98cc9117bf52bf18c5c047fceff77481c69142bd98e4510b579be7e"
+  },
+  "BU0_s44": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/coco/e059/BU0_coco_s44.npz",
+   "sha256": "36337a986da1b239d057fcfd3f529a161bd9c2112789ba22c5037f50ef0b3fca"
+  }
+ },
+ "contract_state": "v2.2",
+ "own_axes": {
+  "O": 1,
+  "A": 3,
+  "L": 4,
+  "O-p": 1
+ },
+ "report_only": {
+  "O-p": 1
+ },
+ "train_admission": {
+  "dataset": "coco",
+  "train_txt": "/home/yschoi/GroundedDNA/dataset/MSCOCO/setting1/train.txt",
+  "train_txt_sha256": "23654f5427c93f84a36be133098db4eb9bcf0bdf311be5f205313c97e10fed41",
+  "rows": 10000,
+  "evidence": {
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/PINS_TWSR.txt": "f1c6af102373a73fd67c44e3516bb1410e9b6ae6f7e181842749562b8fd5bbf2",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/run_tw_sr.log": "280213f36e9f6f579bb9a1892c2a13ad71bbcf85c02b753b3a3ce152e926d3de"
+  },
+  "basis": "released stage-TW SR run 2026-12-10 (frozen build_axes overlap assertion)"
+ },
+ "gates": {
+  "sidecar names this score file": true,
+  "score inputs = given codes": true,
+  "score population check": true,
+  "contract v2.2 + train-only builder": true,
+  "recount = scorer pair block: BU0TFS_s44 O": true,
+  "recount = scorer pair block: BU0TFS_s44 A": true,
+  "recount = scorer pair block: BU0TFS_s44 L": true,
+  "recount = scorer pair block: BU0TFS_s44 O-p": true,
+  "recount = scorer pair block: BU0TFD_s44 O": true,
+  "recount = scorer pair block: BU0TFD_s44 A": true,
+  "recount = scorer pair block: BU0TFD_s44 L": true,
+  "recount = scorer pair block: BU0TFD_s44 O-p": true,
+  "recount = scorer pair block: BU0_s44 O": true,
+  "recount = scorer pair block: BU0_s44 A": true,
+  "recount = scorer pair block: BU0_s44 L": true,
+  "recount = scorer pair block: BU0_s44 O-p": true
+ },
+ "pass": true,
+ "this_sha256": "63338d0be23d8452052a3995c031897aa909210fee29d3442bdd4796c40a60af",
+ "pairs": {
+  "BU0TFS_s44": {
+   "O": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.06957115813879926,
+    "U1": 0.008023615126691986,
+    "precision": 0.8175582201886192,
+    "counts": {
+     "tp": 213341,
+     "sh": 3066515,
+     "hj": 260949,
+     "un": 5933485,
+     "hu": 47608,
+     "j": 9000000
+    }
+   },
+   "A": {
+    "own_slot": 3,
+    "report_only": false,
+    "E1": 0.17352090565117492,
+    "U1": 0.06649263726526465,
+    "precision": 0.24130969287182857,
+    "counts": {
+     "tp": 45539,
+     "sh": 262441,
+     "hj": 188716,
+     "un": 2153276,
+     "hu": 143177,
+     "j": 2415717
+    }
+   },
+   "L": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.36300998307815624,
+    "U1": 0.016068737843992847,
+    "precision": 0.6185247009808655,
+    "counts": {
+     "tp": 44835,
+     "sh": 123509,
+     "hj": 72487,
+     "un": 1720857,
+     "hu": 27652,
+     "j": 1844366
+    }
+   },
+   "O-p": {
+    "own_slot": 1,
+    "report_only": true,
+    "E1": 0.12922658917892146,
+    "U1": 0.01971296851914755,
+    "precision": 0.3752441387402827,
+    "counts": {
+     "tp": 97216,
+     "sh": 752291,
+     "hj": 259074,
+     "un": 8210737,
+     "hu": 161858,
+     "j": 8963028
+    }
+   }
+  },
+  "BU0TFD_s44": {
+   "O": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.06548345597526835,
+    "U1": 0.008662531379113624,
+    "precision": 0.7962015027457822,
+    "counts": {
+     "tp": 200806,
+     "sh": 3066515,
+     "hj": 252205,
+     "un": 5933485,
+     "hu": 51399,
+     "j": 9000000
+    }
+   },
+   "A": {
+    "own_slot": 3,
+    "report_only": false,
+    "E1": 0.14713783288434354,
+    "U1": 0.05006511009271454,
+    "precision": 0.2637294340215409,
+    "counts": {
+     "tp": 38615,
+     "sh": 262441,
+     "hj": 146419,
+     "un": 2153276,
+     "hu": 107804,
+     "j": 2415717
+    }
+   },
+   "L": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.3224542341043973,
+    "U1": 0.017865517006933174,
+    "precision": 0.5643474564262434,
+    "counts": {
+     "tp": 39826,
+     "sh": 123509,
+     "hj": 70570,
+     "un": 1720857,
+     "hu": 30744,
+     "j": 1844366
+    }
+   },
+   "O-p": {
+    "own_slot": 1,
+    "report_only": true,
+    "E1": 0.13043489819763895,
+    "U1": 0.018552414965915972,
+    "precision": 0.39178851206209525,
+    "counts": {
+     "tp": 98125,
+     "sh": 752291,
+     "hj": 250454,
+     "un": 8210737,
+     "hu": 152329,
+     "j": 8963028
+    }
+   }
+  },
+  "BU0_s44": {
+   "O": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.07361385807667661,
+    "U1": 0.012326819735787652,
+    "precision": 0.7552822379625199,
+    "counts": {
+     "tp": 225738,
+     "sh": 3066515,
+     "hj": 298879,
+     "un": 5933485,
+     "hu": 73141,
+     "j": 9000000
+    }
+   },
+   "A": {
+    "own_slot": 3,
+    "report_only": false,
+    "E1": 0.14403618337073856,
+    "U1": 0.04686254804307483,
+    "precision": 0.2725201681217513,
+    "counts": {
+     "tp": 37801,
+     "sh": 262441,
+     "hj": 138709,
+     "un": 2153276,
+     "hu": 100908,
+     "j": 2415717
+    }
+   },
+   "L": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.29652090131083564,
+    "U1": 0.018120041351489403,
+    "precision": 0.5401224098517808,
+    "counts": {
+     "tp": 36623,
+     "sh": 123509,
+     "hj": 67805,
+     "un": 1720857,
+     "hu": 31182,
+     "j": 1844366
+    }
+   },
+   "O-p": {
+    "own_slot": 1,
+    "report_only": true,
+    "E1": 0.14183208359531085,
+    "U1": 0.023116317085786573,
+    "precision": 0.3598605063726598,
+    "counts": {
+     "tp": 106699,
+     "sh": 752291,
+     "hj": 296501,
+     "un": 8210737,
+     "hu": 189802,
+     "j": 8963028
+    }
+   }
+  }
+ }
+}

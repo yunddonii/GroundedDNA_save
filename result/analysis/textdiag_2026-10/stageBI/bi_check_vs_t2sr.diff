@@ -1,0 +1,11 @@
+1c1,4
+< """T2CT SR checks (no model code). Copy of stageTCX/score/tcxsr_check.py with four changes (diff: t2sr_check_vs_tcxsr.diff):
+---
+> """BI SR checks (no model code). Copy of stageT2CT/score/t2sr_check.py with one change (diff: bi_check_vs_t2sr.diff): the manifest
+> schema is bi_manifest/1 (PREREGISTRATION_BI.md). Entry kinds used by BI: stored_code_gate (CURB = the bridge to the T2CT CURB codes,
+> gated: arrays bitwise, legacy mAP@R within 1e-9) and new_run (BU0, BU0TKE). Original header follows.
+> T2CT SR checks (no model code). Copy of stageTCX/score/tcxsr_check.py with four changes (diff: t2sr_check_vs_tcxsr.diff):
+38c41
+< SCHEMA = "t2sr_manifest/1"
+---
+> SCHEMA = "bi_manifest/1"

@@ -1,0 +1,5 @@
+builder e31127eb tests 6fe1f151
+baseline 0 5 passed in 0.83s
+verify of the new list removed: rc=1 detected=True :: 1 failed, 4 passed in 0.83s
+gate-1 PIN check removed: rc=1 detected=True :: 1 failed, 4 passed in 1.02s
+DETECTED 2/2

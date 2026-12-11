@@ -1,0 +1,620 @@
+--- stageFNE/run_fne.sh	2026-11-03 21:59:01.981947463 +0900
++++ stageV1/run_v1.sh	2026-11-05 14:02:58.486485891 +0900
+@@ -1,95 +1,93 @@
+ #!/usr/bin/env bash
+-# FNE-LEO (2026-11-03; decision_fne_leo_screen_20261103): smoke = P4 (pinned vs --fne off, Flickr 1 epoch, same GPU, sequential) + P6
+-# (--fne on, Flickr 1 epoch); all = the 3 fixed seed-42 cells (COCO T10W15 N44, NUS N9, Flickr N9) through stageL/run_queue_main.sh
+-# (run dirs moved to the main result/), then the existing scorer chain on the pre-specified final epoch (COCO e044, NUS / Flickr e009)
+-# through the DEFAULT path (FNE keeps the CURRENT architecture), then summarize_fne.py. Disk floor 4 GB free on /home at every stage.
+-#   run_fne.sh smoke "<gpuA> <gpuB>" | run_fne.sh all "<gpu> <gpu> <gpu>"     Exits with the failing status. No test, terminal or pin access.
++# T2-V1 (2026-11-05; decision_d1_completed_v1_conditional_20261105; PREREGISTRATION.md here). Copy of stageFNE/run_fne.sh + the hash-0 decoder and /data cell of run_lr05.sh; no FNE parts. Exits with the failing status.
++#   run_v1.sh preflight "<g> <g> <g>"   pins, no earlier status / run dir, monitor alive, GPUs idle, /home >= 4120 MiB (4100 reserve + 20 expected writes), /data >= 5000 MiB, start deadline 2026-11-06 12:30 KST
++#   run_v1.sh smoke <gpu>               V1 two-epoch Flickr smoke -> control two-epoch smoke (unchanged storage_entry), same GPU, sequential, each under smoke_probe.py -> summarize_v1.py --check-smoke (writes out/smoke_ok.json)
++#   run_v1.sh all "<g> <g> <g>"         refuses without out/smoke_ok.json -> COCO T10W15 N44, NUS N9, Flickr N9 (seed 42) -> --check-cells -> 12 scorers + NUS / COCO CURRENT decoder at hash 0 (14 calls) -> summarize_v1.py
++# Run dirs on /data/yschoi/gdna_fixedh_route/v1/result. Decoding AP always PYTHONHASHSEED=0 on the decoder only. No test, terminal or pin access; nothing moved or deleted; one pass, no retry.
+ set -u
+ TD=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10; cd $TD || exit 90
+-PY=/home/yschoi/.conda/envs/dna_hashing/bin/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stageFNE
+-B=/home/yschoi/GroundedDNA/result/analysis/textdiag_stageFNE_leo_20261103; Q=$TD/stageL/run_queue_main.sh; mkdir -p $B $O/out
++PYB=/home/yschoi/.conda/envs/dna_hashing/bin; PY=$PYB/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stageV1; K=$O; RR=/data/yschoi/gdna_fixedh_route/v1/result; mkdir -p $O/out
++REPLY=/home/yschoi/GroundedDNA/docs/research_supervision_20261031/experiment_reply.txt; STATE=$TD/STATE.md; ST=/data/yschoi/gdna_p3exec_authority/runs/v1_cells.status
+ ENVR="env -u PYTHONPATH -u POSTBIO_DUMP OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= GDNA_NUM_SEMANTIC_PARTS=5"
+-floor() { local fk; fk=$(df -k --output=avail /home | tail -1); [ "$fk" -ge $(( $1 * 1024 * 1024 )) ] || { echo "disk floor: < $1 GB free on /home ($((fk / 1024)) MB) at $2"; return 1; }; }
++TS=td1_flickr_V6fK64apG0PSV1CSMK1_s42; TC=td1_flickr_V6fK64apG0PSV1IDSMK1_s42
++note() { local now; now=$(date '+%Y-%m-%d %H:%M KST'); printf '\n=== %s — [status only, no scientific claim] stageV1: %s ===\n' "$now" "$1" >> $REPLY; printf '%s\n' "- $now: stageV1: $1" >> $STATE; }
++floorm() { local fm; fm=$(( $(df -k --output=avail /home | tail -1) / 1024 )); [ "$fm" -ge "$1" ] || { echo "disk floor: $fm MiB free on /home < $1 MiB at $2"; return 1; }; }
+ gpufree() { for g in "$@"; do u=$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i $g); nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -q "$u" && { echo "GPU $g busy"; return 1; }; done; return 0; }
+-tag() { case $1 in coco) echo td1_coco_V6c1fK64apG0PSLT10W15FNELEO_N44_s42;; nus) echo td1_nus_V6fK64apG0PSFNELEO_N9_s42;; flickr25k) echo td1_flickr_V6fK64apG0PSFNELEO_N9_s42;; esac; }
++tag() { case $1 in coco) echo td1_coco_V6c1fK64apG0PSLT10W15V1C_N44_s42;; nus) echo td1_nus_V6fK64apG0PSV1C_N9_s42;; flickr25k) echo td1_flickr_V6fK64apG0PSV1C_N9_s42;; esac; }
+ ep() { case $1 in coco) echo e044;; *) echo e009;; esac; }
+ grp() { case $1 in coco) echo coco_T10W15;; nus) echo nus_base;; flickr25k) echo flickr25k_base;; esac; }
+-rdir() { local M; mapfile -t M < <(ls -d $R/*_$1+bs+64+e+60+proj_lr+0.001 2>/dev/null); [ ${#M[@]} -eq 1 ] || return 1; echo "${M[0]}"; }
++rdir() { local M; mapfile -t M < <(ls -d $RR/*_$1+bs+64+e+60+proj_lr+0.001 2>/dev/null); [ ${#M[@]} -eq 1 ] || { echo "rdir $1: ${#M[@]} dirs" >&2; return 1; }; echo "${M[0]}"; }
++curd() { case $1 in coco) echo "$R/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044";; nus) echo "$R/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009";; esac; }
+ cfg() { case $1 in coco) REF=$C/mscoco_clip_tokens_s1_v6c1f; CAPF=captions_axes_v6r3a.jsonl; AXES=v6o; FIELD=C_other_object; EXTRA="";;
+   nus) REF=$C/nuswide_clip_tokens_s1_v6f; CAPF=captions_axes_v6r1.jsonl; AXES=v6c; FIELD=C_condition; EXTRA="";;
+   flickr25k) REF=$C/flickr25k_clip_tokens_s1_v6f; CAPF=captions_axes_v6r1.jsonl; AXES=v6c; FIELD=C_condition; EXTRA="--extra_rows_from_caption_file";; esac; }
+-score() { local ds=$1 k=$2 n d o; n=$(grp $ds)_s42; d=$(rdir $(tag $ds)) || return 1; d=$d/epoch_ckpt/$(ep $ds); cfg $ds; o=$O/out/FNELEO/$k; mkdir -p $o
++# one training cell; an earlier run dir with this tag anywhere is refused; a probe prefix is used only by the smokes
++cell() { local g=$1 t=$2 tmo=$3 pre=${4:-} CMD rc; CMD=$(cat $O/cmds/$t.cmd)
++  [ "$(ls -d $RR/*_$t+* /home/yschoi/gdna_textdiag/result/*_$t+* $R/*_$t+* 2>/dev/null | wc -l)" -eq 0 ] || { echo "$t: a run dir already exists"; return 1; }
++  ( echo "GPU=$g"; echo "CMD=$CMD"; echo "PROBE=$pre"; cd /home/yschoi/gdna_textdiag; echo "HEAD=$(git rev-parse --short HEAD)"; date
++    timeout --kill-after=60 "$tmo" env -u PYTHONPATH CUDA_VISIBLE_DEVICES="$g" GDNA_NUM_SEMANTIC_PARTS=5 $PYB/python $pre ${CMD#python }; rc=$?; echo "rc=$rc"; date; exit "$rc" ) > $O/out/$t.log 2>&1; rc=$?
++  echo "$rc|$t" >> $O/out/cells.txt; echo "=== $t rc=$rc $(date '+%F %T')"; return "$rc"; }
++# one decoder call with PYTHONHASHSEED=0 on this command only; an existing output is reused only if its log starts with the hash line, otherwise refused (never a silent stale reuse)
++dec0() { local ds=$1 d=$2 o=$3 n r; n=$(grp $ds)_s42; cfg $ds; mkdir -p "$o"
++  if [ -s "$o/$n.json" ]; then head -1 "$o/$n.log" 2>/dev/null | grep -qx "\[hash\] PYTHONHASHSEED=0" || { echo "refusing stale decoder output without hash 0: $o/$n.json"; return 1; }; return 0; fi
++  echo "[hash] PYTHONHASHSEED=0" > "$o/$n.log"
++  timeout 3600 nice -n 10 env PYTHONHASHSEED=0 $ENVR $PY stageRA/postbio_score.py --mode BIOG -- stagePD/codon_word_decoding.py --slot2_field $FIELD --slot3_field C_action --result_dir "$d" --caption_file $REF/$CAPF --out "$o/$n.json" >> "$o/$n.log" 2>&1; r=$?
++  echo "0|$r|$d" >> "$O/out/decoder_calls.txt"; return $r; }
++score() { local ds=$1 k=$2 n d o; n=$(grp $ds)_s42
++  if [ "$k" = curdec ]; then dec0 $ds "$(curd $ds)" $O/out/hs0/CURRENT/decoding; return $?; fi
++  d=$(rdir $(tag $ds)) || return 1; d=$d/epoch_ckpt/$(ep $ds); cfg $ds; o=$O/out/V1C/$k; mkdir -p $o
++  if [ "$k" = decoding ]; then dec0 $ds "$d" "$o"; return $?; fi
+   [ -s $o/$n.json ] && return 0
+   case $k in
+     mideval) timeout 7200 nice -n 10 $ENVR $PY stageRA/postbio_score.py --mode BIOG -- stagePD/offline_mideval.py --result_dir $d --out $o/$n.json > $o/$n.log 2>&1;;
+-    decoding) timeout 3600 nice -n 10 $ENVR $PY stageRA/postbio_score.py --mode BIOG -- stagePD/codon_word_decoding.py --slot2_field $FIELD --slot3_field C_action --result_dir $d --caption_file $REF/$CAPF --out $o/$n.json > $o/$n.log 2>&1;;
+     near) mkdir -p $o/gstrat; timeout 3600 nice -n 10 $ENVR $PY stageRA/codon_distance_sharing.py --dist_out $o/$n.json -- --axes $AXES --boot 200 --oracle_mix 0.0 1.0 --caption_file $REF/$CAPF --reference_text_cache $REF $EXTRA --result_dir $d --out $o/gstrat/$n.json > $o/$n.log 2>&1;;
+     collision) timeout 3600 nice -n 10 $ENVR $PY stageRA/collision_decomp.py --result_dir $d --out $o/$n.json > $o/$n.log 2>&1;;
+   esac; }
+-export -f tag ep grp rdir cfg score; export PY R C O ENVR TD
++export -f tag ep grp rdir curd cfg score dec0; export PY R RR C O ENVR TD
+ rc=0
+ case ${1:-} in
++preflight)
++  read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
++  ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; exit 1; }
++  [ ! -e $ST ] || { echo "$ST already exists"; exit 1; }
++  [ "$(ls -d $RR/*V1C* $RR/*V1ID* 2>/dev/null | wc -l)" -eq 0 ] || { echo "a V1 run dir already exists"; exit 1; }
++  [ ! -e $O/out/cells.txt ] && [ ! -e $O/out/smoke_ok.json ] || { echo "earlier stageV1 output exists"; exit 1; }
++  pgrep -f "stageV1/monitor_v1.sh" > /dev/null || { echo "monitor not running"; exit 1; }
++  floorm 4120 preflight || exit 1
++  fd=$(( $(df -k --output=avail /data | tail -1) / 1024 )); [ "$fd" -ge 5000 ] || { echo "/data free $fd MiB < 5000"; exit 1; }
++  gpufree "${G[@]}" || exit 1
++  [ "$(date '+%Y%m%d%H%M')" -le 202611061230 ] || { echo "past the latest start 2026-11-06 12:30 KST"; exit 1; }
++  echo "preflight ok: GPUs ${G[*]}; /home free $(( $(df -k --output=avail /home | tail -1) / 1024 )) MiB; /data free $fd MiB";;
+ smoke)
+-  read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 2 ] || { echo "give 2 GPUs"; exit 2; }
+-  floor 5 smoke || exit 1; gpufree "${G[@]}" || exit 1
+-  S=$O/smoke; SB=$B/smoke; mkdir -p $SB
+-  bash $Q ${G[0]} $SB 1800 $S/td1_flickr_FNEP4pinSMK1_s42.cmd $S/td1_flickr_FNEP4offSMK1_s42.cmd > $SB/queue_gpu${G[0]}.log 2>&1 & pA=$!
+-  bash $Q ${G[1]} $SB 1800 $S/td1_flickr_FNEP6onSMK1_s42.cmd > $SB/queue_gpu${G[1]}.log 2>&1 & pB=$!
+-  wait $pA || rc=1; wait $pB || rc=1
+-  $PY - <<'PYEOF' || rc=1
+-import csv, glob, json, math, sys
+-R = "/home/yschoi/GroundedDNA/result"
+-def rd(t):
+-    m = glob.glob(f"{R}/*_{t}+bs+64+e+60+proj_lr+0.001"); assert len(m) == 1, (t, m); return m[0]
+-pin, off, on = rd("td1_flickr_FNEP4pinSMK1_s42"), rd("td1_flickr_FNEP4offSMK1_s42"), rd("td1_flickr_FNEP6onSMK1_s42")
+-assert len({pin, off, on}) == 3
+-rows = lambda d: list(csv.DictReader(open(d + "/log.csv")))
+-a, b = rows(pin), rows(off)
+-ok4 = len(a) == len(b) > 0 and list(a[0]) == list(b[0]) and all(x == y for x, y in zip(a, b))
+-print("P4 flag-off parity (log.csv rows / columns / values identical):", ok4, len(a), "rows", len(a[0]) if a else 0, "columns")
+-if not ok4:
+-    for x, y in zip(a, b):
+-        for k in x:
+-            if x[k] != y.get(k):
+-                print("  differs", k, x[k], y.get(k))
+-import re
+-args = {}
+-for line in open(on + "/args.txt"):
+-    mm = re.match(r"^([A-Za-z0-9_]+)-+(.*)$", line.strip())
+-    if mm:
+-        args[mm.group(1)] = mm.group(2)
+-c = rows(on); last = c[-1]
+-fin = lambda v: v not in (None, "") and math.isfinite(float(v))
+-evk = [k for k in last if k.startswith("eval_")]
+-st = json.load(open(on + "/fne_stats.json")); en = json.load(open(on + "/fne_entry.json"))
+-ep = sorted(st["per_epoch"]); sh = {m: round(v["masked_share"], 4) for m, v in st["per_epoch"][ep[-1]].items()}
+-calls = {m: v["calls"] for m, v in st["per_epoch"][ep[-1]].items()}
+-chk = {"siglip_cos": args.get("hash_target_mode") == "siglip_cos", "gumbel off": args.get("use_gumbel_softmax") == "False",
+-       "5 slots": args.get("num_semantic_parts") == "5", "train loss finite": fin(last.get("train_loss")),
+-       "eval_mAP / eval_mAP_at_R finite": fin(last.get("eval_mAP")) and fin(last.get("eval_mAP_at_R")),
+-       "bound": en["bound"] is True, "relation sha": en["relation_sha256"] == st["relation_meta"]["npz_sha256"],
+-       "4 axes masked, calls equal": len(sh) == 4 and len(set(calls.values())) == 1 and min(calls.values()) > 0,
+-       "masked share in (0, .5)": all(0 < v < 0.5 for v in sh.values())}
+-print("P6 on smoke:", json.dumps(chk), "masked share", sh, "calls", calls, "all-masked anchors", {m: v["all_masked_anchors"] for m, v in st["per_epoch"][ep[-1]].items()})
+-sys.exit(0 if ok4 and all(chk.values()) else 1)
+-PYEOF
+-  ;;
++  g=${2:-}; [ -n "$g" ] || { echo "give a GPU"; exit 2; }; gpufree $g || exit 1; floorm 4100 smoke || exit 1
++  ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; exit 1; }
++  P=$O/out/smoke_probe; mkdir -p $P
++  cell $g $TS 1800 "$O/smoke_probe.py --expect clean --out $P/$TS.json --" || rc=1
++  if [ $rc -eq 0 ]; then floorm 4100 control || rc=1; fi
++  if [ $rc -eq 0 ]; then cell $g $TC 1800 "$O/smoke_probe.py --expect aug0 --out $P/$TC.json --" || rc=1; fi
++  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_v1.py --check-smoke || rc=1; fi;;
+ all)
+   read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
+-  floor 5 launch || exit 1; gpufree "${G[@]}" || exit 1
++  [ -s $O/out/smoke_ok.json ] || { echo "no passed smoke: out/smoke_ok.json is missing"; exit 1; }
++  floorm 4100 launch || exit 1; gpufree "${G[@]}" || exit 1
++  ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; exit 1; }
++  note "smoke passed; launching 3 full cells on GPUs ${G[*]}"
+   i=0; pids=()
+-  for ds in coco nus flickr25k; do bash $Q ${G[$i]} $B 10800 $O/cmds/$(tag $ds).cmd > $O/out/queue_gpu${G[$i]}.log 2>&1 & pids+=($!); i=$((i + 1)); done
++  for ds in coco nus flickr25k; do tmo=3600; [ $ds = coco ] && tmo=10800; cell ${G[$i]} $(tag $ds) $tmo & pids+=($!); i=$((i + 1)); done
+   for p in "${pids[@]}"; do wait $p || rc=1; done
+-  nt=0; for ds in coco nus flickr25k; do d=$(rdir $(tag $ds)) && [ -s $d/epoch_ckpt/$(ep $ds)/model_state_dict.pth ] && [ -s $d/fne_stats.json ] && nt=$((nt + 1)); done
+-  echo "trained: $nt of 3"; [ $nt -eq 3 ] || { echo "run_fne all rc=1 $(date '+%F %T')"; exit 1; }
+-  floor 4 scoring || exit 1
+-  J=$O/jobs_42.txt; : > $J
+-  for ds in coco nus flickr25k; do for k in mideval decoding near collision; do echo "$ds $k" >> $J; done; done
+-  xargs -P 12 -L 1 bash -c 'score "$0" "$1"' < $J || rc=1
+-  for k in mideval decoding near collision; do n=0; for ds in coco nus flickr25k; do [ -s $O/out/FNELEO/$k/$(grp $ds)_s42.json ] && n=$((n + 1)); done
+-    echo "scored $k: $n of 3"; [ $n -eq 3 ] || rc=1; done
+-  floor 4 summary || rc=1
+-  env -u PYTHONPATH $PY $O/summarize_fne.py || rc=1;;
+-*) echo "usage: run_fne.sh smoke \"<gpuA> <gpuB>\" | all \"<g> <g> <g>\""; exit 2;;
++  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_v1.py --check-cells || rc=1; fi
++  if [ $rc -eq 0 ]; then floorm 4100 scoring || rc=1; fi
++  if [ $rc -eq 0 ]; then
++    J=$O/jobs_v1.txt; : > $J
++    for ds in coco nus flickr25k; do for k in mideval decoding near collision; do echo "$ds $k" >> $J; done; done; echo "nus curdec" >> $J; echo "coco curdec" >> $J
++    xargs -P 12 -L 1 bash -c 'score "$0" "$1"' < $J || rc=1
++    for k in mideval decoding near collision; do n=0; for ds in coco nus flickr25k; do [ -s $O/out/V1C/$k/$(grp $ds)_s42.json ] && n=$((n + 1)); done; echo "scored $k: $n of 3"; [ $n -eq 3 ] || rc=1; done
++    n=0; for ds in nus coco; do [ -s $O/out/hs0/CURRENT/decoding/$(grp $ds)_s42.json ] && n=$((n + 1)); done; echo "CURRENT decoder hash 0: $n of 2"; [ $n -eq 2 ] || rc=1
++    n=$(wc -l < $O/out/decoder_calls.txt); echo "decoder calls: $n (budget 5)"; [ "$n" -eq 5 ] || rc=1
++  fi
++  if [ $rc -eq 0 ]; then floorm 4100 summary || rc=1; fi
++  if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_v1.py || rc=1; fi
++  note "runner finished rc=$rc; summary (if rc 0): stageV1/SUMMARY_V1.md; log /data/yschoi/gdna_p3exec_authority/runs/v1_cells.log";;
++*) echo "usage: run_v1.sh preflight \"<g> <g> <g>\" | smoke <gpu> | all \"<g> <g> <g>\""; exit 2;;
+ esac
+-echo "run_fne $1 rc=$rc $(date '+%F %T')"; exit "$rc"
++echo "run_v1 ${1:-} rc=$rc $(date '+%F %T')"; exit "$rc"
+--- stageFNE/summarize_fne.py	2026-11-03 22:48:49.149613494 +0900
++++ stageV1/summarize_v1.py	2026-11-05 14:00:03.478444843 +0900
+@@ -1,31 +1,33 @@
+-"""FNE-LEO summary (2026-11-03; decision_fne_leo_screen_20261103, owner protocol 21:36 B4). CURRENT = the existing seed-42 parent outputs
+-(summarize_rcd.read; the paired control, no new control run); FNELEO = the from-scratch seed-42 run scored by the existing chain (default path).
+-Same validation queries -> full opt_train DB, final global-first BIOG. Per dataset, full unrounded finite paired values govern:
+-  guard: mAP delta >= -.008; U/N delta >= -.05; S4 delta >= 0; own-lift rel >= -.05 every axis; decoding AP delta >= -.005 every axis;
+-         near P(share | d = 1) rel >= -.05 every axis; validity 1.0 / 15.
+-  collision-improvement claim only if U/N up AND pair down; tuple / RAW / BIOG U/N; unrelated collisions with three DISTINCT probabilities:
+-  P(collision | no shared label), P(no shared label | collision), P(collision AND no shared label) (labels = evaluation only).
+-  realized exclusion: last-epoch masked share of negatives per axis, min retained negatives per anchor, all-masked anchors (fne_stats.json).
+-A guard pass = screen eligibility / preservation, not efficacy or adoption; effect sizes and remaining losses are reported with it. Any
+-missing / non-finite input -> INCOMPLETE (never PASS). Exit 0 = complete, 1 = incomplete."""
+-import glob, json, os, sys
++"""T2-V1 summary (2026-11-05; decision_d1_completed_v1_conditional_20261105; copy of stageFNE/summarize_fne.py without the FNE statistics, plus the hash-0 decoder of summarize_lr05.py).
++  summarize_v1.py --check-smoke   two smokes: path / args / finite / compact checks and the actual first-batch input check -> out/smoke_ok.json
++  summarize_v1.py --check-cells   exact recipe / epoch / finite / cell-exit checks of the 3 full cells
++  summarize_v1.py                 CURRENT vs V1 on final BIOG, per dataset. Exit 0 = complete, 1 = incomplete.
++CURRENT = the existing seed-42 parent outputs (summarize_rcd.read), with decoding AP replaced by the PYTHONHASHSEED = 0 output. V1 decoding AP is hash 0 too.
++Screen: mAP delta >= -.008; U/N delta >= -.05; S4 delta >= 0; own-lift rel >= -.05 every axis; decoding AP delta >= -.005 every axis; near P(share | d = 1) rel >= -.05 every axis; validity 1.0 / 15.
++Advance additionally: U/N delta >= +.010 and pair down. One seed is a screen, not adoption. Any missing / non-finite input or identity failure -> INCOMPLETE, never a performance FAIL."""
++import csv, glob, json, math, os, re, sys
+ import numpy as np
+ 
+-HERE = os.path.dirname(os.path.abspath(__file__)); TDIR = os.path.dirname(HERE); RA = os.path.join(TDIR, "stageRA")
++HERE = os.path.dirname(os.path.abspath(__file__)); TDIR = os.path.dirname(HERE); RA = os.path.join(TDIR, "stageRA"); OUT = os.path.join(HERE, "out")
+ sys.path.insert(0, RA)
+ import summarize_rcd as SR                                    # noqa: E402
+-RCD_O = SR.O; ARM = "FNELEO"
+-GROUPS = ("coco_T10W15", "nus_base", "flickr25k_base"); RES = "/home/yschoi/GroundedDNA/result"
+-TAG = {"coco_T10W15": "td1_coco_V6c1fK64apG0PSLT10W15FNELEO_N44_s42", "nus_base": "td1_nus_V6fK64apG0PSFNELEO_N9_s42", "flickr25k_base": "td1_flickr_V6fK64apG0PSFNELEO_N9_s42"}
+-AXN = ("primary", "slot 2", "action", "scene")
+-EPOCHS = {"coco_T10W15": 44, "nus_base": 9, "flickr25k_base": 9}; STEPS = {"coco_T10W15": 140, "nus_base": 147, "flickr25k_base": 70}   # len(opt) // 64
+-BUNDLE = "/home/yschoi/GroundedDNA/result/analysis/textdiag_stageFNE_leo_20261103"
+-RECORDED = "calls, anchors, neg_total, neg_masked, masked_share, min_retained, all_masked_anchors, loss_masked_mean, loss_unmasked_mean"
+-UNRECORDED = "empty-element anchor counts, mean positive probability (promised in B2, not saved by fne_core; no rerun)"
++RCD_O = SR.O; ARM = "V1C"; RR = "/data/yschoi/gdna_fixedh_route/v1/result"; RES = "/home/yschoi/GroundedDNA/result"; SUF = "+bs+64+e+60+proj_lr+0.001"
++GROUPS = ("coco_T10W15", "nus_base", "flickr25k_base"); AXN = ("primary", "slot 2", "action", "scene")
++TAG = {"coco_T10W15": "td1_coco_V6c1fK64apG0PSLT10W15V1C_N44_s42", "nus_base": "td1_nus_V6fK64apG0PSV1C_N9_s42", "flickr25k_base": "td1_flickr_V6fK64apG0PSV1C_N9_s42"}
++PARENT = {"coco_T10W15": "td1_coco_V6c1fK64apG0PSLT10W15_N44_s42", "nus_base": "td1_nus_V6fK64apG0PS_N9_s42", "flickr25k_base": "td1_flickr_V6fK64apG0PS_N9_s42"}
++EPOCHS = {"coco_T10W15": 44, "nus_base": 9, "flickr25k_base": 9}
++TS, TC = "td1_flickr_V6fK64apG0PSV1CSMK1_s42", "td1_flickr_V6fK64apG0PSV1IDSMK1_s42"; SMOKE_BATCHES = 2 * 70
++CUR_HS0 = {"coco_T10W15": os.path.join(OUT, "hs0", "CURRENT", "decoding", "coco_T10W15_s42.json"), "nus_base": os.path.join(OUT, "hs0", "CURRENT", "decoding", "nus_base_s42.json"),
++           "flickr25k_base": os.path.join(TDIR, "stageV6", "fixed_sgp_lr05", "out", "hs0", "B0", "decoding", "flickr25k_base_s42.json")}
++IDENT = ("caption_file", "caption_sha256", "n_train", "n_heldout", "axes", "vocab_sizes", "vocab_head", "alpha", "min_support", "dataset")
++PATHS = {"date", "save_result_path", "save_log_path", "save_model_state_path", "tag"}
++NEW_NF = {"anchor_ss_source": "image", "routing_space": "adapted", "lambda_ground_distill": "0.0", "routing_plan_detach_pool": "False", "routing_sparse_ot_gamma_per_eps": "None", "ema_writer": "caption",
++          "cibhash_slot_negatives": "none", "plan_distill_select": "all", "plan_distill_keep": "1.0"}
++ONLY_NEW = {"coco_T10W15": {"ema_writer": "caption"}, "nus_base": NEW_NF, "flickr25k_base": NEW_NF}   # flags added to the parser after the parent ran, at their defaults (replayed from the FNE and SGP args)
+ 
+ 
+ def read(g, which):
+-    SR.O = RCD_O if which == "CURRENT" else os.path.join(HERE, "out", which)
++    SR.O = RCD_O if which == "CURRENT" else os.path.join(OUT, which)
+     try:
+         return SR.read(g, 42, which)
+     finally:
+@@ -37,7 +39,7 @@
+ 
+ 
+ def coll(g, which):
+-    p = os.path.join(RA, "collision", f"{g}_s42.json") if which == "CURRENT" else os.path.join(HERE, "out", which, "collision", f"{g}_s42.json")
++    p = os.path.join(RA, "collision", f"{g}_s42.json") if which == "CURRENT" else os.path.join(OUT, which, "collision", f"{g}_s42.json")
+     return jl(p)
+ 
+ 
+@@ -71,34 +73,169 @@
+                       for k in ("P(coll | no shared label)", "P(no shared label | coll)", "P(coll AND no shared label)")) + f" [{p['colliding_pairs']} colliding pairs]"
+ 
+ 
+-def stat_ok(v, steps):
+-    try:
+-        nums = [v[k] for k in ("calls", "anchors", "neg_total", "neg_masked", "min_retained", "all_masked_anchors", "masked_share", "loss_masked_mean", "loss_unmasked_mean")]
+-    except KeyError:
+-        return False
+-    if not all(fin(x) and float(x) >= 0 for x in nums):
+-        return False
+-    return (v["calls"] == steps and v["neg_masked"] <= v["neg_total"] and v["all_masked_anchors"] <= v["anchors"] and float(v["min_retained"]).is_integer()
+-            and 0 <= v["masked_share"] <= 1)
+-
+-
+ def cell_rc0(tag):
+-    p = os.path.join(BUNDLE, "cells.txt")
++    p = os.path.join(OUT, "cells.txt")
+     if not os.path.exists(p):
+         return False
+-    rcs = [ln.split("|", 2)[0] for ln in open(p) if ln.split("|", 2)[1:2] == [tag]]
+-    return bool(rcs) and rcs[-1] == "0"
++    rcs = [ln.strip().split("|", 1)[0] for ln in open(p) if ln.strip().split("|", 1)[1:] == [tag]]
++    return len(rcs) == 1 and rcs[0] == "0"
+ 
+ 
+-def run_dir(g):
+-    m = glob.glob(os.path.join(RES, f"*_{TAG[g]}+bs+64+e+60+proj_lr+0.001"))
++def run_dir(tag):
++    m = glob.glob(os.path.join(RR, f"*_{tag}{SUF}"))
+     return m[0] if len(m) == 1 else None
+ 
+ 
++def parent_dir(g):
++    m = glob.glob(os.path.join(RES, f"*_{PARENT[g]}{SUF}"))
++    return m[0] if len(m) == 1 else None
++
++
++def args_of(d):
++    a = {}
++    for line in open(os.path.join(d, "args.txt")):
++        mm = re.match(r"^([A-Za-z0-9_]+)-+(.*)$", line.strip())
++        if mm:
++            a[mm.group(1)] = mm.group(2)
++    return a
++
++
++def args_bad(a, p, allowed, only_new):
++    """Every parent key equal except the allowed ones; keys the parent lacks are exactly the known parser additions at their defaults."""
++    bad = {k: (p[k], a.get(k)) for k in p if k not in allowed and a.get(k) != p[k]}
++    extra = {k: a[k] for k in a if k not in p}
++    if extra != only_new:
++        bad["parser additions"] = (only_new, extra)
++    for k, v in {"hash_target_mode": "siglip_cos", "use_gumbel_softmax": "False", "num_semantic_parts": "5", "random_seed": "42", "proj_lr": "0.001"}.items():
++        if a.get(k) != v:
++            bad[k] = (v, a.get(k))
++    return bad
++
++
++def log_rows(d):
++    return list(csv.DictReader(open(os.path.join(d, "log.csv"))))
++
++
++def train_finite(rows):
++    return bool(rows) and all(math.isfinite(float(v)) for r in rows for k, v in r.items() if k.startswith("train_") and v not in ("", None))
++
++
++def identity_same(d, g):
++    ref, idn = jl(os.path.join(parent_dir(g), "run_identity.json")), jl(os.path.join(d, "run_identity.json"))
++    if not ref or not idn:
++        return {"run_identity.json present": False}
++    return {k: idn.get(k) == ref.get(k) for k in ("eval_cache", "feature_cache", "dataset", "seed", "val_split_ratio")}
++
++
++def probe_judge(v, c, batches):
++    """V1 and control first-batch inputs. Each run is the other's positive control. Log rows are deliberately not used. Returns {check: bool}."""
++    chk = {}
++    for name, p, first, other in (("V1", v, "clean", "aug0"), ("control", c, "aug0", "clean")):
++        f = p.get("first_batch", {}).get("forwards", [])
++        chk[f"{name}: exactly 2 forwards on the first train batch"] = len(f) == 2
++        if len(f) != 2:
++            continue
++        both = lambda x, view: x["eq"][view]["tokens"] and x["eq"][view]["global"]
++        none = lambda x, view: not x["eq"][view]["tokens"] and not x["eq"][view]["global"]
++        chk[f"{name}: forward 1 tokens and global == {first}"] = both(f[0], first)
++        chk[f"{name}: forward 1 != {other}"] = none(f[0], other)
++        chk[f"{name}: forward 1 != aug1"] = none(f[0], "aug1")
++        chk[f"{name}: forward 2 tokens and global == aug1"] = both(f[1], "aug1")
++        chk[f"{name}: forward 2 != clean and != aug0"] = none(f[1], "clean") and none(f[1], "aug0")
++        rows = p["first_batch"].get("rows_clean_ne_aug0", {})
++        chk[f"{name}: clean differs from aug0 in >= 1 row, tokens and global"] = rows.get("tokens", 0) >= 1 and rows.get("global", 0) >= 1
++        chk[f"{name}: every train batch has exactly 2 forwards"] = p.get("forwards_per_batch_set") == [2]
++        chk[f"{name}: train batches {batches}, train forwards {2 * batches}"] = p.get("train_batches") == batches and p.get("train_forwards") == 2 * batches
++        chk[f"{name}: probe left the RNG states unchanged"] = p.get("rng_unchanged_by_probe") is True
++        rv = p.get("revive_step_before_f1_f2_and_next_batch", [])
++        chk[f"{name}: EMA forward counter +1 per forward on the first batch"] = len(rv) == 3 and None not in rv and rv[1] - rv[0] == 1 and rv[2] - rv[1] == 1
++    fv, fc = v.get("first_batch", {}).get("fingerprints"), c.get("first_batch", {}).get("fingerprints")
++    chk["same first-batch input fingerprints in V1 and control (no row IDs: fingerprint consistency only)"] = bool(fv) and fv == fc
++    chk["same eval forward count"] = v.get("eval_forwards") == c.get("eval_forwards")
++    return chk
++
++
++def check_smoke():
++    """Existing path / args / finite / compact checks on both runs, then the input check."""
++    g = "flickr25k_base"; p = args_of(parent_dir(g)); ok = True; res = {}
++    probes = {}
++    for t, name in ((TS, "V1"), (TC, "control")):
++        d = run_dir(t); other = glob.glob(f"/home/yschoi/gdna_textdiag/result/*_{t}+*") + glob.glob(f"{RES}/*_{t}+*")
++        chk = {"one run dir on the /data route": bool(d) and d.startswith(RR + "/"), "no run dir on /home": not other, "cell rc 0": cell_rc0(t)}
++        if d:
++            a = args_of(d); bad = args_bad(a, p, PATHS | {"stop_after_epoch", "eval_every"}, ONLY_NEW[g]); rows = log_rows(d); last = rows[-1] if rows else {}
++            sz = os.path.getsize(os.path.join(d, "model_state_dict.pth")) / 1048576
++            chk.update({"args equal the parent except tag, paths, stop_after_epoch 1, eval_every 1": not bad and a.get("stop_after_epoch") == "1" and a.get("eval_every") == "1", "2 log rows (epochs 0, 1)": len(rows) == 2,
++                        "train finite": train_finite(rows), "eval_mAP and eval_mAP_at_R finite on both rows": bool(rows) and all(fin(r.get("eval_mAP")) and fin(r.get("eval_mAP_at_R")) for r in rows), "compact final (< 100 MiB)": sz < 100})
++            if bad:
++                print(f"{name} args mismatches: {bad}")
++        pp = os.path.join(OUT, "smoke_probe", t + ".json"); probes[name] = jl(pp) or {}
++        chk["probe output present, expectation matches"] = probes[name].get("expect") == ("clean" if name == "V1" else "aug0")
++        print(f"{name} ({t}): " + "; ".join(f"{k} {'ok' if v else 'FAIL'}" for k, v in chk.items())); ok = ok and all(chk.values()); res[name] = chk
++    pj = probe_judge(probes["V1"], probes["control"], SMOKE_BATCHES)
++    print("input check: " + "; ".join(f"{k} {'ok' if v else 'FAIL'}" for k, v in pj.items())); ok = ok and all(pj.values())
++    same_all = probes["V1"].get("train_batch_fp") == probes["control"].get("train_batch_fp")
++    print(f"information, not a gate: all {len(probes['V1'].get('train_batch_fp', []))} train-batch fingerprints identical in V1 and control: {same_all}; rows clean != aug0 {probes['V1'].get('first_batch', {}).get('rows_clean_ne_aug0')}")
++    info = {"all_train_batch_fingerprints_identical": same_all}
++    rd = run_dir(TC); pd = parent_dir(g)
++    if rd and pd:     # row 0 only: eval_every 1 adds eval loaders after epoch 0, so later shuffles differ from the parent by design
++        a, b = log_rows(rd)[0], log_rows(pd)[0]; ks = [k for k in a if k.startswith("train_") and k in b]; same = [k for k in ks if a[k] == b[k]]
++        info["control_vs_CURRENT_epoch0_train_columns_identical"] = f"{len(same)} of {len(ks)}"
++        print(f"information, not a gate: control vs CURRENT epoch-0 train columns identical: {len(same)} of {len(ks)}")
++    json.dump({"pass": ok, "runs": res, "input_check": pj, "information": info}, open(os.path.join(OUT, "smoke_check.json"), "w"), indent=1)
++    if ok:
++        json.dump({"pass": True, "input_check": pj}, open(os.path.join(OUT, "smoke_ok.json"), "w"), indent=1)
++    return ok
++
++
++def check_cells():
++    ok = True
++    for g in GROUPS:
++        t = TAG[g]; d = run_dir(t); E = EPOCHS[g]; chk = {"one run dir on the /data route": bool(d), "cell rc 0": cell_rc0(t)}
++        if d:
++            bad = args_bad(args_of(d), args_of(parent_dir(g)), PATHS, ONLY_NEW[g]); rows = log_rows(d); last = rows[-1] if rows else {}; ck = os.path.join(d, "epoch_ckpt", f"e{E:03d}", "model_state_dict.pth")
++            chk.update({"args equal the parent except tag and paths": not bad, f"{E + 1} log rows": len(rows) == E + 1, "train finite": train_finite(rows), "final eval finite": fin(last.get("eval_mAP")) and fin(last.get("eval_mAP_at_R")),
++                        f"e{E:03d} checkpoint": os.path.exists(ck) and os.path.getsize(ck) > 0, "identity": all(identity_same(d, g).values())})
++            if bad:
++                print(f"{t} args mismatches: {bad}")
++        print(f"{t}: " + "; ".join(f"{k} {'ok' if v else 'FAIL'}" for k, v in chk.items())); ok = ok and all(chk.values())
++    return ok
++
++
++def log_ok(json_path):
++    """The decoder's own log starts with the hash-0 line and shows that the BIOG path fired."""
++    lp = json_path[:-5] + ".log"
++    if not os.path.exists(lp):
++        return False
++    t = open(lp).read()
++    return t.startswith("[hash] PYTHONHASHSEED=0\n") and re.search(r"mode BIOG: deployment forwards [1-9]", t) is not None
++
++
++def apply_hs0(g, c, d):
++    """CURRENT's decoding AP becomes its hash-0 output; both decoder outputs must be hash 0, BIOG, finite, on the same identity fields, from the right run. Returns (problems, provenance)."""
++    miss = []; pc, pv = CUR_HS0[g], os.path.join(OUT, ARM, "decoding", f"{g}_s42.json"); jc, jv = jl(pc), jl(pv)
++    E = f"e{EPOCHS[g]:03d}"
++    for name, p, j, t in (("CURRENT", pc, jc, PARENT[g]), (ARM, pv, jv, TAG[g])):
++        if j is None:
++            miss.append(f"{name} hash-0 decoder output missing"); continue
++        if not log_ok(p):
++            miss.append(f"{name} decoder log lacks the hash-0 / BIOG line")
++        if t not in str(j.get("result_dir")) or not str(j.get("result_dir")).endswith(E):
++            miss.append(f"{name} decoder result_dir {j.get('result_dir')}")
++        own = (j.get("codon") or {}).get("own_slot")
++        if not (SR.finite(own) and len(own) == 4):
++            miss.append(f"{name} decoder own_slot not 4 finite values")
++    if jc is not None and jv is not None and json.dumps([jc.get(x) for x in IDENT], sort_keys=True) != json.dumps([jv.get(x) for x in IDENT], sort_keys=True):
++        miss.append("decoder caption / row / axis / vocabulary identity differs")
++    if miss:
++        return miss, None
++    prov = {"CURRENT stored": c["dec"], "CURRENT hash0": jc["codon"]["own_slot"]}; c["dec"] = jc["codon"]["own_slot"]; d["dec"] = jv["codon"]["own_slot"]
++    return [], prov
++
++
+ def cell(g):
+-    c, d = read(g, "CURRENT"), read(g, ARM); cc, dc = coll(g, "CURRENT"), coll(g, ARM); rd = run_dir(g)
+-    st = jl(os.path.join(rd, "fne_stats.json")) if rd else None
+-    out = {"c": c, "d": d, "run_dir": rd, "missing": []}
++    c, d = read(g, "CURRENT"), read(g, ARM); cc, dc = coll(g, "CURRENT"), coll(g, ARM)
++    out = {"c": c, "d": d, "run_dir": run_dir(TAG[g]), "missing": []}
+     for w, x in (("CURRENT", c), (ARM, d)):
+         if x is None:
+             out["missing"].append(f"{w} scorer outputs"); continue
+@@ -111,77 +248,67 @@
+         out["missing"].append("CURRENT P(share|d=1) <= 0")
+     if cc is None or dc is None or not coll_ok(cc) or not coll_ok(dc):
+         out["missing"].append("collision decomposition: finite nonnegative counts / valid denominators")
+-    if st is None or not st.get("per_epoch"):
+-        out["missing"].append("fne_stats.json")
+-    else:
+-        pe = st["per_epoch"]; ks = sorted(pe, key=int); E = EPOCHS[g]
+-        if ks != [str(e) for e in range(E + 1)]:
+-            out["missing"].append(f"fne_stats epochs {ks[0]}..{ks[-1]} ({len(ks)}) != 0..{E}")
+-        else:
+-            bad = [f"e{e} axes {sorted(pe[e])}" for e in ks if sorted(pe[e]) != ["1", "2", "3", "4"]]
+-            bad += [f"e{e} axis {m}" for e in ks for m, v in pe[e].items() if not stat_ok(v, STEPS[g])]
+-            if bad:
+-                out["missing"].append("fne_stats invalid (calls != %d or non-finite / out-of-range): " % STEPS[g] + ", ".join(bad[:6]))
+-        out["fne_last"] = pe[ks[-1]]
+-    en = jl(os.path.join(rd, "fne_entry.json")) if rd else None
+-    if not (en and en.get("mode") == "on" and en.get("bound") is True):
+-        out["missing"].append("fne_entry.json (mode on, bound)")
++    E = f"e{EPOCHS[g]:03d}"
++    for k, p in (("mideval", ["mideval"]), ("collision", ["collision"]), ("gstrat", ["near", "gstrat"])):
++        j = jl(os.path.join(OUT, ARM, *p, f"{g}_s42.json"))
++        if j is None or TAG[g] not in str(j.get("result_dir")) or not str(j.get("result_dir")).endswith(E):
++            out["missing"].append(f"{ARM} {k} result_dir is not {TAG[g]} / {E}")
+     if not cell_rc0(TAG[g]):
+-        out["missing"].append("cell exit rc 0 in the bundle cells.txt")
++        out["missing"].append("cell exit rc 0 in out/cells.txt")
+     if out["missing"]:
+         return out
++    pr, prov = apply_hs0(g, c, d)
++    if pr:
++        out["missing"] += pr; return out
+     own_rel = (np.array(d["own"]) / np.array(c["own"]) - 1).tolist(); dec_d = (np.array(d["dec"]) - np.array(c["dec"])).tolist()
+     p1_rel = (np.array(d["p1"]) / np.array(c["p1"]) - 1).tolist()
+     crit = {"mAP delta >= -.008": d["mAP"] - c["mAP"] >= -0.008, "U/N delta >= -.05": d["UB"] - c["UB"] >= -0.05, "S4 delta >= 0": d["S4"] - c["S4"] >= 0,
+             "own-lift rel >= -.05 every axis": all(x >= -0.05 for x in own_rel), "decoding AP delta >= -.005 every axis": all(x >= -0.005 for x in dec_d),
+             "near rel >= -.05 every axis": all(x >= -0.05 for x in p1_rel), "validity 1.0 / 15": d["valid"] == 1.0 and d["L"] == 15}
+-    imp = bool(d["UB"] > c["UB"] and d["pair"] < c["pair"])
+-    out.update(own_rel=own_rel, dec_d=dec_d, p1_rel=p1_rel, criteria=crit, gate=all(crit.values()), collision_metrics_improved=imp,
++    adv = {"U/N delta >= +.010": d["UB"] - c["UB"] >= 0.010, "pair down": d["pair"] < c["pair"]}
++    out.update(own_rel=own_rel, dec_d=dec_d, p1_rel=p1_rel, criteria=crit, gate=all(crit.values()), advance=adv, advance_eligible=all(crit.values()) and all(adv.values()), hash0=prov,
+                prob_c=probs(cc), prob_d=probs(dc), coll_c=cc["BIOG"], coll_d=dc["BIOG"])
+     return out
+ 
+ 
+ def main():
++    if "--check-smoke" in sys.argv:
++        sys.exit(0 if check_smoke() else 1)
++    if "--check-cells" in sys.argv:
++        sys.exit(0 if check_cells() else 1)
+     f3 = lambda v: " / ".join(f"{x:.3f}" for x in v); f4 = lambda v: " / ".join(f"{x:+.4f}" for x in v); pc = lambda v: " / ".join(f"{x:+.1%}" for x in v)
+-    L = ["# FNE-LEO — local lexical-element-overlap negative exclusion vs the working parent (seed 42 screen)", "",
+-         "CURRENT + one change: in the per-slot pre-VQ instance NT-Xent of the LOCAL slots, in-batch negatives whose axis caption shares a filtered",
+-         "lexical element (A3 v6 rules, fitted on all own opt-train rows, max_df .20) are removed from the denominator (both views, symmetric).",
+-         "Positive, global slot, dynamic tau, normalization and every other component unchanged; no attraction term. Action = action-caption",
+-         "content-word overlap (can be a shared object noun), not verified same action. Readings: validation queries -> full opt_train DB, final",
+-         "BIOG, existing scorers (default path); paired with the existing CURRENT seed-42 outputs. Guard pass = screen eligibility, not adoption.", ""]
++    L = ["# T2-V1 — first forward clean instead of aug0, vs CURRENT (seed 42 screen)", "",
++         "CURRENT + one input change: (aug0, aug1) -> (clean, aug1). The first forward's packed tokens and global come from the clean cache. Reader, codebook, loss forms and weights, sampler,",
++         "batch, EMA forward count, horizon and eval path unchanged. Changed with it: the first-forward router and plan, the text losses that read it, half of the EMA writes, and the agreement with deployment input.",
++         "So no single cause can be named from this result. Aug1's caption routing and the positive pair remain. Readings: validation queries -> full opt_train DB, final BIOG, existing scorers,",
++         "paired with the existing CURRENT seed-42 outputs. Decoding AP of both arms: PYTHONHASHSEED = 0 on the decoder only. A fixed hash gives reproducibility; AP stays tie-order dependent.", ""]
+     out, verd, complete = {}, [], True
+     for g in GROUPS:
+         L += [f"## {g}", ""]; r = cell(g); out[g] = r
+         if r["missing"]:
+-            L += [f"INCOMPLETE — {'; '.join(r['missing'])}", ""]; complete = False; verd.append(None); continue
+-        c, d, cc, dc = r["c"], r["d"], r["coll_c"], r["coll_d"]; fl = r["fne_last"]
+-        L += ["| reading | CURRENT -> FNE-LEO |", "|---|---|",
++            L += [f"INCOMPLETE (not a performance result) — {'; '.join(r['missing'])}", ""]; complete = False; verd.append(None); continue
++        c, d, cc, dc = r["c"], r["d"], r["coll_c"], r["coll_d"]
++        L += ["| reading | CURRENT -> V1 |", "|---|---|",
+               f"| val mAP@R (full DB, BIOG) | {c['mAP']:.4f} -> {d['mAP']:.4f} (Δ {d['mAP'] - c['mAP']:+.4f}) |",
+               f"| U/N tuple / RAW / BIOG | {c['UK']:.4f} / {c['UR']:.4f} / {c['UB']:.4f} -> {d['UK']:.4f} / {d['UR']:.4f} / {d['UB']:.4f} (BIOG Δ {d['UB'] - c['UB']:+.4f}) |",
+-              f"| pair collision (BIOG) | {c['pair']:.3e} -> {d['pair']:.3e} |",
++              f"| pair collision (BIOG) | {c['pair']:.3e} -> {d['pair']:.3e} (Δ {d['pair'] - c['pair']:+.2e}) |",
+               f"| singleton fraction / largest bucket | {cc['singleton_fraction']:.3f} / {cc['largest_bucket']} -> {dc['singleton_fraction']:.3f} / {dc['largest_bucket']} |",
+-              "| unrelated: P(coll given no shared label) / P(no shared label given coll) / P(coll and no shared label) | "
+-              + pfmt(r["prob_c"]) + " -> " + pfmt(r["prob_d"]) + " |",
++              "| unrelated: P(coll given no shared label) / P(no shared label given coll) / P(coll and no shared label) | " + pfmt(r["prob_c"]) + " -> " + pfmt(r["prob_d"]) + " |",
+               f"| S4 | {c['S4']:.4f} -> {d['S4']:.4f} (Δ {d['S4'] - c['S4']:+.4f}) |",
+               f"| own lift per axis ({' / '.join(AXN)}) | {f3(c['own'])} -> {f3(d['own'])} (rel {pc(r['own_rel'])}) |",
+-              f"| codon-only decoding AP per axis | {f3(c['dec'])} -> {f3(d['dec'])} (Δ {f4(r['dec_d'])}) |",
++              f"| codon-only decoding AP per axis, hash 0 | {f3(c['dec'])} -> {f3(d['dec'])} (Δ {f4(r['dec_d'])}) |",
++              f"| CURRENT decoding AP, stored vs hash 0 (provenance) | {f3(r['hash0']['CURRENT stored'])} vs {f3(r['hash0']['CURRENT hash0'])} |",
+               f"| near P(share given d = 1) per axis | {f3(c['p1'])} -> {f3(d['p1'])} (rel {pc(r['p1_rel'])}) |",
+-              f"| validity / length | {d['valid']} / {d['L']} |",
+-              "| last-epoch exclusion: masked share of negatives / min retained per anchor / all-masked anchors | "
+-              + "; ".join(f"{AXN[int(m) - 1]} {v['masked_share']:.3f} / {v['min_retained']} / {v['all_masked_anchors']}" for m, v in sorted(fl.items())) + " |",
+-              "| last-epoch local loss masked vs unmasked (same batches; descriptive, not a benefit) | "
+-              + "; ".join(f"{AXN[int(m) - 1]} {v['loss_masked_mean']:.3f} vs {v['loss_unmasked_mean']:.3f}" for m, v in sorted(fl.items())) + " |",
+-              f"| fne_stats fields | recorded: {RECORDED}; NOT recorded: {UNRECORDED}; epochs 0..{EPOCHS[g]} at {STEPS[g]} calls per axis checked; cell rc 0 |", "",
+-              "guard: " + "; ".join(f"{k} {'✓' if v_ else '✗'}" for k, v_ in r["criteria"].items()) + f" -> {'PASS' if r['gate'] else 'FAIL'}; "
+-              f"collision metrics improved (U/N up AND pair down): {'yes' if r['collision_metrics_improved'] else 'no'}", ""]
++              f"| validity / length | {d['valid']} / {d['L']} |", "",
++              "screen: " + "; ".join(f"{k} {'✓' if v_ else '✗'}" for k, v_ in r["criteria"].items()) + f" -> {'PASS' if r['gate'] else 'FAIL'}",
++              "advance conditions: " + "; ".join(f"{k} {'✓' if v_ else '✗'}" for k, v_ in r["advance"].items()) + f" -> {'advance-eligible (a single-seed signal for another bounded decision; not adoption)' if r['advance_eligible'] else 'not advance-eligible'}", ""]
+         verd.append(r["gate"])
+-    L.append("Seed-42 screen: " + ("INCOMPLETE" if not complete or any(v is None for v in verd) else ("all guards PASS on 3 / 3 datasets (screen eligibility only; not adoption)" if all(verd) else f"FAIL ({sum(map(bool, verd))} / 3 datasets pass) -> not a common-model candidate")))
+-    L += ["", "Limits: lexical proxy (not semantic equivalence; does not certify that both crops keep the element); the semantic endpoints use the",
+-          "same vocabulary (opt-train fitting, held-out evaluation: generalization within the lexical target, not independent visual truth or",
+-          "unseen-combination generalization); selection vs fewer negatives is not isolated (no random control); the text-DNA term's false",
+-          "negatives and augmentation mismatch are untouched; one seed, no significance. Lower masked training loss is not a benefit."]
+-    open(os.path.join(HERE, "SUMMARY_FNE_s42.md"), "w").write("\n".join(L) + "\n")
+-    json.dump(out, open(os.path.join(HERE, "summary_fne_s42.json"), "w"), indent=1, default=float)
++    L.append("Seed-42 screen: " + ("INCOMPLETE" if not complete or any(v is None for v in verd) else (f"{sum(map(bool, verd))} / 3 datasets pass the screen; advance-eligible on {sum(bool(out[g].get('advance_eligible')) for g in GROUPS)} / 3"))
++             + ". One seed, no significance claim; any pass stays provisional.")
++    L += ["", "Reading limits: a miss means this input setting missed the guards. It does not reject the augmentation hypothesis; aug1 positives and the EMA path may still matter. A pass does not isolate a cause.",
++          "Nothing starts automatically from this result: no extra seed, V2 / V3, FNE, combination or grid."]
++    open(os.path.join(HERE, "SUMMARY_V1.md"), "w").write("\n".join(L) + "\n")
++    json.dump(out, open(os.path.join(HERE, "summary_v1.json"), "w"), indent=1, default=float)
+     print("\n".join(L))
+     sys.exit(0 if complete else 1)
+ 
+--- stageV6/fixed_sgp_lr05/monitor_lr05.sh	2026-11-05 10:38:21.913179435 +0900
++++ stageV1/monitor_v1.sh	2026-11-05 13:56:33.601583482 +0900
+@@ -1,20 +1,20 @@
+ #!/usr/bin/env bash
+-# FIXED-SGP LR05 pilot resource monitor (decision section 4). Metadata only, every 60 s: /home free MiB and this pilot's OWN footprint (the /data route + fixed_sgp_lr05).
++# T2-V1 resource monitor (decision_d1_completed_v1_conditional_20261105 section 3C; copy of the SGP monitor). Metadata only, every 60 s: /home free MiB and this pilot's OWN footprint (the /data v1 route + stageV1).
+ # ALERT at free <= 4500 MiB or footprint >= 1800 MiB. PAUSE (SIGSTOP, reversible with SIGCONT, nothing deleted) of this pilot's own python processes (command line containing
+-# LR05_N9_s42, LR05SMK1_s42 or the A0 parent tag) at free <= 4100 MiB or footprint >= 2000 MiB. Exits when runs/lr05_cells.status exists (unique to this pilot) or after 3 h.
++# V1C_N<e>_s42, V1CSMK1_s42, V1IDSMK1_s42 or stageV1/out/, which covers the two CURRENT decoder calls) at free <= 4100 MiB or footprint >= 2000 MiB. Exits when runs/v1_cells.status exists (unique to this pilot) or after 3 h.
+ set -u
+-K=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV6/fixed_sgp_lr05; L=$K/out/monitor.log; A=$K/out/MONITOR_ALERT; P=$K/out/MONITOR_PAUSED
+-ST=/data/yschoi/gdna_p3exec_authority/runs/lr05_cells.status; t0=$(date +%s)
+-own() { du -sbc /data/yschoi/gdna_fixedh_route $K 2>/dev/null | tail -1 | cut -f1; }
++K=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV1; L=$K/out/monitor.log; A=$K/out/MONITOR_ALERT; P=$K/out/MONITOR_PAUSED
++ST=/data/yschoi/gdna_p3exec_authority/runs/v1_cells.status; t0=$(date +%s)
++own() { du -sbc /data/yschoi/gdna_fixedh_route/v1 $K 2>/dev/null | tail -1 | cut -f1; }
+ while :; do
+   fk=$(df -k --output=avail /home | tail -1); ob=$(own); now=$(date '+%F %T')
+   echo "$now free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" >> $L
+   if [ "$fk" -le $((4100 * 1024)) ] || [ "$ob" -ge $((2000 * 1048576)) ]; then
+-    if [ ! -e $P ]; then pids=$(pgrep -f "python.*(LR05_N9_s42|LR05SMK1_s42|Ae15LA02KN_N9_s42)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now PAUSED pids=[$pids] free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" | tee -a $L > $P; fi
++    if [ ! -e $P ]; then pids=$(pgrep -f "python.*(V1C_N[0-9]+_s42|V1CSMK1_s42|V1IDSMK1_s42|stageV1/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now PAUSED pids=[$pids] free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" | tee -a $L > $P; fi
+   elif [ "$fk" -le $((4500 * 1024)) ] || [ "$ob" -ge $((1800 * 1048576)) ]; then
+     [ -e $A ] || echo "$now ALERT free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" | tee -a $L > $A
+   fi
+-  [ -s $ST ] && { echo "$now lr05_cells finished; monitor exits" >> $L; exit 0; }
++  [ -s $ST ] && { echo "$now v1_cells finished; monitor exits" >> $L; exit 0; }
+   [ $(( $(date +%s) - t0 )) -gt 10800 ] && { echo "$now monitor timeout" >> $L; exit 0; }
+   sleep 60
+ done
+--- stageV6/fixed_sgp_lr05/storage_entry.py	2026-11-05 10:36:33.511061191 +0900
++++ stageV1/v1_entry.py	2026-11-05 13:56:33.241616307 +0900
+@@ -1,21 +1,32 @@
+-"""Storage-only entry (2026-11-05; PREREGISTRATION.md here; needs supervision review). stageFNE/pinned_entry.py with ONE difference: the trainer module's
+-__file__ names a path under --route, so its run-directory root (train_siglip2.py:269-271: dirname(realpath(__file__)) + "/result") is on /data.
+-Same pinned source file, same compact_save, same argv, same working directory. The other __file__ uses (2539-2563) are behind post_eval_compositional;
+-the entry refuses to run without --no-post_eval_compositional.
+-  storage_entry.py --route /data/... -- train_siglip2.py <args...>"""
++"""T2-V1 entry (2026-11-05; decision_d1_completed_v1_conditional_20261105). stageV6/fixed_sgp_lr05/storage_entry.py with ONE difference: before the trainer source
++is compiled, two strings are replaced in memory so the first training forward reads the clean cache (cached_visual_tokens_raw / cached_visual_global) instead of aug0.
++The file on disk is not edited; each string must occur exactly once or the entry refuses to run; line numbers do not move. All other lines are generated from storage_entry.py.
++  v1_entry.py --route /data/... -- train_siglip2.py <args...>"""
+ import os, sys, types
+ WT = "/home/yschoi/gdna_textdiag"; CK = os.path.join(WT, "result/analysis/textdiag_2026-10/stageCK")
+-for p in (os.path.join(WT, "scripts"), WT, CK):
+-    sys.path.insert(0, p)
+-import compact_save  # noqa: E402
+-argv = sys.argv[1:]
+-assert argv[:1] == ["--route"] and argv[2:3] == ["--"] and os.path.basename(argv[3]) == "train_siglip2.py", "usage: storage_entry.py --route DIR -- train_siglip2.py <args>"
+-route = argv[1]; assert os.path.isabs(route) and route.startswith("/data/"), route
+-assert "--no-post_eval_compositional" in argv, "the 2539-2563 __file__ uses must stay off"
+-os.makedirs(os.path.join(route, "result"), exist_ok=True)
+-compact_save.install(); os.chdir(WT); sys.argv = argv[3:]
+-TR = os.path.join(WT, "train_siglip2.py")
+-m = types.ModuleType("__main__"); m.__dict__.update(__file__=os.path.join(route, "train_siglip2.py"), __cached__=None, __loader__=None, __package__="", __spec__=None)
+-sys.modules["__main__"] = m
+-print(f"[storage_entry] route={route}; result_root={os.path.join(os.path.dirname(os.path.realpath(m.__file__)), 'result')}", flush=True)
+-exec(compile(open(TR).read(), TR, "exec"), m.__dict__)
++REPL = (("cached_vt = batch['cached_visual_tokens_aug0']", "cached_vt = batch['cached_visual_tokens_raw']"),
++        ("cached_vg = batch['cached_visual_global_aug0']", "cached_vg = batch['cached_visual_global']"))
++
++
++def patched(src):
++    for a, b in REPL:
++        assert src.count(a) == 1, (a, src.count(a))
++        src = src.replace(a, b)
++    return src
++
++
++if __name__ == "__main__":
++    for p in (os.path.join(WT, "scripts"), WT, CK):
++        sys.path.insert(0, p)
++    import compact_save  # noqa: E402
++    argv = sys.argv[1:]
++    assert argv[:1] == ["--route"] and argv[2:3] == ["--"] and os.path.basename(argv[3]) == "train_siglip2.py", "usage: storage_entry.py --route DIR -- train_siglip2.py <args>"
++    route = argv[1]; assert os.path.isabs(route) and route.startswith("/data/"), route
++    assert "--no-post_eval_compositional" in argv, "the 2539-2563 __file__ uses must stay off"
++    os.makedirs(os.path.join(route, "result"), exist_ok=True)
++    compact_save.install(); os.chdir(WT); sys.argv = argv[3:]
++    TR = os.path.join(WT, "train_siglip2.py")
++    m = types.ModuleType("__main__"); m.__dict__.update(__file__=os.path.join(route, "train_siglip2.py"), __cached__=None, __loader__=None, __package__="", __spec__=None)
++    sys.modules["__main__"] = m
++    print(f"[v1_entry] first forward = clean; route={route}; result_root={os.path.join(os.path.dirname(os.path.realpath(m.__file__)), 'result')}", flush=True)
++    exec(compile(patched(open(TR).read()), TR, "exec"), m.__dict__)

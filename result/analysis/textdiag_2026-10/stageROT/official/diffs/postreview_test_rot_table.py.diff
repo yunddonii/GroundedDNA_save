@@ -1,0 +1,32 @@
+--- verification/submitted_67195461/tests/test_rot_table.py	2026-12-03 11:43:41.070375937 +0900
++++ tests/test_rot_table.py	2026-12-03 12:08:24.922842018 +0900
+@@ -78,6 +78,15 @@
+         assert txt in lim, txt                                     # the fixed limit statements themselves
+     assert all(x in md for x in T.LIMITS_B) and all(x in mc for x in T.LIMITS_C)
+     assert "not established" in " ".join(T.LIMITS_C) and "not semantic equivalence" in " ".join(T.LIMITS_C)
++    for txt in ("SAME seed-42 refit", "never averaged", "+1 percentage point", "not +1 %", "seed-42-matched differences are shown separately"):
++        assert txt in lim, txt                                     # (post-review 4) reporting contract, table B
++    limc = " ".join(T.LIMITS_C)
++    for txt in ("does not show direct natural-language decoding, role binding or causal faithfulness", "query + gallery rows combined",
++                "reported separately", "does not establish >= 99 % query coverage", "one seed (42)", "not a fresh held-out confirmation"):
++        assert txt in limc, txt                                    # (post-review 4) reporting contract, table C
++    assert "pp)" in md and "Seed-42-matched differences" in md
++    cc = json.load(open(tmp_path / "ROT_TABLE_C.json"))["datasets"]["mscoco"]["cs"]
++    assert cc["query_excluded"] == 0 and cc["gallery_excluded_rate"] == 0.0 and "query 0 / 5 (0.0000%)" in mc
+     assert "mAP_at_R" in json.dumps(b) and "raw_mAP" not in json.dumps(b) and "ndcg" not in json.dumps(b)
+     assert "not established (provisional)" in mc and "CURRENT (official codes on /data: EIO)" in mc and "9 baselines (official codes unreadable: EIO)" in mc
+     assert "s@10" in mc and "mAP_at_R" not in open(tmp_path / "ROT_TABLE_C.json").read()
+@@ -114,3 +123,13 @@
+     assert T.main() == 0
+     c = json.load(open(tmp_path / "ROT_TABLE_C.json"))["datasets"]["nuswide"]["models"]["CURRENT_s44_P"]
+     assert c["status"] == "unavailable" and "unavailable: PopulationError: order" in open(tmp_path / "ROT_TABLE_C.md").read()
++
++
++def test_cs_exclusion_rates_reported_per_side(tmp_path, monkeypatch):
++    setup(tmp_path, monkeypatch, ("cs", None, lambda c: c["coverage"].update({"query_rows_0_captions": 1, "gallery_rows_0_captions": 2})))
++    assert T.main() == 0
++    cc = json.load(open(tmp_path / "ROT_TABLE_C.json"))["datasets"]["mscoco"]["cs"]
++    assert (cc["query_excluded"], cc["gallery_excluded"]) == (1, 2) and cc["query_excluded_rate"] == 1 / 5 and cc["gallery_excluded_rate"] == 2 / 50
++    assert cc["combined_excluded_rate"] == 3 / 55
++    mc = open(tmp_path / "ROT_TABLE_C.md").read()
++    assert "query 1 / 5 (20.0000%)" in mc and "gallery 2 / 50 (4.0000%)" in mc and "combined 5.4545%" in mc

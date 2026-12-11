@@ -1,0 +1,12 @@
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1d0_N39_s42.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1dDV_N39_s42.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1dT1b_N39_s42.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2nK1d_N39_s42.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1d0_N39_s43.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1dDV_N39_s43.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1dT1b_N39_s43.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2nK1d_N39_s43.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1d0_N39_s44.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1dDV_N39_s44.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2cK1dT1b_N39_s44.cmd
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageK1/cmds_c/td1_coco_S2nK1d_N39_s44.cmd

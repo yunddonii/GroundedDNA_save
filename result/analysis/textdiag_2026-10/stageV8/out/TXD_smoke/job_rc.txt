@@ -1,0 +1,5 @@
+0|usage 01:59:49
+0|near 02:00:12
+0|collision 02:00:25
+0|decoding 02:00:31
+0|mideval 02:00:35

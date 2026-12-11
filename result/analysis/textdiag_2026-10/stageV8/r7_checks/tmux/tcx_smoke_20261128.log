@@ -1,0 +1,70 @@
+TMUX_RUN_START=2026-11-28 20:45:30  SESSION=tcx_smoke_20261128
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/run_tcx.sh smoke 0\ 1 
+[tcx] smoke tau td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 on GPU 0, nest td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 on GPU 1, start 2026-11-28 20:45:41 KST
+[tcx] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 rc=0 2026-11-28 20:50:36
+[tcx] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 rc=0 2026-11-28 20:52:44
+[tcx] harness 2026-11-28 20:52:44
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 runner rc 0
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 cell log names the round-7 route
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 cell log has no Traceback
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 no 11-24 CPD reference key missing
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 every shared key equal to the 11-24 CPD line except path / date / tag / stop / seed / cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args use_gumbel_softmax = False
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args hash_target_mode = siglip_cos
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args num_semantic_parts = 5
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args num_codebooks = 5
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args random_seed = 42
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args epoch_checkpoint_every = 5
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args stop_after_epoch = 4
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args epoch = 60
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args lr_schedule_horizon = 60
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args sinkhorn_schedule_horizon = 45
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args routing_plan_detach_pool = True
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args cibhash_dynamic_tau_space = centered
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 tag line names the tag
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 log.csv epochs 0..4 in order
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 log.csv train_* columns = the 11-24 reference set, train_loss included
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 every train_* value present and finite in every row
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 eval_mAP_at_R finite at epoch 4
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 root and e004 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 runner rc 0
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 cell log names the round-7 route
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 cell log has no Traceback
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 no 11-24 CPD reference key missing
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 every shared key equal to the 11-24 CPD line except path / date / tag / stop / seed / cibhash_dynamic_tau_space
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args use_gumbel_softmax = False
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args hash_target_mode = siglip_cos
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args num_semantic_parts = 5
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args num_codebooks = 5
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args random_seed = 42
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args epoch_checkpoint_every = 5
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args stop_after_epoch = 14
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args epoch = 60
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args lr_schedule_horizon = 60
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args sinkhorn_schedule_horizon = 10
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args routing_plan_detach_pool = True
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args cibhash_dynamic_tau_space = raw
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 tag line names the tag
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 log.csv epochs 0..14 in order
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 log.csv train_* columns = the 11-24 reference set, train_loss included
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 every train_* value present and finite in every row
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 eval_mAP_at_R finite at epoch 14
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 checkpoint e009: file bytes = runtime record sha, epoch right
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 checkpoint e014: file bytes = runtime record sha, epoch right
+[PASS] td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 root and e014 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] smoke tau wall time recorded (10 .. 3,600 s)
+[PASS] smoke nest wall time recorded (10 .. 3,600 s)
+[PASS] tau_evidence.json pass (centered dynamic temperature live in the real first training step)
+[PASS] nest_smoke.json pass (epochs 0-9 of the stop-14 Flickr base = the 11-24 CPD Flickr s42 run)
+keys new since 11-24: {'tau': ['clip_suffix_lr', 'clip_text_suffix', 'clip_text_suffix_lr', 'clip_vision_suffix', 'train_clip_text_blocks', 'train_clip_vision_blocks'], 'nest': ['clip_suffix_lr', 'clip_text_suffix', 'clip_text_suffix_lr', 'clip_vision_suffix', 'train_clip_text_blocks', 'train_clip_vision_blocks']}
+guard per cell (s): 10800
+[tcx] smoke ok 2026-11-28 20:53:12 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=462
+TMUX_RUN_END=2026-11-28 20:53:12

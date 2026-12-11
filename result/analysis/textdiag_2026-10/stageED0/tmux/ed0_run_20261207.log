@@ -1,0 +1,28 @@
+TMUX_RUN_START=2026-12-07 15:35:55  SESSION=ed0_run_20261207
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageED0/run_ed0.sh 
+start 2026-12-07 15:35:55
+ed0 flickr s42 e009 rc=0 15:36:17
+ed0 nus s42 e009 rc=0 15:36:18
+ed0 coco s42 e044 rc=0 15:36:18
+ed0 flickr s42 e059 rc=0 15:36:40
+ed0 coco s42 e059 rc=0 15:36:40
+ed0 nus s42 e059 rc=0 15:36:40
+ed0 nus s43 e009 rc=0 15:37:02
+ed0 coco s43 e044 rc=0 15:37:02
+ed0 flickr s43 e009 rc=0 15:37:03
+ed0 coco s43 e059 rc=0 15:37:26
+ed0 flickr s43 e059 rc=0 15:37:27
+ed0 nus s43 e059 rc=0 15:37:27
+ed0 nus s44 e009 rc=0 15:37:49
+ed0 coco s44 e044 rc=0 15:37:49
+ed0 flickr s44 e009 rc=0 15:37:50
+ed0 flickr s44 e059 rc=0 15:38:11
+ed0 nus s44 e059 rc=0 15:38:12
+ed0 coco s44 e059 rc=0 15:38:13
+ed0 outputs 18 of 18; fail=0
+some W_txt >= .20 at a P checkpoint: a Euclidean text_code_kl training arm is a candidate (user decides)
+table rc=0
+end 2026-12-07 15:38:14
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=139
+TMUX_RUN_END=2026-12-07 15:38:14

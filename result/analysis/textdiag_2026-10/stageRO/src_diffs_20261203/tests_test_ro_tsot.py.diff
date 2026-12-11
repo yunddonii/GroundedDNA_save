@@ -1,0 +1,372 @@
+--- /dev/null	2026-11-10 04:58:58.521274034 +0900
++++ src_20261203/tests/test_ro_tsot.py	2026-12-03 02:46:01.208613305 +0900
+@@ -0,0 +1,369 @@
++"""(2026-12-03, stageRO; result/analysis/textdiag_2026-10/stageRO/DESIGN_RO_TSOT.md) two default-off arms.
++
++RO  --free_router_readout {shared, per_slot_lowrank} / --free_router_readout_rank (192): the student's shared value map W_v is
++    replaced by a per-slot low-rank readout a_m = q_m + W_o[m] W_c[m] u_m, u_m = sum_n attn_mn LN(k_n).
++TSOT --routing_sparse_ot_teacher_only (needs --routing_sparse_ot_gamma_per_eps): the sparse plan (and the removal of the top-p
++    mask it needs) only in caption-routed (routing_mode == "text") router calls; caption-free calls keep the base kwargs.
++
++CPU only; real parser, real model (fake CLIP shell, cached path), real loss, real validators.
++Pinned:
++  (D) default flags: outputs / losses / gradients / state_dict of a caption-routed training forward, a caption-free training forward
++      and an eval forward are bit-identical to the UNMODIFIED snapshot copy (separate processes, three configs, flags implicit and
++      explicit at their defaults); parser defaults;
++  (R) RO: shapes, parameter count (readout 1,179,648 at D 768, r 192, L 4 vs W_v 589,824), init (orthonormal U, identical initial
++      readout matrices across slots,
++      queries / W_k byte-identical to the shared mode, no global RNG), forward formula and slot ownership, gradient reaches W_c / W_o
++      and only the student, deployment uses the RO anchors, checkpoint round trip, readout-mode mismatch raises (strict True and
++      False, both directions), model-level and validator refusals;
++  (T) TSOT: the caption-routed call gets gamma and no top-p kwargs, the student call gets the base kwargs; the caption-routed plan
++      equals the SOT-everywhere plan (exact zeros) and differs from the base plan; caption-free training forwards and eval forwards
++      equal the base model bit for bit; the postmask distillation target is the sparse plan; validator refusals.
++"""
++from __future__ import annotations
++
++import os
++import re
++import subprocess
++import sys
++
++import pytest
++import torch
++
++import model_siglip2 as MS
++from config import Config
++from loss_siglip2 import DNACodonHashLoss
++from train_siglip2 import _validate_free_router_args, _validate_routing_space_args
++
++from tests.test_train_routing_mode import _B, _D_PROJ, _H_VIS, _assert_same_tree, _build, _forward, _model_args  # noqa: E402
++
++_L = MS.NUM_LOCAL_PARTS
++_HERE = os.path.dirname(os.path.abspath(__file__))
++_TREE = os.path.dirname(_HERE)
++_PRISTINE = os.environ.get("RO_TSOT_PRISTINE_TREE", "/home/yschoi/gdna_ro_dev/src_20261203_pristine")
++_HELPER = os.path.join(_HERE, "ro_tsot_bitid_dump.py")
++
++BASE = dict(axis_center="none", routing_adaptive_topp=True, routing_adaptive_topp_min=0.6, routing_adaptive_topp_max=0.95,
++            free_router="anchors", sinkhorn_lambda_a=1.0, sinkhorn_lambda_b=1.0, sinkhorn_epsilon_init=1.0,
++            sinkhorn_epsilon_final=0.1, sinkhorn_schedule_horizon=5, lambda_wasserstein=0.15, adapter_dropout=0.0)
++TOPP_KEYS = ("adaptive_topp_min", "adaptive_topp_max", "adaptive_topp_use_entropy")
++LOSS_ARGV = ("--hash_target_mode", "siglip_cos", "--free_router", "anchors", "--lambda_plan_distill", "1.0",
++             "--plan_distill_target", "postmask", "--lambda_wasserstein", "0.15", "--routing_adaptive_topp")
++
++
++def _args(*argv):
++    return Config.build_parser().parse_args(list(argv))
++
++
++def _inputs(N=16, seed=1234):
++    g = torch.Generator().manual_seed(seed)
++    return {"cached_visual_tokens_raw": torch.randn(_B, N, _H_VIS, generator=g),
++            "cached_visual_global": torch.randn(_B, _D_PROJ, generator=g),
++            "cached_text_part_raw": torch.randn(_B, MS.NUM_SEMANTIC_PARTS, _D_PROJ, generator=g)}
++
++
++def _record_router(model):
++    calls = []
++    orig = model.router.forward
++
++    def rec(**kw):
++        calls.append(dict(kw))
++        return orig(**kw)
++    model.router.forward = rec
++    return calls
++
++
++def _ro(**kw):
++    d = dict(BASE, free_router_readout="per_slot_lowrank", free_router_readout_rank=3); d.update(kw)
++    return _model_args(**d)
++
++
++def _tsot(**kw):
++    d = dict(BASE, routing_sparse_ot_gamma_per_eps=400.0, routing_sparse_ot_teacher_only=True); d.update(kw)
++    return _model_args(**d)
++
++
++def _sot_everywhere(**kw):
++    b = {k: v for k, v in BASE.items() if not k.startswith("routing_adaptive_topp")}
++    return _model_args(**dict(b, routing_sparse_ot_gamma_per_eps=400.0, **kw))
++
++
++# ============================================================ (D) default flags bit-identical to the unmodified snapshot
++def _dump(tree, out, cfg, explicit=False):
++    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", CUDA_VISIBLE_DEVICES="")
++    argv = [sys.executable, _HELPER, tree, str(out), cfg] + (["explicit"] if explicit else [])
++    r = subprocess.run(argv, cwd=tree, env=env, capture_output=True, text=True, timeout=900)
++    assert r.returncode == 0, r.stdout + r.stderr
++    return torch.load(str(out), weights_only=False)
++
++
++@pytest.mark.parametrize("cfg", ["curb", "cpd", "sot"])
++def test_default_flags_are_bit_identical_to_the_unmodified_snapshot(cfg, tmp_path):
++    assert os.path.isfile(os.path.join(_PRISTINE, "model_siglip2.py")), f"pristine reference tree missing: {_PRISTINE}"
++    assert os.path.realpath(_PRISTINE) != os.path.realpath(_TREE)
++    ref = _dump(_PRISTINE, tmp_path / "ref.pt", cfg)
++    with open(os.path.join(_PRISTINE, "model_siglip2.py")) as f:
++        assert "free_router_readout" not in f.read(), "the reference tree must be the unmodified copy"
++    for explicit in (False, True):
++        new = _dump(_TREE, tmp_path / f"new_{explicit}.pt", cfg, explicit)
++        counts = {}
++        for key in ("rng_after_build", "out_train", "loss", "grads", "state_dict", "out_train_notext", "out_eval"):
++            counts[key] = _assert_same_tree(ref[key], new[key], key)
++        assert counts["out_train"] > 40 and counts["out_eval"] > 20 and counts["state_dict"] >= 30, counts
++        assert sum(g is not None for g in new["grads"].values()) > 10
++        assert any(k.startswith("free_router.") and new["grads"][k] is not None for k in new["grads"])
++        assert new["out_train"]["routing_mode"] == "text" and new["out_eval"]["routing_mode"] == "free_router"
++        assert new["out_train_notext"]["routing_mode"] == "free_router"
++
++
++def test_parser_defaults_and_choices():
++    a = _args()
++    assert a.free_router_readout == "shared" and a.free_router_readout_rank == 192
++    assert a.routing_sparse_ot_teacher_only is False
++    assert _args("--free_router_readout", "per_slot_lowrank").free_router_readout == "per_slot_lowrank"
++    assert _args("--routing_sparse_ot_teacher_only").routing_sparse_ot_teacher_only is True
++    with pytest.raises(SystemExit):
++        _args("--free_router_readout", "per_slot")
++
++
++# ============================================================ (R) RO
++def test_ro_shapes_and_parameter_count_at_the_arm_size():
++    r = MS.FreeAnchorRouter(768, 4, readout="per_slot_lowrank", rank=192)
++    s = MS.FreeAnchorRouter(768, 4)
++    assert tuple(r.w_c.shape) == (4, 192, 768) and tuple(r.w_o.shape) == (4, 768, 192)
++    assert not hasattr(r, "w_v") and not hasattr(s, "w_c") and not hasattr(s, "w_o")
++    assert r.w_c.numel() + r.w_o.numel() == 1_179_648 and s.w_v.numel() == 589_824
++    common = 4 * 768 + 768 * 768 + 2 * 768
++    assert sum(p.numel() for p in r.parameters()) == common + 1_179_648
++    assert sum(p.numel() for p in s.parameters()) == common + 589_824
++    assert [n for n, _ in r.named_parameters()] == ["queries", "w_k", "w_c", "w_o", "norm.weight", "norm.bias"]
++    assert [n for n, _ in s.named_parameters()] == ["queries", "w_k", "w_v", "norm.weight", "norm.bias"]
++
++
++def test_ro_init_orthonormal_identical_initial_readouts_same_queries_no_global_rng():
++    torch.manual_seed(0); s = MS.FreeAnchorRouter(768, 4); r0 = torch.rand(3)
++    torch.manual_seed(0); r = MS.FreeAnchorRouter(768, 4, readout="per_slot_lowrank", rank=192); r1 = torch.rand(3)
++    assert torch.equal(r0, r1), "building the RO student consumed global RNG"
++    assert torch.equal(r.queries, s.queries) and torch.equal(r.w_k, s.w_k)
++    assert torch.equal(r.norm.weight, s.norm.weight) and torch.equal(r.norm.bias, s.norm.bias)
++    U = r.w_o[0]
++    assert torch.allclose(U.t().double() @ U.double(), torch.eye(192, dtype=torch.float64), atol=1e-5)
++    for m in range(4):
++        assert torch.equal(r.w_c[m], r.w_c[0]) and torch.equal(r.w_o[m], r.w_o[0]) and torch.equal(r.w_c[m], r.w_o[m].t())
++    r2 = MS.FreeAnchorRouter(768, 4, readout="per_slot_lowrank", rank=192)
++    assert torch.equal(r2.w_c, r.w_c), "the init is deterministic"
++
++
++def test_ro_model_shares_every_other_parameter_and_rng_with_the_base_model():
++    m0 = _build(_model_args(**BASE), seed=0); a = torch.rand(5)
++    m1 = _build(_ro(), seed=0); b = torch.rand(5)
++    assert torch.equal(a, b)
++    sd0, sd1 = m0.state_dict(), m1.state_dict()
++    assert set(sd0) - set(sd1) == {"free_router.w_v"} and set(sd1) - set(sd0) == {"free_router.w_c", "free_router.w_o"}
++    for k in sd0:
++        if k != "free_router.w_v":
++            assert torch.equal(sd0[k], sd1[k]), k
++
++
++def test_ro_forward_formula_and_slot_ownership():
++    torch.manual_seed(3)
++    r = MS.FreeAnchorRouter(8, 4, readout="per_slot_lowrank", rank=3)
++    with torch.no_grad():
++        r.w_c.add_(0.1 * torch.randn_like(r.w_c)); r.w_o.add_(0.1 * torch.randn_like(r.w_o))
++    keys = torch.randn(2, 5, 8); mask = torch.tensor([[1, 1, 1, 0, 1], [1, 1, 1, 1, 1]], dtype=torch.bool)
++    out = r(keys, mask)
++    x = r.norm(keys)
++    logits = torch.einsum("md,bnd->bmn", r.queries, x @ r.w_k.t()) / 8 ** 0.5
++    attn = logits.masked_fill(~mask.unsqueeze(1), -float("inf")).softmax(-1)
++    u = attn @ x
++    ref = torch.stack([r.queries[m] + (r.w_o[m] @ (r.w_c[m] @ u[:, m].t())).t() for m in range(4)], dim=1)
++    assert torch.allclose(out, ref, atol=1e-6)
++    with torch.no_grad():
++        r.w_c[1].add_(1.0)
++    out2 = r(keys, mask)
++    changed = [(out2[:, m] != out[:, m]).any().item() for m in range(4)]
++    assert changed == [False, True, False, False]
++
++
++def test_ro_plan_distillation_gradient_reaches_w_c_w_o_and_only_the_student():
++    m = _build(_ro(), seed=0)
++    out = _forward(m, _inputs(), with_text=True)
++    loss = DNACodonHashLoss(_args(*LOSS_ARGV))(outputs=out, outputs_notext=None, epoch=0)["loss_plan_distill"]
++    assert float(loss) > 0.0
++    loss.backward()
++    hit = [n for n, p in m.named_parameters() if p.grad is not None and float(p.grad.abs().sum()) > 0]
++    assert "free_router.w_c" in hit and "free_router.w_o" in hit and "free_router.queries" in hit
++    assert all(n.startswith("free_router.") for n in hit)
++    g = m.free_router.w_c.grad
++    assert not torch.equal(g[0], g[1]), "slots must receive their own gradient"
++
++
++def test_ro_deployment_routes_with_the_ro_anchors():
++    m = _build(_ro(), seed=0).eval()
++    with torch.no_grad():
++        m.free_router.w_c.add_(0.1 * torch.randn(m.free_router.w_c.shape, generator=torch.Generator().manual_seed(1)))
++    seen = []
++    h = m.free_router.register_forward_hook(lambda mod, args, out: seen.append((args[0].detach().clone(), out.detach().clone())))
++    calls = _record_router(m)
++    with torch.no_grad():
++        out = _forward(m, _inputs(), with_text=False)
++    h.remove()
++    assert out["routing_mode"] == "free_router" and len(calls) == 1 and len(seen) == 1
++    assert torch.equal(calls[0]["text_part_tokens"], out["free_anchor_tokens"]) and torch.equal(seen[0][1], out["free_anchor_tokens"])
++    r = m.free_router
++    x = r.norm(seen[0][0])
++    attn = (torch.einsum("md,bnd->bmn", r.queries, x @ r.w_k.t()) / r.dim ** 0.5).softmax(-1)
++    u = attn @ x
++    ref = torch.stack([r.queries[k] + u[:, k] @ r.w_c[k].t() @ r.w_o[k].t() for k in range(_L)], dim=1)
++    assert torch.allclose(out["free_anchor_tokens"], ref, atol=1e-5)
++
++
++def test_ro_checkpoint_round_trip_and_mode_mismatch_raises():
++    m_ro = _build(_ro(), seed=0); m_sh = _build(_model_args(**BASE), seed=0)
++    with torch.no_grad():
++        m_ro.free_router.w_c.add_(0.05); m_sh.free_router.w_v.add_(0.05)
++    sd_ro, sd_sh = m_ro.state_dict(), m_sh.state_dict()
++    for strict in (True, False):
++        with pytest.raises(RuntimeError, match="readout mismatch"):
++            _build(_ro(), seed=0).load_state_dict(sd_sh, strict=strict)
++        with pytest.raises(RuntimeError, match="readout mismatch"):
++            _build(_model_args(**BASE), seed=0).load_state_dict(sd_ro, strict=strict)
++        partial = {k: v for k, v in sd_ro.items() if k != "free_router.w_o"}
++        with pytest.raises(RuntimeError, match="readout mismatch"):
++            _build(_ro(), seed=0).load_state_dict(partial, strict=strict)
++    m2 = _build(_ro(), seed=0)
++    m2.load_state_dict(sd_ro, strict=True)
++    assert torch.equal(m2.free_router.w_c, m_ro.free_router.w_c)
++    m3 = _build(_model_args(**BASE), seed=0)
++    m3.load_state_dict(sd_sh, strict=False)                 # the default mode keeps loading as before
++    assert torch.equal(m3.free_router.w_v, m_sh.free_router.w_v)
++    m_ro.eval(); m2.eval()
++    with torch.no_grad():
++        assert torch.equal(_forward(m_ro, _inputs(), with_text=False)["local_routing_matrix"],
++                           _forward(m2, _inputs(), with_text=False)["local_routing_matrix"])
++
++
++def test_ro_model_level_refusals():
++    with pytest.raises(ValueError, match="readout_rank must be in"):
++        _build(_ro(free_router_readout_rank=7), seed=0)          # D = 6 in the fixture
++    with pytest.raises(ValueError, match="readout_rank must be in"):
++        MS.FreeAnchorRouter(8, 4, readout="per_slot_lowrank", rank=0)
++    with pytest.raises(ValueError, match="requires --free_router anchors"):
++        _build(_model_args(**dict(BASE, free_router="none", free_router_readout="per_slot_lowrank")), seed=0)
++    with pytest.raises(ValueError, match="shared|per_slot_lowrank"):
++        MS.FreeAnchorRouter(8, 4, readout="per_slot")
++
++
++_FR = ("--free_router", "anchors", "--lambda_plan_distill", "1.0")
++
++
++def test_ro_validator_accepts():
++    _validate_free_router_args(_args(*_FR, "--free_router_readout", "per_slot_lowrank"))
++    _validate_free_router_args(_args(*_FR, "--free_router_readout", "per_slot_lowrank", "--free_router_readout_rank", "64"))
++    _validate_free_router_args(_args(*_FR, "--free_router_readout", "shared", "--free_router_readout_rank", "192"))
++
++
++@pytest.mark.parametrize("argv, needle", [
++    (("--free_router_readout", "per_slot_lowrank"), "requires --free_router anchors"),
++    ((*_FR, "--free_router_readout", "per_slot_lowrank", "--free_router_readout_rank", "0"), "must be >= 1"),
++    ((*_FR, "--free_router_readout_rank", "64"), "used only with --free_router_readout per_slot_lowrank"),
++])
++def test_ro_validator_refuses(argv, needle):
++    with pytest.raises(ValueError, match=re.escape(needle)):
++        _validate_free_router_args(_args(*argv))
++
++
++# ============================================================ (T) TSOT
++def test_tsot_kwargs_per_call():
++    m = _build(_tsot(), seed=0); m.set_current_epoch(4); eps = m._current_sinkhorn_epsilon()
++    calls = _record_router(m)
++    _forward(m, _inputs(), with_text=True)
++    assert len(calls) == 2, "teacher + student"
++    teacher, student = calls
++    assert teacher["sparse_ot_gamma"] == pytest.approx(400.0 * eps) and not any(k in teacher for k in TOPP_KEYS)
++    assert "sparse_ot_gamma" not in student and all(k in student for k in TOPP_KEYS)
++    assert set(teacher) - {"sparse_ot_gamma"} == set(student) - set(TOPP_KEYS)
++    for caption_free in ("train_notext", "eval"):
++        calls.clear()
++        if caption_free == "eval":
++            m.eval()
++        with torch.no_grad():
++            o = _forward(m, _inputs(), with_text=False)
++        assert o["routing_mode"] == "free_router" and len(calls) == 1
++        assert "sparse_ot_gamma" not in calls[0] and calls[0]["adaptive_topp_min"] == 0.6 and calls[0]["adaptive_topp_max"] == 0.95
++    del m.router.forward
++
++
++def test_tsot_caption_routed_plan_is_the_sparse_plan_and_caption_free_plans_are_the_base_plans():
++    inp = _inputs()
++    mb = _build(_model_args(**BASE), seed=0); mt = _build(_tsot(), seed=0); ms = _build(_sot_everywhere(), seed=0)
++    for m in (mb, mt, ms):
++        m.set_current_epoch(4)
++    ob, ot, os_ = (_forward(m, inp, with_text=True) for m in (mb, mt, ms))
++    assert ot["routing_mode"] == "text"
++    P = ot["local_routing_matrix"]
++    assert (P == 0).any() and ((P > 0).sum(-1) >= 1).all() and (P >= 0).all()          # sparse, every patch keeps a slot
++    for k in ("local_routing_matrix", "ot_cost", "routing_matrix_premask", "semantic_visual_tokens", "free_plan_premask"):
++        assert torch.equal(ot[k], os_[k]), k                                              # teacher = SOT-everywhere teacher
++    assert not torch.equal(ot["local_routing_matrix"], ob["local_routing_matrix"])       # ... and not the top-p plan
++    assert torch.equal(ot["routing_matrix_premask"], ob["routing_matrix_premask"])        # entropic premask unchanged
++    assert torch.equal(ot["free_plan_premask"], ob["free_plan_premask"])                  # student input unchanged
++    # caption-free training forward and eval forward: the whole output tree equals the base model's
++    n = _assert_same_tree(_forward(mb, _inputs(seed=99), with_text=False), _forward(mt, _inputs(seed=99), with_text=False))
++    assert n > 20
++    mb.eval(); mt.eval(); ms.eval()
++    with torch.no_grad():
++        eb, et, es = (_forward(m, inp, with_text=False) for m in (mb, mt, ms))
++    assert _assert_same_tree(eb, et) > 20
++    assert not torch.equal(et["local_routing_matrix"], es["local_routing_matrix"])       # SOT-everywhere differs at eval
++
++
++def test_tsot_postmask_distillation_target_is_the_sparse_plan():
++    inp = _inputs()
++    crit = DNACodonHashLoss(_args(*LOSS_ARGV))
++    mt = _build(_tsot(), seed=0); ms = _build(_sot_everywhere(), seed=0); mb = _build(_model_args(**BASE), seed=0)
++    for m in (mt, ms, mb):
++        m.set_current_epoch(4)
++    lt, ls, lb = (crit(outputs=_forward(m, inp, with_text=True), outputs_notext=None, epoch=4)["loss_plan_distill"]
++                  for m in (mt, ms, mb))
++    assert torch.equal(lt, ls) and not torch.equal(lt, lb)
++
++
++def test_tsot_model_refuses_without_gamma():
++    with pytest.raises(ValueError, match="requires --routing_sparse_ot_gamma_per_eps"):
++        _build(_model_args(**dict(BASE, routing_sparse_ot_teacher_only=True)), seed=0)
++
++
++TS = ("--routing_adaptive_topp", "--sinkhorn_lambda_a", "1", "--sinkhorn_lambda_b", "1", "--sinkhorn_epsilon_init", "1",
++      "--sinkhorn_epsilon_final", "0.1", "--plan_distill_target", "postmask", "--routing_sparse_ot_gamma_per_eps", "400",
++      "--routing_sparse_ot_teacher_only")
++
++
++def test_tsot_validator_accepts_and_sot_everywhere_is_unchanged():
++    _validate_routing_space_args(_args(*TS))
++    _validate_routing_space_args(_args(*TS[:-1], "--no_routing_adaptive_topp"))        # SOT everywhere, as before
++    with pytest.raises(ValueError, match=re.escape("add --no_routing_adaptive_topp")):
++        _validate_routing_space_args(_args(*TS[:-1]))                                   # SOT without teacher-only, as before
++
++
++@pytest.mark.parametrize("argv, needle", [
++    (("--routing_sparse_ot_teacher_only",), "requires --routing_sparse_ot_gamma_per_eps"),
++    ((*TS, "--no_routing_adaptive_topp"), "SOT-everywhere setting"),
++    (TS[1:], "add --routing_adaptive_topp"),
++    ((*TS, "--train_routing_mode", "codebook_mean"), "--train_routing_mode other than text"),
++    ((*TS, "--disable_text_supervision"), "--disable_text_supervision"),
++    ((*TS, "--anchor_mix"), "--anchor_mix"),
++    ((*TS, "--anchor_ss_p_start", "0.1"), "--anchor_ss_p_start/--anchor_ss_p_end > 0"),
++    ((*TS, "--bidirectional_prune_only"), "--bidirectional_prune_only"),
++    ((*TS, "--routing_topk", "2"), "does not combine with --routing_topk"),
++    ((*TS, "--use_null_centroid"), "does not combine with --use_null_centroid"),
++    (tuple(a for a in TS if a not in ("--plan_distill_target", "postmask")), "needs --plan_distill_target postmask"),
++])
++def test_tsot_validator_refuses(argv, needle):
++    with pytest.raises(ValueError, match=re.escape(needle)):
++        _validate_routing_space_args(_args(*argv))
++
++
++def test_tsot_full_arm_passes_both_validators():
++    a = _args(*TS, *_FR, "--lambda_anchor_distill", "1.0")
++    _validate_routing_space_args(a)
++    _validate_free_router_args(a)

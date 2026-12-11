@@ -1,0 +1,47 @@
+{
+ "coco": {
+  "result_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+  "checkpoint_sha256": "00b59de13a9bc148a94d2f04a6d2d7ebc8eb64866d74aaf82f9cc6408a32aca7",
+  "epoch": 44,
+  "n_query": 1000,
+  "n_gallery": 9000,
+  "sr_codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_coco_s42.npz",
+  "sr_codes_sha256": "6ef71fd1ec78048a833e1c3aac8d524eebc03a22739c31722217059f9798ec0c",
+  "sr_codes_json": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_coco_s42.json",
+  "sr_score": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/score_attempt2_20261125/coco_all_vs_CURRENT_s42.json",
+  "sr_score_sha256": "60189625e3407481790a92c2509877fa23fa4bd7273d999c3b35c25eeef165d1",
+  "legacy_mAP_at_R": 0.6170924794051378
+ },
+ "nus": {
+  "result_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+  "checkpoint_sha256": "ba7081d9f37c285d70983d2461bc110bb7b2b3846a3763f3ac962113db38136d",
+  "epoch": 9,
+  "n_query": 1050,
+  "n_gallery": 9450,
+  "sr_codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_nus_s42.npz",
+  "sr_codes_sha256": "902ba07fd58fc92195183e8c2f8d55d9a3502379deb16760aca4b7979a3a6e9c",
+  "sr_codes_json": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_nus_s42.json",
+  "sr_score": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/score_attempt2_20261125/nus_all_vs_CURRENT_s42.json",
+  "sr_score_sha256": "711aa115a3ccd6961dda16ddbf5603ef5b8e565d41ced471c92a48a9702e54d0",
+  "legacy_mAP_at_R": 0.7011678143560872
+ },
+ "flickr": {
+  "result_dir": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+  "checkpoint_sha256": "d409cd8bb07abe516d4311323bcc5ae5607a289f8ad47b3873ba8fa39e870281",
+  "epoch": 9,
+  "n_query": 500,
+  "n_gallery": 4500,
+  "sr_codes": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_flickr_s42.npz",
+  "sr_codes_sha256": "660c610476e168866fc70617264e07bed926966f7783380b65e8390d2529356d",
+  "sr_codes_json": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_flickr_s42.json",
+  "sr_score": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/score_attempt2_20261125/flickr_all_vs_CURRENT_s42.json",
+  "sr_score_sha256": "c9cc838ff9b49ab8fa776da322025825b405229c17a74f3868247f94f9b8c154",
+  "legacy_mAP_at_R": 0.7482097352210001
+ },
+ "_sources_changed_since_attempt2_equal_to_VTB2_pin": [
+  "/home/yschoi/gdna_textdiag/config.py",
+  "/home/yschoi/gdna_textdiag/dataloaders.py",
+  "/home/yschoi/gdna_textdiag/model_siglip2.py",
+  "/home/yschoi/gdna_textdiag/train_siglip2.py"
+ ]
+}

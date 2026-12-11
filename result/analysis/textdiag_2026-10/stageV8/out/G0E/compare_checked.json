@@ -1,0 +1,10 @@
+{
+ "arm": "G0E",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "0b686751112fbfd498ca710bccf95cd176eb67bb08662139598f64c1d14b62fa",
+  "compare.json": "cf1083a8e36c273b851dd458701e0ab3a3fc4c811284ca619e77f4b6c61cfc7e"
+ },
+ "screen_state": "FAIL"
+}

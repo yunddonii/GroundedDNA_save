@@ -1,0 +1,33 @@
+OK  L0 REAL launcher --dry on the real tree: rc 0; [launch] dry: would consume TE_chain_once_20261212 and run: GDNA_TMUX_STATE_DIR=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/tm
+OK  D dry_positive: rc 0 (want 0); [launch] dry: would consume TE_chain_once_20261212 and run: GDNA_TMUX_STATE_DIR=/tmp/claude-1003/s/18855255762
+OK  D wrong_key: rc 2 (want 2); [launch] wrong key
+OK  D two_args: rc 2 (want 2); usage: launch_te.sh <key> "G G G G" "G G G G G G" [--dry]
+OK  D bad_flag: rc 2 (want 2); usage: launch_te.sh <key> "G G G G" "G G G G G G" [--dry]
+OK  D marker_exists: rc 7 (want 7); [launch] key marker exists: the key was already used; refused
+OK  D pins_changed: rc 3 (want 3); [launch] PINS_TE.txt is not the reviewed file
+OK  D chain_changed: rc 3 (want 3); [launch] chain_te.sh is not the reviewed file
+OK  D smoke_3_gpus: rc 5 (want 5); [launch] need 4 smoke GPUs and 6 cell GPUs
+OK  D cells_dup_gpu: rc 5 (want 5); [launch] a GPU is given twice in '0 1 2 3 4 4'
+OK  D invalid_gpu: rc 5 (want 5); [launch] not a GPU index: 9
+OK  D busy_gpu: rc 5 (want 5); [launch] GPU 2 busy
+OK  D smi_fails: rc 5 (want 5); [launch] GPU index query failed
+OK  D low_disk: rc 4 (want 4); [launch] /home free '52427776' KiB < 51200 MiB
+OK  D disk_at_floor: rc 0 (want 0); [launch] dry: would consume TE_chain_once_20261212 and run: GDNA_TMUX_STATE_DIR=/tmp/claude-1003/s/18855255762
+OK  D exists_out_smoke: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_out_smoke/stageTE/out exists; r
+OK  D exists_sr_out: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_sr_out/stageTE/sr/out exists; r
+OK  D exists_sr_te_sr_manifest.json: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_sr_te_sr_manifest.json/stageTE/
+OK  D exists_sr_te_sr_manifest.json.tmp: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_sr_te_sr_manifest.json.tmp/stag
+OK  D exists_sr_PINS_TESR.txt: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_sr_PINS_TESR.txt/stageTE/sr/PIN
+OK  D exists_sr_PINS_TESR.json: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_sr_PINS_TESR.json/stageTE/sr/PI
+OK  D exists_sr_PINS_TESR.json.tmp: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_sr_PINS_TESR.json.tmp/stageTE/s
+OK  D exists_sr_run_te_sr.log: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_sr_run_te_sr.log/stageTE/sr/run
+OK  D exists_sr_run_te_sr.rc: rc 6 (want 6); [launch] /tmp/claude-1003/s/188552557628/scratchpad/te_pc_launch_002329/exists_sr_run_te_sr.rc/stageTE/sr/run_
+OK  D exists_sr_TE_RESULTS_20261212.md: rc 6 (want 6); [launch] a TE_RESULTS file exists; refused
+OK  D exists_tmux_te_chain_20261212.log: rc 6 (want 6); [launch] a te_chain tmux record exists; refused
+Traceback (most recent call last):
+  File "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/precheck/precheck_launch_te.py", line 115, in <module>
+    d, sl, lp, env = setup("nondry_ok", fake_tmux=True)
+  File "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/precheck/precheck_launch_te.py", line 47, in setup
+    assert n0 == 1
+AssertionError
+rc=1

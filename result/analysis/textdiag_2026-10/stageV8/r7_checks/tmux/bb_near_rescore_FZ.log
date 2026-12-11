@@ -1,0 +1,35 @@
+TMUX_RUN_START=2026-11-25 07:34:28  SESSION=bb_near_rescore_FZ
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/near_fix_runs.sh rescore FZ 
+near (near_rescore_attempt2_20261125) rc=0 31 s
+[PASS] td1_flickr_V6fK64apG0PSFZSMK_s42 rc 0
+[PASS] smoke: target run dir exists exactly once (1 found)
+[PASS] smoke: CPD reference run dir td1_flickr_V6fK64apG0PSCPDSMK_s42 exists exactly once (1 found)
+[PASS] smoke: args / epoch / log / checkpoint checks ran (both run dirs unique)
+[PASS] args = CPD smoke + pfx cache paths + arm flags + new parser keys at defaults
+[PASS] 2 finite epochs
+[PASS] [clip-suffix] active line in the training log
+[PASS] [clip-suffix] init from the verified snapshot line in the training log
+[PASS] FZ: no suffix optimizer group (frozen copy)
+[PASS] final checkpoint: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] final checkpoint: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] final checkpoint: no backbone.* tensor (slim / compact format)
+[PASS] final checkpoint: FZ copy equals the pretrained blocks
+[PASS] flickr25k_base mideval: output parsed
+[PASS] flickr25k_base mideval: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base decoding: output parsed
+[PASS] flickr25k_base decoding: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base near: output parsed
+[PASS] flickr25k_base near: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base collision: output parsed
+[PASS] flickr25k_base collision: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base usage: output parsed
+[PASS] flickr25k_base usage: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] smoke cell wall time recorded (10 s .. 3,600 s)
+guards (s): {'coco_T10W15': 8400, 'nus_base': 3600, 'flickr25k_base': 3600} final checkpoint bytes: 114870760
+check-smoke (near_rescore_attempt2_20261125) rc=0
+RECOVERY_MANIFEST.json written
+RECOVERY_MANIFEST writer rc=0
+near_fix rescore FZ rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=39
+TMUX_RUN_END=2026-11-25 07:35:07

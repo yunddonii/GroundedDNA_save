@@ -1,0 +1,13 @@
+# R4K16-3S pins (2026-11-04; decision_k16_bounded_screen_20261104)
+b91efe73e5283f0f2926ec62fdc494fc2c2383b74a3fb1eb164a1cf4eaa4197c  ../rk_score.py
+b29e0200337ded58767927fe98ce7b7f67460e77adf0bfadb414724aeefefeda  rk_score_k16.py
+75bfd356c73fa8bccb94c8d0713c7f7424c6972a5e33bb3b344f101a11688b61  rk_score_k8parity.py
+a5ecb8e6a0bad25e7a78bdafba7ca6d6460e0795704676f2b22b62a775d4e926  DIAG_DIFF.txt
+62052d346b8b17b5f567d867b3e4b90f4eaf3579eb58e1cfc70b168fd239acf7  manifest.txt
+9b253c8fd2aa82696cce9566cb8128d09aff1cc934ddd746c213e42fbac3d2f8  run_k16.sh
+d6d2eb03d717bc309f11056e3e996628e330d0241e627509def7034f5af2fcd9  summarize_k16.py
+9db8dffb57b37e519aa74d471ea8fff77ce6d1d62c7d5fb704811b2b885f5213  ../../stageRA/summarize_rcd.py
+# parity: K8 diagnostics copy on flickr s43 mideval == recorded R4 (8/8 numeric fields); smoke: K16 flickr s43 mideval controls ok, 0/80000 empty clusters
+# completed 2026-11-04 16:00:04 (run 15:52:57 -> 15:59:11, rc 0; 36/36 scored; 36/36 controls ok)
+4f6d9e94336d71cb13fa39abec0771cdccba587a0be41268a2c1cbb963f14f76  SUMMARY_RK_K16.md
+06e15691915b72cc743d5b920911abe1e65dcb00292f6cf74650135416b1fb1b  summary_k16.json

@@ -1,0 +1,70 @@
+TMUX_RUN_START=2026-11-23 21:15:55  SESSION=v8r7_smokes
+TMUX_RUN_CMD=bash -c cd\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10\ \&\&\ bash\ stageV8/run_step.sh\ smoke\ G1V13\ 0\;\ g=\$\?\;\ echo\ \"G1V13\ smoke\ rc=\$g\"\;\ \[\ \$g\ -eq\ 0\ \]\ \|\|\ exit\ \$g\;\ bash\ stageV8/run_step.sh\ smoke\ HPL\ 1\ \&\ p1=\$\!\;\ bash\ stageV8/run_step.sh\ smoke\ SDC\ 2\;\ r2=\$\?\;\ wait\ \$p1\;\ r1=\$\?\;\ echo\ \"HPL\ smoke\ rc=\$r1\;\ SDC\ smoke\ rc=\$r2\"\;\ \[\ \$r1\ -eq\ 0\ \]\ \&\&\ \[\ \$r2\ -eq\ 0\ \] 
+=== td1_flickr_V6fK64apG0PSG1V13SMK_s42 rc=0 2026-11-23 21:16:58
+[PASS] td1_flickr_V6fK64apG0PSG1V13SMK_s42 rc 0, one run dir
+[PASS] td1_flickr_V6fK64apG0PSG1V13SMK_s42 args = CURRENT + parser additions + arm flags (stop 1)
+[PASS] td1_flickr_V6fK64apG0PSG1V13SMK_s42 run dir is under the stage route
+[PASS] td1_flickr_V6fK64apG0PSG1V13SMK_s42 2 finite epochs
+[PASS] td1_flickr_V6fK64apG0PSG1V13SMK_s42 identity: 21 train columns x 2 epochs equal to the stored CURRENT run
+[PASS] smoke readings (mideval, decoding, near, collision stages, usage) present, finite, correctly shaped
+[PASS] smoke cell wall time recorded (10 s .. 3,600 s)
+guards (s): {'coco_T10W15': 9000, 'nus_base': 3600, 'flickr25k_base': 3600}
+run_step smoke G1V13 rc=0 2026-11-23 21:18:08
+G1V13 smoke rc=0
+=== td1_flickr_V6fK64apG0PSHPLSMK_s42 rc=0 2026-11-23 21:19:08
+=== td1_flickr_V6fK64apG0PSSDCSMK_s42 rc=0 2026-11-23 21:19:29
+[activity] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac per epoch: ['0.0315', '0.03277777777777778']
+[activity] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac per epoch: ['0.030500000208616256', '0.0145']
+[activity] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_moved_mass per epoch: ['0.7170958514743381', '0.7040624508327908']
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 rc 0, one run dir
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 args = CURRENT + parser additions + arm flags (stop 1)
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 run dir is under the stage route
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 2 finite epochs
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_moved_mass present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_moved_mass present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPLSMK_s42 train_loss_cibhash_ntxent at epoch 0 differs from CURRENT (the change is live)
+[PASS] smoke readings (mideval, decoding, near, collision stages, usage) present, finite, correctly shaped
+[PASS] smoke cell wall time recorded (10 s .. 3,600 s)
+guards (s): {'coco_T10W15': 8400, 'nus_base': 3600, 'flickr25k_base': 3600}
+run_step smoke HPL rc=0 2026-11-23 21:20:22
+[activity] td1_flickr_V6fK64apG0PSSDCSMK_s42 train_slot_recon_shuffled per epoch: ['1.0104273749457466', '1.0249744483100043']
+[activity] td1_flickr_V6fK64apG0PSSDCSMK_s42 val_slot_recon_shuffled per epoch: ['1.0350738534927368', '1.0342753810882568']
+[activity] td1_flickr_V6fK64apG0PSSDCSMK_s42 val_loss_slot_recon per epoch: ['0.9926642980575562', '0.9673027448654175']
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 rc 0, one run dir
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 args = CURRENT + parser additions + arm flags (stop 1)
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 run dir is under the stage route
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 2 finite epochs
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 train_loss_slot_recon > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 train_slot_recon_l0 > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 val_loss_slot_recon > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 val_slot_recon_l0 > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 train_slot_recon_active present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 val_slot_recon_active present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 train_loss_cibhash_ntxent at epoch 0 differs from CURRENT (the change is live)
+[PASS] td1_flickr_V6fK64apG0PSSDCSMK_s42 log line /\[slot_recon\] decoder: 10 of 10 tensors/
+[PASS] smoke readings (mideval, decoding, near, collision stages, usage) present, finite, correctly shaped
+[PASS] smoke cell wall time recorded (10 s .. 3,600 s)
+guards (s): {'coco_T10W15': 11400, 'nus_base': 3600, 'flickr25k_base': 3600}
+run_step smoke SDC rc=0 2026-11-23 21:24:03
+HPL smoke rc=0; SDC smoke rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=488
+TMUX_RUN_END=2026-11-23 21:24:03

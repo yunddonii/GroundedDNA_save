@@ -487,6 +487,3487 @@ codebook) as a follow-up.
 
 ---
 
+## 2026-09-29 [anchor confirmation — frozen N record published; stage-D request prepared, not run] Audit §726: N = 4 for CIFAR-10, Flickr25K and NUS-WIDE, 39 for MS-COCO
+
+**Status:** ✅ the approved CPU N reduction ran; the D request is submitted, not executed.
+
+**Reduction (§726.3).**
+- The audit-built source list (`0cfab951…`, 16 receipt coordinates) was copied byte-for-byte.
+- The exact command ran on CPU: 12:41:31 → 12:41:37 UTC, rc 0, stderr empty. It hashed the 16
+  `config.pt` files and deserialised nothing.
+- Evidence is in `artifacts/anchor_confirmation/ancS7_reduction/`.
+
+**Frozen N record** `ancS7_selected_n.json`, SHA256 `5cda7adb…`. Reducer /3, generation v7
+(`c0612963…`, `59477d8`), rule argmax / ties to the smaller N, seed 42.
+
+| dataset | N=4 | N=9 | N=19 | N=39 | frozen N |
+|---|---:|---:|---:|---:|---:|
+| CIFAR-10 | .782328 | .761542 | .710839 | .717689 | 4 |
+| Flickr25K | .764194 | .735947 | .719277 | .706278 | 4 |
+| NUS-WIDE | .722516 | .719036 | .694194 | .684803 | 4 |
+| MS-COCO | .621615 | .626046 | .630374 | .634066 | 39 |
+
+Train-only validation, one seed, no test. It matches the audit's §726.2 cross-check.
+
+**Stage-D request (not executable).**
+- Request `6ef9d4ea…`: 8 anchor cells (seeds 43/44 at the frozen N), namespace `ancD7`, 4 GPUs, the
+  selection `5cda7adb…` and the original ancS6 carried admission (`ef5a3e8d…`).
+- Plan `1f289ae3…`: the control is rendered at all 8 coordinates, differing in `axis_center` alone.
+- Supervised command, approval line and estimates are in `docs/ANCHOR_CONFIRMATION_HANDOFF_D_v7.md`
+  (`a9e0d03d…`).
+- Estimates: prior charge 14,589.08 s; D ≲ 2.6 GPU-h; longest stream about 57 min.
+- Committed at `62ceb82`.
+
+**Next.** Stage D needs a `stage-D-run` approval naming manifest, selection and request. The 12
+probes follow D under their own approval.
+
+---
+
+## 2026-09-29 [anchor confirmation stage S — 16 cells, approved recipe, complete] Audit §725: all 16 anchor cells trained and passed every admission and completion check
+
+**Status:** ✅ S complete, rc 0.
+- First fixed-anchor results under the approved recipe (Gumbel OFF), four datasets.
+- **Stopped here, as §725 requires:** the official N record (the reducer hashes `config.pt` bytes),
+  stage D, probes, L, R/T are separately gated and not run.
+
+**What ran.** The §725-approved request `bf2d3f56…` (manifest `c0612963…`), as ops/5 §6 step 2 with
+approval section 725, GPUs 0–3.
+- tmux `ancS7_v7`: supervisor PID 3751672, launcher PID 3751673.
+- Run `20260929T110703Z-793d8a6f`: 20:07:03 → 21:24:42 KST, 4658.5 s. The start record shows the
+  prior charge of 237.1352091571316 s.
+- Input admission: carried from the ancS6 full historical admission (`ef5a3e8d…`), stats-only, 7.7 s
+  before the lease.
+
+**Terminal train-only validation mAP@R** (raw base-Hamming, stage-1 held-out validation, seed 42; each
+cell's terminal epoch = N; one seed, no test run):
+
+| dataset (R) | N=4 | N=9 | N=19 | N=39 |
+|---|---:|---:|---:|---:|
+| CIFAR-10 (1000) | **.782328** | .761542 | .710839 | .717689 |
+| Flickr25K (5000) | **.764194** | .735947 | .719277 | .706278 |
+| NUS-WIDE (5000) | **.722516** | .719036 | .694194 | .684803 |
+| MS-COCO (5000) | .621615 | .626046 | .630374 | **.634066** |
+
+- The frozen rule (argmax, ties to the smaller N) applied to these logged values points to N=4 for
+  CIFAR-10, Flickr25K and NUS-WIDE, and N=39 for MS-COCO.
+- That is an inventory reading, not the N record: the reducer that writes the frozen N record is
+  gated.
+- These are anchor-only train-only numbers. They are not a comparison with the incumbent or the
+  control, and no test was run.
+
+**Checks.**
+- All 16 records: `smoke: false`, candidate cells, arm `anchors`.
+- In every record the terminal and selection epoch equal N.
+- The expected and actual child environments are identical, with no errors, in all 16 (one GPU per
+  dataset stream: CIFAR 0, Flickr 1, MS-COCO 2, NUS 3).
+- Receipt `ancS7_sweep_complete.json` (`5915768767e3…`): 16 cells, 16 expected, 16 declared; input
+  seals semantic digest `c91b932f…` = the carried ancS6 admission.
+- Snapshot `6f2c0352…`, reservation `8a331a75…`; records committed at `b916fb7`.
+
+**Settlement.**
+- Status `exited`, rc 0; 16 attempts (228–1761 s each); no leases held, no orphans, no continuity
+  loss.
+- Charged 14,351.95 s (device 14,329.15 + allowance 22.80); **cumulative 14,589.08 s** of 45,000,
+  leaving 30,410.92 s (8.45 GPU-h) for D and the probes.
+- S cost more than its 3.50-GPU-h planning figure (3.99 GPU-h charged).
+- Evidence: ledger `3f26a466…`, command log `ed8cbf22…`, runner log `fb5e5095…`, status `5aaa7944…`.
+- Result root 11.1 GB (17 run directories, the smoke's included).
+
+**Next.** The audit reviews S. The N record (reducer), stage D (8 cells) and the 12 probes each need
+their own admission.
+
+---
+
+## 2026-09-28 [anchor confirmation v7 smoke — one cell, diagnostic, not evidence] Audit §724: the approved one-cell smoke passed the trainer's environment check and completed
+
+**Status:** ✅ smoke complete, rc 0. Stage S is **not** approved by it (§724); nothing was reused from
+it.
+
+**What ran.** The §724-approved request `27928f01…` (manifest `c0612963…`), as ops/5 §6 step 1 with
+approval section 724, on GPU 0.
+- tmux `ancSmk7_v7`: supervisor PID 3603809, launcher PID 3603810.
+- Run `20260928T115641Z-4dd19fbe`: 20:56:41 → 20:59:41 KST, 180.2 s. The start record shows the
+  prior charge of 73.88978339359164 s.
+
+| Step | Result |
+|---|---|
+| Input admission | carried from the ancS6 full historical admission (`ef5a3e8d…`), stats-only, 7.5 s before the lease |
+| Child environment | the plan's and the trainer's recorded environments are identical: `LD_LIBRARY_PATH` = the CUDA/CUPTI path, the three HF variables absent, GPU UUID `GPU-4ac2ea6b…` (index 0), no errors |
+| Trainer | one attempt (PID 3604779, 161.9 s): Flickr25K, N4, anchors, seed 42, `--epochs 1`; terminal checkpoint at epoch 0; the anchor recipe check completed |
+| Cells | 1 of 1 complete; the receipt lists it; the record says `smoke: true`, not a candidate cell |
+| Settlement | `exited`, rc 0, no leases held, no orphans, no continuity loss; charged 163.25 s; **cumulative 237.14 s** of 45,000 |
+
+- The smoke's one-epoch mAP@R (.7554) is plumbing output, **not a result**.
+- Records (committed at `3efe02b`): record `0214364e…`, receipt `b33cfb70…`, snapshot `a44df515…`,
+  reservation `791c2a33…`.
+- Operations evidence: ledger `c1bc1a14…`, command log `f075f6a2…`, runner log `65063e87…`, status
+  `5b6f6e33…`.
+- Run directory: `/home/yschoi/gdna_anchor4_result/260928+flickr25k_setting1_ancSmk7_…+e+1+…/`
+  (0.61 GiB).
+
+**Next.** Stage S needs its own approval (`bf2d3f56…` carried or `495e24d0…` full).
+
+---
+
+## 2026-09-28 [anchor confirmation v7 — preparation only, nothing executed] Audit §722–§723: trainers now start under the environment the plan attests; a one-cell smoke and reuse of the ancS6 full input check are proposed
+
+**Status:** ✅ submitted for review.
+- **Nothing ran for real**: no trainer, data, GPU, full input check, smoke or retry.
+- Branch `arch-exp-2026-09-anchor-confirm`, head `754eaed`, source commit `59477d8`.
+- Manifest v7 `c0612963…` (62 files). Contract v3 revised for v7 (`e6c4978e…`), addendum
+  `docs/ANCHOR_CONFIRMATION_OPS_ADDENDUM_v5.md` (`anchor-confirm-ops/5`, `3e2e9618…`), handoff
+  `docs/ANCHOR_CONFIRMATION_HANDOFF_v7.md` (`03ee374f…`).
+- Requests (same four seal digests):
+
+  | Request | Digest | What |
+  |---|---|---|
+  | smoke, carried (proposed first) | `27928f01…` | `flickr25k` N4 anchors seed 42, 1 epoch, 1 GPU, namespace `ancSmk7` |
+  | smoke, full | `21834192…` | the same with a full input check |
+  | stage S, carried | `bf2d3f56…` | `ancS7`, 16 cells, 4 GPUs |
+  | stage S, full | `495e24d0…` | the same with a full input check |
+
+- The two failed attempts (`ancS5`, `ancS6`) stay recorded; cumulative charge 73.88978339359164 s.
+
+**Diagnosis (§722.2; CPU only, private fixtures).** One driver reproduces the launcher → `import
+config` → `build_command` → pinned wrapper → child chain.
+
+| Launcher | LD_LIBRARY_PATH at start-up | Passed to the child | Result, 4 datasets |
+|---|---|---|---|
+| unrepaired (`6b8d83d`) | absent | cv2's folder | refused ×4, exactly the real message |
+| unrepaired | CUDA/CUPTI path (as in the real run) | cv2's folder + that path | refused ×4 |
+| repaired (`59477d8`) | absent / the CUDA path | exactly the same | admitted ×8 |
+
+**Repair (12 lines).** `build_command` takes `LD_LIBRARY_PATH`, `HF_HOME`, `HF_HUB_OFFLINE` and
+`TRANSFORMERS_OFFLINE` from the launcher's start-up values (what the plan records), and removes any
+absent at start-up. The trainer's own check is unchanged, and 5 genuine changes still refuse.
+
+**Reuse proposal.**
+- A carried admission (`--admission-authority`, the ancS6 snapshot `ef5a3e8d…` pinned by the request)
+  is now accepted only if the snapshot records the historical verifier's rc-0 full admission of
+  exactly the carried seals on the same bytes (new guard).
+- A stats-only check of the real seals passes today (metadata only).
+- The "full" alternatives remain if the audit prefers a new full check.
+
+**Evidence.**
+- 16-file suite at `59477d8`: **921 passed, 1 skipped**.
+- Mutation battery v9: **9/9 detected as declared**, including a control that disables the trainer's
+  comparator.
+- One legacy test had asserted the defective behaviour (an in-memory value reaches the child). It
+  now checks that the start-up value does.
+
+**Next.** The audit reviews v7. The smoke waits for its own `stage-S-smoke` line; stage S waits for a
+separate line after the smoke.
+
+---
+
+## 2026-09-28 [anchor confirmation stage S, v6 attempt — inputs admitted, all four trainers refused at start; nothing trained] The launcher's cv2 import rewrites LD_LIBRARY_PATH, so every trainer sees a different library environment than its plan
+
+**Status:** ❌ stopped. Returned to the audit for review (§720: one attempt, no retry). No cell
+trained and no run directory was created.
+
+**What ran.** The §720-approved request (manifest `a5ff2a0e…`, request `1625b50f…`), as ops/4 §6 with
+approval section 720, GPUs 0,1,2,3.
+- tmux `ancS6_v6`: supervisor PID 3472462, launcher PID 3472463.
+- Run `20260928T052252Z-35772b95`: started 14:22:52 KST, exited 15:41:54 KST (4742.7 s, rc 1).
+  The start record shows the carried prior charge of 19.092536613345146 s.
+
+| Step | Result |
+|---|---|
+| Full input check through the historical verifier | **passed for all four seals**, rc 0 each: CIFAR-10 529 s, Flickr25K 252 s, MS-COCO 1515 s, NUS-WIDE 2425 s (4727 s before the lease). The evidence is in the plan snapshot |
+| Leases | GPUs 0–3 leased, released after exit (none held) |
+| Trainers | 4 started at 15:41:46; all exited 1 within about 8 s with `RunCollision: Phase-3 child environment differs from its plan: ['library_environment']` |
+| Cells | 0 of 16 |
+| Settlement | `exited`, rc 1, no orphans, no continuity loss; charged 54.80 s (33.35 device + 21.45 allowance); **cumulative 73.89 s** of 45,000 |
+
+- Evidence (SHA256): snapshot `ef5a3e8d…`, reservation `dcf2e11f…` (committed at `6b8d83d`),
+  ledger `055424a8…`, command log `02340068…`, runner log `fe358c14…`, status `17815d6e…`.
+
+**Cause (read-only diagnosis, confirmed with a CPU-only import test).**
+- The trainer compares `LD_LIBRARY_PATH`, `HF_HOME`, `HF_HUB_OFFLINE` and `TRANSFORMERS_OFFLINE`, read
+  from its start-up environment, with the launcher's start-up values recorded in the plan.
+- In anchor mode the launcher imports `config` (to render and admit the commands); that pulls in
+  `cv2`, which prepends its bundled library folder to `LD_LIBRARY_PATH` in the launcher's memory.
+- The child environment is built from that in-memory copy, so every trainer starts with a
+  different value than the plan records.
+- The test: with the variable set, `import config` turns
+  `/usr/local/cuda-12.4/lib64:…` into `…/site-packages/cv2/../../lib64:/usr/local/cuda-12.4/lib64:…`.
+  With it unset, `import config` sets it to cv2's folder. So this happens either way.
+- The approved `p3exec` launcher never imported `config`, which is why its campaigns (with the
+  variable unset) did not hit this.
+- The tests missed it because they replace rendering and trainers with stand-ins. No one-cell real
+  smoke was requested before the full run.
+
+**Options for the audit (not implemented).**
+- Build the four runtime variables of the child environment from the launcher's start-up
+  environment (the value the plan records), with a regression test that imports cv2 in the
+  launcher process first.
+- Request a one-cell stage-S smoke before the next full attempt, which would exercise the trainer
+  boundary for real.
+- Use a new namespace (`ancS6` is reserved).
+- The ancS6 snapshot records a completed full admission, so a next attempt could carry it as
+  `--admission-authority` (stats-only, about 79 min saved) if the audit accepts that.
+
+**Next.** Wait for the audit's reconciliation. D, probes, L, R/T remain gated.
+
+---
+
+## 2026-09-28 [anchor confirmation v6 — preparation only, nothing executed] Audit §715–§719: the full input check now runs the historical tree's own seal verifier, after the six historical sources are checked in place
+
+**Status:** ✅ submitted for review.
+- **No GPU run of any kind, and no retry.** No full seal verification, lease, smoke or training
+  since the refused v5 attempt, and no approval line exists for v6.
+- Branch `arch-exp-2026-09-anchor-confirm`, head `43e9d3a`, source commit `1f93db9`.
+- Manifest v6 `a5ff2a0e…` (61 files). Contract v3 revised for v6 (`a97ed217…`), addendum
+  `docs/ANCHOR_CONFIRMATION_OPS_ADDENDUM_v4.md` (`anchor-confirm-ops/4`, `b5184154…`), handoff
+  `docs/ANCHOR_CONFIRMATION_HANDOFF_v6.md` (`87e28f2c…`).
+- Stage-S request `1625b50f…`: the v5 request with only the manifest and the namespace (`ancS6`)
+  changed; same 16 cells, 4 GPUs and four seal digests.
+- The failed v5 attempt (`ancS5`, run `20260927T143532Z-4ada8a0d`) is kept as it is, and its
+  19.09-s charge carries forward in the same operations ledger.
+
+**What changed.**
+
+| Item | v5 | v6 |
+|---|---|---|
+| Full input check | in-process `verify_seal`, which rebuilds with the running tree's paths, so it refused from the anchor worktree | `verify_seal_historically`: the historical tree's own verifier (pinned `12233f8e…`) in an isolated child, `python -I -B … verify` |
+| Before the child | — | the verifier digest; the seal aggregate; the seal's six source records at the pinned root and digests; the six real files measured with the seal's own record builder and required identical (§716); this tree's `val_split.py` |
+| After the child | — | the verifier, seal and source observations unchanged; rc 0; the exact report line; the authority derived from the bytes hashed before the child |
+| Child lifecycle | — | dies with the launcher (parent-death signal); killed on an interrupted wait; not counted as a training attempt |
+| Namespaces | `ancS5` / `ancD5` | `ancS6` / `ancD6` |
+| Seals, historical tree, legacy verifier, stats-only rechecks, S/D design | — | unchanged |
+
+- The reducer is now described accurately (§715.3): it admits the JSON receipts and logs first, then
+  hashes the `config.pt` bytes against their pins without deserialising them.
+
+**Evidence (CPU only).**
+- The 15-file suite at `1f93db9`: **891 passed, 1 skipped**, rc 0. The new file
+  `tests/test_anchor_confirm_input_bridge.py` has 50 tests. They build real small seals with a
+  verifier copy in a temporary "historical" tree and check them from this tree: the relocated
+  refusal reproduced, admission through the bridge, 13+ pre-child refusals with no child started,
+  post-child refusals, and child cleanup.
+- Mutation battery v8: **16/16 detected as declared** (BX9 is a refusal-reason change).
+- The audit checked the same bytes independently: §717 (14 pre-child cases), §718 (50 bridge tests,
+  20 launcher and manifest tests), §719 (the mutant logs, the final test delta, and the 24 real
+  small-source records matching all four seals).
+
+**Next.** The audit reviews v6. Stage S waits for a ledger line naming manifest `a5ff2a0e…` and
+request `1625b50f…`. Then run addendum v4 §6 (tmux `ancS6_v6`).
+
+---
+
+## 2026-09-27 [anchor confirmation stage S — approved launch refused at input verification; nothing trained] The four stage-1 seals pin six source files by the original tree's path, so their full check cannot pass from the anchor worktree
+
+**Status:** ❌ stopped by the launcher's own input check. Returned to the audit for review (§713.2:
+no retry, no input repair). Nothing was trained, no GPU was leased, and no result directory was
+created.
+
+**What ran.** The §713-approved stage-S request (manifest `84e94e2f…`, request `bd3117a9…`), through
+the supervisor, as ops/3 §6 with approval section 713 and GPUs 0,1,2,3.
+- tmux session `ancS5_v5`: supervisor PID 3356921, launcher PID 3356922.
+- Operations run `20260927T143532Z-4ada8a0d`, started 23:35:32 KST, exited 23:48:33 KST
+  (781.6 s, rc 2). Times are from the run's own ledger and runner log.
+- Final ledger record: `exited`, 0 attempts, 0 device seconds, no leases held, no orphans, no
+  continuity loss. Charged 19.1 s: 16 planned cells × the 1.19-s longest observation window. The
+  cumulative charge carried into later stages is 19.1 of 45,000 s.
+- Evidence (SHA256): ledger `1a2ad772…`, command log `00920e1a…`, runner log `521e35b0…`, status
+  `642b1d1f…`, runner `836a3529…`.
+
+**The refusal (verbatim).** `input seal cifar10:stage1 refused: Phase-3 input bytes/stat/inventory
+drifted: $seal.inputs.foil_derivation.producer_sources.scripts/build_counterfactual_caption_foils.py.path:
+'/data/yschoi/gdna_p3exec/scripts/…' -> '/data/yschoi/gdna_anchor_confirm_v1/scripts/…'`
+
+**Cause (read-only diagnosis).**
+- `scripts/seal_phase3_inputs.py` records six small source files as `REPO/<path>`, where REPO is
+  the tree that runs the code: five caption-foil producer scripts and `val_split.py` (seven fields
+  per seal).
+- Full verification rebuilds the whole seal and compares every field, including path, inode and
+  times.
+- All four seals were built in `/data/yschoi/gdna_p3exec`, so their full check can pass only from
+  that tree. All four seals carry the same seven tree-bound fields.
+- The six files have identical content in both trees, and the original tree's copies still match
+  their sealed inode and time. The inputs are not damaged.
+- The checker reports only the first difference, so whether the rest of the CIFAR-10 rebuild
+  matched is unknown.
+- Why nobody saw it earlier: full verification could not run before approval; the tests use
+  synthetic seals built in the same tree; the audit's §712.2 stats-only check does not rebuild
+  these records.
+
+**Options for the audit (not implemented).**
+1. A reviewed checker change in a new generation. Rebuild these six records from the paths the
+   seal names (the original files, checked by content and stat as sealed), and separately require
+   the running tree's copies to match by content. The 532-GB payload re-hash, row checks and
+   whitening re-derivation stay unchanged. Needs a test that reproduces this refusal first, then a
+   new manifest, request and approval.
+2. Re-seal the inputs from the anchor worktree. This gives new seal digests and a new request, and
+   "replacing a seal" needs explicit approval.
+
+**Next.** Wait for the audit's reconciliation. Stage S is not complete. D, probes, L, R/T are
+unchanged in status (not approved).
+
+---
+
+## 2026-09-27 [anchor confirmation v5 — preparation only, nothing executed] Audit §709–§712: the fixed four-dataset anchor model — anchors only, CIFAR-10 added, no adoption rule, 500-row probes, lambda checks required before the freeze
+
+**Status:** ✅ submitted for review.
+- **No GPU run of any kind.** No full seal verification, lease, smoke, training or probe ran, and
+  no approval line exists.
+- Branch `arch-exp-2026-09-anchor-confirm`, head `6ef8287`, source commit `2f79cb0`.
+- Manifest v5 `84e94e2f…` (59 files). Contract v3 `docs/ANCHOR_CONFIRMATION_CONTRACT_v3.md`
+  (`bd99ab0d…`), addendum `docs/ANCHOR_CONFIRMATION_OPS_ADDENDUM_v3.md` (`anchor-confirm-ops/3`,
+  `f270229e…`), handoff `docs/ANCHOR_CONFIRMATION_HANDOFF_v5.md` (`6dfcabd9…`), migration matrix
+  `docs/ANCHOR_MODEL_TODO_MIGRATION_v2.md` (`32e7b88f…`; v1 `056f79ad…` kept).
+- Stage-S request `bd3117a9…`: 16 cells, 4 GPUs, the four stage-1 seals, result root
+  `/home/yschoi/gdna_anchor4_result`.
+- Superseded, never submitted: a draft at `b0b9d6e` (manifest `16ba96c6…`, request `c87fbad3…`)
+  rendered before the §711 correction. The v4 package (manifest `5a4481f4…`, request `033b6979…`)
+  now refuses by version.
+
+**What changed (the user's decision recorded in audit §709, and the user's 2026-09-27 choices).**
+
+| Item | Generation v4 (superseded) | Generation v5 |
+|---|---|---|
+| Architecture | anchors adopted only if a train-only rule passed | `axis_center=anchors` fixed for all four datasets (an architecture decision, not a superiority claim) |
+| Datasets | Flickr25K, NUS-WIDE, MS-COCO (CIFAR-10 kept the incumbent) | + CIFAR-10 (K 64, mAP@1000) |
+| Arms run | `none` and `anchors` | `anchors` only; `none` rendered for the axis-alone check, never run |
+| Stage S / D / probes | 24 / 12 / 24 | 16 / 8 / 12 |
+| Reducer | adoption rule (`adopted = anchors if … else none`) | none: descriptive stage-D summary, 12 stage-R rows marked provisional until the freeze |
+| Probe population | 512 rows (infeasible for CIFAR-10 and Flickr25K, 500 validation rows) | first 500 validation rows, 2000 decisions; in the request, the envelope and the reducer |
+| GPUs | 3 | 4 (one stream per dataset) |
+| Result / ops roots | `/data` (99 % used) | `/home/yschoi` (364.9 GiB free) |
+| Lambda checks (TODO 13–15) | "optional" | required after S/D and before the freeze (§711.3) |
+
+- **CIFAR-10 wrapper.** It passes `--lambda_codeword_codon_sinkhorn ${CCS:-0.1}`. The 0.1 literal
+  is a reviewed alternate for that option only; the launcher's 0.0 override is still required and
+  the protocol binds 0.0. All 61 approved CIFAR-10 run directories record 0.0.
+- **Lambda lineage.** Order S → D/probes → L → F → R → T → downstream. L checks `lambda_wasserstein`
+  0.30/0.50, `lambda_bu` 0 and `lambda_text_hash_ntxent` 0.025/0.10 on the anchor model in its own
+  preregistered proposal and budget. If a lambda changes for a dataset, N is reselected for it in a
+  new generation, its D and probes are regenerated, its old records stay historical, and the
+  freeze binds one generation per dataset.
+- **Budget.** The 12.5 GPU-h ceiling is kept. Planning: S 3.50, D 0.47–3.73, probes ≈ 0.4 GPU-h
+  (≈ 4.4–7.6 total). Storage: 22 GiB free at S's first dispatch, 16 GiB at D's. Full input
+  verification: 531.69 GB over four seals.
+- **Later comparison.** The anchor model is compared with the approved `p3rfB` official-test results
+  only after R/T, descriptively. It is not a paired anchor-versus-none experiment and not a causal
+  anchor effect (§711.1).
+
+**Evidence (CPU only).**
+- The 14-file suite at `2f79cb0`: **836 passed, 1 skipped**, rc 0.
+- Mutation battery v7b: **15/15 detected as declared**, at `b0b9d6e` and at `2f79cb0`. The
+  mutants cover the arm plan, the four datasets, the GPU count, the CIFAR literal, the arm-only
+  reducer, receipt-only admission, the 500-row population and counts, the re-introduced adoption
+  rule, the fixed-architecture replay, the approval version, and the population in the request.
+- The first attempt (v7) found 14/15: one test did not isolate its check. The test was fixed and
+  given a positive control; the attempt is kept.
+- The audit independently verified the core (§711.2: 442 tests passed) and the lambda correction
+  at `2f79cb0` (§712).
+
+**Next.** The audit reviews v5. Stage S waits for a ledger line naming manifest `84e94e2f…` and
+request `bd3117a9…`.
+
+---
+
+## 2026-09-27 [anchor confirmation v4 — preparation only, nothing executed] Audit §707–§708: the supervisor's budget accounting now charges every observation window, and a watchdog stops work when observation stalls
+
+**Status:** ✅ submitted for review.
+- **No GPU run of any kind.** No full seal verification, lease, smoke, training or probe ran, and
+  no approval line exists.
+- Branch `arch-exp-2026-09-anchor-confirm`, head `7d740a9`, source commit `a153c15`.
+- Manifest v4 `5a4481f4…` (59 files). The launcher `253deb4f…` and the contract `26ebe2c1…` are
+  unchanged.
+- Addendum `docs/ANCHOR_CONFIRMATION_OPS_ADDENDUM_v2.md` (`anchor-confirm-ops/2`, `6bdd2460…`) and
+  handoff `docs/ANCHOR_CONFIRMATION_HANDOFF_v4.md` (`934cd51e…`).
+- Stage-S request `033b6979…`: the v3 request with only the manifest digest changed.
+
+**What the audit found (§707.1, High).**
+- The v3 supervisor charged planned cells × the 1-s poll for attempts it might miss.
+- A delayed observation lets a whole attempt start and end unseen. Delays come from a slow
+  `statvfs`, `/proc` scan, ledger write or scheduling.
+- The audit's scaled example: a 1.5-s child was charged 0.1 s, the run passed as settled, and the
+  charge would have become the next stage's prior.
+- The audit accepted the v3 lifecycle repair in scope (§707.2). It also confirmed that the orphan
+  cases are refused correctly, and confirmed delivery.
+
+**Repair (supervisor only).**
+- **Observation windows.** A window runs from one scan's START to the next scan's END, on the boot
+  clock, and includes the window before the exit.
+- **Allowance.** Planned cells × the longest window seen, charged live and in the final record. Its
+  premise is that the launcher runs one managed child per cell and never retries; more attempts
+  than cells void that premise.
+- **Watchdog.** A thread stops the command after 10 s without a completed observation. Only one
+  SIGTERM is ever sent, under the lock shared with reaping.
+- **Headroom.** GPUs × (10 s + 120 s).
+- **Loss of continuity.** A long window, a watchdog stop, a failed observation, a failed ledger
+  write or excess attempts make the run `unresolved`. The record keeps a pessimistic GPUs × wall
+  bound, and every later stage is refused until the audit reconciles it.
+
+**Evidence (CPU only).**
+- Full run at `a153c15`: **807 passed, 1 skipped** (14 files).
+- New regressions:
+  - a whole attempt between two observations: the charge is at least the child's own boot-clock
+    lifetime, with a normal-observation control;
+  - the watchdog's SIGTERM arrives during the stall, stamped by the command itself;
+  - excess attempts;
+  - a live long window crossing the budget;
+  - the headroom boundary.
+- On the v3 supervisor the same tests fail as declared (3/3); v3 charged 0.1 s for a 1.502-s child.
+- Mutation battery v6: 9/9 detected as declared.
+
+**§708 follow-ups done.**
+- The v3 entry's root list is corrected to four roots (below).
+- The Gumbel-ON label is applied (next entry).
+- `build_offprotocol_cmd.py` is recorded as needing the paired-Boolean repair and a round-trip test
+  before any new use. It is not used by the confirmation.
+
+**Next.** The audit reviews v4. Stage S waits for a ledger line naming manifest `5a4481f4…` and
+request `033b6979…`.
+
+---
+
+## 2026-09-27 [label, no training] The September exploratory runs (branch arch-exp-2026-09) trained with Gumbel ON; the approved recipe has it OFF
+
+**Status:** ✅ label applied (audit §708.4). Archived args.txt, results and summaries are unchanged.
+
+**Inventory** (audit §708.2, from args.txt text):
+
+| Root under `/data/yschoi` | Records | `use_gumbel_softmax` |
+|---|---:|---|
+| `gdna_archexp_result` | 99 | True in all |
+| `gdna_wt_mscoco/result` | 70 | True in all |
+| `gdna_wt_arms/result` | 31 | True in all |
+| `gdna_wt_arms2/result` | 14 | True in all |
+| `gdna_p3exec_result` (approved campaigns) | 257 | False in all |
+
+Among the 214 exploratory records, `axis_center` is `anchors` in 42, `none` in 123 and `readout` in
+3, and it is absent in 46. The approved comparator (the `p3rfB` aggregate `b4f3b0df…`) binds twelve
+args.txt files, all of which record False.
+
+**Cause.**
+- `scripts/build_offprotocol_cmd.py` keeps the first parser action for the destination:
+  `--use_gumbel_softmax`, a store_true flag with default True. A recorded False therefore emits
+  nothing, and True applies.
+- Audit §708.3 reproduced this with the current source. A dry run on the `p3lamA` incumbent's
+  args.txt printed no `--no_gumbel_softmax`.
+- The confirmation campaign is not affected: it renders `--no_gumbel_softmax` and admits only
+  False.
+
+**What this means.**
+- Comparisons inside the exploratory entries share Gumbel ON in both arms. They are not invalid for
+  that reason alone, but they do not establish the same effect under the approved recipe.
+- The anchor results remain exploratory Gumbel-ON findings, not confirmatory ones. These are:
+  - code→own-axis +.06 to +.08;
+  - mAP@R −.0017 to +.0060 on the multi-label sets;
+  - the CIFAR-10 −.078 (anchors at their own N).
+- Against the approved `p3gE` stage-1 cells, the stage-6 base arm differs in Gumbel only, among
+  fields both record. The remaining differences are options added after the approved code, at their
+  recorded values, and those values were not verified to be inert.
+
+**Caution for any args.txt comparison.** Every line is padded with dashes to 100 characters, so a
+negative value's minus sign merges into the padding. `codebook_freeze_after_epoch` reads `1` in
+these records but is `-1`: that is the default, and the exact stage-6 command parsed with its own
+worktree's parser gives -1. My first diff misread it.
+
+**The 2026-09-20 direct-launch entry.**
+- Its gate runs differ from the incumbent cell in `use_gumbel_softmax` (True vs False) and in
+  `lambda_bu` (0.02 vs 0.0), so "the cause is not identified" compared two recipes.
+- The current builder does emit `--lambda_bu 0.0` for that args.txt, so how the 09-20 cells lost
+  it is not reconstructed here.
+- Neither difference was tested as the cause.
+
+**Labelled entries.** A one-line label was placed under each of 19 entries: every branch
+arch-exp-2026-09 entry dated 2026-09-19 to 2026-09-25 that trained or analysed these runs (18),
+and the 2026-09-20 direct-launch entry. The design record without results was left unlabelled.
+
+**Before any new use of the builder.** Repair the paired Boolean handling and test the
+requested-to-parsed round trip (audit §708.4). Neither is done yet.
+
+---
+
+## 2026-09-27 [anchor confirmation v3 — preparation only, nothing executed] Audit §702–§706: campaign cleanup now waits for every owned process before releasing a GPU lease; storage rule and resource supervisor added
+
+**Status:** ✅ repair and operational package submitted for review.
+- **No GPU run of any kind.** No full seal verification, lease, smoke, training or probe ran, and
+  no approval line exists.
+- Branch `arch-exp-2026-09-anchor-confirm` (worktree `/data/yschoi/gdna_anchor_confirm_v1`), head
+  `61a2895`, source commit `0ea88af`.
+- Generation manifest v3 `9e54bda3…` (59 files); the contract v2 `26ebe2c1…` is unchanged.
+- Operational addendum `docs/ANCHOR_CONFIRMATION_OPS_ADDENDUM_v1.md` (`b36c84ba…`); handoff
+  `docs/ANCHOR_CONFIRMATION_HANDOFF_v3.md` (`edc3f32d…`).
+- Proposed stage-S request `0c940824…`. It is the same scientific request as v2 `ee367b84…`;
+  only the manifest digest inside it changed.
+
+**What the audit found (§705/§706, reproduced by the audit with private processes):**
+- The launcher's shutdown could return while a process it had started was still alive:
+  - a descendant that ignores SIGTERM, when its leader dies;
+  - any descendant of a leader that had already exited.
+- Cleanup also released the GPU lease while that descendant still held it. `GpuLeaseSet.release`
+  unlocks the shared lock outright.
+- No real trainer is known to have escaped. The shutdown guarantee itself was broken.
+
+**Repair (`scripts/phase3_selection_matrix.py`, lifecycle block only):**
+1. The leader of each child session is waited for without being reaped (`waitid(WNOWAIT)`). While
+   it is an unreaped zombie, its PID also names its process group and session, and no other
+   process can reuse that number. This is how ownership stays exact under PID reuse.
+2. The leader is reaped only after `/proc` shows no live process left in its session.
+3. Escalation works on the live members of each session: TERM, then 5 s, then SIGKILL re-sent for
+   up to 30 s. If anything survives, it is reported, never assumed dead.
+4. A leftover after a normal exit is stopped by its own stream, and the cell is refused.
+5. The lease is released only after a final check at the call site finds no owned live process.
+   The interpreter-exit release is unregistered. Launches stay blocked after shutdown.
+
+**Operational addendum (§703/§704):**
+- **Launcher, before every dispatch.** The result filesystem must keep 10 GiB plus 0.75 GiB for
+  each unfinished cell. One historical N39 cell holds 0.61 GiB. The first S dispatch therefore
+  needs 28 GiB; `/data` had 36.3 GiB free.
+- **New supervisor** `scripts/anchor_confirm_supervisor.py`, a manifest member that uses only the
+  standard library:
+  - it polls every second for free space, a 12.5 GPU-h device budget and a wall-time limit
+    (S 6 h);
+  - one append-only ledger carries the budget across S, D and the probes, including failed and
+    partial attempts, and is never reset;
+  - it stops a run with one SIGTERM to the launcher, which then runs the repaired cleanup;
+  - it never signals anything else and never infers death from a timeout;
+  - after the launcher exits, it checks for orphaned attempts and held leases.
+- Full verification is stated as it is: hashing, semantic row checks, safe NPY/NPZ loads and
+  whitening re-derivation over about 452 GB, before any lease.
+
+**Tests (CPU only):**
+- The new file `tests/test_anchor_confirm_lifecycle.py` (11 tests) uses real private sleeper trees,
+  the real lease wrapper and the real `GpuLeaseSet` on a private lock, plus an unrelated control
+  process. It covers the three §705 cases, bounded termination and a composed lease release.
+- The new file `tests/test_anchor_confirm_supervisor.py` (12 tests) drives a synthetic launcher
+  that runs the real lifecycle.
+- Four storage-rule tests were added to `tests/test_anchor_confirm_launcher.py`.
+- Full run at `0ea88af`: **800 passed, 1 skipped** (14 files, 333 s).
+- **Differential check.** On the pre-repair launcher `1badc49`, the positive controls pass and the
+  five escape cases fail at their declared "descendant still live" assertions: **8/8 as declared**.
+- **Mutation battery v5:** 21 mutants in a detached sandbox (lifecycle, storage rule, supervisor); 20 detected as declared. ML7 (exit handler left registered) hit its intended assertion, but my declared marker text was wrong, so it was rerun alone with the marker corrected (v5b): detected.
+
+**Found while building the comparison table (a disclosure, not yet a fix):**
+- All 214 run directories of the September exploratory stages record `use_gumbel_softmax=True`, in
+  both arms, across four roots: `gdna_archexp_result` 99, `gdna_wt_mscoco/result` 70, `gdna_wt_arms/result` 31, `gdna_wt_arms2/result` 14. (Corrected 2026-09-27 per audit §708.2: the first version named only the first two roots.) That covers the anchor-vs-base
+  stages 6–12. The approved `p3exec` runs (257) record `False`.
+- The stage-6 cell commands carry no Gumbel option; they were rebuilt by
+  `scripts/build_offprotocol_cmd.py`. Its option map keeps `--use_gumbel_softmax` (store_true,
+  default True), so a recorded `False` is dropped.
+- The same class of defect had already been found in the D5 20-base runs (audit §606/§609).
+- The confirmation campaign is not affected: it renders `--no_gumbel_softmax` and admits only
+  `use_gumbel_softmax=False`.
+- The exploratory anchor numbers (mAP@R gap −.0017 to +.0060 on the multi-label sets) were
+  therefore measured off the approved recipe.
+
+**Next:** the audit reviews v3 together with the addendum; stage S waits for a ledger line naming
+manifest `9e54bda3…` and request `0c940824…`.
+
+---
+
+## 2026-09-26 [anchor confirmation v2 — preparation only, nothing executed] Readiness package for audit §665–§701: fresh controls, audit-ledger approvals bound to the exact request, metadata-only reduction
+
+**Status:** ✅ preparation complete and submitted for review; **no GPU run of any kind, and no approval
+line exists** (every execution path refuses without one). Branch `arch-exp-2026-09-anchor-confirm`
+(worktree `/data/yschoi/gdna_anchor_confirm_v1`), head `63654dd`, source commit `491c3ce`. Generation
+manifest `artifacts/anchor_confirmation/authority_manifest_v2.json` (`a5f7b843…`, 56 files); contract
+`docs/ANCHOR_CONFIRMATION_CONTRACT_v2.md` (`26ebe2c1…`); handoff `docs/ANCHOR_CONFIRMATION_HANDOFF_v2.md`
+(`92c152de…`), a per-finding response to §665–§701. The v1 contract, manifest and handoff are unchanged.
+
+**Design as submitted (what changed from v1, and why):**
+- **Fresh controls.** Stages S and D train both arms: 24 + 12 = 36 cells. The v1 plan to reuse the
+  approved `p3gE`/`p3lamA` control records is withdrawn: a fresh control differs from the candidate in
+  `axis_center` alone by construction, and no historical `config.pt` has to be opened before S/D.
+  Reuse stays possible only through a digest listed in reviewed source (none listed).
+- **One admission for plan/smoke/run**, enforcing the contract's typed protocol values for both arms at
+  every coordinate (top-p, joint, horizons, split, geometry, `hash_target_mode siglip_cos`, text path on,
+  the seven reviewed wrapper overrides as *wrapper literal first, one override last*).
+- **Approval = a line in this audit ledger** (which the modification agent cannot write) naming the
+  scope, the generation manifest and the SHA256 of the exact canonical request (cells, namespace,
+  roots, smoke horizon, input seals by file digest, carried authority, GPU count). `--plan` with the
+  execution arguments prints that digest. Snapshot and receipt carry request and approval; the reducer
+  re-verifies both per record.
+- **The reducer never deserialises** (config by byte pin against the in-campaign recipe check); the D
+  plan replays stage S from JSON, logs and pinned bytes only. The probe checks its approval, the frozen
+  N record and every byte pin before its first load, and the trainer's own input admission before any
+  model; its measurement envelope is fully typed.
+- **Inputs and source continuity:** the seals actually admitted must equal the approved request's pins
+  before and after the lease; request, snapshot, record and bindings must agree on inputs; the 56-file
+  generation and the anchor modules' import digests are re-verified after admission, after the lease,
+  before every cell, before the receipt and before the reducer/probe publish.
+
+**What the audit caught in my intermediate versions** (each fixed with intended-reason tests): a repeat
+allowlist that refused all six real commands because my tests used a stand-in argv (§677.2);
+self-authored approval labels and caller hashes accepted as authority (§679); a stage-D plan that
+deserialised configs via the replay (§681); a manifest reader that trusted whatever subset it listed
+(§683); approvals that did not bind the actual request (§689); approved seals not re-compared after
+admission (§694) or across objects (§696); anchor-only files not re-checked after the first admission
+(§697); and in my mutation harness a text-prefix mutant that left the guard live and an equivalent
+mutant (§688, §698).
+
+**Evidence:** at `491c3ce` 773 passed, 1 skipped (409 anchor, 341 legacy, 23 related). The audit's own
+guarded runs: 372 at `c81aca8`, 409 at `dcf6777`, and in-memory mutants at `491c3ce` (§695, §700, §701).
+Mutation: v3 full (92) 82 intended, 8 re-examined, 1 equivalent (L22e, corrected), 1 declared unreachable;
+v4 targeted (23) 19 intended + 4 explained (§701.2 agrees); v4b 4/4. Reports and every targeted mutant's
+full output in `artifacts/anchor_confirmation/mutation_v2/`.
+
+**Real artifacts touched:** in v1 (06:37–07:03 UTC) up to 20 historical `config.pt` deserialisations
+(plans and `verify_record`), disclosed in the handoff. In v2 none deserialised: text reads of one `p3gE`
+record and snapshot, the pinned JSON authorities, the three stage-1 seal files (hashed for the request),
+a stat of the whitening files and 24 capture-only wrapper renders per plan.
+
+**Proposed stage-S request (for approval, not run):** 24 cells, namespace `ancS2`, result root
+`/data/yschoi/gdna_anchor_confirm_v1_result`, the three stage-1 seals `p3gE` used, no carried authority
+(full seal rehash, about 82 min), 3 GPUs → request `ee367b84…`. Budget ceiling for S + D + probes
+12.5 GPU-hours. Open decisions for the audit/user (contract §15): fresh controls, the override policy
+and approval/request format, the alignment endpoint, input/environment admission, stage-S approval
+(and whether a one-cell smoke comes first); D, probes, R and T later.
+
+---
+
+## 2026-09-26 [anchor confirmation v1 — preparation only, nothing executed] Audit §659 package, first version (NOT ready — see the correction below)
+
+**Correction (same day):** the audit reviewed this version in parallel (ledger §665–§674) and found real defects — the trainer check would have refused every real cell (tokenizer-JSON normalisation, §670), plan checks do not gate `--run` and a self-pinned N record admits stage D (§671), type/presence/conflicting-flag gaps (§669), records and probes admitted on local consistency alone (§672–§673) — plus contract gaps (§665, §668). It also treats deserialising real historical `config.pt` files as a separately admitted step; this version did so in its plan output, manifest, reuse checks and one integration test. §674 asks for a per-finding response, corrected sources and a new manifest before the package is presented as ready. The first version below stays as a record.
+
+**Status:** first version built; **no GPU run of any kind**. Audit §659 authorised preparation
+only (EXECUTION_NOT_AUTHORIZED, FINAL_RECIPE_NOT_APPROVED); §660/§664 clarified it. Everything lives
+on the new branch `arch-exp-2026-09-anchor-confirm` (worktree `/data/yschoi/gdna_anchor_confirm_v1`,
+head `704440c`), built on the approved P3 source `88c3a25` — none of this branch's exploration code
+is in it. Handoff for the audit: `docs/ANCHOR_CONFIRMATION_HANDOFF_v1.md` on that branch.
+
+**User decisions carried (2026-09-25/26):** multi-label scope; the final recipe chosen by a
+**train-only** rule and frozen before any official test (the earlier "anchors if the test passes"
+choice was withdrawn after §660/§664.1 confirmed it breaks train-only selection); rule = anchors
+adopted iff validation mAP@R mean >= control mean − 1 control SD **and** code→own-axis mean higher;
+N re-selected on the approved grid; the official-test 1-SD check is descriptive only.
+
+**What was built** (+2727/−38 lines, 13 files): the `--axis_center {none, anchors}` port (additive,
+gated); a typed scientific recipe — the trainer's full parsed configuration plus the exact argv,
+checked by the trainer before it claims a run, by the launcher after completion and by the reducer
+against the saved `config.pt`; a separately named launcher mode `--anchor-confirm {select,decide}`
+with ledger-pinned incumbent authorities; a reducer and a code→axis probe; a contract
+(`418091ee…`) and an authority manifest (`c1eed986…`).
+
+**Findings made while building:**
+- `build_command` without explicit top-p/JD renders the **pre-fixed-point defaults** (0.3/0.7,
+  JD 0.0), not the approved recipe; the anchor mode passes and verifies the approved one.
+- The approved commands repeat options on purpose (e.g. CIFAR `--lambda_codeword_codon_sinkhorn`
+  0.1 then 0.0); the trainer check therefore compares the exact argv instead of banning repeats.
+- This generation's control refit recipe equals each approved refit's saved `config.pt` in every
+  field except 11 sealed-input fields; all 12 approved `p3gE` selection records and the two `p3lamA`
+  seed-43/44 records pass the reducer's evidence rule, which reproduces N = 4/4/39 — the basis for
+  proposing control reuse (§664.2).
+- The worktree's committed `selected_n.json` (`f2218aa7`) is older than the approved one
+  (`2bf6133d`, only in `/data/yschoi/gdna_p3exec`); it is never read as authority.
+
+**Tests:** 476 pass (341 legacy, 135 new). Mutation battery in a throwaway worktree: 20/23 guards
+killed at first — three tests passed for the wrong reason and one guard had no test; after fixing
+them, **23/23 killed**. Two real defects were caught by tests before any run (an unimported name in
+the completion check; a rendering that lacked the sealed-input flags and would have refused every
+real cell).
+
+Open for the audit/user (contract §15): control reuse admission, CIFAR's out-of-scope statement,
+the probe as a decision endpoint, the control SD sample, stage R/T, per-dataset control arms in
+stage D, and acceptance of the reducer/probe bytes.
+
+---
+
+## 2026-09-25 [TODO18, no training, no real probe] Private audit draft of 2026-09-23 fixed: the §10.6 probe budget, the [8,196,4] map geometry and the per-slot seed reduction are now enforced
+
+**Status:** ✅ fixed and tested; **no probe run, publication still closed.** The TODO18 producer,
+its four test files and the contract are untracked on every branch (main-line audited code kept as
+uncommitted state), so this commit carries only this entry; the digests below bind the bytes.
+
+A private audit draft of 2026-09-23 (`reaudit_659_working_20260923/attempt1/report.json`; never
+installed — the installed ledger §659 is the 2026-09-25 anchor-preparation directive, and §661
+later accepted these repairs) found three gaps in revision 1.
+Each was reproduced here as a pure call before any edit: all five over-budget requests were
+accepted by `normalize_probe_scope`, a `[8,195,4]` map was accepted and labelled 14x14, and
+`_seed_summary` had no per-slot reduction and turned all-zero maps into NaN.
+
+Changes to `scripts/todo18_weight_randomization.py` (`4b579024…` → `37783bd9…`; the original is the
+audit's archive copy `reaudit_659_working_20260923/attempt1/snapshot/`):
+- **draft item 1 (HIGH)** `normalize_probe_scope` now enforces contract §10.6 — exactly one cell, one stage,
+  one randomization seed and an explicit 1..64 rows. CLI, direct executor (before its first input
+  read) and writer all call it, so all three refuse. Message prefix `probe budget (contract section 10.6)`.
+- **draft item 2 (MEDIUM)** new `check_fixed_row_maps`: exactly a finite non-negative float32 ndarray
+  `(8, 196, 4)`, applied in `forward_fixed_rows`, `fixed_rows_statistic` and (both inputs)
+  `fixed_rows_overlap`; `patch_grid` now comes from `FIXED_ROWS_GRID`. `forward_fixed_rows` also
+  requires the admission to yield rows in the §514 order (the audit's reversed-iterator weakness).
+- **draft item 3 (MEDIUM)** `_seed_summary` adds, per local slot, mean / sample SD over randomization seeds
+  of mean IoU and mean H_norm (§10.5). Absent values stay null, `seed_count` counts only valid
+  seeds, `seeds_total` records how many there were, and the cross-slot entropy no longer takes
+  `mean(empty)`.
+
+Tests. Fixtures `world` and `writer` held `rows_per_split=None`; after tightening, their negative
+tests would have been refused by the budget instead of their own check and still passed. Both
+fixtures were rebuilt inside the budget (8 rows) with positive controls
+(`test_default_payload_is_a_writable_probe`, the existing publish test), each split-count case was
+made a single perturbation of that base, and 13 stale positives that accepted whole-split or
+multi-cell/stage/seed scopes became refusal tests plus within-budget positives. New
+`tests/test_todo18_revision1_guards.py` (36 tests) drives the three boundaries as the audit did,
+each with a within-contract control. Against the **audited original** (sandbox copy, archive bytes
+`4b579024…`) it gives **31 failed / 5 passed** — every defect test fails for the audited reason and
+only the five controls pass; against the fixed producer the whole TODO18 suite is **263 passed**.
+A first sandbox attempt built the "original" from `git show HEAD:` and got an empty file, since the
+producer is untracked; all tests then ERRORed on import, which is a dead harness, not a detection.
+It was caught by the digest and redone from the archive.
+
+Real-path check: the three condition maps of the 2026-09-22 conforming probe
+(`/data/yschoi/gdna_todo18_probe/rev1_flickr42_S3_1234_r64/fixed_rows_routing.npz`) are float32
+`(8, 196, 4)` and pass the new guard, `fixed_rows_statistic` and `fixed_rows_overlap` unchanged.
+
+Digests after: producer `37783bd95e61fdff22d098b6b3937dbf2fac3c759dd46fc37dcf7a212ac5c4fe`;
+tests `probe_execution f40b0bf8…`, `probe_rows 4b27d303…`, `probe_scope 0a218975…`,
+`weight_randomization 6ee914ac…`, `revision1_guards 9c05d19a…`; contract unchanged `d2e0c0f4…`.
+The contract needs no revision: the producer now does what §10.2, §10.5 and §10.6 already say.
+
+---
+
+## 2026-09-25 [branch arch-exp-2026-09 — 15 cells, pre-registered] Stage 12: the anchored recipe keeps the incumbent's N on all three multi-label datasets; on CIFAR-10 its own N recovers a third of the cost
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** ✅ complete. Records: `result/analysis/stage12_n_reselect/` (PREREGISTRATION.md a2764e2
+and reducer `select_n.py` e2851d2, both committed before the cells finished; `selected_n.json`).
+13 selection cells + 2 CIFAR seed cells, all rc=0, in `/data/yschoi/gdna_wt_mscoco` (8cae54d).
+
+Why: every earlier arm stopped at the incumbent's N (CIFAR 19, Flickr 4, NUS 4, MS-COCO 39), chosen
+for the incumbent routing geometry. Cells = the approved stage-1 selection shape (`-e 60
+--stop_after_epoch N --lr_schedule_horizon 60 --sinkhorn_schedule_horizon N+1`, 90/10 train split,
+seed 42) with `--axis_center anchors`; each differs from its source anchored cell in the tag and the
+two schedule flags only (parsed). Rule = `scripts/phase3_select_n.py`: argmax raw base-Hamming mAP@R
+at the candidate's own terminal epoch, ties to the smallest N. No official test read.
+
+| dataset | N=4 | N=9 | N=19 | N=39 | anchored N | incumbent N |
+|---|---:|---:|---:|---:|---:|---:|
+| Flickr25K | **.758248** | .728045 | .717426 | .709083 | 4 | 4 |
+| CIFAR-10 | **.739850** | .722600 | .737200 | .701226 | **4** | 19 |
+| NUS-WIDE | **.737637** | .714769 | .703688 | .681215 | 4 | 4 |
+| MS-COCO | .632801 | .638486 | .639769 | **.640172** | 39 | 39 |
+
+Tree check: Flickr N=4 re-run in `gdna_wt_mscoco` reproduces the main-tree stage-6b cell to six
+decimals (.758248 = .758248), so the cross-tree comparisons of stages 6b/11 are not tree artefacts.
+
+**Multi-label scope (Flickr, NUS, MS-COCO): N does not move.** The stage 6b/11 comparisons were
+already at the anchored recipe's own N, and they stand: anchors − base = +.0060 Flickr, −.0014 NUS,
+−.0017 MS-COCO (3 seeds, stage-1 val). No λ or top-p screening is triggered by these numbers: the
+exploratory MS-COCO seed SD (.0038 base, .0050 anchors) is about three times the incumbent's
+official-test SD, so a −.0017 exploratory gap cannot predict the confirmatory margin either way.
+
+**CIFAR-10 (out of scope, measured to support the scope decision): N moves 19 → 4.** Seed 42 alone
+is a near-tie (.7399 vs .7372); seeds 43/44 were run at N=4 as the protocol reuses N across seeds.
+
+| CIFAR-10, 3 seeds | mAP@R | per seed |
+|---|---:|---|
+| incumbent @ its N=19 | .8611 ± .0133 | .8763 / .8520 / .8549 |
+| anchors @ N=19 (stage 6b) | .7425 ± .0161 | .7372 / .7606 / .7297 |
+| anchors @ own N=4 | .7830 ± .0387 | .7399 / .8146 / .7946 |
+
+Cost at each recipe's own N: **−.0780** (per seed −.1365 / −.0374 / −.0603), against −.1186 when
+anchors were pinned to the incumbent's N. About a third of the recorded CIFAR cost was the wrong
+stopping point; the rest remains, negative in all three seeds. The scope decision stands, and the
+CIFAR negative result is now to be quoted at CIFAR's own N (−.078), not −.119. n = 3, no test run.
+
+---
+
+## 2026-09-23 [branch arch-exp-2026-09 — 9 cells, pre-registered] Stage 11: the weak global gate does not survive outside Flickr25K; anchors keep their axis gain on all four datasets
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🔴 weak gate DISCARDED by the pre-registered rule. Records:
+`result/analysis/stage11_ancsoft_alldata/` (PREREGISTRATION.md written and committed before the
+first cell, `cells.txt`, `eval_runs.txt`, `analysis_batch.sh`). 9 training cells
+{cifar10, nuswide, mscoco} x seeds {42,43,44}, all rc=0, in `/data/yschoi/gdna_wt_mscoco`
+(8cae54d) — the same tree and commit that produced that dataset's `base` and `p2anc` comparators.
+Each cell differs from its `p2anc` comparator in exactly two flags (tag,
+`--global_gate_init_logit 4.595 -> -3.0`), verified by parsing both command lines. Run lengths match
+the comparators exactly (log rows 21 / 6 / 41).
+
+```
+stage-1 held-out-train validation, raw base-Hamming, seeds 42/43/44, mean ± sample SD; no test run
+dataset    arm                mAP@R          unique            dead       code→axis       NMI local       eff.slots         labelAP   B1→B5
+flickr25k  base       0.7453±0.0133   0.5356±0.0175   0.2406±0.0355   0.3075±0.0065   0.4434±0.0284   3.0680±0.1061   0.7716±0.0075  0.0452
+flickr25k  p2anc      0.7513±0.0062   0.5397±0.0091   0.1859±0.0275   0.3700±0.0140   0.4331±0.0118   2.4249±0.1449   0.7736±0.0046  0.0462
+flickr25k  ancsoft    0.7512±0.0086   0.5783±0.0136   0.1484±0.0113   0.3820±0.0333   0.4394±0.0112   2.4843±0.0921   0.7731±0.0023  0.0536
+
+cifar10    base       0.8611±0.0133   0.3321±0.0174   0.0115±0.0095   0.3042±0.0090   0.6621±0.0105   1.7471±0.1215   0.9328±0.0050  0.0372
+cifar10    p2anc      0.7425±0.0161   0.4345±0.0178   0.1208±0.0420   0.3973±0.0404   0.4482±0.0244   1.3508±0.0274   0.8355±0.0139  0.1241
+cifar10    ancsoft    0.6749±0.0253   0.4370±0.0231   0.1250±0.0410   0.3772±0.0248   0.4148±0.0593   1.3880±0.0743   0.7953±0.0304  0.1680
+
+nuswide    base       0.7328±0.0027   0.5121±0.0106   0.0240±0.0018   0.3605±0.0126   0.4790±0.0122   2.2781±0.0443   0.7384±0.0067  0.0505
+nuswide    p2anc      0.7314±0.0093   0.5302±0.0037   0.0177±0.0036   0.4450±0.0205   0.4604±0.0092   1.8794±0.0653   0.7358±0.0007  0.0550
+nuswide    ancsoft    0.7245±0.0103   0.5381±0.0232   0.0333±0.0092   0.4414±0.0199   0.4785±0.0080   1.8190±0.0182   0.7327±0.0064  0.0624
+
+mscoco     base       0.6396±0.0038   0.3580±0.0093   0.0036±0.0018   0.3550±0.0165   0.6205±0.0107   3.0520±0.0681   0.6658±0.0087  0.0497
+mscoco     p2anc      0.6379±0.0050   0.3961±0.0081   0.0130±0.0033   0.4181±0.0223   0.5874±0.0012   2.5773±0.0118   0.6572±0.0003  0.0646
+mscoco     ancsoft    0.6223±0.0031   0.4049±0.0076   0.0250±0.0063   0.3929±0.0063   0.5862±0.0099   2.5497±0.0771   0.6538±0.0061  0.0633
+```
+
+**Pre-registered rule.** (1) mean mAP@R of ancsoft not below p2anc by more than .005 on any dataset,
+AND (2) mean unique code ratio higher on at least 3 of 4. **(2) passes on all four** (+.0025 CIFAR,
++.0386 Flickr, +.0079 NUS, +.0087 MS-COCO). **(1) passes only on Flickr25K** (−.0001); it fails on
+NUS (−.0069), MS-COCO (−.0156) and CIFAR (−.0676), with all 9 non-Flickr seeds negative. The
+combined rule fails, and its declared action is to discard the weak gate. Dropping CIFAR post hoc
+would not rescue it. The gate also lowers code→axis outside Flickr (7 of 9 seeds down).
+
+**Anchors, all four datasets (stage 6b + this stage's probes).** code→own-axis rises on **12/12**
+dataset-seed pairs (+.056…+.073 Flickr, +.062…+.149 CIFAR, +.073…+.094 NUS, +.030…+.102 MS-COCO)
+and routing concentrates (eff. slots 3.07→2.42 Flickr, 2.28→1.88 NUS, 3.05→2.58 MS-COCO,
+1.75→1.35 CIFAR). Local codon NMI falls slightly everywhere and collapses on CIFAR (.662→.448);
+retrieval is flat on Flickr/NUS/MS-COCO and −.1186 on CIFAR, down in all three seeds.
+
+**Independent review.** The audit reviewed this candidate the same day
+(`reaudit_recovery_20260909/anchor_recipe_review_20260923/REVIEW.md`, report `798c7de6…`). It
+rejects the weak gate on the same rule, **declines to approve anchors as a four-dataset recipe**
+(CIFAR −0.118591), and records that stage 11's fallback wording "anchors alone stay" is not an
+acceptance test for anchors. Re-verified here rather than taken on trust: the CIFAR delta, the 12/12
+code→axis claim, and the `args.txt` minus-sign defect — `_parse_args_txt` reads
+`global_gate_init_logit -3.0` back as `+3.0`, but the checkpoint carries `global_gate_logits`
+(0 missing / 0 unexpected keys on load; init +3.0 → trained −2.70…−2.35), so the probes measured
+the trained model. It is a reproducibility gap in `args.txt`, not a measurement error.
+
+**Decision taken (user, 2026-09-23).** Anchors are scoped to the multi-label datasets; CIFAR-10
+keeps the incumbent recipe and its negative result is reported with its reason. The confirmatory
+retrieval margin is one incumbent seed SD per dataset and metric. Both are fixed in
+`docs/ANCHOR_SCOPE_AND_ACCEPTANCE_2026-09-23.md` before any confirmatory evaluation.
+
+---
+
+## 2026-09-23 [manuscript, no training] Audit §656 + §637 reporting patches installed in `docs/paper_draft/` (user-approved)
+
+**Status:** ✅ installed in the working tree only. `docs/paper_draft/` is untracked in every branch,
+so this is not captured by a commit; the pre-install originals are backed up at
+`~/gdna_backups/paper_draft_preinstall_20260923/` (`originals.tar.gz` + `originals.sha256`, 8 files).
+
+Patches (from the audit's private working dirs, digests rechecked before applying):
+- §656 `attempt2/paper_authority_candidate.patch` `542b8607…` — 1 file, +201/−117.
+- §637 `attempt1/table_reporting_candidate.patch` `6be7d47e…` — 7 table files, +68/−36.
+
+Pre-install checks done here, not taken from the ledger:
+- installed manuscript was `31b5fbdd…` as the ledger states; `git apply --check` passes for both;
+- both applied to a throwaway copy first; the result is `beed49c8…`, the ledger's candidate digest;
+- every number inside the manuscript's pipe tables is byte-identical before and after;
+- data rows of the 7 table files are unchanged (own filter, 44 TeX + 44 MD rows incl. headers);
+  the only changed row anywhere is `interp_control_a_partitions_table.tex`'s header column
+  `Winning cut` → `Winning cut (s42)`, plus comments and the caption.
+
+What the text now says differently (all claim-weakening, no new numbers):
+authority order now names MODEL_AND_PROTOCOL_SPEC + the two audits and demotes PROJECT_LOG to design
+history; the two old BIO JSONs are marked historical (L=18, GC [8,10]) and excluded as authority for
+15-base numbers; "purely unsupervised" → label-free with VLM text supervision; the bit-capacity,
+routing-mask, separate-codebook, transport-term, VQ/EMA and ten-term-gradient claims are scoped;
+§4.4.2/§4.5.4/§4.7f/§4.8b captions become "stored values, audit acceptance pending"; the §4.7f
+"controls use all 64 symbols" claim is withdrawn (6/12 winning arms have a slot below 64).
+
+Not done: no LaTeX compile (`pdflatex` absent), no rendered-figure review, no regeneration — the live
+formatter `06bba41f` still holds the superseded D5/D6 wording and would undo these edits if re-run.
+
+---
+
+## 2026-09-22 [branch arch-exp-2026-09 — analysis, no training, negative result] Stage 10: codewords cannot be named by their nearest captions; the anchors' alignment is relative within an image, not an absolute position in caption space
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs analysed here trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. See the 2026-09-27 label entry.
+
+**Status:** 🔴 negative, no training. Records: `result/analysis/stage10_naming/` (`codeword_names.py`,
+`out/flickr_{base,p2anc}_s4{2,3,4}.json`). Flickr25K, base and anchors, 3 seeds each; opt captions
+through the model's own text path, val images through the deployment forward.
+
+Method: for slot m, codeword k, rank the 4,500 opt captions of axis m (and, for specificity, all four
+axes' captions) by cosine to the codeword, after the code→axis probe's centring (captions minus their
+axis mean, codewords minus the slot's mean deployed codeword). Name = word bag of the top-5 captions.
+
+| model | axis specificity of the top-5 (chance .25) | name precision AP on val (prior .284) |
+|---|---:|---:|
+| base | .244 | .288 |
+| anchors | .252 | .272 |
+
+Raw (uncentred) cosines give the same: .249 / .289 and .235 / .265. The top-5 captions of a
+codeword share almost no words (most names are empty or one word), and the val images deployed to
+it are read no better than the prior.
+
+**Reading.** The code→axis probe (.31 → .37 with anchors) asks, within ONE image, which of that
+image's four axis captions the slot's codeword is nearest to. That is a relative statement and it
+holds. Over the whole caption pool the codeword's neighbours are not its axis's captions: the
+codeword vector has no absolute, nameable position in caption space. So:
+- the "codeword name table" proposed as new paper evidence is **not available**;
+- the dictionary-free readings that do work remain the caption-path reading (stage 2) and, for the
+  concept codebook only, the concept names (stage 7);
+- the anchors' contribution to interpretability is routing sharpness, within-image axis alignment
+  and slight de-redundancy, not nameable codewords.
+
+---
+
+## 2026-09-22 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] Stage 9: two more levers on top of the anchors. A weak global gate keeps everything and adds code diversity; a codon-level axis target costs retrieval and undoes the anchors' alignment. Plus TODO18 contract revision 1 and its first conforming probe
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 screening, pre-registered in `result/analysis/stage9_levers/PREREGISTRATION.md`. Records:
+`summary.{txt,json}`, probes in `stage6_p2anc/eval` and `stage6_p2anc/analysis`. Code `7de5470`
+(`--text_hash_ntxent_target axis_soft`, default off; `gate9_s42` = base_s42 280/280). Flickr25K
+stage-1, seeds 42/43/44, `hash_target_mode siglip_cos`.
+
+| arm | flags on top of base | mAP@R | unique | dead | eff. slots | sup. ceiling | caption path | M1 | code→axis | local NMI |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | — | .7453 | .536 | .241 | 3.07 | .3469 | .3272 | .0065 | .308 | .443 |
+| anchors | `--axis_center anchors` | .7513 | .540 | .186 | 2.42 | .3460 | .3149 | .0066 | .370 | .433 |
+| weak gate alone (9/20) | `--global_gate_init_logit -3.0` | .7385 | .594 | .128 | 2.85 | — | — | — | — | — |
+| **ancsoft** | anchors + weak gate | .7512 | **.578** | **.148** | 2.48 | .3460 | .3164 | −.0002 | .382 | .439 |
+| **codsoft** | `--text_hash_ntxent_target axis_soft` (τ .2) | .7230 | .561 | .188 | 2.85 | .3477 | .3310 | .0029 | **.271** | .450 |
+| **anccod** | anchors + codsoft | .7401 | .545 | .167 | 2.64 | .3453 | .3189 | .0012 | .326 | .459 |
+
+Per-seed against anchors: ancsoft mAP@R +.001/+.006/−.007, unique +.038/+.033/+.045 (3/3 up),
+ceiling +.003/−.010/+.007. anccod mAP@R −.014/−.014/−.006 and code→axis −.051/−.030/−.053 (3/3 down).
+codsoft against base: mAP@R −.038/−.007/−.022, code→axis −.040/−.028/−.041 (3/3 down).
+
+- ❌ **Lever 4 (codon-level axis target) is a negative result.** Pulling slot m's codon toward the
+  text codons of axis-neighbour images lowers retrieval on 3/3 seeds and pushes the codewords AWAY
+  from their own axis's caption (code→axis .308 → .271; on the anchors .370 → .326). Word-level
+  readings do not move. The soft target spreads each codon over several images' text codons and
+  the codeword drifts toward the axis mean. Stage-7 B (same target on the continuous token) was
+  inert; at the codon level it is harmful.
+- 🟡 **Lever 3 (weak gate + anchors) fails the interpretability rule** (best reading .3477 < .356)
+  but is otherwise a free improvement on the anchors: same retrieval, unique codes +.04 on 3/3 seeds,
+  dead codewords .186 → .148, code→axis .382. The gate starts at .047 and stays there, so local
+  codons receive less global content; that shows up as diversity, not as readability.
+- **Verdict.** Nothing is carried to NUS/COCO. If the anchors are ever adopted, the weak gate is the
+  variant to adopt with them; it changes an initial value only.
+
+**TODO18 — contract revision 1 written and exercised.** `docs/TODO18_WEIGHT_RANDOMIZATION_CONTRACT.md`
+§10 (contract now `d2e0c0f4`) binds the user's decisions of 2026-09-22:
+- overlap = same image and slot, untouched vs randomized (audit §626 option a);
+- rows = the eight ordered §514 query rows per dataset, ID-verified against the pinned §514
+  report `8b9fcf0a`; tensor `local_routing_matrix` [8,196,4], no interpolation;
+- entropy in bits normalised by log2(196), zero mass → null;
+- top-q overlap with q = .10 (k = 20), per-image threshold, ties by patch index, IoU, chance
+  ≈ .054 recorded;
+- raw maps kept as `fixed_rows_routing.npz` in the bundle;
+- probe budget = one cell, one stage, one randomization seed, ≤ 64 rows (the audit's proposal).
+Producer: §649 candidate installed (`36e65974`, 218 tests) plus the measurement (`4b579024`,
+222 tests: entropy, top-q/ties/zero-mass, §514 binding refusals, identity mismatch). `--publish`
+stays refused. Probe `/data/yschoi/gdna_todo18_probe/rev1_flickr42_S3_1234_r64` (Flickr25K s42,
+S3_both, seed 1234, 64 rows, rc 0): with heads and codebooks randomized the fixed-row maps overlap
+the untouched maps at **IoU .032** (chance .054) and their entropy rises to **.99** normalised
+(untouched .85–.94); sham = untouched exactly; the three map digests in the npz match the payload.
+This is the signal the sanity check exists to show: the routing explanation depends on the learned
+codebooks. One cell, one seed; the 12-cell publication waits for audit review of this revision.
+
+---
+
+## 2026-09-22 [branch arch-exp-2026-09 — analysis, no training] Stage 6b: what the axis-centred anchors change inside the code — sharper routing, codewords nearer their own axis, slightly less slot overlap; word-level readings unchanged. Decisions: A′ stopped at (a); D5 code base deferred until the model is final
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs analysed here trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. See the 2026-09-27 label entry.
+
+**Status:** 🟡 analysis of the stage-6 runs (24 runs, no new training). Records:
+`result/analysis/stage6_p2anc/analysis/` (`anchor_analysis.py`, one JSON per run) and
+`analysis_summary.txt`. Deployment forward, no text; opt rows = dictionary side, val rows held out.
+3-seed means, descriptive, no test.
+
+| dataset | arm | code→axis | axis→code | diag−offdiag cos | eff. slots/patch | top-1 frac | codon NMI (local pairs) | label AP k=1 → k=5 | cb min/med |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|
+| Flickr25K | base | .307 | .374 | .020 | 3.07 | .040 | .443 | .772 → .817 | .58 |
+| Flickr25K | anchors | .370 | .493 | .043 | 2.42 | .134 | .433 | .774 → .820 | .88 |
+| NUS-WIDE | base | .360 | .455 | .040 | 2.28 | .108 | .479 | .738 → .789 | .93 |
+| NUS-WIDE | anchors | .445 | .576 | .066 | 1.88 | .284 | .460 | .736 → .791 | .90 |
+| MS-COCO | base | .355 | .452 | .039 | 3.05 | .020 | .621 | .666 → .715 | .85 |
+| MS-COCO | anchors | .418 | .520 | .052 | 2.58 | .084 | .587 | .657 → .722 | .89 |
+| CIFAR-10 | base | .304 | .359 | .023 | 1.75 | .304 | .662 | .933 → .970 | .87 |
+| CIFAR-10 | anchors | .397 | .476 | .204 | 1.35 | .654 | .448 | .836 → .960 | .76 |
+
+Per-seed: effective slots per patch fall on 12/12 seed-datasets; codon NMI between local slots falls
+on 3/3 seeds on NUS-WIDE and MS-COCO (Flickr mixed); label AP from all five codons rises 3/3 on
+Flickr25K and MS-COCO.
+
+**What the anchors do, in order of size:**
+1. **Codewords move toward their own axis's language.** Nearest-caption reading of a slot's codeword
+   picks the right axis .31→.37 (Flickr), .36→.45 (NUS), .36→.42 (COCO); the reverse direction .37→.49,
+   .46→.58, .45→.52. The gap between own-axis and other-axis cosine roughly doubles.
+2. **Routing gets sharper without a flag change.** A patch spreads over 3.1→2.4 slots on Flickr,
+   2.3→1.9 on NUS, 3.1→2.6 on COCO; the share of patches on exactly one slot triples.
+3. **Slots overlap a little less, and positions add a little more.** Local-slot codon NMI −.01 to
+   −.03; joint label decoding from five codons +.003 to +.007 with the 1→5 gain up on all three.
+4. **Codebook health** improves where it was poor (Flickr dead .24→.19, worst-codebook perplexity
+   .58→.88).
+5. **Unchanged:** word-level readings (supervised dictionary, caption path) and M1. The anchors improve
+   the vector-level language alignment of codewords, not the word-level decodability of codons.
+
+**CIFAR-10 is the counter-case:** slots do separate (NMI .66→.45, top-1 .30→.65), but by giving up
+the class: single-codon label AP .93→.84 and mAP@R −.12. With one object per image, the shared
+component the anchors remove *is* the content.
+
+**Decisions recorded (user, 2026-09-22):**
+- A′ (named concept codebook) stops here, option (a). Flickr/NUS results stay as branch exploration.
+- D5 corrected-run code base: deferred; keep modifying the model and decide with the final code.
+- CIFAR-10 stays in every experiment for now; the user is considering dropping it from the paper.
+
+---
+
+## 2026-09-22 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] Stage 8: the tied concept codebook replicates only on Flickr25K (partly on NUS-WIDE, not on MS-COCO or CIFAR-10); the B2 caption queue makes the codebook worse; anchors' retrieval change is within seed noise on multi-label data but −.12 on CIFAR-10
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory confirmation, pre-registered in `result/analysis/stage8_extend/PREREGISTRATION.md`
+(one deviation, appended before any B2 result). Records: `summary.{txt,json}`, `summary_bq.json`,
+`eval/` (concept readings); probe JSONs in `stage6_p2anc/eval/`.
+- **User decisions (2026-09-22):** A′'s retrieval cost is acceptable, so extend it; run B2; include
+  CIFAR-10.
+- **Code and worktrees:**
+  - Part 1: `150deb2` in `/data/yschoi/gdna_wt_arms`.
+  - B2: `ed911a5` in `/data/yschoi/gdna_wt_arms2`, after a queue fix. The first B2 smoke cell hit an
+    in-place autograd error at step 2 and was rerun on the fix.
+  - Entry gates `gate8_s42` and `gate8b_s42` both match base_s42 280/280.
+- **Scope:** exploration only. Audit §657–658: these paths are not admitted recipe changes for any D5
+  or main campaign.
+
+**Part 1: A′ + C** (named caption-concept codebook tied by caption-assigned EMA). The concept files
+were built from each dataset's opt rows; K64 controls were run on NUS-WIDE and MS-COCO.
+
+| dataset | arm | mAP@R | unique | dead | sup. ceiling | caption path | concept name | concept hit | M1 | code→axis |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CIFAR-10 | base | .8611 | .332 | .012 | .4824 | .4515 | — | — | .0012 | .304 |
+| CIFAR-10 | A′ | .7928 | .506 | .095 | .4815 | .3280 | .4288 | .207 | .0063 | .368 |
+| Flickr25K | base | .7453 | .536 | .241 | .3469 | .3272 | — | — | .0065 | .308 |
+| Flickr25K | A′ | .6999 | .668 | .019 | **.3698** | .2802 | **.3479** | .296 | **.0162** | .322 |
+| NUS-WIDE | base | .7328 | .512 | .024 | .3659 | .3295 | — | — | .0025 | .361 |
+| NUS-WIDE | A′ | .6819 | .588 | .019 | .3835 | .2670 | **.3563** | .276 | **.0155** | .363 |
+| NUS-WIDE | K64 | .7336 | .440 | .008 | .3651 | .3339 | — | — | .0060 | .373 |
+| MS-COCO | base | .6396 | .358 | .004 | .4405 | .4103 | — | — | .0036 | .355 |
+| MS-COCO | A′ | .5763 | .330 | .105 | .4175 | .3095 | .3544 | .180 | −.0019 | .263 |
+| MS-COCO | K64 | .6418 | .294 | .000 | .4403 | .4072 | — | — | .0034 | .378 |
+
+**Replication verdicts** (pre-registered: ceiling ≥ base + .02 on 3/4 axes; concept name > base's
+caption path; M1 up on ≥ 2/3 seeds):
+
+| dataset | verdict | detail |
+|---|---|---|
+| Flickr25K | ✅ | all three hold |
+| NUS-WIDE | ❌ | concept name and M1 hold (M1 on 3/3); the ceiling gains only +.0176 (4/4 axes), missing the +.02 bar by .002 |
+| MS-COCO | ❌ | all three fail: ceiling −.023 on 0/4 axes, concept name .354 < .410, M1 down on 3/3, dead codewords .105 |
+| CIFAR-10 | ❌ | ceiling −.001, concept name .429 < .452; only M1 rises |
+
+- **Retrieval:** −.045 to −.068, all under the .09 flag. The K64 controls equal base on retrieval, so
+  the loss is the concept code's own.
+- **Reading of the MS-COCO failure (not tested):** the image predicts its caption concept on only 18%
+  of val images (Flickr 30%, NUS 28%), with 80-category scenes. A′ also removes MS-COCO's stronger
+  caption terms (text_code_kl and text_hash_ntxent at .10). Its base has the best caption-path reading
+  of the three multi-label datasets (.410), and A′ gives that up.
+- 🔴 **Verdict:** A′ is not a robust cross-dataset improvement. On Flickr25K (and partly NUS-WIDE) it
+  is the only arm that raises every interpretability measure. On MS-COCO it is worse on all of them.
+
+**Part 2: B2 on Flickr25K** (axis-soft local targets, τ .1, a 4,096-caption queue):
+
+| arm | mAP@R | unique | dead | sup. ceiling | caption path | M1 | code→axis |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base | .7453 | .536 | .241 | .3469 | .3272 | .0065 | .308 |
+| B+C (in-batch) | .7518 | .558 | .240 | .3516 | .3311 | .0052 | .334 |
+| B2 (queue) | .7557 | .464 | **.492** | .3416 | .3150 | .0040 | .282 |
+
+❌ Retrieval is +.010 (3/3 seeds), but the supervised reading is lower on 3/3 seeds and code→axis is
+lower on 3/3; dead codewords double. It fails the rule (best reading .342 < .367). Stronger axis
+targets on the continuous tokens do not reach the discrete code; they crowd the codebook.
+
+**Part 3: are the anchors' retrieval losses negligible** (stage-6 numbers, Δ = anchors − base)?
+
+| dataset | mean Δ mAP@R | relative | Δ ÷ base seed SD | per-seed Δ |
+|---|---:|---:|---:|---|
+| CIFAR-10 | −.1186 | −13.8% | −8.9 | −.139 / −.091 / −.125 |
+| Flickr25K | +.0060 | +0.8% | +0.46 | −.001 / +.014 / +.005 |
+| NUS-WIDE | −.0014 | −0.2% | −0.52 | +.002 / −.011 / +.005 |
+| MS-COCO | −.0017 | −0.3% | −0.45 | +.001 / −.004 / −.002 |
+
+On the three multi-label datasets every mean change is under 1% and under half of the base's own
+seed SD, with mixed signs. Descriptively that is negligible (no test was pre-specified). On CIFAR-10
+the loss is nine seed SDs, on every seed: not negligible.
+
+**Audit §656–658.**
+- §656 is a new combined manuscript patch that needs the user's permission for `docs/paper_draft`;
+  not applied.
+- §657 flagged the stage-7 code on the shared tree. §658 accepted the conditional-key repair made
+  here (`150deb2`).
+- Both ask the user to confirm these paths are exploration. Recorded here: they are branch-only
+  exploration requested by the user, and must not enter D5 or a main campaign.
+- The D5 source decision (approved-base tree vs admitted migration) remains the user's.
+
+---
+
+## 2026-09-22 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] Stage 6: axis-centred anchors on all four datasets. The codeword→own-axis gain holds everywhere, and retrieval is neutral on the three multi-label datasets, but CIFAR-10 loses .12 mAP@R
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol. Records: `result/analysis/stage6_p2anc/`
+(`summary.{txt,json}`, `eval/` with 72 probe JSONs, cells, `eval_one.sh`).
+- **Change under test:** `--axis_center anchors` (existing code, default off). Per image, subtract the
+  mean of the four local routing anchors from each local anchor, in training (caption anchors) and at
+  deployment (codebook-mean anchors). No parameter and no loss is added.
+- **Setup:** each dataset's stage-1 selection cell, seeds 42/43/44.
+- **Base cells:** Flickr `base`, NUS `nus_text`, MS-COCO `msc0695`, all reused. CIFAR-10 `cifar_base` is
+  new, built from the NUS cell with CIFAR's trainer defaults and approved values: K 64, top-p .3/.7,
+  codon_joint .02, N 19, and the cifar10 stage-1 input seal. Its `args.txt` was verified.
+- **Unsupervised:** `hash_target_mode siglip_cos` throughout.
+- **Probe fix:** the role and reading probes gained a caption-id fallback for CIFAR-10, whose samples
+  carry no `image_path`; it uses the cache row id from `image_ids.json`. Other datasets' code path is
+  unchanged.
+
+| dataset | arm | mAP@R | unique | dead | code→axis | M1 | sup. ceiling | caption path |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| CIFAR-10 | base | .8611 ± .013 | .332 | .012 | .304 | .0012 | .4824 | .4515 |
+| CIFAR-10 | anchors | **.7425 ± .016** | .435 | .121 | .397 | .0006 | .4476 | .3882 |
+| Flickr25K | base | .7453 ± .013 | .536 | .241 | .308 | .0065 | .3469 | .3272 |
+| Flickr25K | anchors | .7513 ± .006 | .540 | .186 | .370 | .0066 | .3460 | .3149 |
+| NUS-WIDE | base | .7328 ± .003 | .512 | .024 | .361 | .0025 | .3659 | .3295 |
+| NUS-WIDE | anchors | .7314 ± .009 | .530 | .018 | .445 | .0052 | .3682 | .3398 |
+| MS-COCO | base | .6396 ± .004 | .358 | .004 | .355 | .0036 | .4405 | .4103 |
+| MS-COCO | anchors | .6379 ± .005 | .396 | .013 | .418 | .0040 | .4372 | .3896 |
+
+Per-seed Δ(anchors − base):
+
+| dataset | code→axis | mAP@R |
+|---|---|---|
+| CIFAR-10 | +.070 / +.062 / +.149 | −.139 / −.091 / −.125 |
+| Flickr25K | +.059 / +.056 / +.073 | −.001 / +.014 / +.005 |
+| NUS-WIDE | +.094 / +.087 / +.073 | +.002 / −.011 / +.005 |
+| MS-COCO | +.102 / +.057 / +.030 | +.001 / −.004 / −.002 |
+
+- 🟢 **The mechanism transfers.** Codewords point at their own axis's caption more often on every
+  dataset and every seed: +.06 to +.09 on top of a .30–.36 base, chance .25.
+- 🟢 **Retrieval is neutral on the three multi-label datasets**, and unique codes rise on all four.
+- 🔴 **CIFAR-10 loses .12 mAP@R on 3/3 seeds, and every reading drops.** Plausible reading, not tested:
+  a CIFAR-10 image is one object, so all four axis captions share mainly the class. Subtracting their
+  mean removes the class from the local anchors, and the routing then follows background and colour.
+- 🔴 **Word-level role (M1) and the supervised reading do not move on any dataset.** The caption-path
+  reading rises on NUS-WIDE only.
+
+**Verdict:** not a universal recipe change. At most a per-dataset option for multi-label scenes, and
+it would have to go through the refit/test protocol. The interpretability claim it supports is the
+vector-level one: "each slot's codeword lies nearer its own axis's caption". It does not support
+word-level roles. No compositional analysis (NMI / drop / B0-B1-B2 / grids): 5–40-epoch screening
+cells with `--no-post_eval_compositional`.
+
+---
+
+## 2026-09-22 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] Stage 7: giving local slots their own targets. The named caption-concept codebook, once its codewords are tied to their concepts, is the first arm to lift every interpretability measure on all seeds, at −.045 mAP@R; axis-neighbour targets are free but nearly inert in-batch
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory screening. Pre-registered in `result/analysis/stage7_bigarms/PREREGISTRATION.md`
+(with one appended deviation, logged before the new arm ran). Records: `summary_flickr.{txt,json}`,
+`eval/`, `inbatch_js.txt`, `lit_review.md`. Code `8e81a9b` + `--concept_label_ema`. All flags are off by
+default; entry gates `gate7_s42` and `gate7b_s42` both match `base_s42` 280/280. Flickr25K stage-1,
+seeds 42/43/44, worktree `/data/yschoi/gdna_wt_arms`, `hash_target_mode siglip_cos`.
+
+Arms, each the base command plus:
+- **bc (B+C):** `--cibhash_local_target axis_soft --cibhash_local_target_tau 0.2`. The local slots'
+  NT-Xent target is the softmax of per-axis-centred axis-m caption cosines; the global slot keeps its
+  instance target.
+- **ac (A+C):** K 64. A fixed, bijective, Hamming-aware codon per caption concept (64 k-means concepts
+  per axis, opt rows only). Concept cross-entropy λ 1.0, no local instance NT-Xent.
+  `text_code_kl` = `text_hash_ntxent` = 0; `codon_joint` on the global slot only.
+- **ac2 (A′+C):** ac plus `--concept_label_ema`. Each local codebook's EMA assigns every training
+  token to its caption concept, so codeword k is the running mean of concept-k tokens.
+- **k64:** K 128 → 64 only (control).
+
+| arm | mAP@R | unique | dead | sup. ceiling | caption path | CLIP only | concept name | M1 | code→axis |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | .7453 ± .013 | .536 | .241 | .3469 | .3272 | .3048 | — | .0065 | .308 |
+| bc | .7518 ± .006 | .558 | .240 | .3516 | .3311 | .3079 | — | .0052 | .334 |
+| k64 | .7455 ± .010 | .487 | .080 | .3402 | .3226 | .3006 | — | −.0031 | .295 |
+| ac | .6536 ± .020 | .398 | .428 | .3048 | .2818 | .2807 | .2170 | −.0015 | .236 |
+| **ac2** | .6999 ± .003 | **.668** | **.019** | **.3698** | .2802 | .3266 | .3479 | **.0162** | .322 |
+
+- 🔴 **ac failed its own mechanism.** Training concept CE stayed at 4.35–4.63 (ln 64 = 4.16).
+  Deployed concept = caption concept on only 1.7–3.6% of val images (chance 1.6%). Reason: EMA
+  codebooks follow nearest-codeword assignments, so codeword k never became concept k. It is an
+  implementation failure, not a test of the idea.
+- 🟢 **ac2** (training CE 2.7 by epoch 1):
+  - Its supervised-dictionary reading is the highest of any arm in the branch, +.021/+.023/+.025 per
+    seed, and ≥ base on all four axes (primary .345, secondary .415, activity .343, colour .376).
+  - M1 is up on 3/3 seeds, at 2.5× base. On the 2026-09-21 calibration this is a role fraction of
+    ≈ .13 against base's ≈ .05; the first arm above the 10% mark.
+  - Dead codewords .019, unique .668.
+  - The dictionary-free concept-name reading is .348: each deployed codon is read as its concept's
+    caption words, and no image is ever paired with a caption. Deployed concept = caption concept on
+    29–30% of val images (chance 1.6%); 60 of 64 concepts are used.
+  - The cost is retrieval: mAP@R is lower on all three seeds, by −.056 / −.036 / −.045.
+- 🟡 **bc** keeps retrieval (+.0065) and raises code→axis on 3/3 seeds (+.012 to +.035). Readings move
+  only +.004 to +.005, and M1 is unchanged. Offline, the four axis targets differ by only
+  JS = .090 nats in a batch of 64 (maximum 1.386). A 4,096-caption queue at τ .1 would triple that
+  (.283) while keeping the image's own share at .58. The weak pressure is expected, and the queue
+  is the fix.
+- **k64** shows that K 64 alone costs no retrieval (.7455), so ac2's retrieval drop is the concept
+  code itself.
+
+Per-seed Δ vs base:
+
+| arm | mAP@R | sup. ceiling |
+|---|---|---|
+| ac2 | −.056 / −.036 / −.045 | +.021 / +.023 / +.025 |
+| bc | −.005 / +.012 / +.013 | +.005 / +.008 / +.001 |
+
+**Pre-registered verdict.** No arm is carried to NUS-WIDE and MS-COCO.
+- **ac2** passes interpretability (.3698 ≥ .367; 4/4 axes ≥ base) and diversity (.668 ≥ .45). It
+  fails retrieval (.6999 < .715): the cost is .045 against the declared .03 tolerance.
+- **bc** fails interpretability (.3516 < .367).
+
+Whether a larger retrieval cost is acceptable for ac2's interpretability gain is the user's decision.
+
+**Theory and literature** (`lit_review.md`; four key citations re-opened here). The diagnosis is
+exact:
+- With the same one-hot target on every slot and no term coupling slots, identical slots are a
+  global optimum.
+- Per-pair temperatures only change how hard negatives are pushed; they never pull neighbours.
+- For B, with differing slot targets, the shared solution pays at least M·JS extra loss (an identity).
+
+Closest precedents:
+- SCE (Denize et al., WACV 2023): the same soft-target form.
+- X-CLR (Sobal et al., arXiv 2407.18134): caption-similarity targets.
+- LooC (Xiao et al., ICLR 2021): a different positive set per head.
+- Conditional Similarity Networks (Veit et al., CVPR 2017).
+- For A: concept bottlenecks (Koh et al., ICML 2020; Label-free CBM, ICLR 2023), which usually cost
+  accuracy; pseudo-Gray index assignment (Zeger & Gersho 1990) for the layout.
+
+No compositional analysis (NMI / drop / B0-B1-B2 / grids): these are 5-epoch screening cells launched
+with `--no-post_eval_compositional`.
+
+---
+
+## 2026-09-22 [branch arch-exp-2026-09 — analysis, no training, not a paper result] Why the slots overlap: the dominant loss makes every slot identify the image alone. Two redesigns measured on frozen features: axis neighbourhoods are distinct, and a named caption-concept codebook is more readable than the trained codons
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs analysed here trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. See the 2026-09-27 label entry.
+
+**Status:** 🟡 feasibility only. No model is trained; a linear probe on frozen CLIP image features and
+k-means on cached caption embeddings are the only fitted parts. Flickr25K train split: 4,500 opt rows
+(dictionary side) and 500 val rows (held out). Records: `result/analysis/stage5_bigidea/`
+(`feasibility.py`, `layout_check.py`, JSONs). Single k-means seed and a single probe.
+
+**Cause, read from the code.** `lambda_cibhash_ntxent 1.0`, `cibhash_mode per_codebook`,
+`cibhash_ntxent_source visual_token`: each of the five pre-VQ slot tokens gets its own InfoNCE between
+two augmentations of the same image. Axis captions enter only as a per-pair temperature (alpha .3).
+So 82% of the objective asks every slot to identify the image by itself, which rewards the same
+image-level content in every slot. This matches:
+- a single codon being nearly as readable as all five;
+- the 14 failed role mechanisms;
+- the "capacity trade-off".
+
+**1. Axis-m caption neighbourhoods differ** (k = 20 nearest opt rows, per-axis-centred CLIP caption
+embeddings; random .0044):
+
+| pair | overlap |
+|---|---:|
+| local axis vs local axis | .038–.139 |
+| local axis vs image (CLIP) | .070–.158 |
+| global caption vs image | .192 |
+
+Per-slot targets built from axis captions would give each slot a different similarity structure.
+
+**2. Named concept codebook.** Per axis, 64 k-means concepts of the captions; a concept's name is its
+captions' word posterior, scored with the stage-2 reader. Held-out AP of the image's own axis words:
+
+| code | primary | secondary | activity | colour | mean |
+|---|---:|---:|---:|---:|---:|
+| trained model, supervised ceiling (3 seeds) | .326 | **.408** | .315 | .339 | .347 |
+| trained model, caption path | .293 | .391 | .306 | .319 | .327 |
+| concept, picked from the image without text (linear probe) | **.366** | .362 | **.335** | **.377** | **.360** |
+| concept, picked from its own caption (upper bound) | .418 | .492 | .376 | .472 | .439 |
+| prior only | .211 | .392 | .276 | .256 | .284 |
+
+The simple text-free concept code beats the trained codons' best reading on three axes. On
+secondary object it is worse, and below the prior.
+
+**3. Retrieval proxy.** Query val, DB opt, relevant = shares a label, full-ranking AP. The same
+procedure is used for every code; this is not the paper's mAP@R.
+
+| code | AP |
+|---|---:|
+| trained model, native base agreement | .753 ± .011 |
+| trained model, codon match | .674 |
+| CLIP image cosine | .672 |
+| concept code, codon match | .635 |
+| concept code, Hamming-aware layout | .702 |
+
+The Hamming-aware layout gives three bases from the quartiles of the centroids' top-3 principal
+components, so neighbouring concepts share bases. It leaves 40–44 distinct codons out of 64.
+
+**Consequence.** Redesigns that change what local slots are trained on (axis-defined targets, or a
+caption-concept codebook with a fixed codon layout) are supported by these numbers. Their cost is
+retrieval, estimated at −.05 on this proxy before any training. Nothing here is adopted; proposals
+and pre-registration criteria are given to the user.
+
+---
+
+## 2026-09-22 Audit §622–§645 applied: every candidate the audit handed over is installed except the three that change the manuscript or a protocol-pinned shared module, and the two gaps it found in installed code (D5 child output, TODO18 probe mode) are closed
+
+**Status:** 🟢 execution-integrity repairs; no training except two default-path gate cells, and no
+scientific value changed. Main-line code stays uncommitted in the shared tree (decision (나)).
+Backups are under `/data/yschoi/gdna_audit_fix_backup_20260922/`. Every install was done with
+`git apply` of the audit's own patch, then a byte comparison with its candidate file.
+
+| audit | what | installed bytes | tests |
+|---|---|---|---|
+| §633–635 | Reinforcement A driver: 13-file dependency closure, where an unpinned `dna_utils` name refuses; a new output directory reserved before scoring; receipt published last by hard link | driver `cd0dcb70` (= §635 candidate) | 22 (`07a4e5b5`); 4 new tests fail on `3feaa408` for the intended reasons |
+| §633.3/§639.3 | A replay evidence: dry run re-done through `cd0dcb70` with command, log, rc and digests kept; six-decimal match to the stored Flickr25K s42 cell | `result/analysis/interp_controls_replay/20260922_flickr25k_seed42/`; results doc §9 (`aa6ff803`); contract §11 prospective pin (`e9022551`) | — |
+| §627–630, §637, §638 | Paper-table writer: P3 and baseline admission (§630); §637 wording, with the D6 MS-COCO sentence computed from admitted rows; D5-ours historical loader (§638.5) | `e2e31c73` (= §638 final candidate) | 13 (`c5782555`); `--list` validates all 4 panels and writes nothing |
+| §624–626 | TODO18: joint codebook/EMA reset, consumed-input recheck and atomic writer (§625); `--publish` refuses until §626 is decided | `64d8af80`, accepted in §639.2 | 37 |
+| §639.2 | TODO18 probe mode (my repair, no audit candidate): a probe inside the publication root, or with no `--cell/--stage/--seed/--rows`, refuses; every payload records `mode`; `diagnostic_incomplete` is always true, with reasons, while the routing measurement is undefined | `c3c853f3` | 45 (`c4116db4`); the 8 new tests all fail on `64d8af80` |
+| §622/§623 | D5 driver and finisher: approved-args bytes, 6 recipe flags, child args must equal the approved args, 13-field input hold, pipefail and child exit status, no-overwrite receipts | `74d47cad` / `b52a8db9`, accepted in §639.1 | 106 (`49330ae9`); 100 fail on the pre-repair code |
+| §639.1/§645 | D5 child-output ownership: the driver reserves `<generation>/<dataset>.launch/run`; the trainer's resolver claims exactly that directory and its post-main hook publishes completion (13 terminal files); projection and recovery need the whole request/start/completion/exit chain, and a foreign same-tag directory is never used | driver `d09ac608`, finisher `4c911aa1`, trainer `d9fad063`, helper `d506b451` (= §645 candidates) | repo D5 suite ported to the protocol (`73834789`, 110); audit suite ported (`62893544`, 99 + 4 skipped); the 4 skipped tests, run with `GDNA_D5_ORIGINAL_DRIVER` = `74d47cad`, show the old driver publishing the foreign output (4/4) |
+| §642 | Status text: dated TODO snapshot; collector pending README and index (3 string constants) | TODO `c209eb60`, then TODO18 line updated (`a56f3e9d`); collector `8d6fcece` | — |
+| §641 | Publisher-oracle fixture (scratchpad, never executed) | `40afef94` (= candidate) | — |
+
+**Gates.** The trainer edit (§645) and yesterday's `--text_codon_global_context` each reproduce
+`base_s42` byte for byte. Log file 280/280: `gate645_s42` from the shared tree and `gateT_s42` from
+the worktree. Both hooks return immediately without `GDNA_D5_OUTPUT_REQUEST`.
+
+All seven suites together: 337 passed, 4 skipped (positive control only), 26 subtests, rc 0.
+
+**Found while doing this.** The Phase 3 tree (`/data/yschoi/gdna_p3exec`) and the shared tree
+disagree on 4 of the 5 `PROTOCOL_SOURCES`:
+
+| file | shared tree | Phase 3 tree |
+|---|---|---|
+| trainer | `d9fad063` | `fe7ba262` |
+| model | `160e76ab` | `749ac1bc` |
+| config | `35adf9d1` | `8bc54df6` |
+| run_identity | `1ffc4e6b` | `a6cfe0e9` |
+
+The fifth file, the selection matrix, is `f202dbeb` in both. Shared-tree edits therefore cannot
+touch the sealed Phase 3 campaigns. A corrected D5 launch, however, runs the shared tree's trainer,
+so its source pins are still to be decided.
+
+**Not applied, needs the user.**
+1. §643, the combined manuscript successor, which supersedes §636 and §640, and §637's companion
+   table derivatives: both write into `docs/paper_draft/`.
+2. §644 (`dna_utils/run_identity.py` released-claim fix): it changes a protocol-pinned shared module
+   that is also one of the Reinforcement A driver's 13 dependency pins. That would move both pins
+   together.
+3. §626: which routing overlap TODO18 should measure.
+
+Still on hold by design: the D5 corrected launch (13 input-authority fields, typed config) and the
+five D5/D6 metric differences (§631 plan: proposed, not executable).
+
+---
+
+## 2026-09-22 [branch arch-exp-2026-09 — analysis + OFF-PROTOCOL screening, not a paper result] Separate codebooks are what keep deployed codes apart; the caption reading holds on all three captioned datasets but beats a CLIP-only reader only on Flickr25K; of four loss/architecture arms only the two inert losses can go
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 analysis + 12 stage-1 screening cells. Records: `result/analysis/stage1_f09_decoding/a4_reeval/`,
+`result/analysis/stage2_zscr/zscr_3ds_summary.txt`, `result/analysis/stage4_arms/step2_summary.{txt,json}`.
+Training cells ran in worktree `/data/yschoi/gdna_wt_mscoco` frozen at `8cae54d` (identical model/config/
+trainer/loss/dataloader bytes to the shared tree); `hash_target_mode siglip_cos` (unsupervised), stage-1
+stop after epoch 4, `--no-post_eval_compositional`, so no NMI / drop / B0-B1-B2 / grid numbers exist
+for these cells.
+
+**1. Multiple codebooks (claim 1) — F09 A4 re-scored.** Under the paper's deployment rule
+(`codebook_mean`) a shared codebook gives every local slot the same anchor, so all four local slots
+deploy the same codeword. Post-DP numbers straight from each run's `evaluation_siglip2_base_bioproj.json`:
+
+| dataset | mAP@R A5 (separate) | mAP@R A4 (shared) | DNA-unique A5 | DNA-unique A4 | unique lost |
+|---|---:|---:|---:|---:|---:|
+| CIFAR-10 | .8871 | .8788 | .1059 | .0320 | −70% |
+| Flickr25K | .8427 | .8568 | .2620 | .1207 | −54% |
+| NUS-WIDE | .8096 | .8173 | .2092 | .0509 | −76% |
+| MS-COCO | .8264 | .8287 | .1708 | .0443 | −74% |
+
+Re-encoded under ONE rule that gives slots their own anchors (`eval_routing_mode text_prototype`, the
+per-slot EMA of training captions the checkpoint already stores; `a4_reeval.py`, approved s4.7 rows and
+settings), the two arms decode the same: Flickr .7675/.7668, NUS .7241/.7241, MS-COCO .6608/.6594
+(A5/A4), with query uniqueness .514/.514, .691/.737, .426/.439. 🟢 **Claim (1), stated precisely:** with
+the text-free deployment rule the paper uses, separate codebooks are what keep the five slots from
+collapsing onto one codeword; retrieval does not need them (mAP@R level or slightly higher with A4), the
+address space does (54–76% of distinct codes lost). A shared codebook recovers only when each slot is
+given its own stored anchor.
+
+**2. Zero-shot codon reading on all captioned datasets (claim 2).** Same reader as the 2026-09-21 entry,
+held-out rows of each run's own split, mean over 4 local slots, seeds 42/43/44 (mean ± population SD):
+
+| dataset | model | supervised ceiling | text path | CLIP only | prior | text − prior | CLIP − prior |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Flickr25K | captions | .3469 ± .0035 | .3272 ± .0023 | .3048 ± .0043 | .2837 | +.0435 | +.0211 |
+| Flickr25K | none | .3454 ± .0031 | .2824 | .3058 ± .0023 | .2837 | −.0013 | +.0221 |
+| NUS-WIDE | captions | .3659 ± .0008 | .3295 ± .0062 | .3382 ± .0008 | .2791 | +.0504 | +.0591 |
+| NUS-WIDE | none | .3581 ± .0032 | .2790 | .3237 ± .0042 | .2791 | −.0001 | +.0446 |
+| MS-COCO | captions | .4405 ± .0051 | .4103 ± .0058 | .4124 ± .0039 | .3146 | +.0956 | +.0978 |
+| MS-COCO | none | .4062 ± .0032 | .3146 | .3709 ± .0031 | .3146 | .0000 | +.0563 |
+
+(NUS runs: `nus_text/nus_notext`; MS-COCO: `msc0695` vs `msc_notext`, trained in the worktree; NUS
+caption ids needed an `images/<basename>` alias in `zscr_pilot.py`.) 🟢 The code can be read through its
+own caption path on every captioned dataset, recovering 69% / 58% / 76% of the supervised gain over the
+prior with no image–caption pairing. 🔴 It beats the best caption-free reader only on Flickr25K
+(+.022); on NUS-WIDE (−.009) and MS-COCO (−.002) it is level with a CLIP-only reading of the same
+caption-trained code. What captions add to the *code itself* shows on MS-COCO (ceiling +.034, CLIP
+reading +.042 over the caption-free code) and slightly on NUS-WIDE (+.008 / +.015), not on Flickr25K,
+matching stage 1. No test was pre-specified; these are means and SDs only.
+
+**3. Step 2 arms (Flickr25K stage-1, 3 seeds).** Entry gate for the one code change: `gateT_s42`
+(new flag off) reproduces `base_s42` byte for byte (log.csv 280/280). Held-out rows; "txt=img cw" is
+how often a caption lands on the codeword its own image deploys (local slots).
+
+| arm | change | mAP@R | dead | unique | txt=img cw | ZSCR text |
+|---|---|---:|---:|---:|---:|---:|
+| base | — | .7453 ± .0133 | .241 ± .036 | .536 ± .018 | .166 ± .008 | .3272 ± .0028 |
+| tier1 | `--lambda_cibhash_kl 0 --lambda_anchor 0` | identical | identical | identical | identical | identical |
+| slim | tier1 + `--lambda_text_code_kl 0 --lambda_bu 0 --lambda_quant 0` | .7350 ± .0092 | .245 ± .010 | .531 ± .014 | .167 ± .018 | .3271 ± .0144 |
+| pool | `--bidirectional_token_prune_text_ratio 1.0` | .7426 ± .0101 | .246 ± .039 | .535 ± .030 | .158 ± .019 | .3264 ± .0129 |
+| textctx | `--text_codon_global_context image` (new) | .7328 ± .0110 | .266 ± .017 | .493 ± .028 | .131 ± .013 | .3263 ± .0050 |
+
+Per-seed differences from base (s42/s43/s44). slim mAP@R −.023/−.007/−.001. textctx mAP@R −.013/−.006/−.018,
+unique −.089/−.017/−.022, txt=img cw −.012/−.044/−.049. pool is mixed on every measure.
+
+- ✅ **tier1 — safe to drop, no retraining needed.** Final weights are bit-identical to base on all
+  three seeds (`torch.equal` on every tensor); only the logged anchor loss and total loss differ. The
+  EMA codebooks receive no gradient from the anchor term, and cibhash_kl returns zeros with the
+  visual-token source. The recipe keeps its flags until consolidation, because a protocol-args change
+  breaks `--recipe` replay; the paper may describe 10 active terms instead of 12.
+- ❌ **slim — not adopted.** Lower mAP@R on 3/3 seeds, mean −.010, with nothing gained elsewhere.
+  Which of the three terms is responsible is not separable at n = 3.
+- ❌ **pool — not adopted.** No measure moves beyond seed spread.
+- ❌ **textctx — discarded.** It was meant to make the training-time text codon read the image's gated
+  global codeword, as the deployed image codon does. Doing so moved agreement the WRONG way on 3/3
+  seeds, and mAP@R and unique codes were also lower on 3/3. The premise was small anyway: at base, a
+  caption lands on its image's local codeword only 17% of the time on held-out rows, so the gate
+  addition accounts for a minor part of text/image codon disagreement. With the same codeword, codons
+  already agreed 91.5% of the time on 512 train rows of base_s42, and 100% with the flag. The flag
+  stays in the code, default off.
+
+**3b. slim split into single terms** (each = tier1 + ONE removed term, `args.txt` checked; tier1 is
+bit-identical to base, so each arm differs from base by that one term only):
+
+| arm | mAP@R | per-seed Δ mAP@R | dead | unique | txt=img cw | ZSCR text |
+|---|---:|---|---:|---:|---:|---:|
+| base | .7453 ± .0133 | — | .241 ± .036 | .536 ± .018 | .166 ± .008 | .3272 ± .0028 |
+| −text_code_kl | .7409 ± .0123 | −.011 / −.006 / +.004 | .232 ± .025 | .517 ± .006 | .171 ± .012 | .3371 ± .0013 |
+| −bu | .7447 ± .0145 | −.005 / −.004 / +.007 | .250 ± .028 | .517 ± .006 | .167 ± .013 | .3253 ± .0007 |
+| −quant | .7412 ± .0056 | −.019 / +.004 / +.002 | .206 ± .033 | .559 ± .003 | .147 ± .007 | .3317 ± .0076 |
+| slim (all three) | .7350 ± .0092 | −.023 / −.007 / −.001 | .245 ± .010 | .531 ± .014 | .167 ± .018 | .3271 ± .0144 |
+
+No single removal moves mAP@R in the same direction on all seeds. The three small mean costs
+(−.004, −.001, −.004) add up to roughly slim's −.010, which is the only consistent drop. Verdict:
+12 → 10 active terms is supported now (tier1, bit-identical). None of text_code_kl, bu or quant is
+adopted for removal at n = 3. `quant` is the best next candidate: it has the healthiest codebook when
+removed (dead −.035, unique +.023). `text_code_kl` is second, as the caption reading rises +.010
+without it. Either needs more seeds, and the full-length protocol cell, before any recipe change.
+Records: `result/analysis/stage4_arms/step2_split_summary.{txt,json}`, cells `cells_split.txt`.
+
+**Answers recorded for the user (2026-09-22).**
+- *Where is the text codon made?* Only in training: `_encode_text_tokens_to_dna`, called from the
+  training forward (`model_siglip2.py`, factual caption path). It is consumed only by
+  `text_hash_ntxent`. At test time no caption exists, and the text path serves interpretation only (ZSCR).
+- *Is the gate learnable?* Yes. `global_gate_logits` is an `nn.Parameter`; its recipe initial logit
+  gives ≈ .990 and it ends ≈ .993. A run started at .047 stays near .045–.064: the parameter is weakly
+  driven, not fixed.
+
+---
+
+## 2026-09-21 Evidence plan stage 2–3: captions give the code a working language interface (+.022 over the best caption-free reading, 3 seeds); each codon is readable on its own, but positions overlap rather than add
+
+**Status:** 🟡 analysis (no training). Records: `result/analysis/stage2_zscr/` (Flickr25K stage-1
+branch runs, seeds 42/43/44, caption-trained `base_*` vs `--disable_text_supervision` `notext_*`) and
+`result/analysis/stage3_composition/` (approved s4.7 panel rows, 3 counted datasets x 3 seeds).
+
+**Stage 2 — zero-shot codon reading (ZSCR, `zscr_pilot.py`).** Held-out val rows (500), local slots,
+AP of the own-axis caption words. Every reader uses the same posterior scoring and support fallback
+as the supervised dictionary; they differ only in where the word counts come from.
+- *text path*: opt captions sent through the model's own caption path to a slot codeword, turned into
+  the codon the IMAGE path would emit (marginalising the gated global codeword over the opt images'
+  global codewords); no image is paired with its caption.
+- *CLIP only*: the codon's opt-image prototype matched to the opt caption pool by CLIP similarity
+  (a reader any code can use, including a caption-free one or a flat hash).
+- *supervised ceiling*: opt image codes paired with their own captions (`decode_slot`).
+
+| model | supervised ceiling | **text path** | CLIP only | prior only | text path, shuffled |
+|---|---:|---:|---:|---:|---:|
+| caption-trained | .3469 ± .0035 | **.3272 ± .0023** | .3048 ± .0043 | .2837 | .2355 |
+| caption-free | .3454 ± .0031 | .2824 ± .0003 | .3058 ± .0023 | .2837 | .2823 |
+
+🟢 The supervised decodability and the CLIP reading are the same with and without captions (both are
+CLIP's). Only the caption-trained model can be read through its own language path, and that reading
+beats the best caption-free reader by +.022 (about 5 seed SDs), recovering 69% of the supervised gain
+above the prior without any image–caption pairing (CLIP only: 34%). First direct, caption-dependent
+evidence for claim (2). Scope: one dataset, stage-1 cells, branch; the caption-free text path is
+untrained by construction, so the fair comparison is against the CLIP-only reader.
+
+**Stage 3 — joint decoding over codon subsets (`joint_decoding.py`).** Labels decoded from a subset S
+of positions by naive-Bayes combination of the probe's per-position dictionaries (approved settings,
+approved rows; CIBHash = the approved contiguous 3-base cut). Mean AP over all subsets of each size:
+
+| cell (mean of 3 seeds) | ours k=1 | ours k=5 | ours gain 1→5 | CIBHash k=1 | CIBHash k=5 | CIBHash gain 1→5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Flickr25K | .748 | .815 | +.067 | .634 | .806 | +.172 |
+| NUS-WIDE | .725 | .784 | +.059 | .606 | .785 | +.178 |
+| MS-COCO | .658 | .724 | +.066 | .506 | .664 | +.158 |
+
+🔬 A single codon is far more readable than a single flat chunk (+.10 to +.15), which is the s4.7
+result. With all five positions the two codes are level on Flickr25K and NUS-WIDE and ours leads only
+on MS-COCO. The flat code's positions are complementary; ours overlap, because every slot carries much
+of the image-level meaning (the capacity trade-off measured on 2026-09-20/21). Caveat: naive Bayes
+double-counts correlated positions, which is also why MS-COCO dips after k = 3 for both codes.
+**Claim (3) consequence:** state the contribution as *every codon position is independently readable*,
+not as *meaning accumulates compositionally across positions*.
+
+---
+
+## 2026-09-21 Evidence plan stage 0–1: the s4.7 decoding advantage is structural, captions add to it only on MS-COCO, and the F09 shared-codebook arm collapses at deployment so it cannot test multiple codebooks
+
+**Status:** 🟡 analysis (no training). Records: `result/analysis/stage1_f09_decoding/` (scripts, JSON,
+train-code metadata; the 34 MB train-code npz files stay local). Also in this entry: the §610.3
+paper-copy replacement and the §612 driver repair.
+
+**D4 paper copy (§610.3, user-authorised).** `docs/paper_draft/tables/d4_mscoco_exclusion_sensitivity/`:
+`d4_exclusion_table.tex` is now the annotation header + the accepted derivative table (body
+c0090a42, whole file 9fed6816); `paper_copy_receipt.json` binds those displayed bytes, the derivative
+receipt (copied as `derivative_receipt.json`, 2857d723) and the historical source; `bundle_receipt.json`
+(f2400697) is kept unchanged as source authority. Old copy c1baec6d backed up. No number changed.
+The draft §4.5.4 prose still says "52 comparisons" (48 main + 4 PRIMO diagnostic) — not edited.
+
+**Stage 0 — §612 driver repair.** `scripts/interp_control_a_partitions.py` ba6dcf96 → 3feaa408:
+the control is derived from the approved Phase-4 aggregate and read at its manifest digests with an
+exact query set (§612.1); the probe and its `dna_utils` dependencies (5 pinned files) execute from
+verified in-memory bytes (§612.2); each analysis record is admitted only at the digest its approved
+F10 aggregate lists, with all eight decoder settings and the full analysis policy (incl.
+`gc_policy_version`) compared, and the projector refuses another policy version (§612.3); the ours
+gate and the output-exists refusal run before the 22 arms, results are written only after all cells
+score, and a panel is sealed complete only as all 12 cells (§612.3/§612.5). Re-running Flickr s42
+through it reproduces the stored values exactly (ours .741234, contiguous .639626, best flat
+`permuted_15` .641507, CI [+.092971, +.105541]). `tests/test_interp_control_a_admission.py` (2e84699a,
+18 tests). The audited original, in a sandbox, accepts a query superset and changed control bytes;
+the repaired driver refuses both. A dated correction note (execution order, active-symbol counts,
+seed-42 winning cut) is appended to `docs/INTERPRETABILITY_CONTROL_A_RESULTS_2026-09-17.md`;
+the draft §4.7f sentence is not edited.
+
+**Stage 1 — paper s4.7 decoding on the F09 ablation cells (seed 42).** Pinned probe, approved decoder
+settings and bio-projection policy, exactly the approved panel's query rows (order) and train rows
+(set). MS-COCO train codes were encoded in memory with the extractor's own steps, validated by
+re-encoding 2,048 DB rows identically to each run's `extract_db.npz`, and bound to the query's checkpoint.
+
+| dataset | CIBHash chunk | A5_both (full recipe) | A2_no_text | A4_shared_codebook |
+|---|---:|---:|---:|---:|
+| Flickr25k | .6396 | .7412 | .7523 (+.0111, CI [+.0069, +.0154]) | .7645 (invalid) |
+| NUS-WIDE | .6050 | .7195 | .7250 (+.0055, CI [+.0009, +.0102]) | .7273 (invalid) |
+| MS-COCO | .5058 | .6582 | **.6164 (−.0419, CI [−.0455, −.0382])** | .6681 (invalid) |
+
+A5_both reproduces the approved P3 ours value to four decimals on all three datasets.
+
+🔬 **The advantage over the flat control is mostly structural.** The caption-free model still beats
+CIBHash by +.113 / +.120 / +.111. That supports the compositional-code claim (3), not captions.
+🔬 **Captions add decodability only on MS-COCO** (−.042 without them); on Flickr25K and NUS-WIDE
+decoding is slightly higher without captions. s4.7 alone cannot carry claim (2).
+🔴 **The F09 A4 arm is not a shared-vs-separate-codebook test.** At deployment the shared bank makes
+the four local anchors identical: all four local slots pick the same codeword for 100% of DB images on
+Flickr25K and MS-COCO; on NUS-WIDE and CIFAR-10 slots 1–3 are identical and slot 4 collapses to one
+codeword. Unique full codes fall to .123 / .052 / .045 / .032. Its higher "decoding" reads one
+codeword through four different codon heads. Claim (1) currently has no valid ablation, and the
+draft §4.8 A4 row reports this collapsed arm.
+
+---
+
+## 2026-09-21 Audit §602/§608/§610 closed the §600 and §601 HIGH defects; §608.2's optional-strategy residual repaired; §610.3's paper-copy residual left alone because it sits in docs/paper_draft
+
+**Status:** 🟢 working-tree source repair + tests, uncommitted like the rest of the main-line state
+(see the preceding entry). No campaign rerun.
+
+**What the audit decided on the preceding repairs.** §602 passes all 60 D5/D6 memberships against its
+own independent reconstruction (agreeing with the modifier's rederivation). §608 closes §601's
+omitted-label defect at consumer 1eab9be8 (66 direct + 66 CLI cases across 30/40 bits and the
+`all`/`selection`/`refit` branches). §610 closes §600's execution-byte and worker-evidence defects
+at producer 35454a4b (24 loader, 16 parent, 3 lazy-import cases) and accepts §599's label repair
+in the published derivative. Each leaves one MEDIUM.
+
+**§608.2 repaired.** The validator accepted a selection whose `val_split.strategy` was absent or
+null (`split.get('strategy') not in (None, strategy_expected)`). It now requires the strategy to
+equal the rederived one. Consumer 1eab9be8 → 3035d2cd. Tests add `null_strategy` and
+`missing_strategy` to the direct mutations and to the actual-`main()` cases, and the `selection`
+branch joins `refit` and `all` (honest `selection` builds no refit; every mismatch raises before
+any refit). `tests/test_modern_driver_protocol.py` → c2431abb. Related suites **110 passed**.
+Against 1eab9be8 in a sandbox exactly the eight new strategy subtests fail (four refit commands
+built, two direct acceptances, two selection acceptances). All 60 existing selections record their
+strategy (§602), so none is affected and none is rerun.
+
+**§610.3 not repaired, deliberately.** The manuscript-facing copy
+`docs/paper_draft/tables/d4_mscoco_exclusion_sensitivity/d4_exclusion_table.tex` (c1baec6d) is the
+old unmarked table under a paper-section header, beside a copy of the old v4 receipt that binds TeX
+24b1ea98, not those display bytes. The fix is a separately bound derivative placed there, but
+`docs/paper_draft/` is outside what the user has authorised to change, so it waits for that decision.
+The accepted derivative at `result/analysis/d4_exclusion_sensitivity/p3_20260916_v4_tex_eligibility_20260921/`
+is ready to be the source of that copy.
+
+**New audit findings not taken up here** (beyond the three items asked for): §603 five
+final-evaluation vs BIO-input metric differences in D5/D6; §605 HIGH, TODO18's 72 S2/S3 conditions
+use the wrong codebook initialisation; §606 HIGH, the recovered D5-ours generation is not the
+declared length-only diagnostic; §609 D5 paper rows match nonconforming runs; §612 Reinforcement A
+run admission incomplete. The D6 contract still names consumer 003d1001; §608.2 asks that any future
+launch first bind the reviewed source and replay the launch fixtures.
+
+---
+
+## 2026-09-21 Audit §599–601 repaired in the working tree: labels reach both refit handoffs, D4 executes only verified bytes and admits only checked evidence, eligibility survives into the table — and all 60 existing D5/D6 selections used the right rows
+
+**Status:** 🟢 source repairs + tests, working tree `/home/yschoi/GroundedDNA` (the tree the audit
+reads). **Not committed to any branch** — the audited versions of all three files existed only as
+uncommitted working-tree state, and main lacks 16 files of their import closure (see "Where this
+lives"). No training, no GPU, no scientific rerun. Pre-fix bytes preserved with digests at
+`/data/yschoi/gdna_audit_fix_backup_20260921/` (822b3ccd / 003d1001 / 8ca1de02 / c87cf6ab, each
+matching the audit's pins).
+
+### §601 HIGH — the membership check now runs on both real CLI handoffs
+
+`scripts/run_modern_baseline_p0.py` 003d1001 → 1eab9be8:
+- `_admitted_train_labels()` rebuilds the train labels with the **same class and arguments** the
+  selector digests (`CachedFeatureDataset(dataset, setting, 'train', dataset_root, cache_dir).labels`).
+- `_load_verified_selection_artifact(..., expected_train_labels)` — the argument is required
+  (keyword-only, no default) and `None` is refused; the formerly conditional rederivation always runs.
+- Both call sites (`--stage all` after the selector, standalone `--stage refit`) pass the labels.
+
+Tests (`tests/test_modern_driver_protocol.py`): a whole-chain selection builder; the audit's six
+mutations refused with labels, `None` and omission refused; the **actual `main()`** driven through
+both branches — honest builds exactly one refit command, three mismatches build none and fail for
+the membership reason. The stale `test_refit_selection_json_is_bound_to_checkpoint_set` was
+**already failing on the audited bytes** (it predates the `map_at_r_cutoff` requirement) and was
+rebuilt on the consistent chain. Related suites: 1 failed + 75 passed → **78 passed**.
+Positive control: the same tests against the audited 003d1001 in a sandbox fail exactly on the six
+main() mismatch cases (a refit command is built) and on the required-labels test.
+
+**The 60 existing D5/D6 selections (§601.3).** Labels rebuilt with the fixed loader from each job's
+own command (`--cache-dir/--setting/--dataset-root`), split rederived with `val_split.carve_val_indices`:
+
+| panel | CIFAR10 | Flickr25k | MSCOCO | NUSWIDE | membership verified |
+|---|---:|---:|---:|---:|---:|
+| D6 (30 bit) | 9 | 9 | 9 | 9 | 36/36 |
+| D5 (40 bit) | 6 | 6 | 6 | 6 | 24/24 |
+
+Label digest, validation rows, optimisation rows, counts, strategy and ratio/seed all match: **no
+cell used the wrong rows, no retraining is needed.** The defect was a gate defect with no realised
+harm. Positive control: one flipped label bit → 15/15 Flickr cells refused.
+
+### §600 HIGH + MED — D4 executes the verified bytes and the parent checks what ran
+
+`scripts/d4_exclusion_sensitivity.py` 822b3ccd → 35454a4b:
+- `snapshot_family` reads the family tree once and verifies the pins **on those in-memory bytes**.
+- `VerifiedSourceImporter` (a meta-path finder/loader) compiles every family module from the
+  verified bytes; nothing is reread from a path, so a snapshot or original-tree change after
+  verification — persistent or restored around the import — cannot change what runs. Every
+  execution, including lazy imports during evaluation, is recorded as path → digest of the bytes run.
+- The worker reports that record after all cells; `admit_execution_evidence` requires this family's
+  entry at its pinned digest, **every** pinned evaluator/dependency among the executed modules at
+  its pin, a matching family name and a coherent file count; the bundle keeps it as `executed`.
+- Verified beforehand on the frozen trees: all nine pins match, and every pinned file is imported by
+  a real run (ours/u0 at import; native's `base_model` lazily during evaluation).
+
+Independent check with **the audit's own §600 harness** (`/tmp/gdna_d4_snapshot_600_20260921.py`
+5afd41d7), target switched to the fixed producer: with its original defect expectations it passes the
+honest and source-change cases and **breaks at the first snapshot counterexample**; with the
+expectations flipped to the repaired behaviour, **24/24 loader and 11/11 parent cases pass**, every
+accepted case asserted to execute the verified 0.5, the four evidence mutations refused for their
+named reasons. New `tests/test_d4_execution_boundary.py` (32 tests) re-implements that harness in
+pytest; against the audited 822b3ccd it fails 29/32, including all nine `0.75 == 0.5` loader
+counterexamples and every evidence mutation accepted with rc 0.
+
+### §599 MED — eligibility survives into the table, as a separately bound derivative
+
+`to_tex` sets main-ineligible methods below a second rule under "Diagnostic only, not
+main-eligible", adds a caption qualification, and treats a missing flag as ineligible. A new
+`--render-tex-from <sealed bundle> --source-receipt-sha256 <audited digest>` mode re-renders a sealed
+bundle's table without recomputing anything. Published:
+`result/analysis/d4_exclusion_sensitivity/p3_20260916_v4_tex_eligibility_20260921/` — table
+c0090a42…, derivative receipt 2857d723…, bound to source receipt f2400697… / result 591a41e4… /
+producer 822b3ccd…. All 28 data rows are byte-identical to the sealed table; only `native/bee2021`
+moves into the diagnostic block. The sealed v4 bundle is unchanged (f2400697 / 591a41e4 / 24b1ea98).
+
+### Where this lives, and what is still open
+
+The audited versions were never committed: `scripts/d4_exclusion_sensitivity.py` is untracked, the
+consumer and selector are uncommitted modifications, and the working tree carries 626 deletions /
+94 modifications / 119 untracked files over its branch. Their import closure differs from `main` in
+16 files (3 of them absent on main). Committing the fixes to `main` therefore means adopting that
+closure — a consolidation decision (charter #2/#4), not a fix. **Open for the audit:** §600's
+execution-boundary repair and new evidence schema need its review before D4 acceptance; no D4 rerun
+was made or is implied. §601.3's reconciliation of TODO's pre-launch text and the old bbd7bad0 D5
+plan pin, and the `d5_ours_20260917` rc=1 attempt, were not touched.
+
+### The whole suite, and why it is not green
+
+`pytest tests/` twice, identical both times: **2111 passed, 41 failed, 71 errors**. None of the
+failures comes from these three repairs:
+- **2** are the runner-digest allowlist tests (`test_the_current_runner_digest_is_reviewed`,
+  `test_historical_common_dispatch_hashes_remain_resume_auditable`). The aggregator's
+  `reviewed_sha256` for `run_modern_baseline_p0.py` ends at dacee2e3; the audited 003d1001 is not in
+  it either, and a sandbox with 003d1001 fails both tests the same way. Registering a digest attests
+  a reviewed transition, so neither 003d1001 (what D5/D6 recorded) nor 1eab9be8 was added here.
+- **39 failed + 71 errors** sit in 11 files that import none of the changed modules, and reproduce
+  with the new test file excluded: the frozen Phase-3 producer no longer matches the working tree
+  (`test_ablation_campaign_e2e` 74, `test_campaign_ledger`), unregistered source transitions
+  (`test_aggregator_bit_slice`, `test_matrix_self_source_transition`), `ls -d … | head -1` still in
+  four `sweep_joint_cell*.sh` (`test_result_dir_resolution`), result-directory state
+  (`test_extraction_run_validation` missing a preserved Phase-2 checkpoint, `test_prompt_a_handoff`,
+  `test_native_p0_complete`), `test_f10_mscoco_train_executor` and `test_phase5_compositional_tools`.
+They are the test debt of the uncommitted working state, recorded here, not triaged.
+
+---
+
+## 2026-09-21 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] Necessity ablation under the current protocol: word decodability of the code is identical without captions; what captions give is retrieval, diversity and codeword–caption alignment, and they are also what collapses the codebook
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol. Must not enter `docs/paper_draft/`. Record:
+`result/analysis/arch_exp3_20260920/RESULT.md` §"Necessity ablation"; cells `cells_notext.txt`, run
+`archexp3_notext` rc=0 113 s; probes and `diag_quantgap_notext_s*.json`. No code change:
+`--disable_text_supervision` (2026-07-15 A2 switch) on the Flickr25K stage-1 cell, seeds 42/43/44.
+All text-derived losses log exactly 0.0; routing is codebook-mean from step one.
+
+| endpoint | text ON | text OFF | gap |
+|---|---:|---:|---:|
+| caption-word decodability, 16 slot×axis cells | .3543 ± .0027 | .3565 ± .0026 | −.0022 |
+| shuffled floor | .2274 | .2270 | — |
+| M2 label decoding | .7957 | .8083 | −.0126 |
+| M1 role advantage | +.0065 ± .0043 | −.0010 ± .0022 | +.0075 |
+| **codeword → own axis (vector)** | **.3075 ± .0053** | **.2515 ± .0032** | **+.0560** |
+| mAP@R | .7453 ± .0108 | .7294 ± .0059 | +.0159 |
+| unique codes | .536 | .486 | +.050 |
+| codebook min/median | .582 ± .277 | **.843 ± .052** | |
+
+🔴 **Post-hoc word decodability is not caption-dependent.** A model that never sees a caption
+yields codes from which the axis-distinctive words are read equally well (.357 vs .354, seed spread
+.003, shuffled floor .227 for both). This is the 2026-07-15 A2 result (NMI/B1 unchanged without
+text) reproduced at the word level under the current unsupervised stage-1 protocol. The language
+content a frequency dictionary reads off the code is inherited from the frozen text-aligned backbone.
+
+🟢 **What captions are necessary for, on the same rows:** retrieval (+.016 here; −.012 to −.052 on
+four datasets in July), unique codes (+.050), and **codeword-vector alignment with the axis caption
+of the same image**: .3075 against a no-text .2515 that equals chance to the third decimal, a
+ten-seed-SD separation. That endpoint rises to .370 with axis-centred anchors (P2anc, no added loss,
++.006 mAP) and .454 with the pre-quantisation cross-axis term (P5prequ, −.045 mAP).
+
+🔬 **Unplanned:** the seed-dependent codebook collapse is *caused by text-driven routing*. Without
+captions the worst codebook sits at .843 of median with spread .052; with them .582 ± .277. The
+window and anchor repairs of arch-exp-3 were repairing a cost of the text path.
+
+**Claim consequence.** "Captions are necessary for a natural-language-interpretable code" is false
+if interpretability means post-hoc word decoding, and true if it means each slot's codeword lives in
+the caption space of its axis, read by nearest-caption/nearest-word lookup in the shared embedding
+space. The second is the claim the evidence supports; its magnitude is modest and its strongest
+loss-free lever is P2anc.
+
+---
+
+## 2026-09-21 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] The codebook can be repaired and the role still does not appear: the quantiser hypothesis is closed, and with it the last reading that was not the capacity trade-off
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol. Must not enter `docs/paper_draft/`. Record:
+`result/analysis/arch_exp3_20260920/RESULT.md` §"Priority 3, continued". Two entry gates, both
+280/280 identical with the new flags off. Flickr25K stage-1 cell, seeds 42/43/44, every arm on top
+of `--quant_center_local --quant_center_rescale --lambda_text_code_kl 0.0`.
+
+**Why these four.** P7b's flat M1 was unreadable: its codebook was wrecked, so "no role" and "no
+working codebook" were indistinguishable. A **mechanism gate** was fixed before the run — dead codes
+must reach .30 or below, or the remedy has not done its own job and its role number means nothing.
+
+| arm | change | M1 | mAP@R | dead | unique | cb min/med | code→axis | gate |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| base | — | +.0065 ± .0043 | .7453 | .241 | .536 | .582 | .307 | pass |
+| p4drop | control | +.0078 ± .0009 | .7409 | .232 | .517 | .672 | .302 | pass |
+| P7b | centre + rescale | +.0096 ± .0094 | .7588 | .586 | .732 | .125 | .278 | fail |
+| R1 | k-means init matched to the centred scale | +.0050 ± .0077 | .7485 | .514 | .715 | .557 | .262 | fail |
+| **R2** | K 128 → 32 | +.0088 ± .0093 | .7574 | **.263** | .686 | .400 | .265 | **pass** |
+| R3 | revive from the worst-fit sample | +.0073 ± .0085 | **.7612** | .455 | .738 | .254 | .286 | fail |
+| R4 | R1 + R2 + R3 | +.0013 ± .0041 | .7485 | .442 | .675 | .440 | .258 | fail |
+
+🔴 **R2 repairs the codebook and the role still does not appear.** Matching K to the shrunken input
+cloud brings dead codes to .263, healthier than the uncentred baseline's .241 by the only measure
+that was broken. M1 is +.0088 — a ≈ .07 on the 2026-09-21 calibration against the baseline's a ≈ .05
+— with a seed spread larger than the difference and one negative seed, and on the vector endpoint it
+reads .265 against the baseline's .307, near the .250 chance line.
+
+🔬 **The three failures each say something.** Matching the k-means initialisation fixes exactly the
+balance it targets, worst-codebook perplexity .125 → .557, and revives nothing: the death is not an
+initialisation artefact. Worst-fit revival posts the **highest mAP@R of the whole program, .7612**,
+and the highest unique-code ratio, .738, and still leaves .455 dead: the deviation cloud is genuinely
+too small for 128 codewords, not badly covered. Stacking all three is the worst of the four on M1.
+A trap found and fixed on the way: the existing two-stage initialiser clusters the **uncentred**
+slot tokens, so combining it with `--quant_center_local` unpatched would place codewords where the
+uncentred tokens live while feeding the quantiser deviations — a worse mismatch than no
+initialisation. The initialiser now applies the same transform and logs `centered_like_quantiser`.
+
+✅ **This closes the quantiser hypothesis, and the program.** After the 2026-09-21 calibration showed
+M1 registers a tenth-strength role at four times its own noise, two readings remained: the metric is
+blind, or the axis and the retrieval hash compete for the same capacity. The metric is not blind, and
+now the codebook has been repaired without producing a role. **The capacity reading is the one left
+standing.** Fourteen mechanisms have been measured against the same baseline on the same three seeds
+across arch-exp-2 and arch-exp-3; none passes. The interpretability claim stays where §4.7 puts it,
+at codon-level decoding, and is not extended to per-slot roles.
+
+🧰 **Code (default-off, gates 280/280):** `--revive_from_worst`; `dna_utils/arch_exp.py` initialiser
+now centres like the quantiser when `--quant_center_local` is set.
+
+---
+
+## 2026-09-21 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] The role metric is calibrated and sound; the top-p window gain does not survive MS-COCO; the quantiser intervention fails on both endpoints; `text_code_kl` is removable on two datasets
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol. Must not enter `docs/paper_draft/`. Records:
+`result/analysis/arch_exp3_20260920/` (`RESULT.md` §Priority 1/2/3 and §P6, `m1_calibration.py` +
+3 JSONs, `quant_gap_diag.py` + 45 JSONs, cells and probes). Code `036a0fb`. MS-COCO ran in a detached
+worktree at the same commit, `/data/yschoi/gdna_wt_mscoco`, verified byte-identical on the four
+source files first. `main` untouched; `docs/paper_draft/` not modified today.
+
+Run in the priority order set on 2026-09-21. Three entry gates, each 280/280 logged values identical
+with the new flags at their defaults.
+
+### 1. M1 is calibrated, and every earlier verdict stands
+
+Codes were synthesised with a known amount of role structure: slot m is the k-means label, K=128, of
+`normalise((1-a)·global_caption + a·axis_m_caption)`, on the probe's own split, vocabulary and
+decoder. No model, no training.
+
+| role fraction a | 0.00 | 0.05 | 0.10 | 0.25 | 0.50 | 1.00 |
+|---|---:|---:|---:|---:|---:|---:|
+| M1 | −.0020 ± .0032 | +.0051 | **+.0123 ± .0011** | +.0280 ± .0029 | +.0734 | +.1306 |
+| code → own axis | .247–.253 | .267–.275 | .306–.316 | .416–.422 | .679 | .911 |
+
+🟢 M1's null is −.002 ± .003, it separates a 10 % role from noise fourfold, and it is monotone across
+the range; the pre-registered .020 threshold is a ≈ .18. **The ten "no role" verdicts of arch-exp-2
+and arch-exp-3 are not a measurement artefact.** On this scale the trained models hold a ≈ .05, about
+a twentieth of what quantising the axis caption directly would give. The calibration also resolves the
+endpoint disagreement: the two endpoints agree everywhere on synthetic codes and part only on the arm
+that optimises embedding alignment, whose codewords point at the right caption vectors without
+predicting the axis-distinctive words any better.
+
+### 2. The .20/.60 window does not transfer to MS-COCO
+
+MS-COCO stage-1 selection cell, N=39, seeds 42/43/44, per-dataset deltas read from the MS-COCO
+trainer and the selection matrix, four provenance pins from `mscoco.stage1.input-seal.json`, split
+10,000 / 9,000 / 1,000.
+
+| window | patches/slot | mAP@R | dead | codebook min/median | M1 |
+|---|---:|---:|---:|---:|---:|
+| .60/.95 recipe | 3.05 | .6396 ± .003 | .004 | .853 | +.0036 ± .0039 |
+| .20/.60 candidate | 1.70 | .6369 ± .012 | .005 | **.931** | +.0011 ± .0026 |
+
+🔴 **Withdrawn as a universal recipe change.** Flickr gained +.0094 mAP; MS-COCO loses .0027, inside
+its own seed spread, and is worse on two seeds of three. The mechanism still fires and the codebook
+still improves, but MS-COCO's codebook was never sick — .004 dead against Flickr's .241 — so there
+was nothing to repair. This is the Flickr/MS-COCO asymmetry the 2026-06-18 record predicted for a
+related routing knob. It survives only as a possible Flickr-specific per-dataset delta, and that
+would have to go through the refit/test protocol, not a branch screening cell.
+
+### 3. Quantising the deviation does not create a role either
+
+`--quant_center_local` subtracts the per-image mean across local slots **only from the quantiser
+input** and restores it on the output, so the codeword index follows the deviation while the
+retrieval path keeps the shared content. `--quant_center_rescale` returns each centred token to its
+original norm, invertibly. `--lambda_text_code_kl 0.0` throughout, control `p4drop`.
+
+| | base | p4drop | centre | centre+rescale | +window | window alone |
+|---|---:|---:|---:|---:|---:|---:|
+| M1 | +.0065 | +.0078 | −.0026 | **+.0096 ± .0094** | +.0015 | −.0009 |
+| mAP@R | .7453 | .7409 | .7499 | **.7588** | **.6790** | .7491 |
+| dead | .241 | .232 | .680 | .586 | .707 | .223 |
+| codebook min/median | .582 | .672 | .511 | **.125** | .495 | .865 |
+| code → own axis | .307 | .302 | .261 | .278 | .248 | .295 |
+
+🔴 **All three fail the screening rule.** Centre+rescale posts the best mAP@R of the whole program
+and the best M1 mean of any trained arm, but its seed spread equals its mean, its codebook is at an
+eighth of median, and on the vector endpoint it sits **below** the baseline (.278 vs .307) — as do
+all three quantiser arms. The two endpoints agree that no role was created. The failure mode is
+consistent: quantising a deviation gives the EMA a much smaller target, it concentrates on few
+codewords, and the routing-side window cannot balance a codebook whose input distribution shrank.
+A codebook-side remedy — fewer codewords, or re-initialisation matched to the centred scale — is what
+this points to and was not tried.
+
+### 4. `text_code_kl` is removable on Flickr25K and on MS-COCO
+
+MS-COCO stage-1 cell, single delta `--lambda_text_code_kl .10 → 0.0`, seeds 42/43/44, rc=0, 1749 s.
+
+| | MSCOCO .10 | MSCOCO 0.0 | Flickr .05 | Flickr 0.0 |
+|---|---:|---:|---:|---:|
+| mAP@R | .6396 ± .003 | .6369 ± .008 | .7453 ± .011 | .7409 ± .009 |
+| dead / unique | .004 / .358 | **.001** / **.312** | .241 / .536 | .232 / .517 |
+| codebook min/median | .853 | **.917** | .582 | **.672** |
+| M1 | +.0036 ± .0039 | +.0023 ± .0023 | +.0065 ± .0043 | +.0078 ± .0009 |
+
+🟢 **Removable on both datasets, with the same shape of trade.** Retrieval costs .0027 and .0044,
+both inside the losing cell's own seed spread; the codebook is better balanced on both and loses
+dead codes; the role metric does not move. The one cost above noise is unique codes, −.046 on
+MS-COCO and −.019 on Flickr25K. Eleven terms behave like twelve on two datasets — a defensible
+simplification on branch evidence, to be confirmed through the refit/test protocol before the
+recipe changes. Unlike the window, it transfers.
+
+**M1 calibrated on MS-COCO too** (1,000 val rows against Flickr's 500): a = 0 → +.0014, .10 → +.0087,
+.25 → +.0229, 1.0 → +.1381. Same scale as Flickr, so the cross-dataset numbers are on one ruler.
+MS-COCO's trained M1 sits at a ≈ .04, Flickr's at a ≈ .05.
+
+🧰 **Code (all default-off, three gates at 280/280):** `--quant_center_local`,
+`--quant_center_rescale`. **Fixed:** `scripts/slot_role_probe.py` now takes its caption file from the
+run's own `args.txt`; its fixed default had been pairing MS-COCO codes with Flickr captions. Flickr
+probe output is byte-identical before and after the change.
+
+---
+
+## 2026-09-21 [OFF-PROTOCOL, branch arch-exp-2026-09 — adopt-candidate, not adopted] The confidence-adaptive top-p window swept end to end: .20/.60 gives the best retrieval and the healthiest codebook of any cell in the arch-exp programs, and the optimum is interior
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol, Flickr25K only. Must not enter `docs/paper_draft/`. Record:
+`result/analysis/arch_exp3_20260920/RESULT.md` §P6, cells `cells_p6.txt`, run `archexp3_p6topp`
+rc=0 270 s, 12 probe JSONs. No code change: the delta is `--routing_adaptive_topp_min/max` only.
+
+Flickr25K stage-1 selection recipe, seeds 42/43/44, direct launch, everything else as SPEC.
+
+| window | patches/slot | one-slot patches | mAP@R | dead | unique | cb min/median | M1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| .60/.95 recipe | 3.07 | 4.0 % | .7453 ± .011 | .241 | .536 | .582 ± .277 | +.0065 |
+| .45/.85 | 2.20 | 15.0 % | .7472 ± .002 | .174 | .588 | .842 ± .036 | −.0003 |
+| .30/.70 | 1.78 | 27.4 % | .7511 ± .003 | .251 | .575 | .894 ± .091 | +.0017 |
+| **.20/.60** | 1.55 | 44.5 % | **.7547 ± .005** | .208 | .580 | **.925 ± .041** | +.0005 |
+| .15/.50 | 1.33 | 67.2 % | .7447 ± .012 | .177 | .593 | .884 ± .060 | −.0002 |
+| .10/.40 | 1.05 | 94.8 % | .7478 ± .006 | .197 | .583 | .865 ± .080 | +.0007 |
+| .05/.30 | 1.00 | 100 % | .7509 ± .014 | .219 | .555 | .588 ± .079 | −.0007 |
+
+🟢 **.20/.60 Pareto-dominates the recipe window** on retrieval (+.0094 with half the seed spread),
+on worst-codebook perplexity (.582 → .925, seed spread .277 → .041), on dead codes (.241 → .208) and
+on unique codes (.536 → .580), at no measured cost. No window empties a slot on Flickr25K.
+
+🔬 **The optimum is interior in both directions.** Fully hard routing at .05/.30 puts every patch in
+exactly one slot and the codebook collapse returns (.925 → .588). So the mechanism is not "sharper
+is better": too soft and every slot pools the same patches, too hard and the EMA sees too few
+patches per codeword. M1 is flat across all seven windows, which re-confirms P1's verdict over five
+further settings — the window is a codebook-health knob, not a slot-role knob.
+
+🔴 **Not adopted, and what it needs.** One dataset, one 4-epoch stage-1 cell, validation rows. The
+project has a recorded Flickr/MS-COCO asymmetry for related routing knobs (2026-06-18) and a
+recorded CIFAR empty-slot failure at sharp windows (2026-08), so a second-dataset sweep is required
+before the recipe changes. It was not launched here because the current-protocol MS-COCO selection
+cell could not be rebuilt from an existing `args.txt`; reconstructing it is the first task if this
+is carried forward.
+
+---
+
+## 2026-09-20 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] Six more slot-role mechanisms, none of which passes; the axis signal is reachable in the slot token and not in the codeword; and the role metric itself is now in question
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol. Must not enter `docs/paper_draft/`. Records:
+`result/analysis/arch_exp3_20260920/` (`PREREGISTRATION.md` with its decision log, `RESULT.md`,
+`deploy_routing_diag.py`, `anchor_content_diag.py`, `quant_gap_diag.py`, 27 probe JSONs, 26 diagnostic
+JSONs). Flickr25K stage-1 selection recipe, seeds 42/43/44, every arm launched directly and compared
+with the same recipe launched directly. Two entry gates, one per code-bearing change: **280/280
+logged values identical** with the new flags at their defaults.
+
+**Why these six.** The 2026-09-20 design entry argued the objective never compares one axis against
+another inside one image. The user's constraint is that the objective must not grow, so the arms were
+ordered by role gain per added loss term: two that change no code at all, two that change
+representation only, and one that *replaces* `text_code_kl` rather than joining it.
+
+| arm | exact delta | loss terms | M1 role adv. | mAP@R | dead | unique | M3 cb min/med |
+|---|---|---:|---:|---:|---:|---:|---:|
+| base | — | 12 | **+.0065 ± .0043** | .7453 | .241 | .536 | .582 |
+| P1a | `routing_adaptive_topp_min/max .6/.95 → .3/.7` | 12 | +.0017 ± .0014 | .7511 | .251 | .575 | **.894** |
+| P1b | `… → .15/.5` | 12 | −.0002 ± .0062 | .7447 | .177 | .593 | **.884** |
+| P2anc | `--axis_center anchors` | 12 | +.0066 ± .0085 | **.7513** | .186 | .540 | **.882** |
+| P2rdo | `--axis_center readout` | 12 | −.0022 ± .0026 | **.7009** | .408 | .638 | .520 |
+| P3gate | `--disable_global_gate` | 12 | +.0062 ± .0042 | .7456 | .157 | .587 | .643 |
+| P3soft | `--global_gate_init_logit=-3.0` | 12 | +.0080 ± .0043 | .7385 | .128 | .594 | .557 |
+| P4role | `--lambda_role .05` **with** `--lambda_text_code_kl 0.0` | 12 | +.0005 ± .0011 | .7113 | .349 | .379 | .358 |
+| P4drop | `--lambda_text_code_kl 0.0`, nothing added | **11** | +.0078 ± .0009 | .7409 | .232 | .517 | **.672** |
+| P5quant | `--lambda_role 1.0 --role_tau .2 --role_source quantized` | 12 | −.0000 ± .0057 | .6624 | .362 | **.045** | .624 |
+| P5prequ | `… --role_source pre_quant` | 12 | +.0069 ± .0047 | .7001 | .369 | **.728** | .757 |
+
+🔴 **Screening verdict (pre-registered threshold M1 ≥ .020, mAP ≥ base − SD, dead ≤ .30, unique ≥ .45;
+a threshold, not a significance test): no arm passes.** Ten mechanisms have now been measured against
+M1 across arch-exp-2 and arch-exp-3; each moves its own proximal target and none moves M1.
+
+🟢 **Three results worth keeping anyway.**
+
+1. **Routing sharpness and axis-centred anchors each repair the codebook collapse for free.** Worst
+   codebook perplexity .58 → .89 (P1a/P1b) and → .88 (P2anc), seed spread .277 → .09, with no code
+   change (P1) or no added loss (P2anc) and no retrieval cost. This is what the two-stage k-means
+   start (c-1) bought, at one flag instead of a schedule change.
+2. **`text_code_kl` is removable.** Dropping it with nothing in its place costs .0044 mAP — inside the
+   baseline's .011 seed SD — improves every codebook diversity measure and leaves M1 unchanged. An
+   eleven-term objective behaving like the twelve-term one is directly relevant to the parsimony of
+   the claim, and it is the first term the paper could consider dropping.
+3. **The gate hypothesis is refuted a second time, in this regime.** Every local slot receives
+   `q_local_m + .993 · q_global` before the codon head; removing it changes nothing (M1 .0062), and
+   started at .047 the learned gate **stays** at .045–.064, so .993 is not what the optimiser wants.
+
+🔬 **The mechanism this program did establish.** The same cross-axis term was scored at two points of
+the same forward. On the slot token the quantiser receives, it is solved: `train_loss_role` .33
+against a chance value of ln 4 = 1.386. On the codeword, at twenty times the weight, it ends at
+**3.59 — far above chance** and takes unique codes to .045. Whatever axis structure the continuous
+slot token can hold, nearest-codeword assignment does not preserve it.
+
+⚠️ **The role metric is now itself in question, and that blocks the next mechanism.** A post-hoc
+endpoint (`quant_gap_diag.py`: after batch-centring, is slot m's codeword the nearest of four to axis
+m's caption for that image; chance .250; deployment forward, no text) separates the arms far more
+than M1 does: base .307 ± .005, P2anc **.370 ± .011**, P5prequ **.454 ± .025**, P5quant .227 ± .012.
+Over the 27 runs the two endpoints correlate at Pearson +.30 (Spearman +.30); M1 spans .023 end to
+end, this one spans .27. Either M1 is too blunt, or the alignment lives in the codeword vectors and
+does not survive into the codon indices M1 decodes. **No further mechanism should be run until M1's
+sensitivity is established**, e.g. against a model whose slots are axis-specific by construction.
+
+🔁 **What this implies for the claim.** Every arm that made the slots less redundant also cost
+retrieval (P2rdo −.044 mAP, P5prequ −.045), and every arm that left retrieval alone left the roles
+alone. That is the same trade the 2026-07-20 entry named between slot differentiation and codebook
+gradedness. Until it is broken, the interpretability claim stays where §4.7 puts it — codon-level
+decoding — and is not extended to per-slot roles.
+
+🧰 **Code (all default-off; both entry gates 280/280).** `config.py` `--axis_center
+{none,anchors,readout,both}`, `--lambda_role`, `--role_tau`, `--role_source {quantized,pre_quant}`;
+`model_siglip2.py` `_axis_center_local()` plus two call sites; `loss_siglip2.py` `_loss_role_axis()`
+plus wiring; `train_siglip2.py` logs `loss_role` when it is on.
+
+📋 **Not run, and why.** No MS-COCO confirmation: the pre-registration carries an arm to stage 2 only
+if it passes, and none did. No compositional analysis (NMI / drop / B0-B1-B2 / grids): these are
+4-epoch stage-1 screening cells launched with `--no-post_eval_compositional`, and the pre-registration
+attaches that analysis to stage 2. Both remain owed by any arm that is carried forward.
+
+---
+
+## 2026-09-20 [OFF-PROTOCOL, branch arch-exp-2026-09 — DESIGN RECORD, no results in this entry] Why no active loss can produce axis roles; the in-image cross-axis objective; a cross-domain survey of axis-supervision mechanisms; and the minimum-loss priority that follows
+
+**Status:** 🟡 design + literature record for the branch. **Contains no measurements** — every arm it
+names is pre-registered in `result/analysis/arch_exp3_20260920/PREREGISTRATION.md` and will be
+recorded as its own results entry. Must not enter `docs/paper_draft/`.
+
+### 1. The structural reason the present objective cannot separate the axes
+
+Sorting the twelve active terms (SPEC §2.1) by what each one *compares*:
+
+| what the term compares | terms |
+|---|---|
+| image against other images | `cibhash_ntxent`, `cibhash_kl`, `text_hash_ntxent`, paired-aug NtXent |
+| slot *m* against axis *m* of the same image, in isolation | `xmodal_commit`, `text_code_kl` |
+| a distribution against a fixed prior | `codon_joint`, `bu`, `base_balance`/`entropy`, `dna` |
+| a vector against its own quantisation | `vq`, `quant`, `anchor` |
+| the routing plan against the transport target | `wasserstein` |
+
+Not one term ever asks whether slot *m* fits axis *m* **better than it fits axis *m′* of the same
+image**. `text_code_kl` and `xmodal_commit` pull slot *m* towards axis *m*, but a solution in which
+every slot carries the whole image satisfies all four alignment terms at once, because all four axis
+captions describe that same image. The redundant solution is not penalised anywhere, and it is the
+one the model finds:
+
+- cross-slot decoding matrix ≈ .36 in every cell; M1 own-minus-other advantage **.0065 ± .0053** (3 seeds)
+- a patch spreads over **2.97 of the 4 local slots**; only **3.1 %** of patches reach exactly one slot
+  (`train_routing_mean_effective_k`, `train_routing_fraction_top1`, champion recipe)
+- four mechanisms tried on 2026-09-20 (content-dependent slot mass, free-marginal null, masked entity
+  completion, two-stage k-means codebook) each moved their own target and left M1 at the floor.
+
+So the gap is not a weight-tuning gap. Either an objective has to compare axes inside one image, or
+the architecture has to make the redundant solution unreachable.
+
+### 2. The in-image cross-axis objective, written out
+
+With q_m = slot *m*'s straight-through quantised code (`quantized_tokens[:, 1:]`) and t_m = axis *m*'s
+caption embedding of the **same image** (`text_part_tokens[:, 1:]`), s(m,m′) = cos(q_m, t_m′)/τ:
+
+```
+L_role = − (1/M) Σ_m log [ exp s(m,m) / Σ_{m′} exp s(m,m′) ]      # code picks its axis
+         − (1/M) Σ_a log [ exp s(a,a) / Σ_{m}  exp s(m,a) ]       # axis picks its code
+```
+
+```python
+q = F.normalize(outputs["quantized_tokens"][:, 1:], dim=-1)            # [B, M, D]
+t = F.normalize(outputs["text_part_tokens"][:, 1:] - mu_axis, dim=-1)  # [B, M, D]
+S = torch.einsum("bmd,bad->bma", q, t) / tau
+tgt = torch.arange(M, device=S.device).expand(B, M)
+L = 0.5 * (F.cross_entropy(S.reshape(-1, M), tgt.reshape(-1))
+         + F.cross_entropy(S.transpose(1, 2).reshape(-1, M), tgt.reshape(-1)))
+```
+
+The negatives are the other axes of the *same* image, so the batch supplies no easier shortcut, and a
+slot that carries image-level content is now strictly worse than a slot that carries its own axis.
+
+Three ways it can be won without learning anything, and the counter to each:
+
+1. **Constant "I am slot m" offset.** Each axis has a mean direction in CLIP space; a slot that emits
+   a constant vector near μ_m wins the softmax with no image information. The current whitening file
+   holds one global μ of shape (512,), so the per-axis means survive whitening. Counter: subtract the
+   per-axis mean μ_m — the same statistic already computed for `routing_mass_center`.
+2. **The axes share vocabulary.** Among the axis-distinctive top-100 words, primary and secondary
+   object share 53, secondary and colour/texture 42. Part of every negative is a true positive.
+   Counter, in increasing cost: Jaccard-weighted negatives, axis-distinctive words only, or axis-
+   exclusive caption regeneration.
+3. **Collapse.** Pushing slots apart can starve one. Counter: keep the two-stage codebook start
+   (c-1), which by itself moved the worst codebook's perplexity .58 → .94 and dead codes .24 → .05.
+
+### 3. Cross-domain survey — mechanisms that make a latent axis own a concept
+
+Searched beyond vision-language, for anything whose *mechanism* transfers. The rightmost column is
+the one that now decides priority: **does it add a loss term?**
+
+| domain | representative mechanism | transfer here | adds a loss? |
+|---|---|---|---|
+| open-vocabulary segmentation | GroupViT group tokens; OVSegmentor masked entity completion; TCL / PACL patch-text alignment | caption-only region supervision | yes |
+| mixture-of-experts routing | **expert-choice routing** (each expert selects its own tokens) replaces the auxiliary load-balancing loss | **slot-choice routing**: slot *m* selects its patches instead of each patch spreading over slots | **no — and it deletes one** |
+| self-supervised redundancy reduction | Barlow Twins cross-correlation → identity; VICReg covariance term; **W-MSE whitening as an operation** | decorrelate the slot readouts structurally | **no (whitening variant)** |
+| voice conversion / speech VQ | **instance normalisation removes speaker identity from content** with no extra objective; RVQ stages carry disjoint residual | strip the image-common component from each slot, leave it in the global slot | **no** |
+| object-centric learning | Slot Attention: softmax **over slots** makes slots compete for each pixel; DINOSAUR reconstructs frozen features | sharpen the competition we already have (top-p window) | **no** |
+| interpretable-by-construction latents (biology) | **expiMap masked decoder**: latent node *k* wired only to gene programme *k* | block-diagonal caption decoder, slot *m* → axis *m* only | replaces 3 with 1 |
+| concept-aligned axes | Concept Whitening (whiten + rotate axes onto concepts); Concept Bottleneck / label-free CBM built from CLIP | slot readout whitened and rotated onto the four axis anchors | no (module) |
+| statistical independence | β-TCVAE total correlation; **CLUB** MI upper bound; HSIC / distance covariance | minimise MI between slot codes | yes |
+| domain adaptation | **gradient reversal** (DANN); fader-network attribute adversary | slot *m*'s code must fail to predict axis *m′* | yes (+ a head) |
+| mechanistic interpretability | sparse autoencoders / dictionary learning; SpLiCE sparse concept decomposition of CLIP | codewords as a sparse concept dictionary | yes |
+| metric learning | supervision by neighbourhood structure rather than by pairs | axis-neighbour mining for match pairs | yes |
+
+### 4. The priority this implies, under "the fewer losses the stronger the claim"
+
+The count of objectives is itself part of the claim. Ranked by *contribution to axis roles per added
+loss term*, the order is no longer the one written on 2026-09-19:
+
+1. **Routing sharpness** — the top-p window is the direct handle on the 2.97/4 spreading. No code, no loss.
+2. **Slot-centred readout** — subtract the per-image mean across local slots, so a slot carries only
+   its deviation from the image; the global slot keeps the shared content, which is what it is for.
+   Structural, no loss. (Voice-conversion instance norm / W-MSE whitening.)
+3. **Slot-choice routing** — invert the selection direction so each slot picks its patches.
+   Structural, no loss, and it is the mechanism that let MoE *drop* its balancing loss.
+4. **`L_role` replacing `text_code_kl`** — the only way to add in-image axis competition without
+   growing the objective: the term it replaces is the weaker statement of the same intent.
+5. **Masked per-axis decoder** — one block-diagonal reconstruction in place of `text_code_kl` +
+   `xmodal_commit` + `text_hash_ntxent`; twelve terms become ten. Contingent on 1–4.
+
+Everything that only ever *adds* (CLUB / HSIC, gradient reversal, sparse dictionary, neighbour
+mining) is deferred behind these, whatever its standing in the literature.
+
+---
+
+## 2026-09-20 A direct (non-campaign) launch of an approved recipe does not reproduce the campaign number — both modes are deterministic, they diverge from epoch 1
+
+> **Recipe label (added 2026-09-27, audit §708):** the gate runs were not the incumbent's recipe. Their args.txt record `use_gumbel_softmax=True` and `lambda_bu=0.02`; the incumbent cell records `False` and `0.0`. The rebuilt command dropped both, so "the cause is not identified" below compares two recipes. Whether either difference causes the epoch-1 divergence was not tested. See the 2026-09-27 label entry.
+
+**Status:** 🟢 active. Finding only; no approved number changes.
+
+The 2026-09-15 incumbent cell (`p3lamA_flickr_A_v4_N4_s42`, campaign mode) was re-launched with the
+identical command line, rebuilt from its own `args.txt` (`scripts/build_offprotocol_cmd.py`), but
+without the campaign binding.
+
+| run | code | mode | GPU | terminal val mAP@R |
+|---|---|---|---:|---:|
+| incumbent (2026-09-15) | frozen tree `88c3a25` | campaign | 0 | 0.7635532117270416 |
+| gate1 | this tree | off-protocol | 0 | 0.7588274740818336 |
+| gate2 | frozen tree `88c3a25` (throwaway worktree) | off-protocol | 1 | 0.7588274740818336 |
+| gate3 | frozen tree, best-checkpoint save disabled | off-protocol | 2 | 0.7588274740818336 |
+
+gate1/2/3 agree in all 280 logged values; each differs from the campaign run in 136 of 280, and
+epoch 0 agrees exactly in every case — the divergence starts at epoch 1. So both modes are
+deterministic, the code is not the cause (gate2 = frozen code), the physical GPU is not the cause
+(the campaign also ran on GPU 0), and the per-epoch best-checkpoint save that only off-protocol
+runs perform is not the cause (gate3). **The cause is not identified.** Consequence: numbers from a
+direct launch must be compared with baselines launched the same way, never with campaign cells.
+Records: `result/analysis/arch_exp2_20260920/cells_gate{1,2,3}.txt`, run dirs
+`result/260920+flickr25k_setting1_gate{1,2,3}_*` (stored under `/data/yschoi/gdna_archexp_result/`).
+
+---
+
+## 2026-09-20 paper_draft consistency repairs — §4.5.2 recomputed from the approved aggregates, combined main table regenerated at the reseal, stale status tables corrected
+
+**Status:** 🟢 active. Documentation only; no experiment was run for these repairs.
+
+1. **§4.5.2 was entirely stale, not only its CIFAR cell.** Its ours column (.8668/.8246/.8232/.8940)
+   came from the A-champion era (this log, the `+.0341` table) and disagreed with §4.5.1. Recomputed
+   from the approved P3 refit aggregate (`b4f3b0df…`, `bio_map_at_R`) and the resealed P4 aggregate
+   (`686cc390…`, panel u0, `mean_map_at_R_post`) — the same sources and metric as §4.5.1:
+
+   | Dataset | ours | best U0 | Δ (point estimate) |
+   |---|---:|---|---:|
+   | Flickr25K | .8498 ± .0062 | OH .8366 ± .0057 | +.0132 |
+   | NUS-WIDE | .8161 ± .0070 | OH .8053 ± .0019 | +.0108 |
+   | MS-COCO | .8271 ± .0006 | CroVCA .8146 ± .0159 | +.0125 |
+   | CIFAR-10 | .8851 ± .0035 | CroVCA .8916 ± .0065 | **−.0064** |
+
+   The CIFAR-10 column was "withheld pending the CIBHash re-run"; the corrected CIBHash is .8164 and
+   the strongest U0 there is CroVCA, whose point estimate is above ours. No test is run (F14).
+2. **Combined main table.** `build_maintable_combined.py` is pinned by the ledger to the old baseline
+   aggregate and refuses the `phase3_selection_matrix.py` digest transition, so it cannot be re-run.
+   `scripts/build_maintable_combined_reseal.py` renders the same body from the two aggregates'
+   declared values; fed the OLD aggregate it reproduces the sealed generator's body byte for byte;
+   fed the reseal, only the HHCH row changes. New file
+   `docs/paper_draft/tables/maintable_combined_30bit_reseal_generated.tex`; the stale file is in
+   `docs/paper_draft/del/tables/`. The new generator does not repeat the sealed one's record-closure
+   verification.
+3. **`result/final_result_for_paper/90_pending_not_run/README.md`** said D4/D5/D6 were NOT run and
+   TODO 18 was "proposed only". All four were executed on 2026-09-16/17 (D4 42 cells; D5 4 + 24 cells;
+   D6 36 cells; TODO 18 receipt `959c0558…`, `paper_result_eligible: false`). Corrected by hand. The
+   collector (`collect_final_results_for_paper.py`) still embeds the old text and is ledger-pinned, so
+   it was not edited: re-running it restores the stale wording.
+4. **§4.4z asset table:** the §4.7d row now records seeds 43/44 as run (2026-09-18) and the §4.9 row
+   records D5 (20-base) as executed.
+
+Not repaired here, recorded as gaps: D5 and D6 results have no PROJECT_LOG results entry and no
+collection folder; nothing after ledger §598 (2026-09-16 16:37) has an independent audit verdict.
+
+---
+
+## 2026-09-20 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] Four slot-role mechanisms: none makes a slot specialise in its own axis; two remove the seed-dependent codebook collapse
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol. Must not enter `docs/paper_draft/`. Records:
+`result/analysis/arch_exp2_20260920/` (`PREREGISTRATION.md`, `RESULT.md`), code `8925504`.
+
+Flickr25K stage-1 selection recipe, seeds 42/43/44, every arm launched directly and compared with the
+same recipe launched directly (see the run-mode entry above). Entry gate: with all new flags off the
+final code reproduces the pre-change run in 280/280 logged values. Role measured on the held-out
+validation rows through the deployment forward: M1 = own-slot minus other-slot decoding of axis-
+distinctive caption words; M2 = dataset-label decoding (caption-free).
+
+| arm | mAP@R | M1 role adv. | M2 label AP | codebook min/median pp | dead |
+|---|---:|---:|---:|---:|---:|
+| base | .7453 ± .0133 | .0065 ± .0053 | .796 | .58 ± .34 | .24 |
+| a-1 content-dependent slot mass | .7476 | .0062 | .795 | .53 | .24 |
+| a-2 a-1 + free-marginal null | **.7165** | −.0070 | .673 | .69 | .53 |
+| b-1 per-slot masked entity completion (OVSegmentor port) | **.7566** | .0021 | .811 | **.91** | .25 |
+| c-1 two-stage (VQ-free 2 epochs, k-means codebook) | .7429 | .0011 | **.824** | **.94** | **.05** |
+
+Pre-registered rule (retrieval ≥ base − SD and M1 gain > base SD; not a significance test): no arm
+passes. a-1 changes per-image slot mass as designed (max/min 1.32 → 1.79, 0 % empty slots) and
+nothing downstream; a-2's null absorbs 11–46 % of mass and degrades every axis; b-1 learns its task
+(completion 17 % → 53 %) and improves retrieval, uniqueness, label decoding and collapse, but not
+roles; c-1 removes the collapse outright (all codebooks at perplexity 80–121) with the largest label
+gain. Reading: every objective here contrasts images, none contrasts one axis against another within
+an image, so slots stay redundant carriers of image-level content. Untried next step: in-image
+cross-axis negatives. The 2026-09-19 A/B records were re-compared against same-mode baselines; their
+conclusions stand.
+
+---
+
+## 2026-09-19 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] (A) Frozen text-initialised codebook: text init alone does nothing, freezing is harmful in every form, and freezing a RANDOM codebook beats freezing the text-initialised one
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol. Must not enter `docs/paper_draft/`. Record:
+`result/analysis/A_frozencodebook_20260919/RESULT.md`, `SMOKE_EVIDENCE.md`; code commit `a45cc45`
+(`--codebook_freeze_after_epoch`, default −1 = unchanged behaviour; the two existing EMA tests pass).
+
+**Hypothesis.** No active loss pins a codeword's meaning: `text_code_kl` is exactly invariant to
+relabelling codewords (permute codebook rows and `logits_v`, `logits_t` permute identically; its own
+docstring: gradient reaches `z_visual` only, `z_text` detached, `C` an EMA buffer), `codon_joint` targets a
+uniform distribution, `codeword_codon_sinkhorn` is 0.0 in the approved recipe, and `_loss_codebook_ortho`
+acts on slot-level batch means. If codeword k were a FIXED text-derived vector, that freedom would not
+exist. Mechanism: the existing, never-measured `--text_init_codebook kmeans` (built 2026-05-19,
+discarded before results) plus a freeze that suppresses the EMA write and dead-code revival.
+
+Flickr25K stage-1 selection recipe (2026-09-15 `p3lamA`), seeds 42/43/44, 4 arms:
+
+| arm | mAP@R | dead | unique | vs baseline |
+|---|---:|---:|---:|---|
+| baseline (no init, never frozen; campaign cells) | .7483 ± .0139 | .258 | .530 | — |
+| A1 kmeans init, never frozen | .7439 | .313 | .484 | −.004, inside seed SD |
+| A2 kmeans + frozen from epoch 0 | **.6327** | .542 | **.027** | −.116, outside |
+| A3 kmeans + frozen from epoch 2 | .7357 | **.808** | .130 | −.013, inside |
+| A4 random init + frozen from epoch 0 (control) | .7161 | .482 | .275 | −.032, outside |
+
+Freezing does not hold the codebook in place in any useful sense: every frozen arm addresses 4–8 of
+128 codewords per local codebook (text-routed perplexity) against 38–52 unfrozen. The A4 control
+settles the attribution — a frozen random codebook beats the frozen text-initialised one on retrieval
+(.716 vs .633) and unique codes (.275 vs .027). Likely cause, visible in the code: `--text_init_codebook`
+runs before the optimizer is built and projects captions through a still-random `text_adapter`, so the
+"text-derived" codewords are text through a random projection. Side finding that qualifies (B): the
+frozen arms show the best text-anchor separation measured anywhere (.019/.030 vs .13) while being the
+worst on every other axis — anchor separation alone is not evidence of a better model.
+2026-09-20 re-comparison against a same-mode (direct-launch) baseline .7453 ± .0133: all conclusions
+stand.
+
+---
+
+## 2026-09-19 [OFF-PROTOCOL, branch arch-exp-2026-09 — not a paper result] (B) Loss-budget rebalancing: raising `lambda_text_hash_ntxent` separates the text anchors threefold at no retrieval cost, but the routing plan does not follow; raising `lambda_wasserstein` is wrong-signed
+
+> **Recipe label (added 2026-09-27, audit §708):** the runs in this entry trained with `use_gumbel_softmax=True`; the approved recipe uses `False`. Comparisons inside the entry share that setting, but they do not establish the same effect under the approved recipe. See the 2026-09-27 label entry.
+
+**Status:** 🟡 exploratory, off-protocol. Must not enter `docs/paper_draft/`. Records:
+`result/analysis/lambda_slot_health_20260919/` (probe on the 8 existing 2026-09-15 λ cells),
+`result/analysis/B_lossbudget_20260919/RESULT.md` (5 new cells); code commit `a45cc45`.
+
+**Pre-measurement on the existing λ-confirmation cells** (`scripts/diagnose_slot_heatmap_collapse.py`
+through a new args.txt shim, 256 train images; 4 local slots, so not comparable to the 6-slot 0.987):
+
+| cell | text-anchor cos (post-adapter) | cost cos | plan pre-mask (centred) | plan post-mask (centred) |
+|---|---:|---:|---:|---:|
+| λ_w .15 (3 seeds) | .160 / .107 / .120 | .84 / .82 / .82 | −.306 / −.303 / −.301 | same |
+| λ_w .30 | .260 | .886 | −.296 | −.294 |
+| λ_w .50 | **.458** | .803 | −.283 | −.279 |
+| λ_th .10 | **.052** | .712 | −.307 | −.305 |
+
+Four things this settles: the anchors are NOT the bottleneck (.13 after the adapter, from .59 raw);
+the top-p mask does nothing here (stages 4 and 5 agree to four decimals — the earlier "the mask does all
+the differentiating" reading was the 6-slot / ε-misaligned era); ε is not a lever (replaying the same
+cost at ε 1.0 → .02 moves the centred cosine −.306 → −.329); and the centred metric is structurally
+pinned near −1/(M−1) = −.333, so it has almost no dynamic range. Also, per-slot transported mass is
+~22 % for every local slot regardless of λ, and the one-codebook collapse (below) happens downstream of
+routing. Raw log.csv loss columns are UNWEIGHTED (`loss_siglip2.py:2578/3597`; λ applied only in the
+total at `:3287`): raising λ_w .15 → .50 drove raw OT cost .68 → .45, anchor .86 → .22, xmodal_commit
+3.31 → 1.10, i.e. the mechanism fired, and the campaign judged only retrieval, where it is inert.
+
+**5 new cells complete the 3 × 3 grid** (λ_th ∈ {.05, .10, .20} × seeds; stage-1 cells, official test
+never read):
+
+| λ_th | mAP@R | dead | anchor cos |
+|---:|---:|---:|---:|
+| .05 | .7482 ± .0139 | .258 ± .054 | .129 |
+| .10 | .7446 ± .0099 | .233 ± .025 | .055 |
+| .20 | .7460 ± .0082 | .274 ± .048 | .044 |
+
+Retrieval is flat (means span .0036 vs seed SD .008–.014); dead stays inside seed noise, so the
+6-codebook v140 "dead .013 → .309" catastrophe does not reproduce at 5 codebooks; anchor separation
+improves monotonically and outside noise; the routing plan does not move. **Verdict: (B) does not reach
+its goal** — rebalancing moves the text side only. Limitation recorded: codebook collapse was measured on
+the text-routed path, not the deployment path.
+
+**Deployment-path collapse, measured from the approved refit extractions** (per-codebook perplexity,
+K = 128): Flickr s42 78.7 / **6.0** / 77.3 / 85.3 / 79.4, s43 … / **44.9** / …, s44 … / **51.9** / …;
+MS-COCO and NUS-WIDE ≥ .65 min/median. Across fifteen 5-slot runs the weakest axis changes with the seed
+in every dataset and the two catastrophic cases are both Flickr25K (5 K train images). The collapsed axis
+still receives 21.74 % of routing mass (healthy seed: 21.73 %): it is fed normally and fails inside VQ.
+This is the same phenomenon this log recorded as "the dead slot MOVES rather than disappearing".
+
+Review document (not a paper file): `docs/experiments/ARCHITECTURE_REVIEW_2026-09-19.md` — places the
+instability on the already-withdrawn claim ① (slot role) and not on ②/③, surveys PSA (NeurIPS 2024;
+identifiable only up to permutation + affine), LG-VQ / TA-VQ / CTRL-O (no per-code pinning, no seed
+stability measured), and the V2L Tokenizer (frozen LLM vocabulary as codebook). Written before the (A)
+result; its §4–§7 do not yet reflect that freezing failed.
+
+---
+
+## 2026-09-18 Slot dissection extended to seeds 43/44 — seed-42 giraffe alignment does NOT reproduce; no slot keeps a best category across seeds
+
+🟢 active
+
+§4.7d was a single-seed result (MS-COCO seed 42). The same producer (`scripts/slot_dissection_coco.py`
+`6d1e38d4…`, all six co-captured sources byte-identical to the 2026-09-10 receipt) was run on the approved
+seed-43/44 refits through the deployment path (eval, no text, `codebook_mean`), 2000 probe images each,
+IoU against COCO polygon masks, criterion IoU > .04. Seed 42 was re-run first as an entry gate and
+reproduced the approved record to the last printed digit.
+
+| slot | s42 best (IoU / n>.04) | s43 | s44 | IoU mean ± sd | shuffled mean |
+|---|---|---|---|---:|---:|
+| primary_object | giraffe .1354 / 1 | dog .0259 / 0 | person .0259 / 0 | .0624 ± .0632 | .0117 |
+| secondary_object | laptop .0329 / 0 | umbrella .0217 / 0 | person .0228 / 0 | .0258 ± .0062 | .0095 |
+| activity_relation | cake .0290 / 0 | person .0056 / 0 | orange .0076 / 0 | .0141 ± .0130 | .0064 |
+| color_texture | refrigerator .0174 / 0 | bench .0157 / 0 | cake .0947 / 2 | .0426 ± .0452 | .0043 |
+
+**Verdict: DISCARD as evidence of slot–object grounding; KEEP §4.7d as a bounded negative-leaning
+result.** The one cell that cleared the criterion at seed 42 does not reproduce; no slot has a stable
+best category; 2/12 cells clear .04 on different slots and categories. All slot means exceed shuffled,
+so routing is not random — but which object a slot attends to is a property of the training seed, not
+of the axis. This is consistent with §4.10.6 (0 confirmed local pairs) and §4.10.3 (no independent
+control). Artifacts `result/analysis/slots/semantics/slot_dissection_mscoco_N39_polygon_deployment_20260918_s{42,43,44}.json`;
+table `docs/paper_draft/tables/slot_dissection_mscoco_3seeds/`; run tmux `dissect_3seeds_20260918`, 443 s, rc=0.
+Routing heatmaps (§4.10c) were inspected directly the same day: slot maps differ, but heat often sits on
+background and shows grid artefacts; the bundles print "not evidence of grounding" and this measurement agrees.
+
+---
+
+## 2026-09-18 paper_draft reorganized — `del/` for retired tables/figures, PAPER SECTION headers on every tex, current heatmaps brought in, ours main-table row filled from the sealed aggregate
+
+🟢 active
+
+- `docs/paper_draft/del/` (with README) now holds: v1 bundles superseded by v2 (bioproj, concept
+  specificity, empty slot), `maintable_15base_20base.tex` (BLOCKED 08-13), `maintable_18base.tex`
+  (6-slot era), `maintable_baseline_30bit_generated.tex` (stale HHCH), the wide-layout duplicate of
+  the decoding table, `architecture_v29.png` (v29: SigLIP2/6 slots/K64/18 bases — **a new architecture
+  figure is needed**), three July PR-curve PNGs, and the 2026-08-11 `s5topp69` qualitative figures.
+- Every remaining `.tex` (17 + 5 new) carries a `PAPER SECTION / RESULT PATH` comment block
+  (`scripts/annotate_paper_tex_sections.py`, idempotent; paths read from receipts/provenance).
+- New tables from artifacts (`scripts/make_extra_paper_tables.py`): §4.7f partitions, §4.4.0 HHCH
+  variability, §4.7d 3-seed dissection; D4 copied from its bundle; F01 built from the markdown of record.
+- `figures/caption_heatmaps_layout_v2/` (10 paper pages) and `figures/qualitative_query_v1/` (8)
+  copied from the collection with their READMEs.
+- Draft: 18 Experiments subsections got a `[표·그림 확정 2026-09-18]` block (table path + short
+  interpretation); the `(④ refit 대기)` ours row of the 30-bit main table was filled programmatically
+  from `tables/ours_15base_30bit/table.md` (.8851 / .8498 / .8161 / .8271, matches the combined tex row);
+  the "no generation path" paragraph was rewritten to the current state.
+- Not moved: `DRAFT_GROUNDEDDNA_PAPER_KO.md` (superseded draft), `FINDINGS_PAPER_CLAIMS_2026-07-19.md`,
+  `QUALITATIVE_INTERPRETABILITY_PROPOSAL_2026-07-11.md`, `RELATED_WORKS_AND_MAINTABLE_SELECTION.md` —
+  documents, not experiment results; left for the user to decide.
+
+---
+
+## 2026-09-17 Reinforcement A — ours decodes better than the BEST of 22 pre-drawn partitions of the flat control (12/12 cells)
+
+🟢 active
+
+Pre-registered control answering "you compared your structure against an arbitrary cut of theirs".
+The CIBHash 30-bit control is put through the same DP projection our codes take, then its 15
+projected base positions are cut 22 ways (`contiguous`, `interleaved`, `permuted_1..20` from
+`np.random.default_rng(1000+k)`); `best_flat` is the maximum over all 22, chosen on the same test
+scores reported, which biases the comparison **against us**.
+
+| dataset | ours codon (3-seed mean) | best flat (3-seed mean) | mean Δ | sd | seed-42 95 % CI | verdict |
+|---|---:|---:|---:|---:|---|:-:|
+| Flickr25K | 0.7481 | 0.6386 | +0.1095 | 0.0096 | [+0.0930, +0.1055] | **PASS** |
+| NUS-WIDE | 0.7250 | 0.6107 | +0.1143 | 0.0048 | [+0.1023, +0.1156] | **PASS** |
+| MS-COCO | 0.6579 | 0.5072 | +0.1506 | 0.0038 | [+0.1478, +0.1572] | **PASS** |
+| CIFAR-10 * | 0.8984 | 0.7334 | +0.1650 | 0.0087 | [+0.1538, +0.1726] | **PASS** |
+
+`*` CIFAR-10 reported but **not counted** (draft §4.7c: single-positive labels make the column
+unreadable for slot-level claims). Written into the draft as **§4.7f**; its `ours codon` and
+`contiguous` three-seed means reproduce the two columns §4.7 already prints (.7481/.6337,
+.7250/.6063, .6579/.5064, .8984/.7249) to four decimals, so the new panel scores the same arms the
+paper already reports. Margins are 25×–68× the 22-arm sd; all 12 cells in
+`result/analysis/interp_controls/A_partitions_20260917/`, full write-up in
+`docs/INTERPRETABILITY_CONTROL_A_RESULTS_2026-09-17.md`, pre-registration in
+`docs/INTERPRETABILITY_CONTROLS_CONTRACT_2026-09-17.md`.
+
+**Verdict: ADOPT** as a §4.7 reinforcement. Licensed claim is bounded — *our codons decode better
+than the best of 22 pre-drawn partitions of the equal-nominal-alphabet flat code* — and explicitly
+does NOT say the codon arm beats every arm (`ours_codeword` still beats `ours_codon` on Flickr25K
+s42 by +0.0249), nor that a human can read a slot.
+
+Deltas: new `scripts/interp_control_a_partitions.py` (`ba6dcf96…`); no existing file changed. It
+imports `load_split`, `_paired_rows`, `_index_by_identity`, `_check_paired_labels`,
+`load_approved_train_derivative`, `expected_identity_from_record`, `codon_ids` and
+`decode_all_slots` from the pinned probe `scripts/heldout_codon_decoding.py` (`1f8cf34d…`),
+re-implementing only the `_bioproj` wrapper, which is a closure inside that file's `main()`.
+
+An adversarial design review (47 candidates → 17 real defects) caught the load-bearing error before
+any cell ran: under `projection: bio` the approved control is **not** built by `bit_chunk_ids`, so
+partitioning raw bits scores a different code (0.650311 where the paper prints 0.639626) and
+relocates where the projector repairs. Arms now permute projected **bases**, and an entry gate
+requires the `contiguous` arm to reproduce the approved `cibhash_chunk` value before any other arm
+is scored — it did, bit-identically, on all 12 cells, as did the recomputed `ours_codon` arm.
+
+No compositional (NMI / drop / B0-B1-B2 / grid) numbers are reported: A trains nothing and emits no
+new codes, so those axes are unchanged from the approved P3 refit that produced the extractions.
+
+**Reinforcement B was NOT run.** The same review showed the probe is exactly invariant to relabeling
+the codon alphabet and to which axis a slot is named after, so B as originally written cannot answer
+the identity question at all; the corrected version answers a weaker one. Awaiting a decision.
+
+---
+
+## 2026-09-16 D4 MS-COCO decode-failure exclusion sensitivity, all 42 cells — retrieval conclusions unchanged, uniqueness displays move
+
+**Status:** 🟢 active. A re-evaluation on existing admitted arrays: no training, no model forward, no new
+extraction, CPU only. The reported bundle is
+`result/analysis/d4_exclusion_sensitivity/p3_20260916_v4/` (receipt `f24006975f6b2ff9…`, 6,722 s), produced by
+the executor that runs each frozen evaluator from a verified snapshot, and collected as
+`result/final_result_for_paper/16_d4_mscoco_exclusion_sensitivity/`. `paper_result_eligible` false.
+
+**Design, fixed before the numbers existed.** keep16 is the main protocol with all 107,218 MS-COCO
+database rows; drop16 removes the 16 undecodable images from the **database only**, leaving 107,202 rows
+in canonical order. Query stays 5,000 and R stays 5,000. 42 cells: ours 3, `U0` 27, native 12, each
+evaluated by the frozen code path that produced its approved number. A table entry "changes" if its
+4-decimal rounding changes; a comparison "changes" if its sign flips.
+
+**Admission.** Every cell's keep16 had to reproduce every metric its approved record claims — mAP@R,
+full mAP and DB uniqueness, raw and post-DP separately — exactly, before its drop16 was accepted.
+All 42 passed. Independent verification after the run: the 42 identities and their eligibility equal the
+approved plan, keep/drop database rows are 107,218/107,202 everywhere, and the recorded keep-mask digest
+equals a boolean mask rebuilt here.
+
+| Observation | Value |
+|---|---:|
+| Method-level mean displays changed at 4 dp | 9 (8 DB uniqueness, 1 `U0` Bi-half raw mAP@R) |
+| Method-level sample-SD displays changed | 1 (`U0` CroVCA raw mAP@R, .0137 → .0136) |
+| Per-cell entries changed at 4 dp | 38 (DB uniqueness 27, mAP@R 8, full mAP 3) |
+| Comparison sign flips | 0 of 52, per seed and at the mean level |
+| ours post-DP mAP@R | keep16 0.827119, drop16 0.827123, display unchanged |
+
+**Reading.** The retrieval conclusions do not move: no ours-versus-baseline comparison changes sign, and
+ours' own mean and SD displays are unchanged. What moves is mostly DB uniqueness, and for a mechanical
+reason: the denominator falls by 16 rows while 54 of 78 array pairs lose exactly one distinct code, so
+the ratio rises. That is not better learning or a different projection. Audit section 598 counted the
+same arrays independently and reported the same eight uniqueness mean-display changes.
+
+n = 3 means and sample SDs are descriptive, not tests. **Nothing here authorises a canonical-split
+switch**; that needs its own split/protocol version and approval. The three native bee2021 cells stay
+diagnostic-only.
+
+**Why the first bundle was provisional, and what changed.** Audit section 594 found that the executor that produced `p3_20260916_v3` hashes each frozen evaluator and
+then imports it by path, so the bytes it executed are not proven to be the bytes it verified. The numbers
+above were checked against the approved records independently, but the provenance claim is weaker than
+the receipt implies. Two earlier attempts were stopped on audit findings and published nothing.
+
+**The repair, and how it is verified.** `scripts/d4_exclusion_sensitivity.py` `822b3ccdd96e62a5…` now copies
+each family's Python tree into a private snapshot, checks every pinned file's copy against its digest, and
+imports from that copy, so nothing that happens to the live tree afterwards can change what executed. The
+producer digest is read at process start rather than at output time. A probe worker confirms it: the
+executed evaluator hashes to the pinned `7cca26a0…` out of 214 snapshot files, the device is CPU, and every
+keep16 metric reproduced. Three fixture cases hold the boundary — the honest control, a transient
+replacement that reaches only the snapshot copy and is refused, and a check that the frozen evaluator on
+disk is unchanged. The v3 bundle keeps its provenance as published; the repaired executor published to
+`p3_20260916_v4` instead. Verifying v4 independently: its 42 identities and eligibility equal the approved
+plan, every recorded keep16 metric reproduced, keep/drop rows are 107,218/107,202, the keep-mask digest
+matches a mask rebuilt here, all three families record CPU, and **all 516 metric values are identical to
+v3** — the loading path changed, the numbers did not.
+
+**Audit section 597, repaired in the same round.** The D6 selector recorded an index *sum* and a
+five-element head as its split evidence, and two different valid held-out subsets share both. The selector
+`8ca1de02401ff5c1…` now records ordered membership digests for the held-out rows, the optimization rows and
+the train labels; the consumer `003d100178d61502…` rebuilds the split with the actual `carve_val_indices`
+for that ratio and seed and refuses any disagreement in digests, counts or strategy.
+
+**Fixtures, all re-run together against these sources:** collector 7/7, empty-slot 5/5, D6 selection gate
+35/35 with zero training commands built, D6 selector byte binding 5/5, D5 extraction 12/12, D4 refusal
+28/28, publication boundary 26/26.
+
+---
+
+## 2026-09-16 Second audit round: D4 run stopped on its own contract, executor rebuilt, D5/D6 gates closed
+
+**Status:** 🟢 active. Audit sections 581-588 reviewed the morning's repairs and found new defects.
+Every repair below is verified by a fixture that is proven able to fail. No training, model forward,
+extraction or DP projection was run, and **no D4 number exists yet**: the campaign was stopped and
+nothing was published.
+
+**The D4 run was stopped, not finished.** Audit section 585 tested the exact executor that was
+running and found two HIGH defects and a contract violation, so the run was terminated at 15:01
+(rc 143, 1,177 s) with nothing written. The empty bundle directory it had created was removed and
+the temporary worker files deleted; the publish root no longer exists.
+
+| Audit | Defect in my code | Repair |
+|---|---|---|
+| 585.1 HIGH | Full mAP was recorded but never gated, so a wrong full-mAP reference passed while mAP@R and DB-unique mismatches refused | keep16 is now evaluated and fully admitted before drop16, and every recorded metric of a cell (mAP@R, full mAP, DB unique, raw and post separately) must reproduce exactly |
+| 585.2 HIGH | Completion proved neither membership nor source closure: only the requested count was checked, repeated identities collapsed, and evaluator/mapping/contract changes after the first write went unnoticed | the expected cell identities come from the approved records, duplicates and wrong seeds refuse, a subset run is labelled partial with the missing groups named, and one non-overriding union of producer, contract, mapping, evaluator, dependency and worker inputs is revalidated before the receipt |
+| 585.2 | The three P3 DP dependencies were recorded as current bytes rather than pinned | pinned to the digests audit section 575 verified |
+| 585.3 MED | Group reductions covered only mAP@R, mean and SD rounding changes shared one flag, mean-level comparison flips were invisible, and the mask hash was of the row list | every metric is reduced, mean and sample SD are flagged apart, comparisons are reported per seed and at the mean level with ties explicit, and the digest is of the actual boolean mask with its declared serialization, shape and dtype |
+| 585.4 | The contract says GPU is not involved, but the run exported `cuda:0` and the U0 path auto-selects CUDA | the executor forces CPU, each worker clears the visible devices before torch loads, the parent refuses a worker that resolved anything else, and the resolved device is recorded per cell |
+| 582.2 | The flat extractor saved misaligned rows: correct bit width did not imply matching code, label and path counts | an explicit row-count check refuses before any NPZ or metadata is written |
+| 583.1 | Six malformed D6 selections still passed: an incomplete candidate grid, a wrong dataset cutoff, a fractional split seed, counts that do not partition, missing winner summaries and duplicate epoch aliases in the score table | the validator derives the complete expected grid from the horizon and cadence, requires the canonical dataset cutoff, an integer seed, a real partition, both finite summaries, and canonical one-to-one epoch keys |
+| 587.1 HIGH | The TODO 18 contract named `codon_head.*`, which matches nothing: the model registers `codon_heads` (plural) and `quantizer` | the contract now names the real prefixes, requires the exact key set to be enumerated from each admitted checkpoint and to be non-empty, and fixes the per-tensor initialization rule |
+| 588.3 MED | `epoch_004.pth` and `epoch_4.pth` are separately hash-bound files that collapsed into one key while the filename-to-epoch map was built, leaving a real candidate with no score evidence | the validator requires each candidate filename to be the canonical name for its epoch and refuses two files that resolve to the same epoch, before the map exists; no file is renamed and no duplicate is preferred |
+| 589.2 HIGH | The source union held whatever the workers reported, so an input omitted from a worker's message and then changed still produced a complete receipt | the parent derives the required set itself: the pinned evaluators and DP dependencies of each requested family, and every admitted cell's raw and post arrays. That set joins the union before the workers run, and a worker that omits or contradicts any of it is refused |
+| 589.3 HIGH | Cell identity did not include eligibility, so a worker could promote the three diagnostic native cells to main-eligible with every identifier correct | eligibility is compared against the approved plan per cell and a disagreement refuses |
+| 589.4 MED | Per-seed sign changes were counted once per comparison group, so six seed events were reported as two | the summary and the TeX comment now report seed events and affected groups as separate, named statistics |
+
+**Fixtures, all re-run together against the repaired sources (355 s):**
+
+| Fixture | Result |
+|---|---|
+| collector boundary | 7/7 |
+| empty-slot table | 5/5 |
+| D6 selection gate | 30/30 after the alias case was added, zero training commands built |
+| D6 selector byte binding | 5/5 |
+| D5 extraction geometry and row alignment | 12/12 |
+| D4 refusal, including the real orchestrator | 25/25 after the section 589 cases were added |
+| publication boundary | 26/26 |
+
+The D4 refusal fixture now drives the actual `orchestrate`: a subset run is labelled partial, a
+repeated identity refuses, a worker reporting a different producer digest or a GPU device refuses,
+and a contract, evaluator pin or consumed input changed after the first write refuses with no receipt.
+
+**Audit verdicts this round.** Sections 581 and 584 accepted the empty-slot producer repair and the
+v2 publication, including its collection copies. Section 588 accepted the flat-extractor row repair
+and the six D6 selection repairs at their new bytes. Section 583 accepted the selector's same-byte
+checkpoint consumption. Section 587 confirmed the D5 and D6 contract scopes against the actual job
+constructor: 24 tuples with an explicit `u0` panel against 27 with the default, and 36 for D6.
+
+**Contracts.** `docs/D5_20BASE_DIAGNOSTIC_CONTRACT.md`, `docs/D6_VALIDATION_SELECTED_APPENDIX_CONTRACT.md`
+and `docs/TODO18_WEIGHT_RANDOMIZATION_CONTRACT.md` are proposed and unrun. They now also carry the
+per-cell frozen plan requirement, the statement that a 40-bit validation-selected baseline differs
+from a 30-bit author-fixed one in protocol as well as length, the no-alias checkpoint rule, and the
+corrected randomization targets.
+
+A second 42-cell attempt was started at 15:23 and stopped at 15:25 (rc 143, 73 s) as soon as audit
+section 589 reported these three defects; nothing was published and its empty directory was removed.
+The repaired executor is `1fdff47805f8733c…`.
+
+Consumer source after the alias repair: `dd4cf9cb5c59fb98…`.
+
+**Verdict.** The repairs are adopted. D4, D5, D6, TODO 18 and real-human TODO 19 have produced no
+results, and the audit's review of this round's executor is still open.
+
+---
+
+## 2026-09-16 Audit-found defects repaired in five producers and gates; draft closing claims rebound — no experiment rerun
+
+**Status:** 🟢 active. Five code defects the audit reproduced (sections 567, 572, 576, 577, 578) are repaired,
+each with its own regression, and the draft's closing sections are rebound to approved results (sections 573, 579).
+No model forward, training, extraction, DP projection or recipe change. Approved results are untouched.
+
+| Audit | Defect | Repair (SHA-256) | Regression |
+|---|---|---|---|
+| 572 HIGH | The empty-slot table producer verified the result file, then reopened and parsed it. A change between the two reads could publish altered numbers under the approved input digest. | `scripts/make_empty_slot_table.py` `c47771c5…` parses the bytes it hashed; the vacuous hash assertion and the unused `n.o.` legend are gone | 5/5: control publishes 64.70 %; changing any read kills the run with no bundle |
+| 576 HIGH | The D6 selection handoff accepted an absent, negative, fractional or suboptimal E*, missing or non-finite scores, and a zero validation split. | `scripts/run_modern_baseline_p0.py` `09cc9fa2…` binds a candidate epoch, an existing checkpoint, complete finite scores in [0, 1], the recomputed winner (earliest epoch on ties), and the split/seed/horizon/period | 23/23, and zero training commands were built during the whole run |
+| 577 HIGH | The D6 selector hashed each checkpoint, then reopened it for scoring, so a transient replacement could decide the winner under the original digest. | `scripts/baseline_val_select_p0.py` `becbbc76…` reads each candidate once, hashes those bytes, deserializes the same bytes, and re-hashes the files at the end | 5/5: the transient replacement is refused; a persistent one is declared as what was read |
+| 578 | The flat extractor's log and `args_extract.txt` derived their own slot count (`bit // 6`), and neither extractor refused an emitted width that differed from the declared budget. | `scripts/extract_flat_baseline.py` `0de66ba9…` and `scripts/baseline_extract_splits.py` `712126f4…` resolve one declared panel geometry and refuse a width mismatch before saving | 10/10: 30/36/40/48-bit round trips with matching metadata; declared 40 / emitted 36 refused |
+| 567 | The publication-boundary oracle accepted a bundle that dropped an admitted file from both its closure and its union, or that lied about closure, cell identity, mode or artifact kind. | The fixture now derives each cell's expected authority from a fresh admission and checks `closed`, identity, mode and kinds | 26/26; all five malformed variants rejected, each by the intended check, and an unchanged copy still passes |
+
+**Draft.** `a252e099…` → `a23cd954…`, 23 edits. Sections 5.1/5.2 drop the old intervention ratios, the 40–57 %
+pre-validity range and the unbound DNA-unique and win/loss claims, and use the current conditional per-axis results
+(10 of 16 local means positive; CIFAR-10 secondary object and MS-COCO primary object negative in all three seeds;
+common-valid subset 80–166 of 500). Pre-validity is now the approved 62.2–69.4 % with the length-matched 0.6244
+reference. Section 4.10.4's collapse table is labelled unbound and its four-dataset cure claim is removed. Geometry
+consumers move from 18 bases / 36 bits / K^6 / 6K to 15 bases / 30 bits / K^5 / 5K. The front status, abstract and
+section 4.4 name the approved 108-cell P4 campaign, the native 36 main plus 12 diagnostic split, and the fixed
+CIBHash control, and separate validation-only selection from terminal test evaluation.
+
+**Collection.** The empty-slot table was republished from the repaired producer as
+`docs/paper_draft/tables/empty_slot_15base_v2/` (receipt `ad0e6329…`); its numbers are identical to v1, which is kept
+as history. `scripts/collect_final_results_for_paper.py` `f451cbe6…` rebuilt the public collection: 1,787 copies
+re-hashed with 0 mismatches, 316 links, no pending or build marker, and the previous root preserved.
+
+**Not covered by this entry.** D4 is not run: its executor and refusal fixtures exist, but no D4 number is produced,
+so nothing about the exclusion sensitivity is recorded here. D5, D6, TODO 18 and real-human TODO 19 remain open, and
+the audit's review of these repairs is separate.
+
+---
+
+## 2026-09-15 Caption heatmap layout v2 published (paper-size pages, visible caveat); collection rebuilt with folder 15
+
+**Status:** 🟢 active. Layout-only redraw of the audited TODO 9b bundle (receipt `0514b2b5…`): same rows, captions and
+routing arrays, no model forward, `paper_result_eligible` false. Addresses audit §559 (caveat must be visible, pages
+must be readable at paper size). Audit review is separate.
+
+| item | value |
+|---|---|
+| producer | `scripts/todo9b_caption_heatmap_layout.py` `796fc63b…` |
+| bundle | `result/analysis/slots/caption_heatmap_layout_v2/p3_20260915_v2/` (receipt `60914537…`, 16 files) |
+| per cell | 1 native figure + 2 paper pages (rows 1–4, 5–8); 6.5 in wide, 6 pt captions, 300 dpi |
+| cells | CIFAR10 query, CIFAR10 / Flickr25k / NUSWIDE / MSCOCO train |
+| layout violations | 0 in all 15 renders (text vs strip, figure, images and other text) |
+| caveat on every page | "A 14x14 routing map is not a measured overlap with an object region; these panels are not evidence of grounding." |
+
+**Refusal and repair.** The first publish refused at MSCOCO train, paper page 1, and saved nothing. A scratch probe
+showed 4 overflows across both pages, all in column 0. A space-free COCO image ID cut at 24 characters ran about
+2 px past its 1.3 in column at 6 pt. The repair breaks IDs 4 characters earlier than captions. Caption wrapping
+is unchanged, and every native-width ID still fits on one line. Rerun chain:
+
+| step | result |
+|---|---|
+| layout fixture | 4/4 |
+| full five-cell probe | 0 violations |
+| publish | rc 0 |
+
+All 15 published PNGs are byte-identical to the probe. Before the chain, the changed-stack integration had passed:
+collector 7/7, layout 4/4, preflight 31/31, 12-cell replay rc 0, consumers 23/23, publisher boundary 20/20.
+That run covered §558 large-byte copies and rename recovery, and §560 strong receipt oracles.
+
+**Collection.** `scripts/collect_final_results_for_paper.py` `9b01c087…` adds folder
+`15_caption_heatmaps_layout_v2/`, pinned to the exact receipt with a 16-file inventory. The new branch also checks
+source receipt = v1, zero violations, the visible caveat per page, and zero forwards. `admit_bundle`,
+`_admit_and_copy`, `copy_blob` and `switch_public` are AST-identical to the §565-accepted `2848b8a6…`; README
+texts for folders 04/07/08/12/13/14 are refreshed. Boundary fixture 7/7, then `--rebuild` rc 0:
+
+| check | result |
+|---|---|
+| public directory state | real directory, no `BUILD_INCOMPLETE`, no `PUBLISH_PENDING` |
+| previous collections | kept (`__previous_20260915T160725`, `__previous_20260915T204135`) |
+| staged copies (MANIFEST) | 1,783 re-hashed, 0 mismatches; 316 links |
+| folder 15 | 17 regular non-symlink files match the receipt; all 15 advertised PNG paths resolve to stored copies |
+| folders 12/13/14 | bundles re-verified against their receipts |
+| folder 04 | the three new table bundles copied byte-identically |
+
+Draft §4.10c now names layout v2 as the body figure (draft `a252e099…`).
+
+**Verdict.** Adopted for display. v1 stays the audited source of rows, captions and arrays.
+
+---
+
+## 2026-09-15 Paper tables for §4.10.1 / §4.10.3 / §4.10b from accepted results; draft §4.10 rewritten — no recomputation
+
+**Status:** 🟢 active. Three new producers format results the audit already accepted; no model forward, retrieval,
+swap, bootstrap or DP projection is rerun. Every bundle keeps `paper_result_eligible` false; audit review of the
+producers and the draft wording is separate.
+
+| section | producer (SHA-256) | pinned input | bundle (receipt SHA-256) |
+|---|---|---|---|
+| §4.10.1 NMI | `scripts/make_nmi_table.py` `dd4ff32b…` | P3 refit aggregate `b4f3b0df…` + 12 `pairwise_nmi.json` | `docs/paper_draft/tables/nmi_codebook_15base/` (`8d2ae8a9…`) |
+| §4.10.3 intervention | `scripts/make_intervention_table.py` `cb9e34b6…` | intervention v2 aggregate `7cdfecc9…` + its 12 cell JSONs | `docs/paper_draft/tables/intervention_v2_15base/` (`5039efcc…`) |
+| §4.10b empty slot | `scripts/make_empty_slot_table.py` `1f8b1897…` | TODO 10 receipt `34bf7a2e…`, result `85c40781…`, 12 NPZs | `docs/paper_draft/tables/empty_slot_15base/` (`4ff21c90…`) |
+
+**What each producer re-checks before writing.** NMI: 5×5 symmetric matrices, unit diagonal, ten-pair mean and
+extrema against the file and the record, checkpoint binding, and the aggregate's stored mean / sample SD / per-seed
+values (1e-12). Intervention: every stored mean, sample SD and defined-seed count re-reduced from its seed vector;
+selectivity = target gain − off-target drift per seed and arm; each ours-minus-control contrast per seed;
+coverage × 500 = paired count. Empty slot: receipt bytes, all 12 NPZ digests, whole-split row counts and replay
+flags, each rate against its count, and zero-denominator groups carrying no statistics. All three write once to a
+new directory, reread every output and rehash every input before the receipt.
+
+**Agreement with the audit's independent numbers.** NMI equals §554 to printed precision. All 16 local
+`ours − CIBHash chunk` contrasts equal §556.2 to six decimals. Every empty-slot range and maximum equals §562.2.
+
+NMI between slot codebook assignments (full DB, before codon mapping and DP; mean ± sample SD, n = 3, descriptive):
+
+| Dataset | DB rows | seed 42 | seed 43 | seed 44 | mean ± SD |
+|---|---:|---:|---:|---:|---:|
+| CIFAR-10 | 59,000 | 0.6582 | 0.6511 | 0.6477 | 0.6523 ± 0.0053 |
+| Flickr25K | 23,000 | 0.4412 | 0.5181 | 0.5298 | 0.4963 ± 0.0481 |
+| MS-COCO | 107,218 | 0.6588 | 0.6533 | 0.6628 | 0.6583 ± 0.0048 |
+| NUS-WIDE | 193,734 | 0.5375 | 0.5518 | 0.5526 | 0.5473 ± 0.0085 |
+
+Other headline facts carried into the draft:
+- **Empty slot.** 0 empty and 0 tiny images in all 60 slot records, so the codons-when-empty groups have denominator 0
+  and are reported as not observed.
+- **Intervention.** 10 of 16 local `ours − CIBHash chunk` means are positive. CIFAR-10 secondary object and MS-COCO
+  primary object are negative in all three seeds. The common-valid subset is 80–166 of 500 queries.
+- None of these counts is a test.
+
+**Draft.** `docs/paper_draft/DRAFT_GROUNDEDNDA_PAPER_KO_MODIFY.md` `8926d9f9…` → `fdcb5a82…`.
+§4.10.1 and §4.10.3 are replaced; the former three-dataset NMI values and the Flickr 1.54× / NUS 1.69× ratios are
+kept only as named historical numbers. §4.10b gains a current-measurement block above the old 6→5-slot diagnostics,
+which are now labelled historical. §4.10c describes the 2026-09-15 bundles (deployment routing, t-SNE of
+post-router pre-quantization tokens at 1,000 / 2,000 / 2,100 / 3,000 points, caption panel separate). §4.10f is
+marked resolved by §4.7. Lines 1–1830 are byte-identical. No LaTeX compiler is installed here; the TeX was not
+compiled.
+
+**Verdict.** Adopted as the current §4.10 reporting. The superseded values stay in the draft only under historical labels.
+
+---
+
+## 2026-09-15 Caption-detail diagnostics: relation words are lost inside frozen CLIP, not by our pooling; deployment routing never sees the caption
+
+**Status:** 🟢 active. Read-only CPU diagnostics on the approved seed-42 Flickr25k and MS-COCO refits (train
+split; 1,500 captioned rows per dataset with one-word foils, 64 rows for routing). No training, no recipe or
+paper-number change, `paper_result_eligible` false. Evidence (scripts, JSON, logs, `SHA256SUMS`):
+`result/analysis/text/caption_detail_probe_20260915/`.
+
+**Question (user).** In the caption-labelled deployment heatmaps (TODO 9b) the heat lands on regions tied to
+individual words, not on the actions, relations or patterns the captions describe. Hypothesis: encoding each
+slot caption as a single vector loses that detail.
+
+**What the approved pipeline actually does.**
+- Deployment routing uses no text. The four local anchors are the codebook means, identical for every image
+  (`get_codebook_mean_anchors`; routing-mode rule in `model_siglip2.py`). The caption in the figure is a label.
+- Training anchors are not CLIP's pooled EOS vector. All four approved configs run `bidirectional_token_prune`
+  in `legacy` mode, whose importance is constant (2026-07-13 entry), so the anchor is a mean of CLIP-projected
+  token states. Logged keep ratios: text 0.77 per slot and patches 0.996 union where 0.5 was configured
+  (MS-COCO, ratio 1.0, keeps 0.998).
+- Routing is soft: the strongest patch per slot carries 2.3–4.1× the uniform share (median over 64 images).
+  The figures auto-scale colour per panel (§550), which exaggerates these differences.
+
+**Probe 1 — how far a one-word foil moves the caption vector, and who can tell.** Shift = median(1−cos(factual,
+foil)) ÷ median(1−cos) between two different images' captions of the same slot. "Anchor space" = token mean →
+partial whitening → per-slot text adapter. Last two columns: fraction of rows where the image side is closer to
+the factual caption than to its foil (chance 0.5).
+
+| dataset | slot / foil family | n | shift, CLIP pooled | shift, anchor space | CLIP image prefers factual | our image-only slot prefers factual |
+|---|---|---:|---:|---:|---:|---:|
+| Flickr25k | primary / object | 366 | .100 | .152 | .913 | .582 |
+| Flickr25k | color_texture / color | 1243 | .114 | .018 | .757 | .558 |
+| Flickr25k | activity / action | 174 | .074 | .025 | .667 | .615 |
+| Flickr25k | activity / relation | 341 | .018 | .007 | .554 | .499 |
+| Flickr25k | secondary / relation | 457 | .032 | .013 | .643 | .613 |
+| MS-COCO | primary / object | 411 | .133 | .129 | .876 | .813 |
+| MS-COCO | color_texture / color | 1311 | .134 | .073 | .713 | .681 |
+| MS-COCO | activity / action | 350 | .079 | .092 | .686 | .671 |
+| MS-COCO | activity / relation | 569 | .023 | .025 | .452 | .594 |
+| MS-COCO | secondary / relation | 381 | .009 | .011 | .486 | .483 |
+
+Relation foils are mostly position or direction swaps (forward→backward, above→below, background→foreground,
+right→left). The foils are rule-generated and not certified to contradict the image (2026-08 minimal-pair
+entry), so near-chance values partly reflect foil quality.
+
+**Probe 2 — does keeping every word vector help? (frozen CLIP only).** Fraction preferring the factual caption.
+one/one = pooled text vs image vector; words/one = mean word-token cosine vs image vector; words/patches = mean
+over words of the best-matching patch (late interaction). Control: the cached end-token vector equals the
+cached pooled vector (median cosine 1.0000).
+
+| dataset | slot / family | one/one | words/one | words/patches |
+|---|---|---:|---:|---:|
+| Flickr25k | primary / object | .913 | .923 | .852 |
+| Flickr25k | activity / relation | .554 | .584 | .528 |
+| Flickr25k | secondary / relation | .643 | .665 | .492 |
+| MS-COCO | primary / object | .876 | .886 | .813 |
+| MS-COCO | activity / relation | .452 | .478 | .439 |
+| MS-COCO | secondary / relation | .486 | .554 | .493 |
+
+Word vectors do not recover relation information, and matching words to patches lowers accuracy on most families.
+
+**Routing side.** Anchor pairwise cosine .17–.60 (Flickr) and .27–.49 (MS-COCO). A patch's cost varies across
+slots about as much as across patches (.133 vs .140; .073 vs .076); the median gap between a patch's best and
+second-best slot is .090 / .051 in cosine. Flickr seed 42 `primary_object`: every image has extreme-norm routed
+tokens (9.3 per image, median maximum robust z 43.8). They take 25 % of this slot's routing mass while being
+4.7 % of tokens, 58 % of its norm-weighted pooled input and 76 % of its top-10 patches; 7 of the 8 TODO 9b rows
+have such a token among the slot's top-3 patches (z 10–56). This matches the isolated dots in sky and borders
+and the codeword-46 concentration measured in TODO 10. MS-COCO shows a weaker version in `secondary_object`
+(5 % mass, 16 % pooled input); the other slots place ≈0 on these tokens.
+
+**Reading (descriptive; no test was run).**
+1. Relation and position detail is already missing inside frozen CLIP, in pooled and in word-level form. A
+   multi-vector CLIP text input alone is therefore unlikely to make slots encode relations. Object and colour
+   words survive CLIP, and those are what the heatmaps can reflect.
+2. Training loses more on top of CLIP on Flickr: in anchor space colour, action and relation edits move the
+   anchor 0.7–2.5 % of a between-image distance, and the image-only slot feature prefers the factual caption
+   50–61 % of the time even where CLIP reaches 76–91 %. MS-COCO keeps more (68–81 % on object and colour).
+   This agrees with the 2026-07-29 finding that the text branch is the bottleneck.
+3. A patch heatmap cannot show a relation. It shows which patches a fixed slot direction pulls under nearly
+   balanced Sinkhorn mass; relation or action encoding needs non-spatial tests such as these minimal pairs.
+4. The obvious alternatives were already tried and discarded on retrieval under older recipes: token
+   cross-attention (v22b, −.022), phrase-level text (v114d, −.013, slots became more similar), text-as-query
+   router (v146), grounded soft pooling (v191b, collapsed to single-word cues), text prototypes at inference
+   (v184), EOS vs token mean (A1, +.003).
+
+**Verdict:** diagnostic only, no recipe change.
+
+---
+
+## 2026-09-15 Caption-aligned deployment heatmaps (TODO 9b): the caption is a label, never an input
+
+**Status:** 🟢 active. Illustration for a reader to judge, not measured grounding; `paper_result_eligible`
+false. Added at the user's request after the TODO 9 figures: without the per-slot sentence a reader cannot
+judge whether a slot's routing landed where that slot is about.
+
+**The split fact that forced it.** The Qwen captions exist only on the designated train split — 0 of 200
+sampled query rows of Flickr25K / NUS-WIDE / MS-COCO carry text; CIFAR-10 is the one exception (its JSONL
+has 6000 entries covering train and query). `extract_train.npz` is digest-bound in the approved record for
+all four datasets, so `admit()` gained a `split` parameter and the train split is checked exactly as the
+query split is (whole-split row identity; codes are replayed only for the rows a consumer forwards: every query row in TODO10, the 8 selected rows per cell in TODO9b). The query default is unchanged and the
+31/31 preflight fixture and the 12-cell replay were re-run to show it.
+
+**The design choice, and why the other one would prove little.** `model_siglip2` routes by text only when
+`self.training` is true, so a text-routed heatmap needs training mode and its agreement with the caption is
+near-circular — the caption told the router where to attend, and it is not the shipped path. Here the
+heatmap is the deployment routing (eval, no text, pinned F12 wrapper) and the caption is read from the JSONL
+and printed as a label; the admission loads the split with `qwen_text_cache_path=None` and the batch's text
+keys are dropped before the forward. The model saw pixels alone.
+
+**Producer** `scripts/todo9b_caption_aligned_heatmap.py` `51ab0650882c…` → `result/analysis/slots/caption_heatmap_v1/p3_20260915_v1/`
+(receipt `0514b2b55351…`, result `08cdc220eef7…`, 5 figures + 5 routing NPZs). Cells: train × 4 datasets, plus
+CIFAR-10 query as the only held-out-with-captions case. Rows = `default_rng(1234).permutation(n)[:8]`,
+recorded before drawing; the CIFAR-10 query cell reproduced the §514 pre-bound rows and IDs exactly
+(checked against the archived report). Captions keyed by the admission's own row identity, the six-part
+schema asserted per file, and a basename collision refused rather than silently overwritten.
+
+**Consumer fixture** `consumer_mutants.py` `e83b0872…`: **23/23 = 4 positive + 19 negative**, counted
+honestly after re-labelling one case that expects a receipt. New negatives: a split whose rows have no
+caption (Flickr query) refuses; the caption file changed during the forward refuses at close; colliding
+caption basenames refuse; forwarded codes differing refuses — each with no receipt and no bundle directory.
+
+**What the figures do and do not support.** Train captions trained this checkpoint, so agreement can be fit
+rather than generalisation; CIFAR-10 query is the held-out case but is spatially the weakest (32×32 upscaled
+under a 14×14 grid). A 14×14 routing map is not a measured overlap with an object region — that is §4.10.4,
+which cleared its detector threshold on one axis only. One cross-check worth keeping: on Flickr25K seed 42
+the sampled `primary_object` codewords are 46 in 5 of 8 train rows, the same concentration TODO 10 measured
+on the query split (52 of 128 distinct, top-1 share 0.647, value 46); seeds 43/44 do not show it. So that
+slot's panel is not image-specific on that one cell, and that is a real property, not a figure defect.
+
+---
+
+## 2026-09-15 TODO 9/10 run under a closed admission lifetime (§539): no empty slot in any of 12 cells; figures bound to the §514 rows
+
+**Status:** 🟢 active. Diagnostics and figures, not retrieval results; `paper_result_eligible` false in both
+bundles; audit review of the consumers and the paper binding (§4.10b / §4.10c) are separate.
+
+**Preflight (§539 closure).** `scripts/preflight_forward_admission.py` `46189f19…` (was `12cdbee1…`, whose
+pre-forward checks §527.1 accepted — those checks are unchanged, diffed against the archived copy). `admit()`
+now returns an `Admission` (model, aligned query set, parsed NPZ, digests of every consumed file); consumers
+forward through it and must `close()` before publishing, which re-hashes every consumed file + the consumer's
+own pins and requires the learned state byte-identical. Fixture `preflight_mutants_v4.py` `00825063…`:
+**31/31** (2 positive + 29 negative; the seven §539 during-forward mutations and the pinned wrapper all refused
+at close). Replay 12/12 cells, 8 rows each, closed. Consumer fixture `consumer_mutants.py` `2b2c6653…`:
+**16/16** (2 positive + 14 negative: codes differ, checkpoint/NPZ/config/producer/preflight/bio_constraints/
+§514-report changed during the forward, §514 RNG changed, pre-existing bundle, confinement — no receipt, no
+directory). Runner `runs/fixtures_539b_20260915` rc 0 (383 s). The first consumer-fixture run found the
+producers hashing their own pins *at close* (two mutants survived); pins are now taken before the first
+forward. The first formal launch (`runs/todo9_10_publish_20260915`) was refused by the closure because I
+edited the contract document — a pinned input — while it ran; the bundle was abandoned and the run relaunched
+untouched (`runs/todo9_10_publish_20260915b`, rc 0, 564 s).
+
+**TODO 10 — `scripts/todo10_empty_slot_diagnosis.py` `c8c9c242…`** → `result/analysis/slots/empty_slot_v1/p3_20260915_v1/` (receipt `34bf7a2efb4c…`,
+result `85c40781569f…`, 12 per-image NPZs). Whole query split per cell (1000/2000/2100/5000 rows), deployment
+forward, every row's codes equal to the approved extraction. **Empty local evidence = 0 and tiny mass = 0 in all
+12 cells and all four local slots**; minimum local token count 12 (CIFAR s44) and minimum local mass 0.021;
+median local token count 69–161 of 196, median mass 0.18–0.24 per local slot (global slot mass 1.0, 196 tokens
+— it bypasses the router); global gate sigmoid 0.99 in every cell. Codeword use per slot: CIFAR (K=64) 60–64
+distinct, Flickr/NUS/COCO (K=128) 84–128 distinct, **except Flickr s42 primary_object: 52 distinct with a top-1
+codeword share of 0.647** (raw codon top-1 0.357); Flickr s43 activity_relation top-1 0.200; all other top-1
+shares ≤ 0.17. Raw codons per slot 29–64 distinct of 64; post-DP 30–64. These are counts, not tests; the
+Flickr s42 primary_object concentration is one seed and one slot and is not reproduced by seeds 43/44.
+The draft's §4.10b sentence ("that slot's three bases become independent of the image") is not supported by
+this measurement — no slot is empty — and must be rewritten from this bundle when the paper binding is done.
+
+**TODO 9 — `scripts/todo9_qualitative_figures.py` `224c1323…`** → `result/analysis/slots/qualitative_v1/p3_20260915_v1/` (receipt `80a206ec1b6e…`, result
+`832e8d19416d…`). Seed 42; heatmap rows and t-SNE rows reproduced the §514 binding exactly (indices, IDs, ID
+digests; CIFAR 314,767,539,43,558,709,737,67 …); t-SNE on `semantic_visual_tokens[:, slot, :]` (n = 1000 /
+2000 / 2100 / 3000; features saved, sha256 recorded), TSNE max_iter 1000, sklearn 1.7.2; heatmaps =
+deployment `local_routing_matrix` on the 14×14 grid. Figures are qualitative; no example was redrawn.
+Collection: `result/final_result_for_paper/12_sec4.10b_empty_slot_diagnosis/`, `13_sec4.10c_qualitative_figures/`.
+Collector `scripts/collect_final_results_for_paper.py` `9d8c0978…` also closes three §527/§537 items: the F09
+column now reads the evaluation JSON's `mAP_at_R` key (it displayed "—" before), the λ display is bound to the
+receipt/record/decision digests (membership from the receipt, never a glob), the two new bundles are admitted
+only with a receipt whose files all hash as declared, and `--rebuild` moves the previous collection aside
+(`result/final_result_for_paper__previous_<stamp>/`) instead of deleting it. The λ reducer's §533 defects
+remain open (the verified no-change decision does not depend on it).
+
+---
+
+## 2026-09-15 λ confirmation (TODO 13–15), Flickr25k, 8 cells — every candidate below the incumbent; recipe unchanged
+
+**Status:** 🟢 active. Train-only selection cells; the official test split was never read. No paper
+number changes. Audit review of the campaign is separate.
+
+User instruction 2026-09-14: confirm `λ_transport` {0.15, 0.30, 0.50}, `λ_codebook_balance` {0.02, 0}
+and `λ_text_code_contrastive` {0.025, 0.05, 0.10} on Flickr25k first (contract
+`docs/LAMBDA_RESWEEP_CONTRACT_2026-09-14.md`); 2026-09-15: incumbent repeated at three seeds.
+Run in the frozen campaign worktree `/data/yschoi/gdna_p3exec` at `88c3a25` (= approved-chain tree
+`5304005` + the `--sweep lambda` extension, see that branch's log entry), namespace `p3lamA`, one GPU,
+17 min. Incumbent = the approved refit aggregate's Flickr25k cell (`b4f3b0df…`, digest-pinned,
+records re-hashed): N=4, top-p 0.6/0.95, λ_joint 0.02, coefficients 0.15 / 0.02 / 0.05. Cells are
+stage-1 selection cells (`-e 60`, Sinkhorn horizon 5, stop 4, 90/10 train split), scored by
+terminal-epoch `eval_mAP_at_R` on the held-out 10 % of train. All eight `args.txt` read-backs
+matched the declared coefficients (incumbent cells included).
+
+| cell (seed) | λ_transport | λ_balance | λ_text-code | val mAP@R (ep 4) | Δ vs incumbent s42 |
+|---|---:|---:|---:|---:|---:|
+| incumbent (42) | 0.15 | 0.02 | 0.05 | **0.7636** | — |
+| incumbent (43) | 0.15 | 0.02 | 0.05 | 0.7365 | −0.0271 |
+| incumbent (44) | 0.15 | 0.02 | 0.05 | 0.7447 | −0.0189 |
+| λ_transport 0.30 (42) | 0.30 | 0.02 | 0.05 | 0.7625 | −0.0011 |
+| λ_transport 0.50 (42) | 0.50 | 0.02 | 0.05 | 0.7511 | −0.0125 |
+| λ_balance 0 (42) | 0.15 | 0 | 0.05 | 0.7540 | −0.0096 |
+| λ_text-code 0.025 (42) | 0.15 | 0.02 | 0.025 | 0.7529 | −0.0106 |
+| λ_text-code 0.10 (42) | 0.15 | 0.02 | 0.10 | 0.7556 | −0.0080 |
+
+Pre-declared rule (`scripts/phase3_lambda_decision.py`, fixture 12/12): a candidate replaces its
+axis's value only if it beats the incumbent's seed-42 score by more than max(0.002, incumbent seed
+spread). Seed spread = 0.0271, so the floor is 0.0271; every candidate is **below** the incumbent
+anyway, so no axis changes: **keep 0.15 / 0.02 / 0.05**. Nothing downstream is restarted (contract
+§3.3). Observations, not verdicts: (i) the incumbent seed-42 cell reproduced the 2026-09-08 p3gE
+value to full precision (0.7635532117270416), so training is deterministic per seed and the tree
+change did not alter the numerics; (ii) the seed spread (0.027) is an order of magnitude larger than
+the λ effects seen here, so a single-seed λ comparison cannot resolve differences of this size —
+which is why the rule uses the spread as its floor; (iii) removing `λ_codebook_balance` (−0.0096)
+does not look free, contrary to the zero-gradient diagnostic in TODO §λ, but n=1 seed.
+
+Evidence: receipt `p3lamA_sweep_complete.json` `5a8901b7…`, decision `p3lamA_lambda_decision.json`
+`7e7f4ff1…` (both in `/data/yschoi/gdna_p3exec/artifacts/phase3_selection/`), run dirs
+`/data/yschoi/gdna_p3exec_result/260915+flickr25k_setting1_p3lamA_*`, runner logs
+`gdna_p3exec_authority/runs/lambda_smoke_20260915.*` (rc 0, 253 s) and `lambda_p3lamA_20260915.*`
+(rc 0, 1056 s), raw `/data/yschoi/gdna_p3exec_lambda{_smoke,}.log`. Identity note: λ_transport /
+λ_balance are not run-identity fields (v5); those cells are bound by tag, cell binding and
+`args.txt` read-back, as the receipt states. `--recipe`/`--selection` were not used: their replays
+pin the frozen tree's protocol-source digests and refuse in a tree with the extension.
+
+---
+
+## 2026-09-14 TODO 9/10 preflight: §524 authority-chain closure; `result/final_result_for_paper/` collection
+
+**Status:** 🟢 active. No experiment, model, config or paper number changed.
+
+**Preflight (`scripts/preflight_forward_admission.py` `12cdbee1…`, was `fa5c34d8…`).** Audit §524.1
+reproduced, through the real `admit` body, a case the previous version admitted: after the
+expectation was resolved, a private config / analysis marker / P3 aggregate chain was replaced
+(marker naming the new config hash, P3 cell naming the new marker hash) while the per-seed record,
+checkpoint and runtime stayed original. Cause: P3 was re-parsed by path after the resolver, the
+marker was chosen from that unverified parse, and neither P3 nor the marker was in the re-hashed
+closure. Fix: every authority file (P3 aggregate, record, marker, checkpoint, `config.pt`,
+`runtime.json`, query NPZ) enters through one `read` closure — hashed once, used from those bytes,
+re-hashed at the end; the marker is bound to `completion.analysis_complete_sha256` of the same
+record that binds checkpoint and runtime (field absent = refusal) and then to the retained P3 cell;
+the record's `run_dir` and `final_checkpoint_epoch_zero_based` must agree with the resolved
+expectation. Docstring no longer claims a small replay proves input identity.
+
+| run | fixture | replay | rc |
+|---|---|---|---:|
+| `runs/preflight_524_20260914` | 18/21 — three isolating runtime cases refused for the *wrong* reason (fixture had not rebuilt a P3 consistent with its mutated record: fixture defect, not a producer defect) | not run (runner exits on fixture failure) | 1 |
+| `runs/preflight_524_20260914b` | 21/21 = 2 positive controls + 19 negatives (§517–518 cases + four §524 cases: chain replaced with record pin intact; P3 alone replaced → closure re-hash; marker alone edited; record lacking the pin) | 12/12 cells admitted, 8 rows each, learned state unchanged | 0 |
+
+Fixture `scratchpad/preflight_mutants_v3.py` (`2d80ae2a…`, in-process interception, originals
+re-hashed unchanged). Runner `preflight_524_run.sh` prints the Python return codes and exits with
+the child's status. **Formal admission remains NOT ACCEPTED** pending audit re-validation
+(contract `docs/EMPTY_SLOT_AND_QUALITATIVE_CONTRACT.md`, TODO #9/#10 updated). TODO 10 diagnosis and
+TODO 9 figures are still unrun.
+
+**Collection.** `scripts/collect_final_results_for_paper.py` (`c259f92e…`) builds
+`result/final_result_for_paper/`: one folder per paper experiment (ours P3 refit 12 cells, P4
+conventional 30-bit 108 cells, native-DNA 15-base 48 cells, §4.7 held-out decoding, §4.8 F09 24
+cells, §4.10.1 NMI, §4.10.3 intervention, §4.10.4 dissection, §4.10.6 concept specificity, table
+bundles, and a `90_pending_not_run/` list). Membership comes from the approved aggregates only; small
+files are copied read-only with SHA-256 in `MANIFEST.json` (1647 copies, 0 missing), heavy run
+directories are symlinked (304), folder names carry dataset / seed / N / epochs / top-p / λ /
+condition / tier. Nothing moved or recomputed; "collected" ≠ "paper-approved".
+
+---
+
+## 2026-09-14 Paper tables published from the accepted F09 / TODO 17 / bio-projection results — no recomputation
+
+**Status:** 🟢 active. Three exclusive table bundles under `docs/paper_draft/tables/`, each generated
+from an archived accepted result bound by digest, each with a completion receipt, each
+`paper_result_eligible: false` (paper acceptance is a separate audit step).
+
+| bundle | producer | TeX | source it binds |
+|---|---|---|---|
+| `f09_ablation_15base/` | `scripts/make_f09_table.py` `46e094f3…` | `e7bfd1fd…` | accepted F09 recomputation `849abb84…` (§500), frozen plan `17c2e746…` / receipt `94970957…` |
+| `concept_specificity_15base/` | `scripts/make_concept_table.py` `89444c81…` | `89edf188…` | accepted 12-cell result `f9b27362…` (§505) + verified MS-COCO label mapping `cb58df50…` (§506) |
+| `bioproj_effect_15base_v2/` | `scripts/make_bioproj_table.py` `55ecb825…` | `3d0febc5…` | approved P3 refit `b4f3b0df…` via the approved closure contracts |
+| `concept_specificity_15base_v2/` (2026-09-14, supersedes the row above by notation only) | `scripts/make_concept_table.py` `a5721260…` | `bcd4bcd0…` | same inputs; §512 notation fix (`b` = null exceedances, distinct from JSON `k`). v1 preserved byte-for-byte |
+
+Every producer pins its inputs before computation, refuses a wrong digest / missing cell / late
+change / occupied path (fixtures: F09 9/9, concept 10/10, bio 3/3), and never relabels the source
+bundle. `bioproj_effect_15base_v2` supersedes `bioproj_effect_15base/` (kept byte-for-byte) because
+the earlier producer pinned its delegate source **after** computation (§499). Draft §4.6 / §4.8 /
+§4.10.6 and TODO #2 / #5 / #17 now point at these bundles; §4.5.3, §4.9 and the old §4.8 tables are
+isolated as 6-slot / 18-base historical text.
+
+---
+
+## 2026-09-11 TODO 17 — slot concept specificity, formal 12 cells: one confirmed pair (MS-COCO global–bird), zero elsewhere
+
+**Status:** 🟢 active. Supersedes the four `result/analysis/slots/semantics/` JSONs (single un-seeded
+run, query 600 / DB 4000, R 4000, uncorrected winner, p = 0 attainable), which stay historical.
+
+Contract `docs/SLOT_CONCEPT_SPECIFICITY_RERUN_CONTRACT.md` (`8e9734ab…`), analysis
+`scripts/slot_concept_specificity_v2.py` (`05ccaa77…`), run 2026-09-11 17:01:59 → 18:25:27 KST
+(rc 0, 5008 s), bundle `result/analysis/slots/concept_specificity_v2/p3_12cell_20260911_v1/`
+(`f9b27362…`). Intervention = removal of one slot's distance contribution on both query and DB
+from the **post-DP** codes, no reprojection (not a donor swap). Full query split, full canonical DB,
+paper R, floors 50/50, null 10 000 per slot with a fixed `SeedSequence(1234, (dataset, seed, slot))`,
+Holm over the 5 × m tests of one (dataset, seed) cell, p = (1+k)/(1+n). A pair is **confirmed** only
+if it survives Holm and has positive specificity in all three seeds. Audit §505 re-hashed all 64
+inputs and independently recomputed all 1,890 tests (exact match).
+
+| Dataset | m | tests / seed | confirmed pairs |
+|---|---:|---:|---:|
+| CIFAR-10 | 10 | 50 | 0 |
+| Flickr25K | 23 | 115 | 0 |
+| NUS-WIDE | 21 | 105 | 0 |
+| MS-COCO | 72 | 360 | 1 |
+
+The single confirmed pair is **global–bird** (label column 10, bound to COCO id 16 from the original
+annotations, §506 — not the fire hydrant a category-ordered list would give): specificity
++0.0348 / +0.0499 / +0.0513, 0 exceedances of 10 000 in each seed, adjusted p 0.0360.
+It sits on the **global** slot; no local-axis pair is confirmed on any dataset. Verdict: this is a
+label-associated effect of removing the global slot's distance contribution and nothing more — no
+disentanglement, bird-exclusive representation, causal isolation or study-wide FWER claim. Nothing
+was re-tuned or re-run after seeing it.
+
+---
+
+## 2026-09-11 F09 A-series ablation — 24 cells, downstream deterministic recomputation accepted (delta 0)
+
+**Status:** 🟢 active. Supersedes the 6-slot-era A2/A4/A5 tables in the draft (now historical).
+
+Campaign `/data/yschoi/gdna_f09_ablation_v1` (plan `17c2e746…`, 54 frozen sources), 4 datasets ×
+{A2_no_text, A4_shared_codebook, A5_none, A5_joint, A5_nogumbel, A5_both}, training seed 42 only,
+outer status rc 0 / 31 891 s. Downstream consumer `scripts/aggregate_f09_ablation.py` (`abbfbfa2…`)
+recomputed all five metrics per cell from the emitted arrays through the frozen evaluation path:
+max |recomputed − recorded| = **0** on all 24 cells; ≤ 5e-15 against the audit's independent
+oracles (§466, §480); all 443 declared inputs re-hashed (§500). `A5_none` = joint 0 with Gumbel
+**on**; A2/A4 share `A5_both`'s base flags (checked against the plan).
+
+Post-DP mAP@R (seed 42; no dispersion exists):
+
+| Dataset | A5 none | +joint | +noGumbel | both | A2 no text | A4 shared |
+|---|---:|---:|---:|---:|---:|---:|
+| Flickr25K | .8516 | .8492 | .8532 | .8427 | .8480 | .8568 |
+| MS-COCO | .8094 | .8243 | .8133 | .8264 | .7906 | .8287 |
+| NUS-WIDE | .8213 | .8159 | .8186 | .8096 | .8098 | .8173 |
+| CIFAR-10 | .8762 | .8897 | .8785 | .8871 | .8433 | .8788 |
+
+A5 factorial contrasts (averages over the other factor's two levels, not seeds):
+
+| Dataset | joint avg | noGumbel avg | interaction | both − none |
+|---|---:|---:|---:|---:|
+| Flickr25K | -0.0064 | -0.0025 | -0.0081 | -0.0089 |
+| MS-COCO | +0.0140 | +0.0030 | -0.0017 | +0.0171 |
+| NUS-WIDE | -0.0072 | -0.0045 | -0.0035 | -0.0117 |
+| CIFAR-10 | +0.0110 | -0.0001 | -0.0050 | +0.0109 |
+
+Verdict: descriptive only. All four interaction contrasts are negative (no additive gain observed on
+this scale; not a mechanism). Joint helps MS-COCO/CIFAR and hurts Flickr/NUS-WIDE; NUS-WIDE orders
+none > nogumbel > joint > both, so "both always best" is not supported. A2/A4 effects are mixed
+across datasets and are kept as such; no recipe/N/seed was re-chosen. The old "text supervision
+essential 4/4 / additive / direct causal evidence" claims were 6-slot-era and are withdrawn.
+
+---
+
+## 2026-09-10 F12 — Network Dissection re-measured on the DEPLOYMENT path; three of four axes do not clear the detector bar
+
+**Status:** 🟢 active. Supersedes `slot_dissection_mscoco_N39_polygon.json`, which stays 🔴 invalid.
+
+The previous MS-COCO dissection number was invalid for a reason the audit named
+(F12) and for a second reason found while fixing it:
+
+1. **The IoU was accumulated only over categories present in each image.** An
+   image where category `c` is absent contributed to neither the intersection
+   nor the union, so a slot's activation there -- pure false positive for `c` --
+   was never charged. Both the real and the shuffled branch had the bug, so the
+   control was inflated in the same direction and could not expose it. The
+   accumulator was fixed first, but the CALLER also dropped every image COCO
+   lists with no instances, which made the fixed empty-mask path unreachable in
+   production.
+2. **It was measured on the wrong forward.** `_forward_text_routed` calls
+   `model.train()` on purpose, and `model_siglip2` then selects
+   `routing_mode="text"`. That is a training-style, text-conditioned regime. The
+   shipped model has neither text nor VLM (SPEC 1.7/1.8: `eval_routing_mode =
+   codebook_mean`; `extraction_siglip2` asserts it). A grounding claim about the
+   deployed model has to be measured on the deployment path.
+
+**Run.** Approved Phase-3 refit, MS-COCO seed 42, N=39:
+`p3rfB_mscoco_A_v5b_refit_N39_s42_P06095_JD003`. Checkpoint
+`e4299fdb…`, config.pt `abeade4a…` (the structured record -- `args.txt` cannot be
+re-read, see below), COCO `instances_train2014.json` `777ef504…` /
+`instances_val2014.json` `e1b4d1bc…`. Deployment routing, epoch 39, 2000 probe
+images, seed 1234, side 112, top-quantile 0.005, detector bar IoU > 0.04,
+polygon masks, CPU, 311 s. Output
+`slot_dissection_mscoco_N39_polygon_deployment_20260910.json` `cb5ed4a6…`.
+
+| local slot | best category | IoU | shuffled (same cat) | ratio | #cat > 0.04 | runner-up |
+|---|---|---:|---:|---:|---:|---|
+| primary_object | giraffe | **0.1354** | 0.0116 | 11.6× | 1 | bicycle 0.0190 |
+| secondary_object | laptop | 0.0329 | 0.0117 | 2.8× | 0 | couch 0.0187 |
+| activity_relation | cake | 0.0290 | 0.0088 | 3.3× | 0 | person 0.0201 |
+| color_texture | refrigerator | 0.0174 | 0.0028 | 6.3× | 0 | dog 0.0159 |
+
+Probe set 2000 images, category universe 80, distinct best categories 4/4.
+
+**Reading.** Only `primary_object` clears Bau et al.'s detector bar, and with
+exactly one category. Under this fixed probe all four scored above their
+shuffled controls and all four best categories differed -- an observed
+difference against one shuffled draw, not a significance test, so it does not
+by itself reject "the slots all detect the same thing". This is a partial
+result and is reported as one: it does not establish that the four named axes
+are grounded in the human-annotation sense, and it is one seed on one dataset.
+
+**Not a controlled delta.** The old file reported 0.465 / 0.193 / 0.121 / 0.097.
+Three things differ at once -- the accumulation fix, the routing mode, and a
+probe set of 2000 rather than 600 -- so the drop cannot be attributed to any one
+of them, and the old numbers stay invalid rather than becoming a baseline.
+
+**Two blockers found in the real inputs, both fixed in the probe only.**
+`config.py` writes `args.txt` as `{k:-<30s}{str(v):->70s}`; a key longer than 30
+characters followed by a value longer than 70 leaves NO hyphen, and the shared
+parser splits on the first hyphen. The approved run has exactly such a line
+(`clip_snapshot_tokenizers_sha256_json` + a long JSON), so the tokenizer
+authority vanished and `model_siglip2` refused to build the model. The probe
+reads the structured `config.pt` instead, as the extraction path already does;
+the shared parser was NOT changed. Second, `SigLIP2SemanticOTModel.__init__`
+ends with `self.to(self.device)` and `self.device` is the TRAINING device, so a
+`.to(cpu)` after construction is too late -- it died with `No CUDA GPUs are
+available`. The requested device is now applied before construction and is the
+only value overridden from the run's own config.
+
+**Verdict.** Adopt as the current F12 evidence, with the caveats above. The
+codon-decoding analysis remains the primary interpretability evidence; this
+probe is a second, independent one measured against annotation the model never
+saw. Re-running on seeds 43/44 is not done.
+
+---
+
+## 2026-09-09 Phase 4 closed at 108/108 — the last three cells, and why the "deliberate gap" was not one
+
+🟢 complete. The D6 baseline matrix is now a full 9 × 4 × 3 rectangle. The
+2026-09-08 entry below recorded 105 cells and argued that filling
+Bi-half / NUS-WIDE would itself be a protocol violation. That framing is
+superseded, and the entry stays as written because the reasoning was real at the
+time: the launcher genuinely refused the cell before training.
+
+### What changed in the contract, not in the science
+
+`run_modern_baseline_p0.py` no longer treats "the public Bi-half release ships no
+NUS-WIDE training script" as an eligibility blocker. It records it:
+
+```python
+if args.variant == 'bihalf' and args.dataset == 'NUSWIDE':
+    source_boundary_adaptations.append(
+        'bihalf_public_release_has_no_nuswide_training_script; '
+        'paper_flickr_profile_adapter')
+```
+
+A refusal and a disclosure carry the same information; only the disclosure
+produces a comparable number. The manifest now states the boundary instead of
+the absence of a cell. No model, loss, schedule, split, metric or projection
+changed — the diff reaches none of them.
+
+### What ran
+
+```
+tmux p4bihalf   worktree /data/yschoi/gdna_p4baseline @ 8707dc4, tracked-clean
+14:19:04 -> 14:27:48   525 s on GPUs 0,1,2 (one seed each)
+plan: 3 scheduled · 105 completed_skipped · failures 0
+fresh attempt_003 (the isolated attempt_002 under _aborted_attempts_ is untouched)
+HEAD and both runner SHAs identical before and after
+```
+
+525 s is not a truncated run: Bi-half trains an MLP over the precomputed CLIP
+cache, and every manifest records `training_epochs = 100`,
+`final_epoch_zero_based = 99`, `author_horizon = 100`.
+
+### Results — Bi-half / NUS-WIDE, post-projection base-Hamming mAP@R
+
+| seed | mAP@R | `dna_unique` (database) |
+|---|---:|---:|
+| 42 | 0.7463765121270116 | 0.2388 |
+| 43 | 0.7631290677376542 | 0.2631 |
+| 44 | 0.7505161565465176 | 0.2631 |
+| **mean ± sample sd** | **0.7533 ± 0.0087** | 0.255 |
+
+It lands mid-panel on NUS-WIDE — below OH (0.8053) and CroVCA (0.8002), above
+CIBHash (0.7449) — so the cell neither rescues nor damages Bi-half's standing.
+
+**This number must never be described as reproducing the authors' NUS-WIDE
+result.** No such released configuration exists; it is the paper's Flickr
+profile applied across a source boundary, and the manifest says so.
+
+### Strict acceptance
+
+```
+--protocol-mode author_fixed_final --panels u0 --bits 30 --seeds 42 43 44
+--require-complete --require-paper-eligible --verify-artifact-hashes
+expected = complete = complete_main_eligible = paper_table_eligible = 108
+missing = invalid = duplicate = malformed = extraneous = 0
+implementation_comparison_blocked = 0 · source_profile_excluded = 0
+AGG_RC=0
+```
+
+The 105 previously accepted records are field-for-field identical in the new
+aggregate; only three records are new. Independently re-verified by the audit
+running the same strict `main()` once with only the output writer replaced
+(`status=PASS`, 142.66 s), against the bytes of 225 evidence files and 1404 file
+stats, unchanged before and after.
+
+### Published
+
+| path | SHA-256 |
+|---|---|
+| `baseline/result/matrix/baseline_p0_matrix_seeds42-43-44_author_fixed_30b.json` (current, 108) | `63b597e0513c629f4f2908394c2ab87d0cd6d8f9a2501b717a5f1908135bd8d0` |
+| `..._30b_105cells_20260908.json` (history, preserved) | `5336a8263d8c4c4057164ae64a8529cbf21a555c6b97086ac37da040b4e1ced5` |
+| `docs/paper_draft/tables/maintable_baseline_30bit_generated.tex` | `947a273cc07751e008e0329ed556ce9a8f9669ccd3fc803e07c3368cb756ab87` |
+
+**Column-order trap.** `build_maintable_from_aggregate.py` emits
+`COLUMN_ORDER = (Flickr25k, MSCOCO, NUSWIDE, CIFAR10)`; the legacy combined table
+`docs/paper_draft/tables/maintable_15base_20base.tex` is `CIFAR10, Flickr25k, NUSWIDE, MSCOCO`.
+Pasting one into the other by position leaves only NUS-WIDE in place and
+mis-maps the other **three** datasets — Flickr's numbers land in CIFAR's column,
+MS-COCO's in Flickr's, CIFAR's in MS-COCO's. It is not a two-column swap. Join
+by name.
+
+### What this does NOT close
+
+The generator emits the **baseline block only**. The GroundedDNA row still has no
+generation path bound to the sealed Phase 3 aggregate, and the legacy TeX ours
+row differs from the accepted refit on all four datasets, so it cannot be reused.
+`build_p0_table.py`'s legacy 36-bit/P0val glob is not a substitute. Phase 5
+reporting gates, D4 exclusion sensitivity, the D6 validation-selected sub-table,
+native-DNA/F18 and the root integration items remain open.
+
+---
+
+## 2026-09-08 Phase 4 — the D6 baseline matrix is complete: 105 cells, 35 of 36 table cells, one deliberate gap
+
+🟢 complete. This is the first baseline panel that matches the paper's own
+geometry (5 slots / 15 bases / 30 bits) on a provenance-strict cache. Every
+earlier baseline table in this repository is 36- or 48-bit and `†`
+diagnostic-only.
+
+### What ran
+
+```
+tmux p4base   worktree /data/yschoi/gdna_p4baseline @ c0b2729 (detached)
+09:44:54 -> 15:53:58   6.15 h on GPUs 4,5 only
+108 scheduled · 104 completed · 4 failed
+resume (1 cell, attempt_002)  15:59 -> 16:05  rc=0
+final: 105 complete · 105 main_protocol_eligible · 105 paper_table_eligible
+       0 invalid · 0 duplicate · 0 malformed · 0 extraneous · 0 implementation-blocked
+```
+
+9 U0 variants × 4 datasets × 3 seeds `{42,43,44}` × 30 bit,
+`--protocol-mode author_fixed_final`, cache `groundeddna_cache_v6prov`,
+per-cell mandatory DP projection (`gc 0.4/0.6`, `max_run 3`, `L 15` → GC count
+`[6,9]`), `post_compliance 1.0`, `projection_failures 0`.
+
+### Results — post-projection base-Hamming mAP@R, mean<sub>±sd</sub> over 3 seeds
+
+| Method | CIFAR-10 @1000 | Flickr25K @5000 | NUS-WIDE @5000 | MS-COCO @5000 |
+|---|---:|---:|---:|---:|
+| CIBHash | 0.8164<sub>±0.0056</sub> | 0.7242<sub>±0.0039</sub> | 0.7449<sub>±0.0085</sub> | 0.7692<sub>±0.0076</sub> |
+| CIMON | 0.8746<sub>±0.0055</sub> | 0.8141<sub>±0.0034</sub> | 0.7980<sub>±0.0046</sub> | 0.6845<sub>±0.0012</sub> |
+| MLS³RDUH | 0.6226<sub>±0.0396</sub> | 0.7507<sub>±0.0081</sub> | 0.7590<sub>±0.0026</sub> | 0.6301<sub>±0.0061</sub> |
+| GreedyHash-UGH | 0.1059<sub>±0.0000</sub> ✗ | 0.6484<sub>±0.0062</sub> | 0.6504<sub>±0.0146</sub> | 0.5621<sub>±0.0060</sub> |
+| Bi-half | 0.7598<sub>±0.0023</sub> | 0.8158<sub>±0.0119</sub> | **-** | 0.7191<sub>±0.0037</sub> |
+| SDC-paper | 0.7856<sub>±0.0095</sub> | 0.7267<sub>±0.0034</sub> | 0.7692<sub>±0.0031</sub> | 0.8114<sub>±0.0031</sub> |
+| OH | 0.8665<sub>±0.0096</sub> | **0.8366<sub>±0.0057</sub>** | **0.8053<sub>±0.0019</sub>** | 0.7653<sub>±0.0103</sub> |
+| HHCH | 0.2794<sub>±0.0833</sub> | 0.6144<sub>±0.0218</sub> | 0.3844<sub>±0.0217</sub> | 0.4102<sub>±0.0126</sub> |
+| CroVCA | **0.8916<sub>±0.0065</sub>** | 0.7715<sub>±0.0017</sub> | 0.8002<sub>±0.0041</sub> | **0.8146<sub>±0.0159</sub>** |
+
+Strongest baseline per dataset: CIFAR-10 CroVCA `.8916`, Flickr25K OH `.8366`,
+NUS-WIDE OH `.8053`, MS-COCO CroVCA `.8146`. **GroundedDNA's own row cannot be
+filled yet** — ④ refit is the only stage that evaluates the official test split
+and has never run, so no comparison or Δ exists.
+
+### Two cells that must not be read as numbers
+
+**Bi-half / NUS-WIDE `-` is a refusal.** The public release ships no NUS-WIDE
+trainer; the cell would need the Flickr profile as an adapter, and
+`run_modern_baseline_p0.py:1165` blocks that from the main comparison. All three
+seeds refuse *before* training, so they cost seconds. Filling this cell would be
+the protocol violation. Note this contradicts draft `:869`, which planned to
+"apply the Flickr profile and mark it as an adaptation"; `:908` ("full run `-`")
+is what the code does.
+
+**GreedyHash / CIFAR-10 `✗` is collapse, not weakness.** `dna_unique = 0.000017`
+— one distinct code for all 59,000 database images, identical across three
+seeds; `0.1059` is the class prior. The 36-/48-bit tables show `0.1546`/`0.2379`
+with no such collapse, so it is specific to the 30-bit budget.
+
+Database code diversity generally (post-projection `dna_unique`, DB split):
+
+| | CIFAR-10 | Flickr25K | NUS-WIDE | MS-COCO |
+|---|---:|---:|---:|---:|
+| CIBHash | 0.642 | 0.933 | 0.665 | 0.588 |
+| CIMON | 0.149 | 0.699 | 0.370 | 0.335 |
+| MLS³RDUH | 0.012 | 0.618 | 0.498 | 0.449 |
+| GreedyHash-UGH | **0.000017** | 0.225 | 0.098 | 0.120 |
+| Bi-half | 0.081 | 0.489 | - | 0.174 |
+| SDC-paper | 0.848 | 0.918 | 0.611 | 0.476 |
+| OH | 0.082 | 0.512 | 0.236 | 0.217 |
+| HHCH | 0.001 | 0.021 | 0.003 | 0.004 |
+| CroVCA | 0.268 | 0.866 | 0.551 | 0.372 |
+
+HHCH's `0.001`–`0.021` explains its mAP@R directly. All ratios are on the
+**database** split (107,218 MS-COCO / 59,000 CIFAR-10), never on query.
+
+### Completion criterion, declared before results
+
+`--require-paper-eligible` cannot pass here and its exit code is not the test.
+`_expected_keys` builds an unconditional 9×4×3 = 108 rectangle with no mechanism
+to exclude a (variant, dataset) pair, while the runner refuses 3 of those cells
+by design, so the two disagree permanently. The verdict is per table cell:
+
+```
+(1) cells                        36        declared 36        OK
+(2) complete_paper_table_eligible 35        declared 35        OK
+(3) missing                       exactly [(bihalf, NUSWIDE)]  OK
+(4) eligible cells with 3 seeds   35 / 35                      OK
+    other statuses                none                         OK
+```
+
+The aggregator was deliberately **not** modified to make the gate pass; that
+would have meant editing the expected matrix to accept fewer cells.
+
+### Defects found and fixed
+
+1. **A worktree symlink defeated a provenance guard.** The fresh worktree had no
+   untracked data, so the dataset was symlinked from the main tree.
+   `_verify_dataset_source_binding` resolves paths and requires containment, so
+   CIFAR-10 — the only dataset that binds raw pickle batches rather than tracked
+   `setting1/*.txt` — failed *after* a full cell of training. Fixed by copying
+   the 178 MB of batches in as real files (hashes verified byte-identical to the
+   main tree), never by relaxing the guard. Cost: 1 cell, recovered as
+   `attempt_002`.
+2. **A stale `selected_n.json` in the main tree** said cifar10 N=39 against the
+   fixed point's 19, and the ablation planner's schema gate *passed* on it.
+   Retired to `selected_n.superseded_pre_fixedpoint.json` (`129dd75`).
+
+### Verified before publishing the numbers
+
+All 23 sealed source paths recorded in the 104 run manifests have exactly one
+distinct hash each, all matching the current worktree — **the source did not
+change during the 6.2-hour run**, so the cells are mutually comparable. Nothing
+else was edited in that worktree while it ran.
+
+Artifacts: `baseline/result/matrix/baseline_p0_matrix_seeds42-43-44_author_fixed_30b.json` and
+`.md` are the numeric source of truth; the tables above are rendered from that
+one file rather than transcribed.
+
+---
+
+## 2026-09-08 Phase 3 ②③ — the fixed point is sealed, and the N the user's rule asks for cannot be delivered by the sealed path
+
+🟢 active. Read this together with the 2026-09-07 entry below; this one records
+what completed after that entry's "Current position" was written, and one
+structural finding that changes what Phase 3 can produce.
+
+### What completed
+
+| stage | result | wall |
+|---|---|---:|
+| C′ repair chain, 68 cells | 68/68 **bit-identical** to the originals | 429 min |
+| fixed-point seal `phase3_recipe_stability.json` | 3 verifications passed | 11.5 min |
+| ② production N `p3gE`, 16 cells under the seal | 16/16 bit-identical to `p3gB` | 72 min |
+| ③ reduction → `selected_n.json` | verified, `recipe_authority` present | ~2 min |
+
+Cumulative reproduction across the campaign is **84/84 coordinates bit-identical**
+at different HEADs, nonces, namespaces and authority kinds, weight tensors
+included. `confirmed=True`, update rounds 1 of 3.
+
+```
+selected_n.json  sha256 2bf6133d…  namespace p3gE
+selected  {cifar10: 19, flickr25k: 4, mscoco: 39, nuswide: 4}
+```
+
+The seal's real work is 11.5 min, not the 151 min its tmux record shows:
+`seal_after_chain.sh` blocks on two wait loops (`rerun_cjoint2.status`, then
+`p3gD`'s trainers) before doing anything, and that 140 min is campaign time
+already counted elsewhere. Anyone costing this chain from `TMUX_RUN_SECONDS`
+will double-count it.
+
+### The finding: the D1-bis override artifact cannot exist
+
+The user fixed rule **D1-bis** on 2026-09-07 17:20, before results were visible:
+among the two N with the best held-out-validation codon decoding, take the one
+with higher retrieval; CIFAR excluded per draft §4.7c. On flickr that rule gives
+**N=19**; the tool's retrieval argmax gives **N=4**.
+
+The plan was an override artifact passed to `--refit --selection <path>`. **It
+cannot work, for two independent reasons.** `--selection` does accept an
+arbitrary path, but the file passes through `verify_selection_artifact`
+(`scripts/phase3_select_n.py:2100`):
+
+```python
+recomputed = choose(matrix["cells"])                      # :2141
+if payload.get("selected") != recomputed:                 # :2142
+    raise SelectionRefused("selected N is not raw terminal mAP@R argmax
+                            with the smallest-N tie-break over its sealed 16 records")
+...
+return {"selected_n": {ds: e["selected_N"] for ds, e in sorted(recomputed.items())}, ...}  # :2154
+```
+
+`:2142` refuses any payload differing from the recomputed argmax, and `:2154`
+returns **`recomputed`**, not the payload — so even a file that passed would hand
+the refit flickr 4. `choose()` takes no arguments and `N_SELECTION_REDUCTION` is
+a module constant the verifier requires to match exactly. There is no knob.
+
+Verified by execution against the real artifact, with a positive control so the
+probe could not pass vacuously:
+
+```
+payload == recomputed              : True    ← the genuine artifact passes
+OVERRIDE(flickr 19) == recomputed  : False   → :2142 SelectionRefused
+_load_selection would return       : {cifar10: 19, flickr25k: 4, mscoco: 39, nuswide: 4}
+```
+
+Editing the reducer to implement D1-bis is also closed: **`scripts/phase3_select_n.py`
+is one of the sealed 47 `sources`** (confirmed in 5/5 `p3g*` snapshots), so
+changing it fails every snapshot's source gate and invalidates
+`phase3_recipe_stability.json` as well. `scripts/ablation_campaign_plan.py`, by
+contrast, is **not** in the 47 and can be edited freely — the same-looking
+situation with the opposite answer, which is why membership is checked before
+any such edit is proposed.
+
+### Three ways to honour D1-bis, with measured costs
+
+Per-cell times measured from the `p3gE` records (increments linear in epochs,
+0.70 min/epoch; mscoco N=39 ≈ 30–33 min, and mscoco is the sole critical path
+because refit runs 3 seeds sequentially per dataset):
+
+| | flickr N | what runs | cost |
+|---|---:|---|---:|
+| **A** keep the sealed rule | 4 | ④ refit 12 cells | ~1.8 h |
+| **B** D1-bis reducer + full re-seal | **19** | 8 campaigns 943 m + seal 11.5 m + prod-N 72 m + refit 105 m | **~19 h** |
+| **C** flickr via the fixedN wrapper | **19** | 3 cells + ④ refit | ~2.5 h |
+
+B makes D1-bis the sealed rule itself, so N=19 becomes an output rather than an
+override, and every reported number sits under one mechanism. C reaches the same
+N in a tenth of the time but produces flickr's row outside the sealed refit
+campaign, which must then be stated in the paper. The *rule* stays single in
+both — D1-bis applies uniformly to all four datasets and merely coincides with
+the retrieval argmax on three; what differs is the evidence chain. **Not decided;
+this is a user decision and nothing has been run on it.**
+
+### Defect fixed: a stale `selected_n.json` in the main tree
+
+The main tree carried a pre-fixed-point `selected_n.json` saying **cifar10 N=39**
+against the fixed point's **19**. It was the more dangerous of the two schema
+states present: the ablation planner's schema gate *passes* on it
+(`schema_version 1 == _SELECTION_SCHEMA 1`), and only the `aggregator_sha256`
+check at `scripts/ablation_campaign_plan.py:192-196` stood between it and 24 GPU
+cells planned at the wrong N. Renamed to
+`selected_n.superseded_pre_fixedpoint.json` (`129dd75`); the planner now refuses
+with "does not exist", verified.
+
+The general lesson, since it recurs: **a `file:line = value` claim is scoped to
+one worktree.** The same constant reads 2 in the main tree and 3 in `gdna_p3exec`.
+When a guard refuses, the tree to inspect is the one where it *passes* — a
+refusal is fail-closed.
+
+### Not decided / not citable
+
+- flickr's N, hence the whole ④ refit, hence every official-test number.
+- `_SELECTION_SCHEMA` in the ablation planner: correct value is 2 or 3 depending
+  on which tree P1 runs in. Deliberately left alone rather than hardcoded again;
+  it should be derived from the `phase3_select_n.py` the planner already
+  authenticates by hash.
+
+---
+
 ## 2026-09-07 Phase 3 — the recipe/N selection chain, end to end
 
 🟢 active. This entry is written to stand alone: a session that reads only this
@@ -817,6 +4298,8 @@ snapshot so a collision costs no GPU time.
 
 1098 passed. Against `5c7199b`, the three new gate tests fail.
 
+---
+
 ## 2026-08-31 (PM3) §61: four forgeries passed my "gates" — the manifest, not args.txt, is the witness
 
 Re-audit §61 ran four counterexamples against the committed bytes of `00ec75d`,
@@ -863,6 +4346,8 @@ and a test that wants an incomplete sweep has to break it deliberately.
 Five differential tests. Against `00ec75d`'s selector all five fail; against
 this one all pass. 1093 passed.
 
+---
+
 ## 2026-08-31 (PM2) The empty-slot table was measured at the wrong epoch — retracted; four preflight gates before the 12-cell sweep
 
 ### Retraction
@@ -874,7 +4359,7 @@ its epoch-0 default (~1.0), the transport plan was near-uniform, and a
 near-uniform plan gives every slot mass. **"0 % empty on all nine cells" was
 produced by the measurement, not by the models.** Same class as F01, in the
 diagnostic instead of the extractor. The nine JSONs are in
-`docs/newmodel_analysis/_RETRACTED/`.
+`result/analysis/slots/retracted/`.
 
 Re-measured at each cell's terminal epoch (Flickr/NUS 4, MS-COCO 39):
 
@@ -934,6 +4419,8 @@ is correct: the grid IS the protocol. All twelve are re-run under one plan.
 Eight adversarial tests. Against the previous selector, thirteen tests fail;
 against this one, all pass. 1096 passed.
 
+---
+
 ## 2026-08-31 (PM) The 9-cell sweep was nine plans, not one — stopped, quarantined, rebuilt
 
 I launched the top-p sweep as three background shell streams, each calling
@@ -991,6 +4478,8 @@ than one `plan_snapshot_sha256`.
 Six regression tests, one per counterexample, all of which were green in the
 1079-passing suite before. 1088 passed. No sweep cell has run under the new
 orchestration.
+
+---
 
 ## 2026-08-31 The recipe becomes a coordinate: P/JD enter the D1 path, the identity, and the reducer
 
@@ -1059,6 +4548,8 @@ that were verified.
 1079 passed. No production sweep cell has run; the earlier three-cell smoke is
 in `result/_QUARANTINE/`.
 
+---
+
 ## 2026-08-30 The top-p planner I wrote would have selected on the OFFICIAL TEST split — withdrawn
 
 Re-audit §53 stopped this before it ran. The finding that matters is §53.4's:
@@ -1124,6 +4615,8 @@ edit a script that is running.
 
 **Status: no top-p cell has been legitimately run. MAIN table (12 refits, 3
 seeds) not started. F09 open.**
+
+---
 
 ## 2026-08-29 F09 v5: the wrapper's failure boundary, the pinned transform, and the campaign transaction
 
@@ -1269,6 +4762,8 @@ costs either 16 re-run selection cells or a redesign of the protocol binding,
 and that is a decision about GPU hours, not a code cleanup.
 
 **Status: F09 still OPEN. No ablation cell has been launched; no exact-12 refit.**
+
+---
 
 ## 2026-08-29 — 🟢 **잔여 항목 4개 + 감사 §39/§40이 지적한 결함 9개를 닫음. 자기검토로 grep식 테스트를 실행형으로 교체**
 
@@ -1524,7 +5019,7 @@ lambda_codeword_codon_sinkhorn = 0.1        (S5 레시피는 0.0)
 2행에는 "18-base", 20행에는 "four paper 15-base panel"이라고 적혀 있어 모순된다.
 
 **나는 이것을 `521c5ae`에서 "Phase 3 smoke passes"로 기록했다. 과학적 오분류다.** 실행은
-`result_diagnostic/smoke_18base_20260827/`로 격리했다. expected M5 계약으로 validator를 부르면
+`result/result_diagnostic/smoke_18base_20260827/`로 격리했다. expected M5 계약으로 validator를 부르면
 `db: manifest num_slots=6 but caller expects 5`로 거절되며, `extract_train.npz`·pairwise NMI·
 `analysis_complete.json`·완료 marker도 없다.
 
@@ -1576,7 +5071,6 @@ result  심볼릭 541 -> 676,  실디렉터리 399 -> 264
 착수 전 필요한 것: exact 16키만 만들고 stage별 horizon을 분리해 넘기며, launch 전후로
 `num_slots=5 / L=3 / total_bases=15 / total_bits=30`을 effective argv와 manifest 양쪽에서 assert하고,
 raw mAP@R로 N을 고르되 동률이면 최소 N을 택하는 launcher + aggregator.
-
 
 ---
 
@@ -1764,12 +5258,12 @@ fixed는 epoch을 복원한 재추론. 그것이 바로 이 실험이 분리하�
 ### 산출물
 
 ```text
-docs/phase2_f01_impact.{json,md}                 15/15 paired, complete=true
-docs/phase2_extraction_inventory.json            fixed 15셀 digest+metric 인벤토리
-docs/phase2_legacy_bound_inventory.json          legacy 15셀 동일
-result_diagnostic/phase2_F01_only/               fixed 15 × sealed
-result_diagnostic/phase2_legacy_bound/           legacy 15 × sealed (symlink 결속)
-result_diagnostic/QUARANTINE_notes/eval_only_markers_20260814/   폐기된 eval-only marker 9개
+result/analysis/audit/phase2_f01_impact.{json,md}                 15/15 paired, complete=true
+result/analysis/audit/phase2_extraction_inventory.json            fixed 15셀 digest+metric 인벤토리
+result/analysis/audit/phase2_legacy_bound_inventory.json          legacy 15셀 동일
+result/result_diagnostic/phase2_F01_only/               fixed 15 × sealed
+result/result_diagnostic/phase2_legacy_bound/           legacy 15 × sealed (symlink 결속)
+result/result_diagnostic/QUARANTINE_notes/eval_only_markers_20260814/   폐기된 eval-only marker 9개
 source commit                                    006f6f0
 ```
 
@@ -1925,7 +5419,7 @@ and the TeX. The reasons are stacked, not singular:
   completed**. One matrix invocation per cell against a shared `--data-root`
   makes the preflight see the other cells' partial state and reject them. That
   queue design was wrong and is a concrete instance of F08.
-- `docs/phase0_20260813/` preserves HEAD, worktree status/diff, 15 source SHAs
+- `result/analysis/audit/snapshot_20260813/` preserves HEAD, worktree status/diff, 15 source SHAs
   and a manifest of the twelve ours runs with checkpoint SHAs and their epoch-0
   metrics, labelled `LEGACY_DIAGNOSTIC_ONLY`. Nothing deleted.
 
@@ -2052,7 +5546,7 @@ so an ablation sharing the prefix can be selected as the reference run.
   raises and names the differing fields; a non-empty directory with no manifest
   raises rather than being merged into
 - **resolve** — matches on the manifest, never mtime; absence and ambiguity both
-  raise instead of guessing. `result_quarantine_collided_20260812/` and smoke
+  raise instead of guessing. `result/result_quarantine_collided_20260812/` and smoke
   dirs are excluded, since reading from the quarantine is what it exists to
   prevent
 
@@ -2165,7 +5659,7 @@ the same universe, so the control genuinely bounds the score.
 One further test pins that the result is a **ratio of sums**, not a mean of
 per-image ratios — the latter weights a one-pixel image like a full one.
 
-`docs/newmodel_analysis/slot_dissection_mscoco_N39_polygon.json` is marked
+`result/analysis/slots/semantics/slot_dissection_mscoco_N39_polygon.json` is marked
 `INVALID`. The values reported on 2026-08-12 (`primary_object` → fire hydrant
 IoU .4654 etc.) are **not valid Network Dissection IoU** and are withdrawn; the
 audit also notes its `dir` field points at a collided run that no longer exists.
@@ -2191,7 +5685,7 @@ Three defects surfaced only once a real slice could be aggregated:
 
 1. **`selection_metric_by_bit` had entries for 36 and 48 only** — so every
    30-bit aggregation ever emitted declared *no selection metric at all*.
-   Confirmed in `docs/baseline_p0_matrix_30bit_seed42.json`, whose protocol
+   Confirmed in `baseline/result/matrix/baseline_p0_matrix_30bit_seed42.json`, whose protocol
    block lists 36 and 48 while the matrix is 30-bit. Now emitted from the slice:
    30 → `raw_15base_base_hamming_mAP_at_R`, 40 → `raw_20base_...`.
 2. **Four source revisions were never registered.** All are one-line
@@ -2428,7 +5922,7 @@ bases에서 이는 count `[7,8]`이고 **중앙 F07 정책은 `[6,9]`**다. 두 
 검증하며 counts와 `gc_policy_version`을 `cell_result.json`에 기록한다.
 
 **최종 결과 (15/15셀, 양쪽 모두 GC `[6,9]` 동일 창)** — 전문은
-`docs/phase2_f01_impact.{json,md}`
+`result/analysis/audit/phase2_f01_impact.{json,md}`
 
 | dataset | mAP@R Δ 범위 | DNA-uniq Δ 범위 | NMI Δ 범위 |
 |---|---|---|---|
@@ -2711,22 +6205,22 @@ full split.
 The MS-COCO baseline comparison fails with a KeyError on every train basename.
 Diagnosis: our optimisation-train pool (10 000 images) is **100 % disjoint** from
 the baseline DB extraction (107 218), at BOTH 30 and 36 bits. Every past
-`docs/heldout_decoding_mscoco*.json` has an empty baseline key list, so this
+`result/analysis/decoding/heldout_decoding_mscoco*.json` has an empty baseline key list, so this
 never worked — it is not a regression from the slot reduction. Making it work
 requires the baseline runners to emit `extract_train.npz`, or drawing our train
 pool from the DB. Not fabricated around.
 
 ### 7. Qualitative figures — 5 slots, all four datasets
 
-`docs/figures/qualitative_s5/` (README in the same directory records the source
+`docs/paper_draft/figures/qualitative/` (README in the same directory records the source
 run per dataset).
 
 | dataset | routing heatmap | codebook t-SNE |
 |---|---|---|
-| CIFAR-10 | `docs/figures/qualitative_s5/cifar10_routing_s5.png` | `docs/figures/qualitative_s5/cifar10_codebook_tsne_s5.png` |
-| Flickr25k | `docs/figures/qualitative_s5/flickr25k_routing_s5.png` | `docs/figures/qualitative_s5/flickr25k_codebook_tsne_s5.png` |
-| NUS-WIDE | `docs/figures/qualitative_s5/nuswide_routing_s5.png` | `docs/figures/qualitative_s5/nuswide_codebook_tsne_s5.png` |
-| MS-COCO | `docs/figures/qualitative_s5/mscoco_routing_s5.png` | `docs/figures/qualitative_s5/mscoco_codebook_tsne_s5.png` |
+| CIFAR-10 | `docs/paper_draft/figures/qualitative/cifar10_routing_s5.png` | `docs/paper_draft/figures/qualitative/cifar10_codebook_tsne_s5.png` |
+| Flickr25k | `docs/paper_draft/figures/qualitative/flickr25k_routing_s5.png` | `docs/paper_draft/figures/qualitative/flickr25k_codebook_tsne_s5.png` |
+| NUS-WIDE | `docs/paper_draft/figures/qualitative/nuswide_routing_s5.png` | `docs/paper_draft/figures/qualitative/nuswide_codebook_tsne_s5.png` |
+| MS-COCO | `docs/paper_draft/figures/qualitative/mscoco_routing_s5.png` | `docs/paper_draft/figures/qualitative/mscoco_codebook_tsne_s5.png` |
 
 Each heatmap is 8 train images x (source image + 4 local slots), the Qwen caption
 for that axis in the panel title; t-SNE over 3000 test images per codebook.
@@ -3002,7 +6496,7 @@ what produces the reported 4 axes.
 
 ### Phase A results (60 epochs, `--eval_every 1`, seed 42, full test)
 
-Artefact: `docs/newmodel_analysis/fixedN_phaseA_curves.json`.
+Artefact: `result/analysis/selection/fixedN_phaseA_curves.json`.
 
 | dataset | mAP peak | uniq peak | cbuniq peak | dead<1 % at |
 |---|---|---|---|---:|
@@ -3052,8 +6546,8 @@ CIFAR). Different denominators, and the two have disagreed before.
    seed-42 N unchanged).
 3. **Re-run the ablations** under the chosen N. Every A2/A4/bio number currently
    in the draft is P0 two-stage and is no longer paired with the headline.
-4. **Only then** update `docs/maintable_18base.tex`,
-   `docs/table_codon_decoding.tex` and the draft §4.5/§4.8 panels. Deliberately
+4. **Only then** update `docs/paper_draft/tables/maintable_18base.tex`,
+   `docs/paper_draft/tables/table_codon_decoding.tex` and the draft §4.5/§4.8 panels. Deliberately
    deferred: the model is not fixed yet, so table edits would be thrown away.
 
 ### `L_csd` (ConceptHash Eq. 8) — REJECTED at 3 seeds
@@ -3531,8 +7025,8 @@ Also settled this session:
 
 ### Follow-ups
 
-- Regenerate the NUS row of `docs/maintable_18base.tex`,
-  `docs/table_codon_decoding.tex` and the draft §4.5 panel from `epsI05`
+- Regenerate the NUS row of `docs/paper_draft/tables/maintable_18base.tex`,
+  `docs/paper_draft/tables/table_codon_decoding.tex` and the draft §4.5 panel from `epsI05`
   (mAP .8283 → .8246, decode .7368 → .7318, DNA-uniq .2116 → .2353).
 - Test `lambda_routing_text` — the only unused lever that touches routing.
 - CIFAR: report the dead slots as a limitation with the axis-redundancy table
@@ -3634,7 +7128,7 @@ slot-mean 0.7347 → 0.7263. Its local spread NARROWS (0.0624 → 0.0521), so th
   of entropy, not code capacity. `pooled = Σ_n P[n,m]·x_n / denom` is
   denominator-normalised, so a small mass still yields a well-defined,
   image-varying direction. Artefact:
-  `docs/newmodel_analysis/slot_codon_diversity_vs_routing.json`.
+  `result/analysis/routing/slot_codon_diversity_vs_routing.json`.
 - **`tau_b` path REJECTED.** The MS-COCO control has no dead slots at all and
   still pays mAP −0.0169 for `lambda_b 1→20`, so the retrieval cost is
   unconditional, not the price of reviving a slot. DNA-unique rises
@@ -3686,13 +7180,13 @@ whole `tau_b` family.
   correlation, since neither decoding nor intervention can do it.
 - Optional: `extract_code` → `set_current_epoch(E*)` (correctness only).
 
-Artefacts: `docs/sweep_rows/cifar10_{noTOPP,topp69}.json`,
-`docs/sweep_rows/nuswide_noTOPP.json`,
-`docs/heldout_decoding_{cifar10,nuswide}_*.json`,
-`docs/newmodel_analysis/otcells/`,
-`docs/newmodel_analysis/extraction_epoch_{cifar,mscoco}_s42.json`,
-`docs/newmodel_analysis/slot_codon_diversity_vs_routing.json`,
-`docs/newmodel_analysis/slot_intervention_cifar_v2_auditfix_20260804.json`.
+Artefacts: `result/analysis/sweeps/cifar10_{noTOPP,topp69}.json`,
+`result/analysis/sweeps/nuswide_noTOPP.json`,
+`result/analysis/decoding/heldout_decoding_{cifar10,nuswide}_*.json`,
+`result/analysis/ablation/transport/`,
+`result/analysis/audit/extraction_epoch_{cifar,mscoco}_s42.json`,
+`result/analysis/routing/slot_codon_diversity_vs_routing.json`,
+`result/analysis/slots/intervention/slot_intervention_cifar_v2_auditfix_20260804.json`.
 
 ---
 
@@ -3871,9 +7365,9 @@ invalid until that measurement lands.**
   recipe. Whichever fix is adopted, the "six semantic slots" claim needs the
   measured per-slot mass table as evidence.
 
-Artefacts: `docs/newmodel_analysis/slot_routing_mass_SUMMARY.json`,
-`docs/newmodel_analysis/slotmass/`, `docs/newmodel_analysis/toppabl/`,
-`docs/newmodel_analysis/otcells/`, `docs/newmodel_analysis/dynamic_tau_*.json`.
+Artefacts: `result/analysis/routing/slot_routing_mass_SUMMARY.json`,
+`result/analysis/routing/slot_mass/`, `result/analysis/ablation/top_p/`,
+`result/analysis/ablation/transport/`, `result/analysis/routing/dynamic_tau_*.json`.
 
 ---
 
@@ -3994,9 +7488,9 @@ were all pre-P0/pre-bio and self-marked unusable).
 📊 **MS-COCO λ re-checked at 3 seeds**: λ=.03 → .8232 ± .0098, λ=.05 → .8194 ± .0056. The means favour
 .03 but the spreads overlap, so the choice is **not statistically resolved**; .03 is kept.
 
-🧰 **Artifacts.** `docs/baseline_p0_matrix_seeds43-44_legacy_cache.{json,md}` (60/60, failures=0,
+🧰 **Artifacts.** `baseline/result/matrix/baseline_p0_matrix_seeds43-44_legacy_cache.{json,md}` (60/60, failures=0,
 DUH-EG `blocked_not_aggregated` as expected); `docs/newmodel_analysis/`;
-`docs/DRAFT_GROUNDEDNDA_PAPER_KO_MODIFY.md` with Panel A now 3-seed on both sides.
+`docs/paper_draft/DRAFT_GROUNDEDNDA_PAPER_KO_MODIFY.md` with Panel A now 3-seed on both sides.
 
 ⚠️ **Caveats.** Baselines remain **strict-main ineligible** under invariant #6: filling seeds satisfies
 #3 and #9 but legacy-cache provenance is a separate condition. CIFAR-10 baselines are single-seed.
@@ -4085,7 +7579,7 @@ row, or (ii) unified as main with the CIFAR/MS-COCO retrieval losses stated. Thi
 
 🧰 **New.** `scripts/bioproj_effect_newmodel.py`, `scripts/queue_ours_multiseed.sh`,
 `scripts/queue_ablations_newmodel.sh`; `docs/newmodel_analysis/` (bioproj, NMI, slot-intervention,
-summary); `docs/DRAFT_GROUNDEDNDA_PAPER_KO_MODIFY.md` — the draft with §0/§3.8.4/§3.9/§4.5–4.10/§5
+summary); `docs/paper_draft/DRAFT_GROUNDEDNDA_PAPER_KO_MODIFY.md` — the draft with §0/§3.8.4/§3.9/§4.5–4.10/§5
 replaced by the new numbers.
 
 ⚠️ **Caveats.** Baseline rows are still single-seed, so no ranking is claimed. A2/A4 pending. Legacy
@@ -4216,7 +7710,7 @@ outstanding, so the per-dataset λ choices are not yet known to be optimal. Base
 legacy-cache diagnostics under invariant #6.
 
 🧰 **New.** `scripts/sweep_joint_cell.sh`, `scripts/sweep_summarize_cell.py`; per-cell rows in
-`docs/sweep_rows/*.json`; decoding JSONs `docs/heldout_decoding_{dataset}_{tag}.json`.
+`result/analysis/sweeps/*.json`; decoding JSONs `result/analysis/decoding/heldout_decoding_{dataset}_{tag}.json`.
 
 ---
 
@@ -4351,7 +7845,7 @@ A-champion recipe and prompt, changing only λ. Codon-map enumeration is valid o
 
 🧰 **New.** `--lambda_codon_joint` / `--codon_joint_floor` (config.py, loss_siglip2.py, train logging),
 `--codon_chunk_interleave` (config.py, model_siglip2.py) — all default OFF, champion bit-identical.
-Outputs `docs/heldout_decoding_mscoco_jointDiv005.json`; result dirs
+Outputs `result/analysis/decoding/heldout_decoding_mscoco_jointDiv005.json`; result dirs
 `result/260730+*_jointDiv{002,005,010}_P0refit_*` and `*_chunkIntlv_P0refit_*`.
 
 ---
@@ -4496,10 +7990,10 @@ run**, so the only admissible statement today is "on NUS-WIDE, separate codebook
 `GLOBAL_SKIPS=""` explicitly, NUS uses a different launcher, and the two failed cells produced no
 artifacts. The post-launch `args.txt` check introduced on 2026-07-29 is what caught it.
 
-🧰 **New.** `scripts/diagnose_slot0_codon_collapse.py` (+ `docs/slot0_collapse_mscoco.json`);
+🧰 **New.** `scripts/diagnose_slot0_codon_collapse.py` (+ `result/analysis/slots/collapse/slot0_collapse_mscoco.json`);
 `--codon_position_specific_head_slots` (config.py + model_siglip2.py, default `''` = bit-identical);
 `scripts/train_mscoco_F2_sweep_clip.sh` `GLOBAL_SKIPS` quoting fix. Outputs
-`docs/dual_metric_arena_{cifar10,mscoco}.json`; result dirs
+`result/analysis/retrieval/dual_metric_arena_{cifar10,mscoco}.json`; result dirs
 `result/260730+*promptAblA_mscoco_A_v5b_{psAll,psSlot0}_P0refit_*`,
 `result/260729+*promptAblA_nuswide_A_v4_A4shared_P0refit_e29*`.
 
@@ -4522,7 +8016,7 @@ answerable objections. This entry reports the four blocks that completed. Two tr
 🔴 **The premise that forced this experiment.** `homopolymer` / `gc_*` appear **0 times** in
 `loss_siglip2.py`, `model_siglip2.py`, `train_siglip2.py`, `config.py`. Until today the two bio
 constraints were enforced **only** by the post-hoc DP projection, and the same projection is applied
-to baselines — so "DNA is load-bearing" had no support. `DRAFT_GROUNDEDDNA_PAPER_KO.md` already says
+to baselines — so "DNA is load-bearing" had no support. `docs/paper_draft/DRAFT_GROUNDEDDNA_PAPER_KO.md` already says
 this (§5.1 calls the constraints "post-processing"; §6 lists `constraint-aware training` as future work).
 
 🧰 **New loss** (default OFF, champion bit-identical). On `continuous_code` `u : [B, R, 4]`:
@@ -4673,7 +8167,7 @@ matrix already selects on `raw_18base_base_hamming_mAP_at_R`
    5000/5000 train ids present in the DB.
 4. MSCOCO needed purpose-built train extractions (its train split is disjoint from its DB, so the
    decoder's db-slice fallback raises `KeyError`); built with
-   `scripts/extract_mscoco_baseline_decodectl.sh` into `result_baseline/260729_mscoco_decodectl_rawbaseEstar/`.
+   `scripts/extract_mscoco_baseline_decodectl.sh` into `result/result_baseline/260729_mscoco_decodectl_rawbaseEstar/`.
 
 ---
 
@@ -4700,7 +8194,7 @@ matrix already selects on `raw_18base_base_hamming_mAP_at_R`
 `A_SKIPS` / `WHITEN_VARIANT` and `scripts/train_mscoco_F2_sweep_clip.sh` gained `GLOBAL_SKIPS`
 — all three use `${VAR-default}` so an unset variable reproduces the previous behaviour exactly
 (verified). Outputs: `docs/{preprojection_validity,dual_metric_arena_flickr}.json`,
-`docs/heldout_decoding_{flickr,mscoco,nuswide,cifar10}_rawbaseEstar.json`.
+`result/analysis/decoding/heldout_decoding_{flickr,mscoco,nuswide,cifar10}_rawbaseEstar.json`.
 
 ⚠️ **Caveats.** Single seed (42) everywhere. Block 1 is Flickr-only and λ=10 was not swept. Block 3 is
 Flickr-only (CIFAR/MSCOCO arenas running). Blocks 2–3 use legacy-cache baseline artifacts and remain
@@ -4788,7 +8282,7 @@ L=4 while these cells are L=3 (the evaluator re-encodes per model, but the pair 
 
 🧰 `--sim_spread_metric base_match` and `--lambda_sim_spread` (default OFF) added earlier remain unused after
 pre-refutation. Runner gained `CACHE_OVERRIDE` (to train on the `_foils` overlay) and fixed `CIBNT`/`K`
-overrides. Outputs: `docs/minpair_{cibnt_sweep,q4,q5}_mscoco.json`, `docs/heldout_codon_q4_*.json`,
+overrides. Outputs: `result/analysis/text/minimal_pairs/minpair_{cibnt_sweep,q4,q5}_mscoco.json`, `result/analysis/decoding/heldout_codon_q4_*.json`,
 result dirs `result/260728+*promptAblA_mscoco_A_v5b_{cib050,cib025,codonRouted,noGumbel,dual,triple}_P0refit_*`.
 
 ---
@@ -5038,7 +8532,7 @@ the crossover depth. Tests T2/T3/T4 are pure post-hoc on saved codes.
 over-interpreting the magnitude. The *direction* (they win only on MSCOCO; they lose to the raw ceiling
 elsewhere) is robust across all four datasets.
 
-🧰 **New:** `scripts/clip_continuous_ceiling.py`; outputs `docs/clip_continuous_ceiling.json`
+🧰 **New:** `scripts/clip_continuous_ceiling.py`; outputs `baseline/result/retrieval/clip_continuous_ceiling.json`
 (+ `_partial`/`_big` shards). T5 read from `result/260724+*promptAblA_mscoco_A_v5b_P0refit_*/extract_db.npz`.
 
 ---
@@ -5137,7 +8631,7 @@ profiles** (`bio_projection_comparison.json` vs `baseline_p0_matrix_seeds42_lega
 mixed within a column. (3) CroVCA's row is the `cache2v-probe` adaptation; SDC is `SDC-paper`. (4) Modern-U0 and
 UMRCH cells are legacy-cache diagnostics (`†`), not strict-eligible.
 
-🧰 **Artifacts.** Table doc `docs/comparison_Achampion_vs_baselines_2026-07-27.md`; A cells
+🧰 **Artifacts.** Table doc `baseline/docs/comparison/comparison_Achampion_vs_baselines_2026-07-27.md`; A cells
 `result/2607{24,27}+*promptAblA_{flickr_A_v4,mscoco_A_v5b,nuswide_A_v4,cifar_A_v4}_P0refit_*` (+`cell_result.json`);
 runner `scripts/prompt_ablation_A_cell.sh`, GPU-wait launcher `scripts/watch_and_run_promptAblA.sh`.
 Baseline sources as listed in the table doc.
@@ -5155,7 +8649,7 @@ branch** (it previously crashed on CIFAR — no `setting1/*.txt` path manifest, 
 ## 2026-07-27 — 🟢 Related Works / MAINTABLE 문헌 선정 메모: non-bio와 bio-native 비교 경계 고정
 
 📚 **새 문헌 선정 source of truth.**
-[`RELATED_WORKS_AND_MAINTABLE_SELECTION.md`](./RELATED_WORKS_AND_MAINTABLE_SELECTION.md)에
+[`docs/paper_draft/RELATED_WORKS_AND_MAINTABLE_SELECTION.md`](paper_draft/RELATED_WORKS_AND_MAINTABLE_SELECTION.md)에
 논문의 `Related Works`와 `Experiments`에서 사용할 연구를 non-bio와
 bio로 나누고, 각 논문의 주요 contribution, method, supervision,
 MAINTABLE 포함 여부 및 matched-reproduction 경계를 정리했다.
@@ -5206,8 +8700,8 @@ reports:
 - checkpoint/evaluation SHA-256, versioned per-method protocol locks,
   `refit_epochs=E*+1`, and query/database post-compliance `1.0` verified.
 
-The generated [audit Markdown](native_dna_p0_24base_aggregate.md) and
-[JSON](native_dna_p0_24base_aggregate.json) are the numeric source of truth.
+The generated [audit Markdown](../baseline/docs/native_dna/native_dna_p0_24base_aggregate.md) and
+[JSON](../baseline/result/native_dna/native_dna_p0_24base_aggregate.json) are the numeric source of truth.
 
 ### Sealed matched 24-base protocol
 
@@ -5277,8 +8771,8 @@ aggregation reports:
 - checkpoint/evaluation SHA-256 verified, `refit_epochs=E*+1`, query and
   database post-compliance exactly `1.0`.
 
-The generated [audit Markdown](native_dna_p0_aggregate.md) and
-[JSON](native_dna_p0_aggregate.json) are the numeric source of truth.
+The generated [audit Markdown](../baseline/docs/native_dna/native_dna_p0_aggregate.md) and
+[JSON](../baseline/result/native_dna/native_dna_p0_aggregate.json) are the numeric source of truth.
 
 ### Sealed matched protocol
 
@@ -5361,8 +8855,8 @@ kept in the generated aggregate rather than compressed into this table.
 36-/48-bit budgets, and seeds `{42,43,44}` with no failed, missing, invalid,
 duplicate, malformed, extraneous, source-profile-excluded, or
 implementation-blocked cell. The authoritative
-[JSON aggregate](baseline_p0_matrix_seeds42-43-44_supervised_legacy_cache.json)
-and [audit Markdown](baseline_p0_matrix_seeds42-43-44_supervised_legacy_cache.md)
+[JSON aggregate](../baseline/result/matrix/baseline_p0_matrix_seeds42-43-44_supervised_legacy_cache.json)
+and [audit Markdown](../baseline/docs/matrix/baseline_p0_matrix_seeds42-43-44_supervised_legacy_cache.md)
 report 24 `complete_diagnostic_only`, 0 strict-main eligible, and a consistent
 implementation fingerprint across every cell.
 
@@ -5506,7 +9000,7 @@ current best-practice config.
 🧰 **Artifacts.** `scripts/prompt_ablation_cell.sh`, `scripts/run_cifar_v4_continue.sh`; alternate caches
 `cache/{flickr25k_clip_v5b_tokens, mscoco_clip_v4plus_tokens, cifar10_clip_v4_tokens}` + their whitening;
 result dirs `result/260724+*promptAbl_{flickr_v5b,mscoco_v4,cifar_v4}_P0refit_*`;
-`docs/heldout_promptAbl_{mscoco_v5b,mscoco_v4,flickr_v4,flickr_v5b}.json`; caption `cache/cifar10_qwen_v4.jsonl`
+`result/analysis/decoding/heldout_promptAbl_{mscoco_v5b,mscoco_v4,flickr_v4,flickr_v5b}.json`; caption `cache/cifar10_qwen_v4.jsonl`
 (6,000 rows). Champion baselines: `result/260717+*_P0refit_*` (Flickr e4 / MSCOCO e49 / CIFAR e14).
 
 ---
@@ -6248,15 +9742,15 @@ unique ratios are likewise visible in the table. These are method×cached-featur
 or post-processing errors, and the objectives were not retuned to hide them.
 
 🧰 **Artifacts / fill source.** Matrix roots:
-`result_baseline/p0_matrix_seeds42_legacy_cache`,
+`result/result_baseline/p0_matrix_seeds42_legacy_cache`,
 `params_baseline/p0_matrix_seeds42_legacy_cache`,
 `compress_baseline/p0_matrix_seeds42_legacy_cache`, and
 `logs/p0_baseline_matrix_seeds42_legacy_cache`; independently queued CroVCA cells are under
-`result_baseline/260722`; canonical MLS³RDUH reruns are under
-`result_baseline/p0_matrix_seeds42_mls3rduh_paper_cache`. Only the validator output
-`docs/baseline_p0_matrix_seeds42_legacy_cache.json` (schema v4) and its Markdown rendering are authoritative;
-do not copy values from the older `docs/bio_projection_comparison.json` or
-`docs/baseline_24base_dnaeval_all.json`. Final admission: expected/complete `78/78`, missing/invalid/
+`result/result_baseline/260722`; canonical MLS³RDUH reruns are under
+`result/result_baseline/p0_matrix_seeds42_mls3rduh_paper_cache`. Only the validator output
+`baseline/result/matrix/baseline_p0_matrix_seeds42_legacy_cache.json` (schema v4) and its Markdown rendering are authoritative;
+do not copy values from the older `result/analysis/bio_projection/bio_projection_comparison.json` or
+`baseline/result/dna/baseline_24base_dnaeval_all.json`. Final admission: expected/complete `78/78`, missing/invalid/
 duplicate/implementation-blocked `0/0/0/0`, paper-table eligible `0`, and projection failure `0`.
 
 The validator recomputes the canonical digest of the full protocol identity and SHA-256 of each referenced
@@ -6373,7 +9867,7 @@ homopolymer ≤ 3) — symmetric with our model's 24-base cells (2026-07-22 grid
 
 🔬 **Protocol (fully symmetric with Ours).** `scripts/run_baselines_48bit.sh` trained stage-1 (90% opt-train,
 val_split 0.1 seed 42) for all 4 datasets + 100%-train for NUS/CIFAR (Flickr/MSCOCO 100%-train already at
-result_baseline/260715); consistent clip_v4plus / nuswide_clip / cifar10_clip cache for both stages.
+result/result_baseline/260715); consistent clip_v4plus / nuswide_clip / cifar10_clip cache for both stages.
 `scripts/baseline_48bit_dnaeval.py` then: (1) selects **E\*** leak-free = argmax **non-projected** 24-base
 val_query-vs-opt-DB mAP@R over the 12 stage-1 checkpoints (test never touched); (2) extracts test-query +
 official-DB from the 100%-train checkpoint at E\*, maps 48 sign bits → 24 DNA bases, applies bio-projection,
@@ -6420,8 +9914,8 @@ CIBHash peaks early (E4) on Flickr/NUS/CIFAR — the known CIBHash early-peak be
 🧰 **New/artifacts.** `scripts/run_baselines_48bit.sh` (training), `scripts/baseline_48bit_dnaeval.py` (P0
 select + extract + DNA-space + bio-projection, memoised projection), `scripts/run_baseline_24base_eval.sh`
 (dataset-parallel driver); `scripts/eval_baseline_dna_space.py` made length-agnostic (commit `a5b1f58`).
-Outputs `docs/baseline_24base_dnaeval_all.json` (+ per-dataset). Baseline 48-bit dirs
-`params_baseline/260722/*_48bit_*` + `result_baseline/260715/*_48bit_unsup60` (Flickr/MSCOCO 100%-train).
+Outputs `baseline/result/dna/baseline_24base_dnaeval_all.json` (+ per-dataset). Baseline 48-bit dirs
+`params_baseline/260722/*_48bit_*` + `result/result_baseline/260715/*_48bit_unsup60` (Flickr/MSCOCO 100%-train).
 
 🗃️ **Historical three-baseline panel complete only.** It covered K∈{128,64} × {18-base, 24-base} for
 GroundedDNA and the three then-included baselines. It is not the current MAIN TABLE and supports no
@@ -6524,8 +10018,8 @@ champion, so the comparison is not protocol-symmetric; the direction is very unl
 sizes (0.05–0.12 vs a measured selection bias of ~0.014 on Flickr) but the asymmetry must be stated, and the
 clean fix is to re-score P0 versions of A2/A4. (2) NUS-WIDE A4 was never trained. (3) Single seed.
 
-🧰 Outputs: `docs/heldout_decoding_flickr_{A0_champion,A2_noText,A4_sharedCB}.json`,
-`docs/heldout_decoding_{nuswide,mscoco}_A{0,2,4}.json`.
+🧰 Outputs: `result/analysis/decoding/heldout_decoding_flickr_{A0_champion,A2_noText,A4_sharedCB}.json`,
+`result/analysis/decoding/heldout_decoding_{nuswide,mscoco}_A{0,2,4}.json`.
 
 **Note:** no 4-axis compositional analysis — this is a re-scoring of existing ablations on the decoding axis,
 which supersedes the NMI axis for interpretability claims per the 2026-07-19 entry.
@@ -6590,7 +10084,7 @@ decoding and argmax results are not marginal.
 🟢 **Kept anyway.** The flag is committed (default off, backward-compatible) so the negative result is
 reproducible and the mechanism is not re-proposed later.
 
-🧰 Outputs: `docs/seqres_alignment.json`, `docs/heldout_seqres_*.json`, `docs/seqres_role_g{0.25,0.5}.json`.
+🧰 Outputs: `result/analysis/codebook/alignment/seqres_alignment.json`, `result/analysis/decoding/heldout_seqres_*.json`, `result/analysis/slots/semantics/seqres_role_g{0.25,0.5}.json`.
 Result dirs `result/2607*flickr25k*SEQRES_g*`.
 
 **Note:** no 4-axis compositional analysis — reported on the ρ / decoding / role-argmax panel, which is the
@@ -6643,7 +10137,7 @@ B에서 slot은 패치의 절반만 보고, **31%는 어느 slot도 가져가지
 
 🟢 **논문에 쓸 수 있는 것.** "슬롯이 서로 다른 시각 증거를 보도록 구조적으로 강제해도(패치 공유 0.99→0.69) 역할 분화는 개선되지 않는다"는 **인과적 음성 결과**. §4c의 한계 서술을 상관이 아닌 **개입 근거**로 뒷받침한다. 또한 "역할 정보는 어느 패치를 보느냐가 아니라 codebook 경계에 있다"는 §4c 경계파괴 대조 결과와 정합.
 
-🧰 산출물: `scripts/train_cub200_bidirAB_clip.sh`, `docs/cub_AB_{legacy,mutual_dual_softmax}.json`, `result/*cub200_bidirAB_*`.
+🧰 산출물: `scripts/train_cub200_bidirAB_clip.sh`, `result/analysis/slots/semantics/cub_AB_{legacy,mutual_dual_softmax}.json`, `result/*cub200_bidirAB_*`.
 
 ---
 
@@ -6717,8 +10211,8 @@ CIBHash 0.96/0.72/0.81/0.50, down to mls3rduh CIFAR 0.007 (near-total collapse).
 (0.40 Flickr etc.) remains the separate compression story from 2026-05-14 — flat hashes live in a different,
 far-less-compressed regime.
 
-🧰 New: `scripts/eval_baseline_dna_space.py`. Outputs: `docs/baseline_dna_space_comparison.{json,md}`,
-`result_baseline/260721/{method}_{Dataset}_clip_E{E*}_dnaeval/` (12 dirs with extractions + per-cell eval).
+🧰 New: `scripts/eval_baseline_dna_space.py`. Outputs: `baseline/result/dna/baseline_dna_space_comparison.{json,md}`,
+`result/result_baseline/260721/{method}_{Dataset}_clip_E{E*}_dnaeval/` (12 dirs with extractions + per-cell eval).
 
 **Note:** no 4-axis compositional analysis — the baselines are flat hashes with no codon/slot structure, so
 the compositional protocol does not apply (same rationale as the P0 baseline entries).
@@ -6789,7 +10283,7 @@ retrain). The direction (our margin grows) is robust across all four datasets an
 strongly.
 
 🧰 New: `scripts/apply_bio_projection.py`; `--bio_project` default flipped ON in `evaluation_siglip2.py`.
-Outputs: `docs/bio_projection_comparison.json` (16 cells: pre/post base mAP@R, compliance, mean edit).
+Outputs: `result/analysis/bio_projection/bio_projection_comparison.json` (16 cells: pre/post base mAP@R, compliance, mean edit).
 
 **Note:** no 4-axis compositional analysis — baselines are flat hashes; this entry reports the invariant
 retrieval panel (post-projection base mAP@R) that supersedes the bare base-space table for all paper numbers.
@@ -6859,8 +10353,8 @@ projection deltas* and the DNA-unique comparison are used here. (2) 24-base exis
 near-collapsed (DNA-unique 0.007), so projection barely moves it (−0.0003). (4) Single seed.
 
 🧰 New: `scripts/bioproj_dna_unique.py` (CPU-only DNA-unique pre/post); `--save_projected` + DNA-unique wired
-into `scripts/apply_bio_projection.py`. Outputs: `docs/bioproj_dna_unique.json` (16 cells 18-base + 2 24-base),
-`docs/bio_projection_18base.json`, `docs/bio_projection_24base.json`.
+into `scripts/apply_bio_projection.py`. Outputs: `result/analysis/bio_projection/bioproj_dna_unique.json` (16 cells 18-base + 2 24-base),
+`result/analysis/bio_projection/bio_projection_18base.json`, `result/analysis/bio_projection/bio_projection_24base.json`.
 
 **GC principle recorded as an invariant.** GC window scales with code length: 18-base [8,10] (44.4-55.6%),
 24-base [10,14] (41.67-58.33%). `evaluation_siglip2.py --bio_gc_min_frac/--bio_gc_max_frac` should be set to
@@ -6950,8 +10444,8 @@ attribution entry; effect sizes (0.04–0.11) far exceed the ~0.014 selection bi
 
 🧰 New/changed: `--bio_project` (+ GC-frac / max-run args) in `scripts/heldout_codon_decoding.py` and
 `scripts/slot_intervention_eval.py`; `scripts/run_slot_intervention_bioproj.sh`. Outputs:
-`docs/heldout_decoding_*_bioproj.json` (Flickr/NUS/MSCOCO main + Flickr/NUS/MSCOCO A2 + Flickr/MSCOCO A4),
-`docs/slot_intervention_{flickr25k,mscoco,nuswide}_bioproj.json`.
+`result/analysis/decoding/heldout_decoding_*_bioproj.json` (Flickr/NUS/MSCOCO main + Flickr/NUS/MSCOCO A2 + Flickr/MSCOCO A4),
+`result/analysis/slots/intervention/earlier/slot_intervention_{flickr25k,mscoco,nuswide}_bioproj.json`.
 
 **Invariance note (paper-ready).** State explicitly that codebook-level compositional metrics (NMI, B-lift,
 drop, codeword decoding, ρ) are exactly invariant to the bio-projection post-processing, while DNA-sequence
@@ -6991,7 +10485,7 @@ metrics (mAP@R, DNA-unique, codon decoding, intervention) are reported post-proj
 
 🟢 **부수 소득.** gate는 retrieval을 위해 code diversity를 희생하는 트레이드오프다(DNA-uniq 0.401→0.424, P@1 0.9315→0.9375, mAP@R −0.013). DNA-축 우선 변형이 필요하면 기록해둘 값.
 
-🧰 산출물: `result/*flickr_CONV_noGlobalGate*`, `docs/slot_role_alignment_flickr25k_noGate.json`, `logs/flickr_CONV_noGlobalGate.log`.
+🧰 산출물: `result/*flickr_CONV_noGlobalGate*`, `result/analysis/slots/semantics/slot_role_alignment_flickr25k_noGate.json`, `logs/flickr_CONV_noGlobalGate.log`.
 
 ---
 
@@ -7062,7 +10556,7 @@ pattern (17.0/0.619, 16.4/0.506, 50.0/0.245) but n=3; the next step must be an i
 geometry and checks whether ρ_z and ρ_codebook move together.
 
 🧰 **New:** `scripts/extract_z_prequant.py` (forward-pre-hook capture; `Z_SPLIT`, `Z_MAX`, `Z_BLOCKS`),
-`scripts/z_geometry_analysis.py`. **Output:** `docs/z_geometry.json`.
+`scripts/z_geometry_analysis.py`. **Output:** `result/analysis/codebook/geometry/z_geometry.json`.
 
 📌 **Sampling note (methodological).** z extraction is **I/O bound, not compute bound** (GPU at 0%): the
 feature caches are 36–57 GB memory-mapped arrays. Scattered index sampling made it ~90× slower
@@ -7126,7 +10620,7 @@ scene_type은 압도적 저차원(eff_rank 58.5, 다음이 111.2)이고 모든 �
 2. **원인 귀속이 정정된다.** 2026-07-19 "모든 local slot이 global caption과 가장 잘 정렬 = 모델이 global을 퍼뜨림"이라는 해석은 **열 방향에 한해 틀렸다**. 행 방향(global code slot이 다른 slot보다 잘 조직함)은 별개 문제이며 gate ablation(2026-07-20)에서 gate 원인이 아님이 확인됐다.
 3. **논문에 쓸 수 있는 새 문장**: "우리 코드는 6개 caption 차원 **전부**에서 동일 예산 flat 분할보다 1.4~1.6× 잘 조직한다"(orthogonality·역할 배정을 주장하지 않고 성립).
 
-🧰 산출물: `scripts/caption_column_effect.py`, `docs/caption_column_effect_flickr25k.json`, `logs/caption_column_effect.log`.
+🧰 산출물: `scripts/caption_column_effect.py`, `result/analysis/text/caption_column_effect_flickr25k.json`, `logs/caption_column_effect.log`.
 
 ---
 
@@ -7233,7 +10727,7 @@ train and db are disjoint — but MSCOCO's codebook ρ was verified identical on
 statistics, independent of label mix), unlike the prototype analyses which use block-strided sampling.
 
 🧰 **New:** `scripts/text_target_dynamic_range.py`, `scripts/routing_selectivity.py`.
-**Outputs:** `docs/text_target_dynamic_range.json`, `docs/routing_selectivity.json`.
+**Outputs:** `result/analysis/text/text_target_dynamic_range.json`, `result/analysis/routing/routing_selectivity.json`.
 
 **Note:** no 4-axis compositional analysis — diagnostic entry, no model variant trained.
 
@@ -7280,7 +10774,7 @@ raw 일치율 0.074 vs 우연 0.084 — **우연 이하**. code slot 0(global)�
 4. 교사 측은 train 내부(캡션이 train에만 존재), 코드 측은 held-out test. 두 측의 평가 범위가 다르다.
 5. flat baseline(CIBHash/CIMON/MLS3RDUH) 대조는 **미실행** — CUB baseline은 체크포인트만 있고 코드 추출물이 없다. 경계 파괴 대조가 대체 역할을 하지만, camera-ready 전 추출 권장.
 
-🧰 산출물: `scripts/cub_per_slot_role.py`, `docs/cub_per_slot_role.json`, `logs/cub_per_slot_role.log`.
+🧰 산출물: `scripts/cub_per_slot_role.py`, `result/analysis/slots/semantics/cub_per_slot_role.json`, `logs/cub_per_slot_role.log`.
 
 ---
 
@@ -7371,8 +10865,8 @@ while lowering instance-discrimination pressure — which is exactly the follow-
 
 🧰 New: `scripts/run_amplifier_intervention.sh`, `scripts/analyse_amplifier_cells.sh`; `CIBNT` env var in
 `scripts/train_flickr25k_v185_bidirTokenPrune05_clip.sh`.
-Outputs: `docs/amplifier_z_geometry.json`, `docs/amplifier_codebook_alignment.json`,
-`docs/amplifier_z_flickr.json`. Result dirs `result/260720+*_AMPL_cb*`.
+Outputs: `result/analysis/codebook/geometry/amplifier_z_geometry.json`, `result/analysis/codebook/alignment/amplifier_codebook_alignment.json`,
+`result/analysis/codebook/geometry/amplifier_z_flickr.json`. Result dirs `result/260720+*_AMPL_cb*`.
 
 **Note:** the 4-axis compositional analysis is superseded here by the ρ/eff_rank/DNA-uniq/mAP@R panel, which
 is the axis set this trade-off is defined on; NMI is excluded for the reasons in the 2026-07-19 entry.
@@ -7449,7 +10943,7 @@ if PSOT transfers there it is a real mechanism rather than a Flickr artefact.
 
 🧰 New: `scripts/run_tradeoff_experiments.sh`, `scripts/run_psot_followup.sh`; `LBU`/`SLA` env vars in
 `scripts/train_flickr25k_v185_bidirTokenPrune05_clip.sh`, `SLA` in `scripts/train_mscoco_F2_sweep_clip.sh`.
-Outputs: `docs/tradeoff_z_geometry.json`, `docs/tradeoff_codebook_alignment.json`, `docs/tradeoff_routing.json`.
+Outputs: `result/analysis/codebook/geometry/tradeoff_z_geometry.json`, `result/analysis/codebook/alignment/tradeoff_codebook_alignment.json`, `result/analysis/routing/tradeoff_routing.json`.
 
 **Note:** the 4-axis compositional analysis is superseded by the ρ/eff_rank/DNA-uniq/mAP@R panel that this
 trade-off is defined on; NMI is excluded per the 2026-07-19 entry.
@@ -7502,7 +10996,7 @@ C_global 텍스트와의 코사인으로 상위 K% 패치만 남기는 공간 �
 
 ⚠️ **이 sweep의 한계.** 21개 모델이 여러 축에서 동시에 다르다(K, fgMask, gate, whiten, crop, 손실 가중). 상관 분석이며 인과가 아니고, **강한 주장을 반증할 수는 있어도(후보 1) 약한 효과를 확립할 수는 없다**(후보 2·3). fgMask를 단일 delta로 검정하려면 통제된 A/B 2런이 필요하다.
 
-🧰 산출물: `docs/cub_sharpness/*.json` (21개), `logs/cub_sharpness_sweep.log`.
+🧰 산출물: `result/analysis/slots/bird_sharpness/*.json` (21개), `logs/cub_sharpness_sweep.log`.
 
 ### ⚠️ 2026-07-20 정정 — 위 sweep 분석은 **부분 표본(21/60)** 이었다
 
@@ -7594,7 +11088,7 @@ CUB 200종 분류 정확도(centroid, split-half, chance 0.5%):
 3. **캡션 균형 개선(v7)이 역할 타당성을 올리지 않았다** → 캡션 품질도 병목이 아니다. 라우팅·K·fgMask에 이어 **네 번째 후보 배제**.
 4. 관측된 부수 사항: Flickr에서 색상 어휘(white/blue/green/black)가 **모든 slot 최빈어**에 등장 — 색은 어디서나 서술되므로 slot 특화를 희석할 수 있다. 미검정.
 
-🧰 산출물: `docs/cub_v7role/*.json` (13개), 진단 코드는 본 로그 내 인라인.
+🧰 산출물: `result/analysis/slots/bird_roles/*.json` (13개), 진단 코드는 본 로그 내 인라인.
 
 ### 2026-07-20 추가 — "CLIP encoder가 캡션 품질을 흐리는가?" → **흐리지만, whitening이 이미 복구한다**
 
@@ -7715,7 +11209,7 @@ own. The MSCOCO null is the more robust of the two results (three quantities all
 miss), but neither has seed replication, and the Flickr plateau's −0.01 mAP is close to what a seed sweep
 could absorb.
 
-🧰 Outputs: `docs/psot_grid_alignment.json`, `docs/psot_mscoco_alignment.json`.
+🧰 Outputs: `result/analysis/codebook/alignment/psot_grid_alignment.json`, `result/analysis/codebook/alignment/psot_mscoco_alignment.json`.
 Result dirs `result/260720+{flickr25k,mscoco}*PSOT_la*`.
 
 **Note:** no 4-axis compositional analysis — the ρ/eff_rank/DNA-uniq/mAP@R panel is the axis set this
@@ -7800,9 +11294,9 @@ whitening 후 **47.3% vs 47.1% — 차이 없음**. SigLIP2가 raw eff_rank는 �
 
 > ⚠️ **SUPERSEDED (2026-07-21).** The reported headline numbers are the **post-bio-projection** values in the Current State snapshot and the 2026-07-21 bio-projection entries. The numbers in this entry predate one or more paper invariants (P0 selection / DNA-space evaluation / bio-constraint projection) and are kept as the historical record only.
 
-**Gap this closes.** Stage 1 (`scripts/run_baselines_p0_stage1.sh`) retrained cibhash/cimon/mls3rduh × 4 datasets at 36-bit on the optimization-train 90% and dumped 12 checkpoints each (`params_baseline/260718/{method}_{ds}_clip_P0s1_unsup60/epoch_XXX.pth`). But those runs' `result_baseline/260718/.../eval_epoch_*.json` contain **only test** metrics — E* could not be read off them without leaking test into the selection. The earlier `docs/baseline_val_select/` selection did use val, but scored checkpoints from the **100%-train** runs, so its "val" rows were in-sample.
+**Gap this closes.** Stage 1 (`scripts/run_baselines_p0_stage1.sh`) retrained cibhash/cimon/mls3rduh × 4 datasets at 36-bit on the optimization-train 90% and dumped 12 checkpoints each (`params_baseline/260718/{method}_{ds}_clip_P0s1_unsup60/epoch_XXX.pth`). But those runs' `result/result_baseline/260718/.../eval_epoch_*.json` contain **only test** metrics — E* could not be read off them without leaking test into the selection. The earlier `baseline/result/validation/` selection did use val, but scored checkpoints from the **100%-train** runs, so its "val" rows were in-sample.
 
-**What was added.** `scripts/baseline_val_select_p0.py`: rebuilds each baseline head from the config stored inside its checkpoint, carves the split with the *imported* `val_split.carve_val_indices(labels, 0.1, 42)` (never reimplemented), extracts `sign(encoder(cached_feat))` via the same `_extract_codes` that produced the test numbers, and scores **val_query vs opt-train DB** with `evaluate_retrieval_model(..., map_at_r=MAP_AT_R_BY_DATASET[ds])`. E* = argmax val mAP@R. The reported cell is then the **existing 100%-train run's** `result_baseline/260714/.../eval_epoch_{E*}.json` test mAP@R — mirroring our own stage 2 (refit on 100%, stop at E*). All 12 E* had their 100%-train eval present; nothing substituted.
+**What was added.** `scripts/baseline_val_select_p0.py`: rebuilds each baseline head from the config stored inside its checkpoint, carves the split with the *imported* `val_split.carve_val_indices(labels, 0.1, 42)` (never reimplemented), extracts `sign(encoder(cached_feat))` via the same `_extract_codes` that produced the test numbers, and scores **val_query vs opt-train DB** with `evaluate_retrieval_model(..., map_at_r=MAP_AT_R_BY_DATASET[ds])`. E* = argmax val mAP@R. The reported cell is then the **existing 100%-train run's** `result/result_baseline/260714/.../eval_epoch_{E*}.json` test mAP@R — mirroring our own stage 2 (refit on 100%, stop at E*). All 12 E* had their 100%-train eval present; nothing substituted.
 
 **Split identity verified**, not assumed: for CIFAR10 the baseline loader passes a one-hot `[N,10]` matrix while `train_siglip2.py` passes the `[N]` integer `targets`; `carve_val_indices` argmaxes the one-hot, so both take the same branch on the same class ids. Checked directly — `ImgRtvCIFAR10(mode='train').targets` equals `CachedFeatureDataset(...).labels.argmax(1)` element-wise (both go through `get_idx_for_uniform_sampling(ds,10,500)`, seed 0), and the resulting `val_idx` arrays are identical. Multi-label datasets take the seeded-shuffle branch and match trivially.
 
@@ -7831,7 +11325,7 @@ Max regret 0.005. Val curves are monotone or single-peaked in every cell (MLS3RD
 
 ### Diagnostic 2 — in-sample val vs held-out val (what the leak was worth)
 
-Old = `docs/baseline_val_select/` (checkpoints from 100%-train runs, val rows in-sample). New = this run (checkpoints from 90%-train runs, val genuinely held out).
+Old = `baseline/result/validation/` (checkpoints from 100%-train runs, val rows in-sample). New = this run (checkpoints from 90%-train runs, val genuinely held out).
 
 | pair | old E* | old test | new E* | new test | Δ |
 |---|---:|---:|---:|---:|---:|
@@ -7846,7 +11340,7 @@ E* moved in 3/12 cells; every move costs the baseline a little (−0.001 to −0
 
 **Note:** no compositional analysis (NMI / B0-B1-B2 / drop grids) for this entry — these are external binary-hashing baselines with no codon/DNA structure, so the 4-axis protocol does not apply.
 
-🧰 New: `scripts/baseline_val_select_p0.py`, `docs/baseline_p0_stage2.json` (per-epoch val curve + E* + test source path per pair), `docs/baseline_p0_stage2.md`, `docs/baseline_p0_stage2_partial/*.json`, `logs/p0s2_*.log`.
+🧰 New: `scripts/baseline_val_select_p0.py`, `baseline/result/validation/baseline_p0_stage2.json` (per-epoch val curve + E* + test source path per pair), `baseline/docs/validation/baseline_p0_stage2.md`, `baseline/result/validation/refit/*.json`, `logs/p0s2_*.log`.
 
 ✅ **Verdict: adopt.** These are the baseline numbers of record for the paper. Ours and theirs now share: same features (CLIP), same 36 bits, same splits, same 10%/seed-42 carve, same 5-epoch cadence, same val-selection metric, same "refit on 100%, stop at E*" stage 2.
 
@@ -7857,7 +11351,7 @@ E* moved in 3/12 cells; every move costs the baseline a little (−0.001 to −0
 > ⚠️ **SUPERSEDED (2026-07-21).** The reported headline numbers are the **post-bio-projection** values in the Current State snapshot and the 2026-07-21 bio-projection entries. The numbers in this entry predate one or more paper invariants (P0 selection / DNA-space evaluation / bio-constraint projection) and are kept as the historical record only.
 
 The `(slot, code) -> concept` held-out decoding experiment (REQUIRED_EXPERIMENTS §2) previously ran its
-flat-hash chunk control on Flickr25k only, because only `result_baseline/260527/*_flickr25k_clip_unsup60/`
+flat-hash chunk control on Flickr25k only, because only `result/result_baseline/260527/*_flickr25k_clip_unsup60/`
 had saved code extractions. MSCOCO's `260529` dirs held db+query but no train (and MSCOCO train is
 **disjoint** from its DB, so it cannot be sliced out), and NUS-WIDE had no baseline extraction at all.
 This entry closes both gaps, so the §2.9 control now exists on every multi-label dataset in the paper.
@@ -7865,7 +11359,7 @@ This entry closes both gaps, so the §2.9 control now exists on every multi-labe
 ### Setup
 
 Baseline codes were re-extracted from the **100 %-train runs** (`params_baseline/260714/`) at the
-**P0-selected epoch E\*** taken from `docs/baseline_p0_stage2.json` — i.e. the same checkpoint that
+**P0-selected epoch E\*** taken from `baseline/result/validation/baseline_p0_stage2.json` — i.e. the same checkpoint that
 produces the retrieval number of record for each cell, so the decoding control and the mAP@R table
 describe the same model.
 
@@ -7935,14 +11429,14 @@ artefact, and the codon-vs-chunk comparison is at equal alphabet size (64 = 64).
   is therefore *not* explained by using more effective symbols; it uses roughly a third as many.
 
 🧰 New: `scripts/baseline_extract_splits.py` (any split incl. `train`, all 5 datasets, rebuilds the head
-from the ckpt state dict); `result_baseline/260719/{cibhash,cimon,mls3rduh}_{mscoco,nuswide}_clip_decodectl/`
-(gitignored); regenerated `docs/heldout_decoding_{mscoco,nuswide}.json` (now with the 3 chunk controls).
+from the ckpt state dict); `result/result_baseline/260719/{cibhash,cimon,mls3rduh}_{mscoco,nuswide}_clip_decodectl/`
+(gitignored); regenerated `result/analysis/decoding/heldout_decoding_{mscoco,nuswide}.json` (now with the 3 chunk controls).
 Modified: `scripts/heldout_codon_decoding.py` — baseline train-side pool now prefers the baseline's own
 `extract_train.npz` when present, falling back to `extract_db.npz` otherwise. Flickr25k re-run is
 byte-identical to the previously committed JSON, so the change is a pure extension.
 
-**Caveat.** The Flickr25k chunk controls in `docs/heldout_decoding_flickr25k.json` still come from the
-older `result_baseline/260527/` extraction at **epoch 059** for all three methods, not at their P0 E\*
+**Caveat.** The Flickr25k chunk controls in `result/analysis/decoding/heldout_decoding_flickr25k.json` still come from the
+older `result/result_baseline/260527/` extraction at **epoch 059** for all three methods, not at their P0 E\*
 (cibhash 4, cimon 49, mls3rduh 59). MLS3RDUH matches; cibhash and cimon do not. For strict cross-dataset
 consistency the Flickr controls should be re-extracted at E\* with the same script before the table goes
 into the paper — the decoding control is not very epoch-sensitive, but the mismatch should not survive
@@ -8064,8 +11558,8 @@ target gain). The paper should say so explicitly rather than implying a role dec
 
 🧰 **New:** `scripts/slot_role_analysis.py` (both analyses; `--distinctive_ratio` for the vocabulary
 confound check; `--caption_jsonl` optional so (B) runs without captions).
-**Outputs:** `docs/slot_role_flickr25k.json` (plain vocab), `docs/slot_role_flickr25k_distinctive.json`
-(distinctive vocab — the reported one), `docs/slot_role_{mscoco,nuswide}.json` (B only).
+**Outputs:** `result/analysis/slots/semantics/slot_role_flickr25k.json` (plain vocab), `result/analysis/slots/semantics/slot_role_flickr25k_distinctive.json`
+(distinctive vocab — the reported one), `result/analysis/slots/semantics/slot_role_{mscoco,nuswide}.json` (B only).
 
 **Note:** no 4-axis compositional analysis (NMI / B0-B1-B2 / drop grids) — these two analyses *are*
 compositional-structure measurements and supersede the NMI axis, which the 2026-07-19 findings document
@@ -8127,7 +11621,7 @@ ours 선택 epoch: Flickr 4, NUS-WIDE 4, CIFAR-10 14, MS-COCO 24.
 
 🔎 **실패의 형태가 원인을 지목한다.** 모든 local slot 이 자기 caption 이 아니라 **global·scene caption 과 가장 잘 정렬**된다. 이는 `q_conditioned_local = q_local + sigmoid(gate)·q_global`(학습된 gate **0.993**×5)가 만들 패턴 그대로다. → `--disable_global_gate` ablation 진행 중, 비교 지표는 **상호작용 대각 우위(+0.0052)** 와 **열 rank-1(1/6)**.
 
-🧰 산출물: `scripts/slot_role_alignment.py`, `docs/slot_role_alignment_flickr25k.json`, `result/*_CONV*`(4개), `docs/baseline_val_select/*.json`.
+🧰 산출물: `scripts/slot_role_alignment.py`, `result/analysis/slots/semantics/slot_role_alignment_flickr25k.json`, `result/*_CONV*`(4개), `baseline/result/validation/*.json`.
 
 ---
 
@@ -8255,8 +11749,8 @@ requires a forward pass (modest GPU) and is the next step. Adding a codebook met
 distillation, text-anchored codewords) before knowing this risks stacking a term that fights the encoder.
 
 🧰 New: `scripts/codebook_semantic_alignment.py`, `scripts/teacher_slot_separability.py`.
-Outputs: `docs/codebook_alignment_mscoco.json`, `docs/codebook_alignment_crossdataset.json`,
-`docs/teacher_slot_separability.json`.
+Outputs: `result/analysis/codebook/alignment/codebook_alignment_mscoco.json`, `result/analysis/codebook/alignment/codebook_alignment_crossdataset.json`,
+`result/analysis/text/teacher_slot_separability.json`.
 
 **Note:** no 4-axis compositional analysis — this entry *is* a compositional-structure analysis and supersedes
 the NMI axis for the reasons above.
@@ -8435,7 +11929,7 @@ Design points: mid-eval became **query-vs-db** (disjoint val_query vs opt-train)
 
 🟢 **Verdict: 4-base codon is a Pareto improvement** — higher mAP@R, higher DNA-uniqueness, collision structurally resolved, SOTA on both K=128 datasets at matched budget. Strong candidate for the paper's main configuration (resolves the §5 collision limitation).
 
-🧰 Baseline 48-bit dirs: `result_baseline/*/{method}_{flickr25k,mscoco}_clip_48bit_unsup60/`.
+🧰 Baseline 48-bit dirs: `result/result_baseline/*/{method}_{flickr25k,mscoco}_clip_48bit_unsup60/`.
 
 ---
 
@@ -8644,7 +12138,7 @@ Ours 🥇 SOTA: mAP@1000 0.9067 (+0.0058 vs best baseline)
 
 🔑 **Metric changes the MSCOCO story.** In full mAP Ours led MSCOCO by +0.025; under mAP@5000 CIBHash's near-perfect-unique flat hash gives sharp top-5000 precision and edges us by +0.0013 (statistical tie). CIBHash also benefits most from best-epoch selection (early-peak: NUS-WIDE ep9, CIFAR10 ep14, MSCOCO ep54, Flickr ep4). On the compositional axes (NMI, B0/B1/B2) Ours remains far ahead everywhere (baselines are flat hashes with no slots).
 
-🧰 **Artifacts.** `docs/comparison_4dataset_mapr_2026-07-14.json`; baseline dirs `result_baseline/*/{method}_{dataset}_clip_mapr_unsup60/` (with extract npz saved for recompute).
+🧰 **Artifacts.** `result/analysis/retrieval/comparison_4dataset_mapr_2026-07-14.json`; baseline dirs `result/result_baseline/*/{method}_{dataset}_clip_mapr_unsup60/` (with extract npz saved for recompute).
 
 ---
 
@@ -8741,7 +12235,7 @@ Ours-F2 SOTA: +0.0075 vs best baseline
 
 ⚖️ **Decision open.** Full whole-image unification (clean structural story, MSCOCO 2nd) vs keep Flickr/MSCOCO on FAIRrank (MSCOCO tied, but training paradigm differs across datasets). Small numeric gap either way.
 
-🧰 **Scripts.** `scripts/train_flickr25k_F2_wholeimg_meanpool_clip.sh`, `scripts/train_mscoco_F2_wholeimg_meanpool_clip.sh`. Result dirs `260714+...F2_WHOLEIMG_meanpool...`. `docs/comparison_wholeimg_unified_mapr_2026-07-14.json`.
+🧰 **Scripts.** `scripts/train_flickr25k_F2_wholeimg_meanpool_clip.sh`, `scripts/train_mscoco_F2_wholeimg_meanpool_clip.sh`. Result dirs `260714+...F2_WHOLEIMG_meanpool...`. `result/analysis/retrieval/comparison_wholeimg_unified_mapr_2026-07-14.json`.
 
 ---
 
@@ -9184,9 +12678,9 @@ CIMON/MLS3RDUH are near-monotone (best ≈ final, gain ≤ +0.004). This is a pa
 📋 **NUS-WIDE setup recap.** 10,500 balanced trainset (500/tag×21, refilled), Qwen3-VL PROMPT_V4 (0 parse fail), CLIP cache over 193,734 DB images, v185 unified architecture (bidirectional 0.5/0.5, K=128, Flickr weights). N=193,734 DB, unique 0.169.
 
 🧰 **Artifacts.**
-- `docs/comparison_4dataset_bestep_2026-07-13.json` — full best-epoch table (mAP/P@k/AUC-PR per method-dataset).
-- `docs/nuswide_baseline_bestep_2026-07-13.json` — NUS-WIDE baseline best-epoch metrics.
-- Baseline ep5 result dirs: `result_baseline/260713/{method}_{dataset}_clip_ep5_unsup60/` (+ `_nuswide_clip_unsup60`).
+- `result/analysis/retrieval/comparison_4dataset_bestep_2026-07-13.json` — full best-epoch table (mAP/P@k/AUC-PR per method-dataset).
+- `baseline/result/retrieval/nuswide_baseline_bestep_2026-07-13.json` — NUS-WIDE baseline best-epoch metrics.
+- Baseline ep5 result dirs: `result/result_baseline/260713/{method}_{dataset}_clip_ep5_unsup60/` (+ `_nuswide_clip_unsup60`).
 - Ours NUS-WIDE: `result/260713+nuswide_...v185_bidir_v0.5_t0.5_K128...`
 
 🔭 **Follow-ups.**
@@ -9515,10 +13009,10 @@ Baseline flat hashes cluster near random-partition NMI (0.19–0.41). Ours 0.55�
 - **Compositional interpretability** (NMI + B0/B1/B2 lift) available ONLY on Ours — baselines have no slot concept.
 
 🧰 **Artifacts.**
-- `docs/COMPARISON_unsup_baselines_2026-07-11.md` — full comparison document.
-- `docs/baseline_db_unique_2026-07-11.json` — recomputed DB-unique for Flickr / MSCOCO baselines.
+- `baseline/docs/comparison/COMPARISON_unsup_baselines_2026-07-11.md` — full comparison document.
+- `baseline/result/retrieval/baseline_db_unique_2026-07-11.json` — recomputed DB-unique for Flickr / MSCOCO baselines.
 - `scripts/run_unsup_baselines_cifar10.sh` — CIFAR10 baseline launcher (CIBHash / CIMON / MLS3RDUH on GPUs 3/4/5).
-- Result dirs: `result_baseline/260711/{cibhash,cimon,mls3rduh}_cifar10_clip_unsup60/`.
+- Result dirs: `result/result_baseline/260711/{cibhash,cimon,mls3rduh}_cifar10_clip_unsup60/`.
 
 🔭 **Follow-ups.**
 1. Re-run CIFAR10 baselines with `--save_code` to enable NMI + DB-unique.
@@ -9567,16 +13061,16 @@ Precision + Recall at k 를 모든 12개 method-dataset 조합 (Ours + CIBHash +
 🟢 **Paper narrative**: "**Ours 는 deep-rank retrieval SOTA (mAP), CIBHash 는 shallow-rank sharp (top-1000 PR)**" 이라는 정직한 trade-off 표현 → 우리 강점을 왜곡 없이 서술.
 
 🧰 **Artifacts (PR-curve).**
-- `docs/pr_curve_data_2026-07-11.json` — 12개 method-dataset PR 원본 데이터.
-- `docs/pr_curve_auc_2026-07-11.json` — 각 조합 AUC-PR.
-- `docs/pr_curves_unsup_baselines_2026-07-11.png` — 3-panel PR curve (recall vs precision).
-- `docs/pr_at_k_curves_2026-07-11.png` — 6-panel P@k / R@k vs k (log-scale).
+- `result/analysis/retrieval/pr_curve_data_2026-07-11.json` — 12개 method-dataset PR 원본 데이터.
+- `result/analysis/retrieval/pr_curve_auc_2026-07-11.json` — 각 조합 AUC-PR.
+- `docs/paper_draft/figures/pr_curves_unsup_baselines_2026-07-11.png` — 3-panel PR curve (recall vs precision).
+- `docs/paper_draft/figures/pr_at_k_curves_2026-07-11.png` — 6-panel P@k / R@k vs k (log-scale).
 
 ---
 
 ### Part 2 — Qualitative interpretability 제안 (3가지 방법)
 
-Compositional code (Ours) vs flat 36-bit hash (baseline) 의 interpretability 차이를 시각적으로 보이는 3가지 방법 설계. 완전한 제안 은 `docs/QUALITATIVE_INTERPRETABILITY_PROPOSAL_2026-07-11.md` 참고.
+Compositional code (Ours) vs flat 36-bit hash (baseline) 의 interpretability 차이를 시각적으로 보이는 3가지 방법 설계. 완전한 제안 은 `docs/paper_draft/QUALITATIVE_INTERPRETABILITY_PROPOSAL_2026-07-11.md` 참고.
 
 **Method A — Per-slot Codeword Atlas (1순위 추천).**
 - Ours: (slot m, codeword k) 조합 별로 라우팅되는 이미지 8-16장 grid.
@@ -9600,7 +13094,7 @@ Compositional code (Ours) vs flat 36-bit hash (baseline) 의 interpretability �
 📎 **다음 tick 목표**: Method A + C 구현. Flickr champion 위에서 시연 후 3-dataset (Flickr, MSCOCO, CIFAR10) 적용.
 
 🧰 **Artifacts (proposal).**
-- `docs/QUALITATIVE_INTERPRETABILITY_PROPOSAL_2026-07-11.md` — 완전 제안.
+- `docs/paper_draft/QUALITATIVE_INTERPRETABILITY_PROPOSAL_2026-07-11.md` — 완전 제안.
 
 ---
 
@@ -9712,8 +13206,8 @@ Delta vs MSCOCO v180B (K=128): `--lambda_codeword_codon_sinkhorn 0.0 → 0.1`. K
 🏆 **AUC-PR 2/3 wins (Flickr, CIFAR10).** MSCOCO 만 CIBHash 우세 (−0.002). mAP 은 여전히 3/3 SOTA.
 
 🧰 **Artifacts.**
-- `docs/pr_curve_data_v2_2026-07-11.json` — updated PR data.
-- `docs/pr_curves_unsup_baselines_v2_2026-07-11.png` — updated 3-panel plot.
+- `result/analysis/retrieval/pr_curve_data_v2_2026-07-11.json` — updated PR data.
+- `docs/paper_draft/figures/pr_curves_unsup_baselines_v2_2026-07-11.png` — updated 3-panel plot.
 - Result dirs (all 3 cells): result/260711+...
 - Scripts: `scripts/train_flickr25k_v185_bidirTokenPrune05_clip.sh`, `scripts/train_cifar10_flickrChamp_ccs01_clip.sh`, `scripts/train_mscoco_v180B_ccs01_clip.sh` (last discarded).
 
@@ -12466,7 +15960,7 @@ Under C2, four of five local anatomy slots (cb2, cb3, cb4, cb5) become informati
 🧰 **Code and artefacts (already in repo from earlier commits):**
 - [baseline/base_model.py](baseline/base_model.py) (commit 44ee756) — `CUB_200` registered in `NUM_CLASS=200` / `MULTI_LABEL=False` / `DEFAULT_CACHE_DIR=./cache/cub200_clip`.
 - [scripts/run_unsup_baselines_cub.sh](scripts/run_unsup_baselines_cub.sh) — orchestrator for parallel launch on three GPUs.
-- Result dirs: `result_baseline/260622/{cibhash,cimon,mls3rduh}_cub200_unsup60/eval_epoch_059.json` (mAP / P@k / R@k). Checkpoints: `params_baseline/260622/{...}/epoch_059.pth` (single Linear 512 → 36 per method).
+- Result dirs: `result/result_baseline/260622/{cibhash,cimon,mls3rduh}_cub200_unsup60/eval_epoch_059.json` (mAP / P@k / R@k). Checkpoints: `params_baseline/260622/{...}/epoch_059.pth` (single Linear 512 → 36 per method).
 
 🔭 **Follow-ups.**
 1. **Re-position paper CUB section** around compositional/interpretability axes (B1, per-codebook drop, DNA codon structure). Move CUB retrieval to a side-table with honest baseline comparison.
@@ -16628,7 +20122,7 @@ as the canonical text source.
 - Prompt: hardcoded in `tools/v5_small_scale_test.py`.
 - Generated captions: `cache/flickr25k_qwen_v5_smoke.jsonl` (50
   records with both V4 baseline and V5 outputs).
-- Summary: `docs/v5_small_scale_summary.json`
+- Summary: `result/analysis/text/v5_small_scale_summary.json`
   (full cos matrix + per-axis stats).
 
 ---
@@ -18010,7 +21504,7 @@ its codeword into their codon heads. This is exactly the
   — model, extract_db/query.npz, evaluation_siglip2_base.json,
   pairwise_nmi.json, codebook_drop_ablation.json,
   viz_routing_heatmap.png, viz_codebook_tsne.png.
-- `docs/nmi_v92a_combined.json` (v92a + v91a-CLIP).
+- `result/analysis/codebook/dependence/nmi_v92a_combined.json` (v92a + v91a-CLIP).
 - Implementation: `config.py` argparse exposure of two existing
   flags. No model/loss changes.
 
@@ -18201,11 +21695,11 @@ by K=128 on every metric.
   — model, extract_db/query.npz, evaluation_siglip2_base.json,
   pairwise_nmi.json, codebook_drop_ablation_subset1000.json,
   viz_routing_heatmap.png, viz_codebook_tsne.png.
-- `result_baseline/260529/{cibhash,cimon,mls3rduh}_mscoco_clip_unsup60/`
+- `result/result_baseline/260529/{cibhash,cimon,mls3rduh}_mscoco_clip_unsup60/`
   — config.json, eval_epoch_059.json, extract_db/query.npz,
   pairwise_nmi.json, codebook_drop_ablation_subset1000.json.
 - `params_baseline/260529/{...}/epoch_059.pth` — trained weights.
-- Combined NMI: `docs/nmi_mscoco_clip_combined.json` (v91a K=64 +
+- Combined NMI: `result/analysis/codebook/dependence/nmi_mscoco_clip_combined.json` (v91a K=64 +
   3 CLIP baselines; K=128 separate file in result dir).
 
 ### Suggested follow-up
@@ -18442,8 +21936,8 @@ text adapter). v91a remains canonical on CLIP backbone only.
 - `result/260528+flickr25k_setting1_v91a_siglip_textHash_005+bs+64+e+60+proj_lr+0.001/`
   — same artifact set for SigLIP-Flickr DISCARDED run.
 - Combined NMI tables:
-  - `docs/nmi_mscoco_v91a_clip_combined.json` (mscoco_v91a-CLIP vs mscoco_v81a)
-  - `docs/nmi_v91a_siglip_combined.json` (v91a-SigLIP vs v81a-SigLIP vs v88a-SigLIP)
+  - `result/analysis/codebook/dependence/nmi_mscoco_v91a_clip_combined.json` (mscoco_v91a-CLIP vs mscoco_v81a)
+  - `result/analysis/codebook/dependence/nmi_v91a_siglip_combined.json` (v91a-SigLIP vs v81a-SigLIP vs v88a-SigLIP)
 
 ### Suggested follow-up
 
@@ -18688,7 +22182,7 @@ global channel learned a near-bijective text-image map.
   - `compositional_eval.json`, `codebook_drop_ablation.json`,
     `pairwise_nmi.json`, `codebook_grids/` (30 PNG), `model_state_dict.pth`,
     `extract_db.npz`, `extract_query.npz`.
-- Combined NMI: `docs/nmi_v91a_combined.json` (v88a-CLIP, v90a, v91a).
+- Combined NMI: `result/analysis/codebook/dependence/nmi_v91a_combined.json` (v88a-CLIP, v90a, v91a).
 - Image-Text DNA agreement: measured directly in the post-analysis
   notebook; reported above.
 - Implementation: `config.py` (`--lambda_text_hash`),
@@ -18851,7 +22345,7 @@ mAP.
 - Result dir: `result/260528+flickr25k_setting1_v90b_v88aCLIP_wasserstein_020+bs+64+e+60+proj_lr+0.001/`
   - `compositional_eval.json`, `codebook_drop_ablation.json`,
     `pairwise_nmi.json`, `codebook_grids/`.
-- Combined NMI for sweep: `docs/nmi_v90_sweep_combined.json`
+- Combined NMI for sweep: `result/analysis/codebook/dependence/nmi_v90_sweep_combined.json`
   (v88a-CLIP, v90a, v90b).
 - No code changes; only `--lambda_wasserstein 0.20`.
 
@@ -19003,7 +22497,7 @@ distance distribution).
 - Result dir: `result/260528+flickr25k_setting1_v90a_v88aCLIP_wasserstein_010+bs+64+e+60+proj_lr+0.001/`
   - `compositional_eval.json`, `codebook_drop_ablation.json`,
     `pairwise_nmi.json`, `codebook_grids/` (30 PNG).
-- Combined NMI: `docs/nmi_v90a_combined.json` (v88a-CLIP vs v90a).
+- Combined NMI: `result/analysis/codebook/dependence/nmi_v90a_combined.json` (v88a-CLIP vs v90a).
 - Implementation: no code changes; only `--lambda_wasserstein 0.10`
   differs from v88a-CLIP.
 
@@ -19361,7 +22855,7 @@ This is the first variant in our series to:
   `result/260527+flickr25k_setting1_v88a_clip_maclPaired_alpha05+bs+64+e+60+proj_lr+0.001/`
   - `compositional_eval.json`, `codebook_drop_ablation.json`,
     `pairwise_nmi.json`, `codebook_grids/` (30 PNG).
-- Combined NMI matrix: `docs/nmi_v88a_clip_combined.json`.
+- Combined NMI matrix: `result/analysis/codebook/dependence/nmi_v88a_clip_combined.json`.
 - Implementation: identical to v88a; only
   `--backbone_type clip --clip_backbone openai/clip-vit-base-patch16
    --siglip2_feature_cache_dir flickr25k_clip_v4plus --d_model 768`
@@ -19633,7 +23127,7 @@ positive-alignment objective.
   - `pairwise_nmi.json` (6×6 NMI matrix)
   - `codebook_grids/` (30 PNG)
 - Combined NMI (v62b/v79c/v81a/v87a/v88a):
-  `docs/nmi_v88a_combined.json`
+  `result/analysis/codebook/dependence/nmi_v88a_combined.json`
 - Implementation: `config.py` (`--ntxent_macl_alpha`, `--ntxent_macl_a0`),
   `loss_siglip2.py` (constructor, function signature, per-cb loop
   with multiplicative T_eff, caller in `forward`).
@@ -19799,7 +23293,7 @@ unaffected by the upgrade.
    v81a-CLIP** — verify the structural "6 active codebooks with
    graded contribution" claim transfers cross-backbone. Compare
    directly against the v81a SigLIP2 compositional analysis
-   (`docs/nmi_v81a_combined.json`).
+   (`result/analysis/codebook/dependence/nmi_v81a_combined.json`).
 
 ### Artifacts
 
@@ -20078,7 +23572,7 @@ modulation of cumulative-probability thresholds.
   - `codebook_drop_ablation.json` (per-cb ΔmAP, P@k)
   - `pairwise_nmi.json` (6×6 NMI matrix)
   - `codebook_grids/` (30 PNG)
-- Combined NMI: `docs/nmi_v87a_combined.json` (v62b/v79c/v81a/v87a).
+- Combined NMI: `result/analysis/codebook/dependence/nmi_v87a_combined.json` (v62b/v79c/v81a/v87a).
 - Implementation: `config.py:--ntxent_hard_neg_alpha`,
   `loss_siglip2.py:597-624`.
 
@@ -20231,11 +23725,11 @@ further at minimal information cost.
   - `params_baseline/260527/cimon_flickr25k_clip_unsup60/epoch_059.pth`
   - `params_baseline/260527/mls3rduh_flickr25k_clip_unsup60/epoch_059.pth`
 - Extracted hashes (via `scripts/extract_flat_baseline.py`):
-  - `result_baseline/260527/<method>_flickr25k_clip_unsup60/extract_{db,query}.npz`
+  - `result/result_baseline/260527/<method>_flickr25k_clip_unsup60/extract_{db,query}.npz`
 - Compositional artifacts in same directories:
   `compositional_eval.json`, `codebook_drop_ablation.json`,
   `pairwise_nmi.json`.
-- Combined NMI matrix: `docs/nmi_clip_combined.json` (v81a, v88a-CLIP,
+- Combined NMI matrix: `result/analysis/codebook/dependence/nmi_clip_combined.json` (v81a, v88a-CLIP,
   3 CLIP baselines).
 - Code patches: `baseline/base_model.py:689-712` +
   `baseline/MLS3RDUH.py:254-269` (both d_in/dim_feature auto-detect).
@@ -20398,7 +23892,7 @@ roughly half the cb1-5 mutual redundancy, while also gaining v79c's
 unique-code diversity — without v79c's cb3 collapse. **This is the first
 variant in the series whose mAP improvement is matched by an honest
 structural compositional improvement.** Full writeup is in
-`docs/ANALYSIS_compositional_contribution.md` (Update 2026-05-26 v81a
+`docs/analysis/ANALYSIS_compositional_contribution.md` (Update 2026-05-26 v81a
 section); below is the detailed numerical record.
 
 ### Methodology and artifacts
@@ -20407,7 +23901,7 @@ Analyses run (all default Flickr25k 2K queries × 23K DB):
 
 | Tool | Output |
 |---|---|
-| `scripts/pairwise_nmi.py` | `pairwise_nmi.json` per result dir + combined `docs/nmi_v81a_combined.json` |
+| `scripts/pairwise_nmi.py` | `pairwise_nmi.json` per result dir + combined `result/analysis/codebook/dependence/nmi_v81a_combined.json` |
 | `compositional_eval.py` (with grids) | `compositional_eval.json` + `codebook_grids/*.png` (30 grid images) |
 | `scripts/codebook_drop_ablation.py` (full Nq=2000) | `codebook_drop_ablation.json` |
 
@@ -20658,9 +24152,9 @@ the raw retrieval number.
   - `pairwise_nmi.json` (6×6 NMI matrix + summary stats)
   - `codebook_grids/` (30 PNG, 5 codewords × 6 codebooks)
 - Combined NMI across v62b / v79a / v79c / v81a:
-  `docs/nmi_v81a_combined.json`.
+  `result/analysis/codebook/dependence/nmi_v81a_combined.json`.
 - Detailed analysis writeup:
-  `docs/ANALYSIS_compositional_contribution.md` (Update 2026-05-26 v81a
+  `docs/analysis/ANALYSIS_compositional_contribution.md` (Update 2026-05-26 v81a
   section).
 
 ---
@@ -20853,7 +24347,7 @@ Result dirs:
 grids on the v79 batch + the new MSCOCO SOTA. Key finding: **v79c hard
 routing halves codebook redundancy (mean off-diag pairwise NMI 0.64 → 0.29)
 and produces visually specialised codebooks, but cb3 collapses to
-near-random.** Full writeup in `docs/ANALYSIS_compositional_contribution.md`
+near-random.** Full writeup in `docs/analysis/ANALYSIS_compositional_contribution.md`
 (Update 2026-05-26 section).
 
 ### Tools used
@@ -20942,11 +24436,11 @@ text-grounded analysis.
    random patch group.
 
 ### Artifacts
-- Analysis: `docs/ANALYSIS_compositional_contribution.md` (Update
+- Analysis: `docs/analysis/ANALYSIS_compositional_contribution.md` (Update
   2026-05-26 section).
 - Per-result: `pairwise_nmi.json`, `compositional_eval.json`,
   `codebook_drop_ablation.json`, `codebook_drop_ablation_subset1000.json`.
-- Combined NMI matrix: `docs/nmi_v79_combined.json`.
+- Combined NMI matrix: `result/analysis/codebook/dependence/nmi_v79_combined.json`.
 
 ---
 
@@ -21722,7 +25216,7 @@ follow-up.
 ## 2026-05-25 — MSCOCO codebook drop ablation (supplement to compositional analysis)
 
 🟢 MSCOCO drop ablation completes the per-dataset comparison started in
-`docs/ANALYSIS_compositional_contribution.md`. Mirrors Flickr25k findings:
+`docs/analysis/ANALYSIS_compositional_contribution.md`. Mirrors Flickr25k findings:
 **C_0 (global) is the dominant codebook; C_1-5 are mostly redundant**.
 
 #
@@ -22682,7 +26176,7 @@ remains SOTA**.
 🟡 Active. Single Flickr25k run probing whether the structural change
 from `Linear(chunk, 4)` → cos-sim prototype + text-derived CE supervision
 on the codon decoding stage breaks the codon-level collision bottleneck
-discovered on v62b. See `docs/SUMMARY_post_v62b_experiments.md` for the
+discovered on v62b. See `docs/analysis/SUMMARY_post_v62b_experiments.md` for the
 motivating analysis.
 
 **Single change vs v62b** (γ=0.3 residual retained):
@@ -22795,7 +26289,7 @@ recovered most of the way but still −0.0076 vs v62b. Hypotheses:
 🟢 First successful generalization of v57 SOTA setup to MSCOCO. Same
 recipe (V4 caption + routing_topp 0.7 + sinkhorn ε anneal 1.0→0.1 +
 dynamic-τ α=0.3 + lambda_wasserstein 0.05) on MSCOCO setting1 with K
-sweep. Detailed analysis: see `docs/ANALYSIS_mscoco_v63.md`.
+sweep. Detailed analysis: see `docs/analysis/ANALYSIS_mscoco_v63.md`.
 
 ### Setup
 - Dataset: MSCOCO setting1 (10K train, 5K test, 107K database, 80 class)
@@ -22894,7 +26388,7 @@ launched via `scripts/mscoco_autopilot.sh`.
 ## 2026-05-21 — v62: Residual-Conditioned Codon Head (Option A) γ-sweep — NEW ABSOLUTE SOTA
 
 🟢 ★ First successful realization of Option A from
-`docs/PLAN_high_unique_compositional_code.md`. **v62b (γ=0.3) becomes the
+`docs/design/PLAN_high_unique_compositional_code.md`. **v62b (γ=0.3) becomes the
 new absolute Flickr25k SOTA**, surpassing v57 by +0.0095 final test mAP
 **while also increasing per-codebook unique-code ratio**. Confirms the
 plan's hypothesis: feeding the post-VQ residual (`z − q`) into the codon
@@ -23053,7 +26547,7 @@ ranks. Different retrieval profile than CIBHash (sharp top, drops later).
 - 100% codebook utilization, dead=0
 - Frozen backbone + lean adapter contribution intact
 
-Full analysis: `docs/ANALYSIS_mscoco_unsup_baselines.md`.
+Full analysis: `baseline/docs/comparison/ANALYSIS_mscoco_unsup_baselines.md`.
 
 ### Code / no changes
 Existing `baseline/CIBHash.py`, `baseline/CIMON.py`, `baseline/MLS3RDUH.py`
@@ -24067,7 +27561,7 @@ Original plan / context preserved below for reference:
 | v41a | K-means on `text_part_raw` (K=128 centroids per codebook) | v40e (per-cb, K=128, bs=64) | 0 | logs/v41a_163034.log |
 | v41b | random K-sample from `text_part_raw` | v40e | 2 | logs/v41b_163034.log |
 
-**Motivation** (docs/ANALYSIS_2026-05-19.md §5-G): Per-codebook NtXent
+**Motivation** (docs/analysis/ANALYSIS_2026-05-19.md §5-G): Per-codebook NtXent
 (v40a/e) gives the best B1/B2 compositional lift but mAP regresses
 under text-on. Sinkhorn routing every forward keeps amplifying SigLIP2's
 cross-slot text uniformity (§4-1). 5-G shifts text supervision from
@@ -24164,7 +27658,7 @@ Pushed to `github.com:yunddonii/GroundedDNA_save` (`main`).
 
 ---
 
-## 2026-05-19 — Comprehensive analysis writeup (docs/ANALYSIS_2026-05-19.md)
+## 2026-05-19 — Comprehensive analysis writeup (docs/analysis/ANALYSIS_2026-05-19.md)
 
 🟢 reference — full project synthesis covering 7 sections:
 
@@ -24982,7 +28476,7 @@ Pushed to `github.com:yunddonii/GroundedDNA_save` (`main`).
 
 ## 2026-05-15 — Architecture diagram for v29 (forward + losses)
 
-🟢 reference — `docs/architecture_v29.png` rendered by
+🟢 reference — `docs/paper_draft/figures/architecture_v29.png` rendered by
 `scripts/draw_architecture.py`. Solid arrows = data flow, dashed red
 arrows = loss targets. Detail boxes for the Sinkhorn-OT router
 (6 sub-steps), per-slot VQ codebook (6 × K=64 grid drawn), 6 codon
@@ -25566,7 +29060,7 @@ Procedure:
    36-bit head on cached SigLIP2, identical optimiser to the 2026-05-12
    run). CSQ skipped — its 260512 run had failed to produce a result.
    Trial names: `<method>_mscoco_dnacompare` under
-   `result_baseline/260514/`, checkpoints at `params/260514/`.
+   `result/result_baseline/260514/`, checkpoints at `params/260514/`.
 2. Re-extract sign-binary codes `{-1,+1}^36` on query (5,000) and DB
    (107,218).
 3. Convert to 18-base DNA: reshape `[N, 36] → [N, 18, 2]`, map
@@ -26900,7 +30394,7 @@ from v63b's 0.5606 to 0.5830 (the actual SOTA gain mechanism).
 
 ### Implication for paper narrative
 
-Updated claim to add to `docs/ANALYSIS_compositional_contribution.md`:
+Updated claim to add to `docs/analysis/ANALYSIS_compositional_contribution.md`:
 
 > "On MSCOCO (80 classes, 107K db), dropping the global codebook C_0
 > reduces P@1 by 9.7 percentage points (0.583 → 0.486), whereas

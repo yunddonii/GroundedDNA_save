@@ -1,0 +1,31 @@
+{
+ "pass": true,
+ "checks": {
+  "one run dir on the /data route": true,
+  "no run dir on /home": true,
+  "cell rc 0": true,
+  "args equal the parent except tag, paths, stop_after_epoch 1, eval_every 1": true,
+  "2 log rows": true,
+  "train finite": true,
+  "eval finite on both rows": true,
+  "compact final (< 100 MiB)": true,
+  "PCS1: pcm_stats present": true,
+  "PCS1: pcm_stats epochs, paths, axes, calls complete and finite": true,
+  "entry record: p1, bound, exact multipliers": true,
+  "p1 heads saved": true,
+  "p1 head weights moved from their zero init": true,
+  "local first-batch ratio within .95-1.05": true,
+  "local old gradient equals the original run's (same initial inputs)": true,
+  "text first-batch ratio within .95-1.05": true,
+  "text old gradient equals the original run's (same initial inputs)": true,
+  "PCS1: exactly 2 forwards on the first train batch": true,
+  "PCS1: forward 1 == clean, != aug0, != aug1": true,
+  "PCS1: forward 2 == aug1, != clean, != aug0": true,
+  "PCS1: clean != aug0 in >= 1 row": true,
+  "PCS1: every train batch has exactly 2 forwards": true,
+  "PCS1: train batches 140, forwards 280": true,
+  "PCS1: probe left RNG unchanged": true,
+  "PCS1: EMA counter +1 per forward": true,
+  "same first-batch input fingerprints as the original PCM1 smoke": true
+ }
+}

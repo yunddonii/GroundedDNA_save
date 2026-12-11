@@ -1,0 +1,24 @@
+--- v1_preserved/make_pins_tf_pre_amend2_c2c28c1c.sh	2026-12-11 18:21:02.114843625 +0900
++++ make_pins_tf.sh	2026-12-11 20:03:43.953055287 +0900
+@@ -10,6 +10,10 @@
+ # A path listed in (b)-(d) that is already in (a) is kept once (counted, not an error). Excluded: out/, tmux records, __pycache__, disk/,
+ # v1_preserved/ and sr/v1_preserved/ (superseded copies, kept for the record).
+ # v2 (2026-12-11, PREREGISTRATION_TF_AMEND1.md): adds PREREGISTRATION_TF_AMEND1.md to (b); v1 kept as v1_preserved/make_pins_tf_v1_d274afb7.sh.
++# v3 (2026-12-11, PREREGISTRATION_TF_AMEND2.md, after the smoke check FAIL): adds to (b) PREREGISTRATION_TF_AMEND2.md, smoke_recheck_v2.sh,
++#   chain_tf_cont.sh and the AMEND2 diffs (checker, runner, continuation chain, this builder); precheck_amend2.py / .out come in through
++#   the precheck find. The gate record out/smoke_recheck_v2/SMOKE_OK_v2.json stays outside (out/ excluded), so it is not pinned by the PIN
++#   it names. v2 kept as v1_preserved/make_pins_tf_pre_amend2_c2c28c1c.sh; the v2 PIN (2ab7e622) is kept as PINS_TF_v5_2ab7e622.txt.
+ # Refuses an existing PINS_TF.txt, a missing / dangling / non-regular path, a duplicate path or an empty list; writes a temporary file,
+ # verifies it with sha256sum --check, then links it in place. Any failure exits nonzero and leaves no PINS_TF.txt.
+ set -euo pipefail
+@@ -24,7 +28,9 @@
+ awk '{print $2}' "$TD/stageTW/PINS_TW.txt" > "$LIST"
+ {
+   for f in PREREGISTRATION_TF.md PREREGISTRATION_TF_AMEND1.md gen_tf.py check_tf.py check_tf_vs_tw.diff table_tf.py table_tf_vs_tw.diff run_tf.sh \
+-           run_tf_vs_tw.diff chain_tf.sh chain_tf_vs_tw.diff make_pins_tf.sh make_pins_tf_vs_tw.diff; do
++           run_tf_vs_tw.diff chain_tf.sh chain_tf_vs_tw.diff make_pins_tf.sh make_pins_tf_vs_tw.diff \
++           PREREGISTRATION_TF_AMEND2.md smoke_recheck_v2.sh chain_tf_cont.sh check_tf_amend2_vs_pre.diff run_tf_amend2_vs_pre.diff \
++           chain_tf_cont_vs_chain_tf.diff make_pins_tf_amend2_vs_pre.diff; do
+     echo "$L/$f"
+   done
+   find "$L/cmds" -maxdepth 1 -type f -name '*.cmd' | sort

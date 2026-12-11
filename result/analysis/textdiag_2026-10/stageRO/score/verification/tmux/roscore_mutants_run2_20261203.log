@@ -1,0 +1,22 @@
+TMUX_RUN_START=2026-12-03 08:55:35  SESSION=roscore_mutants_run2_20261203
+TMUX_RUN_CMD=timeout --kill-after=60 3000 /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/verification/run_roscore_mutants.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/ro/mutants2 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/verification/MUTANTS_ROSCORE_20261203_run2.json 
+positive control rc=0 passed 15/15
+M01 ro_primary.py: detected=True rc=1 failed=['test_primary_coco_count_matches_recount[0]', 'test_primary_end_to_end_coco']
+M02 ro_primary.py: detected=True rc=1 failed=['test_primary_label_count_matches_recount[0]']
+M03 ro_primary.py: detected=True rc=1 failed=['test_primary_met_rule']
+M04 ro_table.py: detected=True rc=1 failed=['test_na_is_not_a_pass']
+M05 ro_table.py: detected=True rc=1 failed=['test_s10_guard_coco_only_and_flickr_readings']
+M06 ro_table.py: detected=True rc=1 failed=['test_s10_guard_coco_only_and_flickr_readings']
+M07 ro_verdict.py: detected=True rc=1 failed=['test_verdict_two_of_three']
+M08 ro_check.py: detected=True rc=1 failed=['test_base_entry_must_expect_new_keys_absent']
+M09 ro_check.py: detected=True rc=1 failed=['test_args_diff_negative_cases']
+M10 ro_check.py: detected=True rc=1 failed=['test_base_gate']
+M11 run_roscore.sh: detected=True rc=1 failed=['test_runner_base_gate_failure_stops_with_30[base_verify_30]']
+M12 run_roscore.sh: detected=True rc=1 failed=['test_runner_failed_stream_gives_no_verdict_for_its_base']
+M13 ro_mech.py: detected=True rc=1 failed=['test_mech_agreement_kl_and_cos']
+M14 ro_check.py: detected=True rc=1 failed=['test_static_refuses_wrong_own_base']
+M15 ro_table.py: detected=True rc=1 failed=['test_table_refuses_mismatched_records']
+PASS=True detected 15/15 in 61.6 s
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=62
+TMUX_RUN_END=2026-12-03 08:56:37

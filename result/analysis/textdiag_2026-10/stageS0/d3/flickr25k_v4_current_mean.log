@@ -1,0 +1,11 @@
+/home/yschoi/.conda/envs/dna_hashing/lib/python3.10/site-packages/sklearn/metrics/_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/yschoi/.conda/envs/dna_hashing/lib/python3.10/site-packages/sklearn/metrics/_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+{"val_rows": 500, "probe_accuracy": {"C_primary_object": {"top1": 0.234, "balanced": 0.2047, "chance_top1": 0.02, "K": 128}, "C_secondary_object": {"top1": 0.138, "balanced": 0.1008, "chance_top1": 0.028, "K": 128}, "C_activity_or_relation": {"top1": 0.242, "balanced": 0.2168, "chance_top1": 0.02, "K": 128}, "C_color_texture": {"top1": 0.132, "balanced": 0.0962, "chance_top1": 0.022, "K": 128}}}
+oracle        lexical                S=+0.973 ci=[0.7727, 1.1574] pos_axes=4  {'primary_': (7896, 6.6, 2.486), 'secondar': (8253, 5.432, 1.839), 'activity': (1566, 4.726, 1.852), 'color_te': (5215, 5.167, 2.112)}
+oracle        lexical_axis_exclusive S=+1.500 ci=[1.2073, 1.9051] pos_axes=4  {'primary_': (6514, 5.707, 1.739), 'secondar': (7038, 4.628, 1.073), 'activity': (1161, 3.907, 0.539), 'color_te': (4232, 4.552, 1.158)}
+probe         lexical                S=+0.105 ci=[-0.0114, 0.2113] pos_axes=2  {'primary_': (7896, 3.23, 2.569), 'secondar': (8253, 1.709, 1.736), 'activity': (1566, 1.873, 1.993), 'color_te': (5215, 2.136, 1.63)}
+probe         lexical_axis_exclusive S=+0.161 ci=[0.0145, 0.3001] pos_axes=4  {'primary_': (6514, 2.984, 2.317), 'secondar': (7038, 1.517, 1.395), 'activity': (1161, 1.619, 1.541), 'color_te': (4232, 1.624, 1.255)}
+image_kmeans  lexical                S=+0.000 ci=[-0.0, 0.0] pos_axes=0  {'primary_': (7896, 3.037, 3.037), 'secondar': (8253, 2.319, 2.319), 'activity': (1566, 2.394, 2.394), 'color_te': (5215, 2.277, 2.277)}
+image_kmeans  lexical_axis_exclusive S=+0.000 ci=[-0.0, 0.0] pos_axes=0  {'primary_': (6514, 2.41, 2.41), 'secondar': (7038, 1.72, 1.72), 'activity': (1161, 1.413, 1.413), 'color_te': (4232, 1.532, 1.532)}

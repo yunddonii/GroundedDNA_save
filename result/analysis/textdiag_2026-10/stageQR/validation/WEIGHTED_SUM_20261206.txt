@@ -1,0 +1,6 @@
+BU0 ref e0: train_loss 4.526172 weighted sum 4.526172 diff +4.0e-08 n_terms 11 lambda_quant 0.05 lambda_dna 0.05 quant_in True dna_in True
+BU0 ref e1: train_loss 4.347369 weighted sum 4.347369 diff +5.1e-08 n_terms 11 lambda_quant 0.05 lambda_dna 0.05 quant_in True dna_in True
+BU0DN0 e0: train_loss 4.463014 weighted sum 4.463014 diff +4.2e-08 n_terms 10 lambda_quant 0.05 lambda_dna 0.0 quant_in True dna_in False
+BU0DN0 e1: train_loss 4.330575 weighted sum 4.330575 diff +3.8e-08 n_terms 10 lambda_quant 0.05 lambda_dna 0.0 quant_in True dna_in False
+BU0QU0 e0: train_loss 4.537379 weighted sum 4.537379 diff +9.6e-10 n_terms 10 lambda_quant 0.0 lambda_dna 0.05 quant_in False dna_in True
+BU0QU0 e1: train_loss 4.323183 weighted sum 4.323183 diff +8.5e-08 n_terms 10 lambda_quant 0.0 lambda_dna 0.05 quant_in False dna_in True

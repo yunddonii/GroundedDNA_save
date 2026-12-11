@@ -74,6 +74,13 @@ def _parse_args_txt(path: str) -> SimpleNamespace:
                             if inner.startswith("'") and inner.endswith("'"):
                                 val = [inner[1:-1]]
             setattr(ns, key, val)
+    # (2026-10-27) the dash padding swallows a negative value's minus sign ('-1' reads as 1); restore it from the run's
+    # config.pt (dna_utils/args_txt_sign.py, loaded from THIS tree by file path so a main-tree dna_utils cannot shadow it).
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location("_gdna_args_txt_sign", os.path.join(_REPO_ROOT, "dna_utils", "args_txt_sign.py"))
+    _mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+    for _k, _v in _mod.repair(vars(ns), path).items():
+        setattr(ns, _k, _v)
     return ns
 
 
@@ -117,7 +124,18 @@ def main() -> int:
         print(f"ERROR: {ckpt_path} not found.")
         return 1
 
-    args = _parse_args_txt(args_path)
+    # Prefer the run's STRUCTURED record. `args.txt` is written for display --
+    # `{k:-<30s}{str(v):->70s}` -- so a key over 30 characters followed by a
+    # value over 70 leaves no hyphen for `_parse_args_txt` to split on, and the
+    # line is dropped. The approved MS-COCO run has exactly one such line
+    # (`clip_snapshot_tokenizers_sha256_json`), and without it `model_siglip2`
+    # refuses to build a model whose snapshot has no tokenizer authority.
+    # `_parse_args_txt` stays for runs that predate `config.pt`.
+    from slot_dissection_coco import _load_run_config   # local: avoids a cycle
+    args, _config_source, _config_sha = _load_run_config(os.path.dirname(args_path))
+    print(f"[regen] config from {_config_source} ({_config_sha[:16]}…)")
+    # Set BEFORE the model is built: `__init__` ends with
+    # `self.to(self.device)`, so a later `.to()` cannot decide the device.
     args.device = cli.device
     # Optional: override cache (e.g. whole-image cache for a FAIRrank-trained ckpt).
     if cli.cache_dir_override:

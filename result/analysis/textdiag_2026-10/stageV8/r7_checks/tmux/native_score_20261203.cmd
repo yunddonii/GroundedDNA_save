@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -uo pipefail
+env CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 timeout 5400 /home/yschoi/.conda/envs/dna_hashing/bin/python -W ignore /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNDB/native_score.py --lane-roots /home/yschoi/gdna_native_runs/full/lane0 /home/yschoi/gdna_native_runs/full/lane1 /home/yschoi/gdna_native_runs/full/lane2 /home/yschoi/gdna_native_runs/full/lane3 /home/yschoi/gdna_native_runs/full/lane4 /home/yschoi/gdna_native_runs/full/lane5 /home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203 --expect-scoring-manifest-sha256 fb0294981014b8811e90eea04dae84b871b44eaa9e0742367de8a45bb971d66e --out-prefix /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNDB/out/NATIVE_RESULTS_20261203 

@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-11-25 04:27:46  SESSION=sr_extract21
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/run_sr_extract.sh /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/extract_manifest.json 
+[sr-extract] begin 2026-11-25 04:27:46 KST manifest /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/extract_manifest.json sha256 780ec3dcec7949e7a639a745b1cc1848e6fa67ba6aa4869d970bd73e933f3fda
+[sr-extract] pre-check ok
+[sr-extract] entry check ok
+[sr-extract] 1/21 CPD coco s42 run 04:27:46 timeout 7200s threads 8
+[sr-extract] compat failed rc=1 (CPD coco s42); no retry
+TMUX_RUN_RC=11
+TMUX_RUN_SECONDS=125
+TMUX_RUN_END=2026-11-25 04:29:51

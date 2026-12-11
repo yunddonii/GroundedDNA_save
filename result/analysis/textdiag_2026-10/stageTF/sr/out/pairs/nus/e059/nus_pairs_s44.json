@@ -1,0 +1,154 @@
+{
+ "dataset": "nus",
+ "score": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/score/nus/e059/nus_TF_vs_BU0_s44.json",
+  "sha256": "78cb28a8ffc631e29bb9d4be304aa5360666b5d3390c4dfbc178e46897b446bb"
+ },
+ "sidecar": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/score/nus/e059/nus_TF_vs_BU0_s44.json.contract.json",
+  "sha256": "5bed65074cc3418318433eb5e33cfe5bf849264e218b28ceae6baba4e2098d31"
+ },
+ "inputs": {
+  "BU0TFS_s44": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/nus/e059/BU0TFS_nus_s44.npz",
+   "sha256": "9801e47faedb5b141040ced9b02480bef219822c65ca897b3945effbaa545015"
+  },
+  "BU0TFD_s44": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/nus/e059/BU0TFD_nus_s44.npz",
+   "sha256": "a9924679b49a6fa201dbccc962642996de365953908b0c280079033130fd5adc"
+  },
+  "BU0_s44": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/nus/e059/BU0_nus_s44.npz",
+   "sha256": "41a411c20d5de254fa0d25091cebf96c49d371813f9e45014cc10e9186d3d8ad"
+  }
+ },
+ "contract_state": "v2.2",
+ "own_axes": {
+  "object": 1,
+  "scene": 4
+ },
+ "report_only": {},
+ "train_admission": {
+  "dataset": "nus",
+  "train_txt": "/home/yschoi/GroundedDNA/dataset/NUSWIDE/setting1/train.txt",
+  "train_txt_sha256": "91bbb6c8c2eb6b738a647a0aa996705a17b89c3122433db20e524643831cbd10",
+  "rows": 10500,
+  "evidence": {
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/PINS_TWSR.txt": "f1c6af102373a73fd67c44e3516bb1410e9b6ae6f7e181842749562b8fd5bbf2",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/run_tw_sr.log": "280213f36e9f6f579bb9a1892c2a13ad71bbcf85c02b753b3a3ce152e926d3de"
+  },
+  "basis": "released stage-TW SR run 2026-12-10 (frozen build_axes overlap assertion)"
+ },
+ "gates": {
+  "sidecar names this score file": true,
+  "score inputs = given codes": true,
+  "score population check": true,
+  "contract v2.2 + train-only builder": true,
+  "recount = scorer pair block: BU0TFS_s44 object": true,
+  "recount = scorer pair block: BU0TFS_s44 scene": true,
+  "recount = scorer pair block: BU0TFD_s44 object": true,
+  "recount = scorer pair block: BU0TFD_s44 scene": true,
+  "recount = scorer pair block: BU0_s44 object": true,
+  "recount = scorer pair block: BU0_s44 scene": true
+ },
+ "pass": true,
+ "this_sha256": "63338d0be23d8452052a3995c031897aa909210fee29d3442bdd4796c40a60af",
+ "pairs": {
+  "BU0TFS_s44": {
+   "object": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.09530856889151991,
+    "U1": 0.01188387466716783,
+    "precision": 0.6831266688613337,
+    "counts": {
+     "tp": 74704,
+     "sh": 783812,
+     "hj": 109356,
+     "un": 2915884,
+     "hu": 34652,
+     "j": 3699696
+    }
+   },
+   "scene": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.04233741980180126,
+    "U1": 0.01560785677666184,
+    "precision": 0.8356520126136153,
+    "counts": {
+     "tp": 175695,
+     "sh": 4149875,
+     "hj": 210249,
+     "un": 2213885,
+     "hu": 34554,
+     "j": 6363760
+    }
+   }
+  },
+  "BU0TFD_s44": {
+   "object": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.10022684010961812,
+    "U1": 0.014968016560329561,
+    "precision": 0.6428512978298583,
+    "counts": {
+     "tp": 78559,
+     "sh": 783812,
+     "hj": 122204,
+     "un": 2915884,
+     "hu": 43645,
+     "j": 3699696
+    }
+   },
+   "scene": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.03722907316485436,
+    "U1": 0.012317261285026096,
+    "precision": 0.849976618160812,
+    "counts": {
+     "tp": 154496,
+     "sh": 4149875,
+     "hj": 181765,
+     "un": 2213885,
+     "hu": 27269,
+     "j": 6363760
+    }
+   }
+  },
+  "BU0_s44": {
+   "object": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.09558159354539099,
+    "U1": 0.010421539402802032,
+    "precision": 0.7114314474009078,
+    "counts": {
+     "tp": 74918,
+     "sh": 783812,
+     "hj": 105306,
+     "un": 2915884,
+     "hu": 30388,
+     "j": 3699696
+    }
+   },
+   "scene": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.04657345100756047,
+    "U1": 0.01496193343376011,
+    "precision": 0.8536912870255038,
+    "counts": {
+     "tp": 193274,
+     "sh": 4149875,
+     "hj": 226398,
+     "un": 2213885,
+     "hu": 33124,
+     "j": 6363760
+    }
+   }
+  }
+ }
+}

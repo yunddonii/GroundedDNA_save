@@ -1,0 +1,100 @@
+--- verification/submitted_c86b0cb2/tests/test_roscore_seeds.py	2026-12-03 12:22:31.041558549 +0900
++++ tests/test_roscore_seeds.py	2026-12-03 13:20:32.335619006 +0900
+@@ -276,7 +276,7 @@
+         else:
+             assert P["headline"].startswith(f"3-seed summary ({rule}")
+             assert (": not met" in P["headline"]) == (rule == "3of3") and (": met" in P["headline"]) == (rule == "2of3")
+-    assert SU.BINDING_SUMMARY == "UNDESIGNATED"
++    assert SU.BINDING_SUMMARY == "3of3"                                     # (f6) designated by supervision before any seed value
+ 
+ 
+ def test_summary_refuses_wrong_inputs():
+@@ -292,8 +292,86 @@
+         SU.summarise(good, "best_seed")
+ 
+ 
+-def test_pins_refuse_while_summary_rule_undesignated(capsys):
++def test_summary_binding_rule_is_3of3():
++    """(f6) the designated rule: 3of3 = each of s42 / s43 / s44 is a candidate under the binding R2 reading at the same endpoint; the
++    2of3 reading and R1 stay descriptive. The default summarise() and the PIN builder's parse both see 3of3."""
++    import ast
++    assert SU.BINDING_SUMMARY == "3of3"
++    rule = [n.value.value for n in ast.parse(open(os.path.join(PKG, "ro_seed_summary.py")).read()).body
++            if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "BINDING_SUMMARY"]
++    assert rule == ["3of3"]
++    two = {42: vrec(42, (True, True), with_seed=False), 43: vrec(43, (True, True)), 44: vrec(44, (False, True))}
++    s = SU.summarise(two)
++    assert s["binding_summary_rule"] == "3of3"
++    assert s["endpoints"]["L"]["headline"].startswith("3-seed summary (3of3") and ": met" in s["endpoints"]["L"]["headline"]
++    assert ": not met" in s["endpoints"]["P"]["headline"] and s["endpoints"]["P"]["rule_readings"]["2of3"]["met"]   # 2of3 descriptive only
++    assert all("R1_sensitivity_only" in v for v in s["endpoints"]["P"]["per_seed"].values())
++
++
++def _pin_builder(monkeypatch, tmp_path, rule=None, seeds=None):
++    """the real PIN builder with its own output directory in tmp (nothing can be written into the package)"""
+     MP = load("make_roscore_seed_pins")
+-    assert not os.path.exists(os.path.join(PKG, "PINS_ROSCORE_SEEDS.txt"))
++    r = tmp_path / "R"
++    r.mkdir()
++    src = open(os.path.join(PKG, "ro_seed_summary.py")).read()
++    if rule is not None:
++        src = src.replace('BINDING_SUMMARY = "3of3"', f'BINDING_SUMMARY = "{rule}"', 1)
++    (r / "ro_seed_summary.py").write_text(src)
++    monkeypatch.setattr(MP, "R", str(r))
++    monkeypatch.setattr(MP, "V42", str(tmp_path / "no_such_s42_verdict.json"))
++    if seeds is not None:
++        monkeypatch.setattr(MP, "SEEDS_DIR", seeds)
++    return MP, r
++
++
++def test_pins_refuse_while_summary_rule_undesignated(monkeypatch, tmp_path, capsys):
++    MP, r = _pin_builder(monkeypatch, tmp_path, rule="UNDESIGNATED")
+     assert MP.main() == 1 and "not designated" in capsys.readouterr().err
++    assert sorted(os.listdir(r)) == ["ro_seed_summary.py"]
++
++
++def test_pins_refuse_without_training_completion_real_tree(capsys):
++    """(f6) the real builder on the real tree: the rule is designated, but no completion record exists -> refused, nothing written"""
++    MP = load("make_roscore_seed_pins")
++    assert not os.path.exists(os.path.join(PKG, "PINS_ROSCORE_SEEDS.txt"))
++    assert not os.path.exists(os.path.join(SEEDS_DIR, "completion"))
++    assert MP.main() == 1 and "training completion NOT ESTABLISHED" in capsys.readouterr().err
+     assert not os.path.exists(os.path.join(PKG, "PINS_ROSCORE_SEEDS.txt")) and not os.path.exists(os.path.join(PKG, "PINS_ROSCORE_SEEDS.json"))
++
++
++def _fixture_with_record(tmp_path, MP):
++    spec = importlib.util.spec_from_file_location("roseed_completion_fixture_sc", os.path.join(os.path.dirname(PKG), "seeds", "tests",
++                                                                                             "completion_fixture.py"))
++    F = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(F)
++    seeds = F.build(str(tmp_path / "fx"), "70,71")
++    SC = MP.load_completion()                                                 # the checker the PIN builder itself uses
++    assert SC.main(["write", "--seeds-dir", seeds]) == 0
++    return seeds, SC, F
++
++
++@pytest.mark.parametrize("case", ["complete", "evidence_edited", "lane_failed"])
++def test_pins_completion_gate_and_section(monkeypatch, tmp_path, capsys, case):
++    """(f6) the builder runs the shared completion check BEFORE pinning: a COMPLETE fixture passes it (and the builder stops later at the
++    missing s42 verdict, writing nothing); edited evidence or a failed lane is refused as NOT ESTABLISHED. The section it pins has the
++    format run_roscore_seeds.sh's verify line reads."""
++    MP0 = load("make_roscore_seed_pins")
++    seeds, SC, F = _fixture_with_record(tmp_path, MP0)
++    MP, r = _pin_builder(monkeypatch, tmp_path, seeds=seeds)
++    if case == "complete":
++        sec = MP.completion_section(seeds)
++        rec_p = SC.record_path(seeds)
++        assert sec == {"record": [rec_p, SC.sha(rec_p)], "evidence": json.load(open(rec_p))["evidence"], "checker": [MP.SC_PATH, SC.sha(MP.SC_PATH)]}
++        assert len(sec["evidence"]) == 9 and all(p.startswith(seeds) for p in sec["evidence"])
++        assert MP.main() == 1 and "s42 verdict does not exist" in capsys.readouterr().err   # past the completion gate
++    else:
++        if case == "evidence_edited":
++            p = os.path.join(seeds, "lanes", "seedlane0.status")
++            txt = open(p).read()
++            open(p, "w").write(txt.replace("2026-", "2027-", 1))
++        else:
++            p = os.path.join(seeds, "lanes", "seedlane1.status")
++            L = open(p).read().splitlines()
++            open(p, "w").write("\n".join(L[:-1]) + "\n")
++        assert MP.main() == 1 and "training completion NOT ESTABLISHED" in capsys.readouterr().err
++    assert sorted(os.listdir(r)) == ["ro_seed_summary.py"]

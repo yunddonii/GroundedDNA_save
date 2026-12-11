@@ -1,0 +1,10 @@
+{
+ "arm": "CIR",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "26921415fa0588df8cfbdacd74e9326fcc24aa2490bf9b1399c9b903122f4787",
+  "compare.json": "fb696cdc0d5833c3ca2034b87b3aec3f33b43ed513dd231dff8d20bd9766019f"
+ },
+ "screen_state": "FAIL"
+}

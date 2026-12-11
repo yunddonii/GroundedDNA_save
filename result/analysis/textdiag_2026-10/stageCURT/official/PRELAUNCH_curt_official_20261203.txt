@@ -1,0 +1,12 @@
+CURT prelaunch 2026-12-03 17:21:13 KST
+PINS_CURT dfea4a5e11c52b7719f51b8a2744dd9228a3535dc7db79e6ccf9b2cd4f51d401
+manifest e5387236f3876b096ab553e3d35e96df845a78d719d0339cda65859579ea10e7
+runner 08985f0bfc11b3abf79fc8ac536a8abb4a3f8d79a9e950584bd40198012b7249
+verifier v2 7fd50348bc16fe65883af4cfee128a6a4a2164c06c3d371d482fe9cf5394176e
+clearance CURRENT_COCO_official_recovery_v2_once_after_sidecar_fix_20261203
+0, 11 MiB, 0 %
+1, 11 MiB, 0 %
+2, 11 MiB, 0 %
+3, 11 MiB, 0 %
+4, 11 MiB, 0 %
+5, 11 MiB, 0 %

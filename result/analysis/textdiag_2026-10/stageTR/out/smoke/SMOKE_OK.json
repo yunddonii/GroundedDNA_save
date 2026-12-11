@@ -1,0 +1,37 @@
+{
+ "tr": "smoke",
+ "arm": "BU0TPR",
+ "pass": true,
+ "pins_sha256": "1d487394de9ca10e3fa8aa02def2ce3a666d776284bf6fa1b4ac01c664de3e11",
+ "pins_at_start_copy_sha256": "1d487394de9ca10e3fa8aa02def2ce3a666d776284bf6fa1b4ac01c664de3e11",
+ "runner_sha256": "f23c91b14f08d40663128a4d24535f3bc487153b747fe8b8a3df81721c5f41a8",
+ "check_sha256": "4f721decc22444b18deef23b152c27bb142961bce1c908f24cd7c6bad3f9a6a8",
+ "timings": [
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TPR_smoke1_s42",
+   "gpu": "1",
+   "uuid": "GPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+   "start": "2026-12-09 19:09:21",
+   "end": "2026-12-09 19:10:25",
+   "seconds": "64",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0RPLTR_N9_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-09 19:09:21",
+   "end": "2026-12-09 19:14:14",
+   "seconds": "293",
+   "rc": "0"
+  }
+ ],
+ "gpu_map": [
+  "0\tGPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+  "1\tGPU-47b162a4-5db7-e986-03ea-181752d39fd5"
+ ],
+ "sizes": [
+  "232884935\t/home/yschoi/GroundedDNA/result/261209+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0RPLTR_N9_s42+bs+64+e+60+proj_lr+0.001",
+  "58262730\t/home/yschoi/GroundedDNA/result/261209+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TPR_smoke1_s42+bs+64+e+60+proj_lr+0.001"
+ ]
+}

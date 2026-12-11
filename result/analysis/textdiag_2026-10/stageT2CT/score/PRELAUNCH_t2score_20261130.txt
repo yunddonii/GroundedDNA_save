@@ -1,0 +1,28 @@
+prelaunch start 2026-11-30 06:08:14 KST permit T2CT_scoring_once_20261130
+clearance OK 72e26d89fe63071a7f11b89f1cb7f2a17c0c5dee54db78c02ec823838d3a028d  /home/yschoi/GroundedDNA/result/research_supervision_20261113/T2CT_scoring_once_clearance_20261130.json
+identity OK package 06c404f585ae8cd04768129103fdae443680b521b9e7849d306bc9d90f662c27  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/T2CT_SCORE_PACKAGE_20261130.md
+identity OK manifest d6fd0d8872a6ff6bc190b46770f3763a889b59f9edaa098ad64c733d89dcced5  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/t2sr_manifest.json
+identity OK pins 26da4a29c403b5a48fc9ecd4ff649ce3649bda669b390d97993c973675360661  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/PINS_T2SCORE.txt
+identity OK pins_json f89d11c0326d75c05a6bd171f9046d9e71059de6ea402b3abc051c2ed89c38e9  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/PINS_T2SCORE.json
+identity OK runner d37107995051d7e31fe6febacbebe02eadf75cf54068963b3cb5a49c2689c64f  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/run_t2score.sh
+identity OK wrapper ada5d8749bb274a441c874216f4ac3ea588ffe9ffb3c3d9ae34f201fd95fa2b0  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh
+PIN full verify rc 0 (666 lines)
+runner MAN_SHA line = manifest sha
+  CURT2: pass=True entries=9/9 PASS pins=9efed058
+prerequisite OK 66f61b83a8b734f2  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/out/curt2/T2_OK.json
+  CPDT2: pass=True entries=9/9 PASS pins=a5f57e1e
+prerequisite OK 32771b0862b5008f  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/out/cpdt2/T2_OK.json
+prerequisite OK bb1c6e047999f651  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/t2ct_curt2_20261130.status
+prerequisite OK 932a655f5a683390  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/t2ct_cpdt2_20261130.status
+[t2sr-check] static: all 126 entries ok
+absent: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out, canonical t2score_20261130.{cmd,log,status}, tmux session t2score_20261130
+/home free 88994 MiB (floor 22528; frozen overall output cap 3 GiB)
+trainer processes: 0
+nvidia (CPU-only run, information): 0, 11 MiB;1, 11 MiB;2, 11 MiB;3, 11 MiB;4, 11 MiB;5, 11 MiB;
+load: 2.02 1.84 4.27; cores 128
+command = clearance launch.command
+launch 2026-11-30 06:08:48 KST (this call spends the permit)
+STARTED tmux session 't2score_20261130' (local wrapper v2)
+  log    : /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/t2score_20261130.log
+  status : /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/t2score_20261130.status   (written when it exits)
+launcher rc=0 2026-11-30 06:08:48 KST

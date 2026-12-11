@@ -1,0 +1,23 @@
+TMUX_RUN_START=2026-12-01 00:24:09  SESSION=rd_sr_20261201
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/run_rd_sr.sh 
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/S_coco_s42.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/T_coco_s42.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/S_coco_s43.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/T_coco_s43.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/S_coco_s44.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/T_coco_s44.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/S_nus_s42.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/T_nus_s42.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/S_nus_s43.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/T_nus_s43.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/S_nus_s44.npz
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRD/out/sr_codes/T_nus_s44.npz
+nus s43 rc=0
+nus s44 rc=0
+nus s42 rc=0
+coco s42 rc=0
+coco s43 rc=0
+coco s44 rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=188
+TMUX_RUN_END=2026-12-01 00:27:17

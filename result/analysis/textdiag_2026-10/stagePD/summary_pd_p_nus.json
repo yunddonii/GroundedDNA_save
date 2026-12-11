@@ -1,0 +1,1200 @@
+{
+ "dataset": "nus",
+ "T": 0.15,
+ "new_axis": "C_condition",
+ "lengths": {
+  "N9": {
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "off_label": "matched",
+   "P1_pass_per_seed": {
+    "42": true,
+    "43": true,
+    "44": true
+   },
+   "P1": true,
+   "P2_dSobj_codon": {
+    "42": 0.8405,
+    "43": 0.8193,
+    "44": 0.5579
+   },
+   "P2_dSobj_codeword": {
+    "42": 0.4664,
+    "43": 0.8246,
+    "44": 0.6931
+   },
+   "P2": true,
+   "P3_R_new_axis": {
+    "42": [
+     0.3881,
+     0.0218
+    ],
+    "43": [
+     0.3058,
+     -0.0107
+    ],
+    "44": [
+     0.5984,
+     -0.0038
+    ]
+   },
+   "P3": true,
+   "arm": {
+    "42": {
+     "mAP": 0.7059362447946012,
+     "unique": 0.5246560846560847,
+     "dead": 0.0,
+     "codon_Sobj": 0.9112,
+     "codon_S4": 0.4925,
+     "codon_S4ci": [
+      0.429,
+      0.5676
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.9112,
+     "codon_R_C_condition": 0.3881,
+     "codon_R_C_activity_or_relation": 0.2713,
+     "codon_R_C_scene_type": 0.3996,
+     "codeword_Sobj": 0.5523,
+     "codeword_S4": 0.3487,
+     "codeword_S4ci": [
+      0.2857,
+      0.4161
+     ],
+     "codeword_axes_pos": 4,
+     "codeword_R_C_primary_object": 0.5523,
+     "codeword_R_C_condition": 0.362,
+     "codeword_R_C_activity_or_relation": 0.1413,
+     "codeword_R_C_scene_type": 0.3393,
+     "cos": 0.616,
+     "overlap": 0.1766,
+     "nmi": 0.612
+    },
+    "43": {
+     "mAP": 0.7087427377107026,
+     "unique": 0.5393650793650794,
+     "dead": 0.0,
+     "codon_Sobj": 0.6091,
+     "codon_S4": 0.4699,
+     "codon_S4ci": [
+      0.4149,
+      0.5513
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.6091,
+     "codon_R_C_condition": 0.3058,
+     "codon_R_C_activity_or_relation": 0.4153,
+     "codon_R_C_scene_type": 0.5494,
+     "codeword_Sobj": 0.5075,
+     "codeword_S4": 0.3481,
+     "codeword_S4ci": [
+      0.2837,
+      0.4174
+     ],
+     "codeword_axes_pos": 4,
+     "codeword_R_C_primary_object": 0.5075,
+     "codeword_R_C_condition": 0.2107,
+     "codeword_R_C_activity_or_relation": 0.197,
+     "codeword_R_C_scene_type": 0.477,
+     "cos": 0.6252,
+     "overlap": 0.1776,
+     "nmi": 0.6052
+    },
+    "44": {
+     "mAP": 0.7031825012685625,
+     "unique": 0.5387301587301587,
+     "dead": 0.0,
+     "codon_Sobj": 0.6364,
+     "codon_S4": 0.433,
+     "codon_S4ci": [
+      0.3686,
+      0.5034
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.6364,
+     "codon_R_C_condition": 0.5984,
+     "codon_R_C_activity_or_relation": -0.1001,
+     "codon_R_C_scene_type": 0.5974,
+     "codeword_Sobj": 0.6592,
+     "codeword_S4": 0.3732,
+     "codeword_S4ci": [
+      0.3035,
+      0.4535
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.6592,
+     "codeword_R_C_condition": 0.4028,
+     "codeword_R_C_activity_or_relation": -0.0059,
+     "codeword_R_C_scene_type": 0.4366,
+     "cos": 0.6343,
+     "overlap": 0.1814,
+     "nmi": 0.6059
+    }
+   },
+   "arm_codebook_mean": {
+    "42": {
+     "mAP": 0.6933320401202575,
+     "unique": 0.47195767195767196,
+     "dead": 0.034375,
+     "codon_Sobj": 0.2106,
+     "codon_S4": -0.0142,
+     "codon_S4ci": [
+      -0.0926,
+      0.0427
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.2106,
+     "codon_R_C_condition": 0.1617,
+     "codon_R_C_activity_or_relation": -0.5905,
+     "codon_R_C_scene_type": 0.1614,
+     "codeword_Sobj": -0.0193,
+     "codeword_S4": -0.131,
+     "codeword_S4ci": [
+      -0.2027,
+      -0.06
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": -0.0193,
+     "codeword_R_C_condition": 0.2227,
+     "codeword_R_C_activity_or_relation": -0.8892,
+     "codeword_R_C_scene_type": 0.1618,
+     "cos": 0.6249,
+     "overlap": 0.204,
+     "nmi": 0.5659
+    },
+    "43": {
+     "mAP": 0.6975657733253571,
+     "unique": 0.48275132275132276,
+     "dead": 0.05,
+     "codon_Sobj": 0.0831,
+     "codon_S4": -0.0036,
+     "codon_S4ci": [
+      -0.077,
+      0.0702
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.0831,
+     "codon_R_C_condition": 0.1167,
+     "codon_R_C_activity_or_relation": 0.0959,
+     "codon_R_C_scene_type": -0.3101,
+     "codeword_Sobj": 0.0572,
+     "codeword_S4": -0.0893,
+     "codeword_S4ci": [
+      -0.1627,
+      -0.0204
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": 0.0572,
+     "codeword_R_C_condition": 0.0703,
+     "codeword_R_C_activity_or_relation": -0.0312,
+     "codeword_R_C_scene_type": -0.4537,
+     "cos": 0.6485,
+     "overlap": 0.1872,
+     "nmi": 0.5775
+    },
+    "44": {
+     "mAP": 0.6809787098119009,
+     "unique": 0.44941798941798944,
+     "dead": 0.046875,
+     "codon_Sobj": -0.2437,
+     "codon_S4": -0.1771,
+     "codon_S4ci": [
+      -0.2485,
+      -0.1122
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": -0.2437,
+     "codon_R_C_condition": 0.0584,
+     "codon_R_C_activity_or_relation": -0.788,
+     "codon_R_C_scene_type": 0.2649,
+     "codeword_Sobj": -0.3808,
+     "codeword_S4": -0.2366,
+     "codeword_S4ci": [
+      -0.3073,
+      -0.171
+     ],
+     "codeword_axes_pos": 1,
+     "codeword_R_C_primary_object": -0.3808,
+     "codeword_R_C_condition": -0.0803,
+     "codeword_R_C_activity_or_relation": -0.7967,
+     "codeword_R_C_scene_type": 0.3115,
+     "cos": 0.6508,
+     "overlap": 0.1965,
+     "nmi": 0.5825
+    }
+   },
+   "off": {
+    "42": {
+     "mAP": 0.662216605919334,
+     "unique": 0.3565079365079365,
+     "dead": 0.0,
+     "codon_Sobj": 0.0707,
+     "codon_S4": 0.0164,
+     "codon_S4ci": [
+      -0.0364,
+      0.0729
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.0707,
+     "codon_R_C_condition": 0.0218,
+     "codon_R_C_activity_or_relation": 0.0731,
+     "codon_R_C_scene_type": -0.1002,
+     "codeword_Sobj": 0.0859,
+     "codeword_S4": 0.0184,
+     "codeword_S4ci": [
+      -0.0363,
+      0.0766
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.0859,
+     "codeword_R_C_condition": 0.0057,
+     "codeword_R_C_activity_or_relation": 0.0704,
+     "codeword_R_C_scene_type": -0.0883,
+     "cos": 0.9561,
+     "overlap": 0.396,
+     "nmi": 0.7424
+    },
+    "43": {
+     "mAP": 0.6647213755250734,
+     "unique": 0.3562962962962963,
+     "dead": 0.0,
+     "codon_Sobj": -0.2102,
+     "codon_S4": -0.0544,
+     "codon_S4ci": [
+      -0.1135,
+      -0.0056
+     ],
+     "codon_axes_pos": 1,
+     "codon_R_C_primary_object": -0.2102,
+     "codon_R_C_condition": -0.0107,
+     "codon_R_C_activity_or_relation": -0.2033,
+     "codon_R_C_scene_type": 0.2067,
+     "codeword_Sobj": -0.3171,
+     "codeword_S4": -0.0944,
+     "codeword_S4ci": [
+      -0.1462,
+      -0.0427
+     ],
+     "codeword_axes_pos": 1,
+     "codeword_R_C_primary_object": -0.3171,
+     "codeword_R_C_condition": -0.0055,
+     "codeword_R_C_activity_or_relation": -0.3222,
+     "codeword_R_C_scene_type": 0.2673,
+     "cos": 0.9535,
+     "overlap": 0.3912,
+     "nmi": 0.7434
+    },
+    "44": {
+     "mAP": 0.6516781543980805,
+     "unique": 0.3511111111111111,
+     "dead": 0.0,
+     "codon_Sobj": 0.0785,
+     "codon_S4": 0.0683,
+     "codon_S4ci": [
+      0.0013,
+      0.1402
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": 0.0785,
+     "codon_R_C_condition": -0.0038,
+     "codon_R_C_activity_or_relation": 0.3008,
+     "codon_R_C_scene_type": -0.1023,
+     "codeword_Sobj": -0.0339,
+     "codeword_S4": -0.003,
+     "codeword_S4ci": [
+      -0.056,
+      0.0533
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": -0.0339,
+     "codeword_R_C_condition": 0.0046,
+     "codeword_R_C_activity_or_relation": 0.1404,
+     "codeword_R_C_scene_type": -0.123,
+     "cos": 0.9576,
+     "overlap": 0.4099,
+     "nmi": 0.7418
+    }
+   },
+   "old_S2c_retrieval": {
+    "42": {
+     "mAP": 0.7086866854465516,
+     "unique": 0.49693121693121695,
+     "dead": 0.0
+    },
+    "43": {
+     "mAP": 0.7140581217338489,
+     "unique": 0.5357671957671958,
+     "dead": 0.0
+    },
+    "44": {
+     "mAP": 0.7136950225151479,
+     "unique": 0.5120634920634921,
+     "dead": 0.0
+    }
+   },
+   "decoding": {
+    "own_text": [
+     [
+      0.4752,
+      0.7201,
+      0.431,
+      0.4713
+     ],
+     [
+      0.4553,
+      0.7113,
+      0.4365,
+      0.4905
+     ],
+     [
+      0.4705,
+      0.7056,
+      0.4134,
+      0.4912
+     ]
+    ],
+    "own_off": [
+     [
+      0.3954,
+      0.65,
+      0.4195,
+      0.4131
+     ],
+     [
+      0.4173,
+      0.6399,
+      0.4187,
+      0.4225
+     ],
+     [
+      0.4183,
+      0.6336,
+      0.4126,
+      0.4143
+     ]
+    ],
+    "adv_text": [
+     [
+      0.1139,
+      0.0733,
+      0.0109,
+      0.0635
+     ],
+     [
+      0.0844,
+      0.0608,
+      0.023,
+      0.0934
+     ],
+     [
+      0.1159,
+      0.0626,
+      -0.0059,
+      0.0966
+     ]
+    ],
+    "adv_off": [
+     [
+      -0.003,
+      0.0043,
+      0.0049,
+      -0.0094
+     ],
+     [
+      0.0221,
+      -0.0079,
+      -0.0063,
+      0.0189
+     ],
+     [
+      0.02,
+      -0.0155,
+      -0.0064,
+      0.0057
+     ]
+    ]
+   },
+   "matrix_text_mean": [
+    [
+     0.7189,
+     -0.2364,
+     0.3586,
+     -0.1583
+    ],
+    [
+     -0.6384,
+     0.4308,
+     -0.7233,
+     -0.4529
+    ],
+    [
+     -0.0812,
+     -0.1998,
+     0.1955,
+     -0.0293
+    ],
+    [
+     -0.2477,
+     -0.07,
+     -0.0369,
+     0.5155
+    ]
+   ],
+   "matrix_off_mean": [
+    [
+     -0.0203,
+     0.016,
+     -0.1603,
+     -0.0361
+    ],
+    [
+     0.0281,
+     0.0024,
+     0.0575,
+     0.0469
+    ],
+    [
+     -0.0767,
+     -0.0187,
+     0.0569,
+     -0.023
+    ],
+    [
+     0.0364,
+     -0.0024,
+     0.0119,
+     0.0014
+    ]
+   ],
+   "epoch_curve": {
+    "4": {
+     "mAP": [
+      0.7195127511674092,
+      0.6787217155190306
+     ],
+     "codon_S4": [
+      0.33990000000000004,
+      0.05910000000000001
+     ],
+     "codon_Sobj": [
+      0.4588666666666666,
+      0.06856666666666668
+     ],
+     "codon_R_C_condition": [
+      0.34426666666666667,
+      -0.004533333333333334
+     ],
+     "cos": [
+      0.6731666666666666,
+      0.9715666666666666
+     ]
+    },
+    "9": {
+     "mAP": [
+      0.7059538279246221,
+      0.6595387119474959
+     ],
+     "codon_S4": [
+      0.46513333333333334,
+      0.010100000000000003
+     ],
+     "codon_Sobj": [
+      0.7189,
+      -0.02033333333333334
+     ],
+     "codon_R_C_condition": [
+      0.4307666666666667,
+      0.002433333333333334
+     ],
+     "cos": [
+      0.6251666666666668,
+      0.9557333333333333
+     ]
+    }
+   }
+  },
+  "N14": {
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "off_label": "matched",
+   "P1_pass_per_seed": {
+    "42": true,
+    "43": true,
+    "44": true
+   },
+   "P1": true,
+   "P2_dSobj_codon": {
+    "42": 0.5704,
+    "43": 0.3995,
+    "44": 0.556
+   },
+   "P2_dSobj_codeword": {
+    "42": 0.5607,
+    "43": 0.41,
+    "44": 0.6118
+   },
+   "P2": true,
+   "P3_R_new_axis": {
+    "42": [
+     0.5105,
+     -0.0916
+    ],
+    "43": [
+     0.5087,
+     -0.0133
+    ],
+    "44": [
+     0.4629,
+     -0.077
+    ]
+   },
+   "P3": true,
+   "arm": {
+    "42": {
+     "mAP": 0.7010902341559715,
+     "unique": 0.5548148148148148,
+     "dead": 0.0,
+     "codon_Sobj": 0.6129,
+     "codon_S4": 0.398,
+     "codon_S4ci": [
+      0.3407,
+      0.4496
+     ],
+     "codon_axes_pos": 3,
+     "codon_R_C_primary_object": 0.6129,
+     "codon_R_C_condition": 0.5105,
+     "codon_R_C_activity_or_relation": -0.0056,
+     "codon_R_C_scene_type": 0.4744,
+     "codeword_Sobj": 0.5705,
+     "codeword_S4": 0.316,
+     "codeword_S4ci": [
+      0.2602,
+      0.3774
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.5705,
+     "codeword_R_C_condition": 0.3728,
+     "codeword_R_C_activity_or_relation": -0.0605,
+     "codeword_R_C_scene_type": 0.3813,
+     "cos": 0.5838,
+     "overlap": 0.1618,
+     "nmi": 0.602
+    },
+    "43": {
+     "mAP": 0.7062120907453059,
+     "unique": 0.5461375661375661,
+     "dead": 0.0,
+     "codon_Sobj": 0.4983,
+     "codon_S4": 0.4179,
+     "codon_S4ci": [
+      0.3534,
+      0.4791
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.4983,
+     "codon_R_C_condition": 0.5087,
+     "codon_R_C_activity_or_relation": 0.2967,
+     "codon_R_C_scene_type": 0.3681,
+     "codeword_Sobj": 0.4973,
+     "codeword_S4": 0.2996,
+     "codeword_S4ci": [
+      0.2335,
+      0.3601
+     ],
+     "codeword_axes_pos": 4,
+     "codeword_R_C_primary_object": 0.4973,
+     "codeword_R_C_condition": 0.3095,
+     "codeword_R_C_activity_or_relation": 0.095,
+     "codeword_R_C_scene_type": 0.2967,
+     "cos": 0.5944,
+     "overlap": 0.1555,
+     "nmi": 0.6016
+    },
+    "44": {
+     "mAP": 0.6956183707574851,
+     "unique": 0.5427513227513228,
+     "dead": 0.0,
+     "codon_Sobj": 0.6443,
+     "codon_S4": 0.4089,
+     "codon_S4ci": [
+      0.338,
+      0.4765
+     ],
+     "codon_axes_pos": 4,
+     "codon_R_C_primary_object": 0.6443,
+     "codon_R_C_condition": 0.4629,
+     "codon_R_C_activity_or_relation": 0.1297,
+     "codon_R_C_scene_type": 0.3986,
+     "codeword_Sobj": 0.6542,
+     "codeword_S4": 0.3251,
+     "codeword_S4ci": [
+      0.2468,
+      0.391
+     ],
+     "codeword_axes_pos": 3,
+     "codeword_R_C_primary_object": 0.6542,
+     "codeword_R_C_condition": 0.2672,
+     "codeword_R_C_activity_or_relation": -0.0456,
+     "codeword_R_C_scene_type": 0.4247,
+     "cos": 0.5942,
+     "overlap": 0.1554,
+     "nmi": 0.6027
+    }
+   },
+   "arm_codebook_mean": {
+    "42": {
+     "mAP": 0.6926899049710322,
+     "unique": 0.5175661375661376,
+     "dead": 0.04375,
+     "codon_Sobj": 0.1505,
+     "codon_S4": -0.0061,
+     "codon_S4ci": [
+      -0.0783,
+      0.0668
+     ],
+     "codon_axes_pos": 1,
+     "codon_R_C_primary_object": 0.1505,
+     "codon_R_C_condition": -0.0504,
+     "codon_R_C_activity_or_relation": -0.1053,
+     "codon_R_C_scene_type": -0.019,
+     "codeword_Sobj": -0.026,
+     "codeword_S4": -0.0873,
+     "codeword_S4ci": [
+      -0.1581,
+      -0.0149
+     ],
+     "codeword_axes_pos": 1,
+     "codeword_R_C_primary_object": -0.026,
+     "codeword_R_C_condition": 0.044,
+     "codeword_R_C_activity_or_relation": -0.2033,
+     "codeword_R_C_scene_type": -0.1638,
+     "cos": 0.6477,
+     "overlap": 0.2066,
+     "nmi": 0.5586
+    },
+    "43": {
+     "mAP": 0.6834940878874477,
+     "unique": 0.49174603174603176,
+     "dead": 0.028125,
+     "codon_Sobj": -0.073,
+     "codon_S4": 0.0709,
+     "codon_S4ci": [
+      0.0018,
+      0.1465
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": -0.073,
+     "codon_R_C_condition": 0.0078,
+     "codon_R_C_activity_or_relation": 0.3821,
+     "codon_R_C_scene_type": -0.0333,
+     "codeword_Sobj": -0.0728,
+     "codeword_S4": 0.0054,
+     "codeword_S4ci": [
+      -0.068,
+      0.0772
+     ],
+     "codeword_axes_pos": 1,
+     "codeword_R_C_primary_object": -0.0728,
+     "codeword_R_C_condition": -0.0562,
+     "codeword_R_C_activity_or_relation": 0.2904,
+     "codeword_R_C_scene_type": -0.1398,
+     "cos": 0.6569,
+     "overlap": 0.2137,
+     "nmi": 0.5596
+    },
+    "44": {
+     "mAP": 0.686398203442316,
+     "unique": 0.4713227513227513,
+     "dead": 0.059375,
+     "codon_Sobj": -0.7599,
+     "codon_S4": -0.1621,
+     "codon_S4ci": [
+      -0.2305,
+      -0.0898
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": -0.7599,
+     "codon_R_C_condition": 0.1897,
+     "codon_R_C_activity_or_relation": -0.1513,
+     "codon_R_C_scene_type": 0.073,
+     "codeword_Sobj": -0.747,
+     "codeword_S4": -0.1889,
+     "codeword_S4ci": [
+      -0.2604,
+      -0.1102
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": -0.747,
+     "codeword_R_C_condition": 0.1628,
+     "codeword_R_C_activity_or_relation": -0.202,
+     "codeword_R_C_scene_type": 0.0308,
+     "cos": 0.5909,
+     "overlap": 0.1783,
+     "nmi": 0.5538
+    }
+   },
+   "off": {
+    "42": {
+     "mAP": 0.6319875193479525,
+     "unique": 0.32846560846560846,
+     "dead": 0.0,
+     "codon_Sobj": 0.0425,
+     "codon_S4": -0.0226,
+     "codon_S4ci": [
+      -0.0683,
+      0.0351
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": 0.0425,
+     "codon_R_C_condition": -0.0916,
+     "codon_R_C_activity_or_relation": 0.0088,
+     "codon_R_C_scene_type": -0.0503,
+     "codeword_Sobj": 0.0098,
+     "codeword_S4": -0.019,
+     "codeword_S4ci": [
+      -0.0725,
+      0.0393
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": 0.0098,
+     "codeword_R_C_condition": -0.0859,
+     "codeword_R_C_activity_or_relation": 0.0276,
+     "codeword_R_C_scene_type": -0.0276,
+     "cos": 0.9561,
+     "overlap": 0.3965,
+     "nmi": 0.7434
+    },
+    "43": {
+     "mAP": 0.6378138007095397,
+     "unique": 0.31883597883597886,
+     "dead": 0.0,
+     "codon_Sobj": 0.0988,
+     "codon_S4": 0.0307,
+     "codon_S4ci": [
+      -0.0262,
+      0.0893
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": 0.0988,
+     "codon_R_C_condition": -0.0133,
+     "codon_R_C_activity_or_relation": -0.0225,
+     "codon_R_C_scene_type": 0.0596,
+     "codeword_Sobj": 0.0873,
+     "codeword_S4": 0.031,
+     "codeword_S4ci": [
+      -0.0324,
+      0.0899
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": 0.0873,
+     "codeword_R_C_condition": -0.008,
+     "codeword_R_C_activity_or_relation": -0.0172,
+     "codeword_R_C_scene_type": 0.0618,
+     "cos": 0.9565,
+     "overlap": 0.3939,
+     "nmi": 0.7534
+    },
+    "44": {
+     "mAP": 0.6349487866213044,
+     "unique": 0.3148148148148148,
+     "dead": 0.0,
+     "codon_Sobj": 0.0883,
+     "codon_S4": 0.0083,
+     "codon_S4ci": [
+      -0.0413,
+      0.0621
+     ],
+     "codon_axes_pos": 2,
+     "codon_R_C_primary_object": 0.0883,
+     "codon_R_C_condition": -0.077,
+     "codon_R_C_activity_or_relation": 0.049,
+     "codon_R_C_scene_type": -0.0269,
+     "codeword_Sobj": 0.0424,
+     "codeword_S4": -0.0055,
+     "codeword_S4ci": [
+      -0.0527,
+      0.0418
+     ],
+     "codeword_axes_pos": 2,
+     "codeword_R_C_primary_object": 0.0424,
+     "codeword_R_C_condition": -0.0782,
+     "codeword_R_C_activity_or_relation": 0.0483,
+     "codeword_R_C_scene_type": -0.0343,
+     "cos": 0.9575,
+     "overlap": 0.3997,
+     "nmi": 0.7471
+    }
+   },
+   "old_S2c_retrieval": {
+    "42": {
+     "mAP": 0.7082432434468234,
+     "unique": 0.5099470899470899,
+     "dead": 0.0
+    },
+    "43": {
+     "mAP": 0.7089549835229828,
+     "unique": 0.541058201058201,
+     "dead": 0.0
+    },
+    "44": {
+     "mAP": 0.7083844965599351,
+     "unique": 0.511957671957672,
+     "dead": 0.0
+    }
+   },
+   "decoding": {
+    "own_text": [
+     [
+      0.4834,
+      0.7218,
+      0.4463,
+      0.4932
+     ],
+     [
+      0.4802,
+      0.7317,
+      0.4417,
+      0.483
+     ],
+     [
+      0.4788,
+      0.7153,
+      0.4425,
+      0.4853
+     ]
+    ],
+    "own_off": [
+     [
+      0.3956,
+      0.6448,
+      0.4247,
+      0.4123
+     ],
+     [
+      0.4093,
+      0.6371,
+      0.4163,
+      0.4124
+     ],
+     [
+      0.3916,
+      0.6335,
+      0.4173,
+      0.3999
+     ]
+    ],
+    "adv_text": [
+     [
+      0.1157,
+      0.0674,
+      0.0315,
+      0.0935
+     ],
+     [
+      0.1051,
+      0.0805,
+      0.0198,
+      0.0752
+     ],
+     [
+      0.1023,
+      0.0686,
+      0.0274,
+      0.0978
+     ]
+    ],
+    "adv_off": [
+     [
+      -0.0055,
+      -0.0082,
+      0.0037,
+      0.0072
+     ],
+     [
+      0.0192,
+      0.0054,
+      0.0043,
+      0.0046
+     ],
+     [
+      -0.004,
+      -0.0143,
+      -0.0021,
+      -0.0084
+     ]
+    ]
+   },
+   "matrix_text_mean": [
+    [
+     0.5852,
+     -0.2448,
+     0.3639,
+     -0.0225
+    ],
+    [
+     -0.749,
+     0.494,
+     -0.7601,
+     -0.5187
+    ],
+    [
+     0.118,
+     -0.1759,
+     0.1403,
+     0.0122
+    ],
+    [
+     -0.1921,
+     -0.1615,
+     0.0535,
+     0.4137
+    ]
+   ],
+   "matrix_off_mean": [
+    [
+     0.0765,
+     0.0414,
+     0.0403,
+     -0.0026
+    ],
+    [
+     -0.0787,
+     -0.0606,
+     -0.0003,
+     -0.0149
+    ],
+    [
+     -0.0039,
+     -0.0028,
+     0.0118,
+     0.0193
+    ],
+    [
+     -0.0027,
+     0.0196,
+     -0.0541,
+     -0.0059
+    ]
+   ],
+   "epoch_curve": {
+    "4": {
+     "mAP": [
+      0.7157528884402601,
+      0.6757807149497926
+     ],
+     "codon_S4": [
+      0.3798333333333333,
+      0.006000000000000001
+     ],
+     "codon_Sobj": [
+      0.7108666666666666,
+      0.004300000000000001
+     ],
+     "codon_R_C_condition": [
+      0.4046333333333334,
+      -0.010133333333333334
+     ],
+     "cos": [
+      0.6589,
+      0.9725666666666667
+     ]
+    },
+    "9": {
+     "mAP": [
+      0.7124834522509715,
+      0.6512240516530773
+     ],
+     "codon_S4": [
+      0.40630000000000005,
+      0.03123333333333333
+     ],
+     "codon_Sobj": [
+      0.6760333333333334,
+      0.039433333333333334
+     ],
+     "codon_R_C_condition": [
+      0.5079,
+      -0.019633333333333336
+     ],
+     "cos": [
+      0.6010666666666666,
+      0.9685666666666667
+     ]
+    },
+    "14": {
+     "mAP": [
+      0.7009735652195875,
+      0.6349167022262655
+     ],
+     "codon_S4": [
+      0.4082666666666667,
+      0.005466666666666668
+     ],
+     "codon_Sobj": [
+      0.5851666666666667,
+      0.07653333333333334
+     ],
+     "codon_R_C_condition": [
+      0.4940333333333333,
+      -0.06063333333333334
+     ],
+     "cos": [
+      0.5907999999999999,
+      0.9567
+     ]
+    }
+   }
+  }
+ },
+ "P4": {
+  "N9": {
+   "pass": true,
+   "per_label": {
+    "sky": {
+     "text_slot2": [
+      0.30064,
+      0.32156,
+      0.29281
+     ],
+     "off_slot2": [
+      0.21503,
+      0.21521,
+      0.23436
+     ],
+     "text_gt_off": 3
+    },
+    "clouds": {
+     "text_slot2": [
+      0.24891,
+      0.31912,
+      0.30062
+     ],
+     "off_slot2": [
+      0.2229,
+      0.19583,
+      0.22761
+     ],
+     "text_gt_off": 3
+    },
+    "sunset": {
+     "text_slot2": [
+      0.34167,
+      0.37939,
+      0.37603
+     ],
+     "off_slot2": [
+      0.21868,
+      0.19869,
+      0.18635
+     ],
+     "text_gt_off": 3
+    }
+   }
+  },
+  "N14": {
+   "pass": true,
+   "per_label": {
+    "sky": {
+     "text_slot2": [
+      0.2968,
+      0.29541,
+      0.31658
+     ],
+     "off_slot2": [
+      0.20488,
+      0.21907,
+      0.18354
+     ],
+     "text_gt_off": 3
+    },
+    "clouds": {
+     "text_slot2": [
+      0.26991,
+      0.25508,
+      0.29598
+     ],
+     "off_slot2": [
+      0.21796,
+      0.1948,
+      0.17072
+     ],
+     "text_gt_off": 3
+    },
+    "sunset": {
+     "text_slot2": [
+      0.38408,
+      0.34265,
+      0.31871
+     ],
+     "off_slot2": [
+      0.20395,
+      0.23076,
+      0.22098
+     ],
+     "text_gt_off": 3
+    }
+   }
+  }
+ },
+ "P5": {
+  "R_slot4_primary": [
+   0.6384,
+   0.9041,
+   0.8
+  ],
+  "R_slot1_primary": [
+   -0.8365,
+   -0.8304,
+   -0.883
+  ],
+  "R_slot1_newaxis": [
+   0.4671,
+   0.6673,
+   0.6442
+  ],
+  "R_slot2_newaxis": [
+   -0.1437,
+   -0.2628,
+   -0.2131
+  ],
+  "primary_reading": "FOLLOWS",
+  "new_axis_moves": true,
+  "matrix_perm_mean": [
+   [
+    -0.85,
+    0.5929,
+    -0.8226,
+    -0.443
+   ],
+   [
+    0.0224,
+    -0.2065,
+    0.2093,
+    0.1485
+   ],
+   [
+    -0.3007,
+    -0.2,
+    -0.1139,
+    0.2787
+   ],
+   [
+    0.7808,
+    -0.3175,
+    0.4677,
+    -0.0642
+   ]
+  ],
+  "perm_mAP": [
+   0.7021509843722659,
+   0.7059821634273125,
+   0.7068734007253369
+  ]
+ }
+}

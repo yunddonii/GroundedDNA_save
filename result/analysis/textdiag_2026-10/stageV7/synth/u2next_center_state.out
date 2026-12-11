@@ -1,0 +1,16 @@
+PASS a: after the first write the bias-corrected mean equals that batch's mean (the first lookup is centred) 
+PASS a: projected tokens lie on the sphere and the batch is centred before projection 
+PASS b: one write per optimiser step under the four-forward pattern; every forward of a step reads the same snapshot 
+PASS c: frozen evaluation is row-wise: independent of batch order and composition, and it does not write 
+PASS d: save / reload continuation equals the uninterrupted run exactly 
+PASS d: negative control - restoring the vectors without the step count gives a different mean 
+PASS e: a batch with no valid caption leaves the text state untouched 
+PASS e: only valid rows enter the mean 
+PASS f: a zero residual stays zero and finite 
+PASS f: before any write the mean is zero (an evaluation of an untrained model is uncentred - declared) 
+   lag toy step   1: true 11.05 estimate 11.05 residual common share 0.0000 (uncentred 0.794)
+   lag toy step  70: true  8.09 estimate  9.32 residual common share 0.0239 (uncentred 0.514)
+   lag toy step 210: true  4.30 estimate  6.09 residual common share 0.0205 (uncentred 0.107)
+   lag toy step 700: true  4.30 estimate  4.31 residual common share 0.0000 (uncentred 0.107)
+PASS g: lag toy - the residual common share stays below 5 % at every step (uncentred: .80 at the start, .11 at step 210) (worst 0.0293)
+CENTER STATE SPEC PASS

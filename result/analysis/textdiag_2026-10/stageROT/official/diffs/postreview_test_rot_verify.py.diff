@@ -1,0 +1,99 @@
+--- verification/submitted_67195461/tests/test_rot_verify.py	2026-12-03 11:43:41.070375937 +0900
++++ tests/test_rot_verify.py	2026-12-03 12:07:48.518167180 +0900
+@@ -227,7 +227,7 @@
+ 
+ def val_args(k):
+     a = {"date": "261203", "tag": f"['{V.DS[k][4]}']", "save_result_path": "/r/val", "save_log_path": "/r/val/", "save_model_state_path": "/r/val/",
+-         "dataset": V.DS[k][0], "val_split_ratio": "0.1", "selection_mode": "select", "evaluation": "True", "final_epoch_eval": "False",
++         "dataset": V.DS[k][0], "dataset_dir": "/fake/dataset", "val_split_ratio": "0.1", "selection_mode": "select", "evaluation": "True", "final_epoch_eval": "False",
+          "lambda_wasserstein": "0.15", "sinkhorn_schedule_horizon": "10", "sinkhorn_epsilon_init": "0.5", "sinkhorn_epsilon_final": "0.1", **WANT_EXPECTED}
+     return a
+ 
+@@ -291,6 +291,9 @@
+         p = tmp / f; p.write_text(f); files.append(str(p))
+     monkeypatch.setattr(V, "R", str(R)); monkeypatch.setattr(V, "T", str(T)); monkeypatch.setattr(V, "TD", str(td)); monkeypatch.setattr(V, "CPDT_OFF", str(cpdt))
+     monkeypatch.setattr(V, "INTERP_FILES", files)
++    droot = tmp / "dataset"; monkeypatch.setattr(V, "DATASET_ROOT", str(droot)); monkeypatch.setattr(V, "POP_LISTS", V.pop_lists(str(droot)))
++    for p in V.POP_LISTS:                    # FAKE population lists (synthetic content; the real lists are never opened by the tests)
++        os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(f"images/fake/{os.path.basename(p)} 0 1\n")
+     monkeypatch.setattr(V, "STORED", {k: str(tmp / f"tc_{k}.json") for k in V.DS}); monkeypatch.setattr(V, "CPDT_COMPARE", {k: str(tmp / f"cc_{k}.json") for k in V.DS})
+     cells = []
+ 
+@@ -303,8 +306,8 @@
+     for k, (dname, tag, P, short, vtag) in V.DS.items():
+         H = 45 if k == "mscoco" else 10
+         d = R / f"261204+{k}_{tag}{V.SUF}"; vd = R / f"261203+{k}_{vtag}{V.SUF}"; vd.mkdir(parents=True)
+-        va = val_args(k); va["dataset"] = dname; write_args(vd / "args.txt", {**va, "sinkhorn_schedule_horizon": str(H)})
+-        ra = refit_args(k)
++        va = val_args(k); va["dataset"] = dname; va["dataset_dir"] = str(droot); write_args(vd / "args.txt", {**va, "sinkhorn_schedule_horizon": str(H)})
++        ra = refit_args(k); ra["dataset_dir"] = str(droot)
+         if mutate == ("args", k):
+             ra["evaluation"] = "True"
+         for ep in (P, 59):
+@@ -325,7 +328,8 @@
+                 (code / f).write_bytes(b"c")
+     for k, (stem, sub) in V.CUR.items():
+         for s in (42, 43, 44):
+-            d = R / f"261029+{k}_{stem}_s{s}{V.SUF}"; ep = endpoint(d, 9, {"sinkhorn_epsilon_init": "0.5", "sinkhorn_epsilon_final": "0.1"})
++            d = R / f"261029+{k}_{stem}_s{s}{V.SUF}"; ep = endpoint(d, 9, {"sinkhorn_epsilon_init": "0.5", "sinkhorn_epsilon_final": "0.1",
++                                                                         "dataset": V.DS[k][0], "dataset_dir": str(droot)})
+             cd = td / "stageT/codes_refit_nf" / sub / V.cname(str(ep)); cd.mkdir(parents=True)
+             for f in ("extract_query.npz", "extract_db.npz"):
+                 (cd / f).write_bytes(b"c")
+@@ -342,6 +346,56 @@
+     assert V.static(m, sha(out))
+     assert [r["role"] for r in m["targets"]["nuswide"]["runs"]] == ["P", "L"] and [r["expect"]["epoch"] for r in m["targets"]["mscoco"]["runs"]] == [44, 59]
+     assert len(m["reference_cpd"]["flickr25k"]) == 3 and sorted(m["controls"]) == ["flickr25k", "nuswide"]
++    assert m["population_lists"] == V.POP_LISTS and len(V.POP_LISTS) == 6 and all(m["files"][p] == sha(p) for p in V.POP_LISTS)
++    assert V.population_bad(m) == []
++
++
++# ------------------------------------------------------------------ (post-review 1) population lists: exact six, matching sha
++def built(tmp_path, monkeypatch):
++    out = build(tmp_path, monkeypatch); return out, V.load(str(out), sha(out))
++
++
++def test_population_missing_list_refused(tmp_path, monkeypatch):
++    _, m = built(tmp_path, monkeypatch); m["files"].pop(V.POP_LISTS[3])
++    assert any("population lists bound" in x for x in V.population_bad(m)) and not V.static(m, "s")
++
++
++def test_population_extra_list_refused(tmp_path, monkeypatch):
++    _, m = built(tmp_path, monkeypatch)
++    extra = os.path.join(os.path.dirname(V.POP_LISTS[0]), "train.txt"); open(extra, "w").write("images/fake/t.jpg 1\n"); m["files"][extra] = sha(extra)
++    assert any("population lists bound" in x for x in V.population_bad(m)) and not V.static(m, "s")
++
++
++def test_population_key_altered_refused(tmp_path, monkeypatch):
++    _, m = built(tmp_path, monkeypatch); m["population_lists"] = V.POP_LISTS[:5]
++    assert any("population_lists" in x for x in V.population_bad(m)) and not V.static(m, "s")
++
++
++def test_population_sha_mismatch_refused(tmp_path, monkeypatch):
++    _, m = built(tmp_path, monkeypatch); m["files"][V.POP_LISTS[1]] = "0" * 64
++    assert any("sha differs" in x for x in V.population_bad(m)) and not V.static(m, "s")
++
++
++def test_population_endpoint_resolves_other_list_refused(tmp_path, monkeypatch):
++    _, m = built(tmp_path, monkeypatch)
++    p = m["controls"]["nuswide"][0]["endpoint"] + "/args.txt"; a = V.args_txt(p); a["dataset_dir"] = "/elsewhere"
++    import pathlib; write_args(pathlib.Path(p), a)
++    assert any("outside the six lists" in x for x in V.population_bad(m)) and not V.static(m, "s")
++
++
++def test_population_edited_fake_list_rejected_by_load(tmp_path, monkeypatch):
++    out, m = built(tmp_path, monkeypatch)
++    with open(V.POP_LISTS[4], "a") as f:
++        f.write("images/fake/added.jpg 0 0\n")
++    with pytest.raises(AssertionError):
++        V.load(str(out), sha(out))
++    assert any("sha differs" in x for x in V.population_bad(m))
++
++
++def test_template_lists_the_six_population_paths(tmp_path):
++    out = tmp_path / "t.json"; V.template(str(out)); t = json.load(open(out))      # reads no file; real paths as strings only
++    want = [f"/home/yschoi/GroundedDNA/dataset/{d}/setting1/{f}" for d in ("MSCOCO", "NUSWIDE", "Flickr25k") for f in ("test.txt", "database.txt")]
++    assert t["population_lists"] == want and all(t["files"][p] == "__FILL__" for p in want) and V.POP_LISTS == want
+ 
+ 
+ @pytest.mark.parametrize("mut", [("args", "nuswide"), ("cell", "mscoco"), ("ep_args", "flickr25k"), ("pc", "nuswide")])

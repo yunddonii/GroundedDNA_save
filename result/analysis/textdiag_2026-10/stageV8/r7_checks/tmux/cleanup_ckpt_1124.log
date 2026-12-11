@@ -1,0 +1,24 @@
+TMUX_RUN_START=2026-11-24 20:23:42  SESSION=cleanup_ckpt_1124
+TMUX_RUN_CMD=nice -n 10 /home/yschoi/.conda/envs/dna_hashing/bin/python cleanup_20261124/cleanup_discarded_ckpts.py run 
+1075 actions; slim 114.8 GiB, delete 76.0 GiB
+0/1075 2s
+50/1075 83s
+100/1075 117s
+150/1075 149s
+200/1075 178s
+250/1075 197s
+300/1075 217s
+350/1075 227s
+400/1075 227s
+450/1075 247s
+Traceback (most recent call last):
+  File "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/cleanup_20261124/cleanup_discarded_ckpts.py", line 109, in <module>
+    sys.exit(main())
+  File "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/cleanup_20261124/cleanup_discarded_ckpts.py", line 100, in main
+    a["result"] = slim(a["path"]); a["bytes_after"] = os.stat(a["path"]).st_size if os.path.exists(a["path"]) else None
+  File "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/cleanup_20261124/cleanup_discarded_ckpts.py", line 77, in slim
+    os.replace(tmp, path)
+KeyboardInterrupt
+TMUX_RUN_RC=130
+TMUX_RUN_SECONDS=281
+TMUX_RUN_END=2026-11-24 20:28:23

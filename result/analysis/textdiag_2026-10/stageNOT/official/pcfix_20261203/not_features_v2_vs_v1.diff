@@ -1,0 +1,35 @@
+--- v1_preserved/not_features_v1_e629df5c.py	2026-12-03 16:36:44.140290037 +0900
++++ not_features.py	2026-12-03 23:21:30.878498394 +0900
+@@ -10,7 +10,8 @@
+   not_features.py pc       --dataset DS --out PC.json [--rows 256] [--batch 64] [--workers 32]
+       TRAINING rows only: a fixed sample (numpy default_rng(20261203), --rows of setting1/train.txt) re-extracted from the remote images
+       and compared with the substitute cache's visual_global rows of the same relpaths. PASS iff every row: max |diff| <= 2e-3 (float16
+-      values) and cosine >= 0.9999, the relpaths are in the cache, no decode failure. Exit 1 on FAIL (fail closed), 0 on PASS.
++      values) and cosine >= 0.9999, the extracted rows, the cache rows and both row statistics are finite (v2), the relpaths are in the
++      cache, no decode failure. Exit 1 on FAIL (fail closed), 0 on PASS.
+   not_features.py official --dataset DS --pc PC.json --out_dir DIR [--batch 64] [--workers 32]
+       RELEASED RUN ONLY (opens setting1/test.txt and database.txt). Refuses unless PC.json is a PASS record of this dataset made by this
+       tool (same tool sha). Rows: test.txt then database.txt, parsed exactly as CachedFeatureDataset._build_pathlist parses them; the
+@@ -121,10 +122,20 @@
+     g, r = got.astype(np.float32), ref.astype(np.float32)
+     cos = (g * r).sum(1) / (np.linalg.norm(g, axis=1) * np.linalg.norm(r, axis=1) + 1e-12)
+     mx = np.abs(g - r).max(axis=1)
++    # v2 (supervision e3): a NaN compares False, so a nonfinite input or statistic must fail on its own, not through the two counts.
++    finite = {"got": bool(np.isfinite(g).all()), "reference": bool(np.isfinite(r).all()),
++              "row_max_abs": bool(np.isfinite(mx).all()), "row_cosine": bool(np.isfinite(cos).all())}
+     res = {"rows": int(len(g)), "max_abs": float(mx.max()), "min_cos": float(cos.min()), "mean_cos": float(cos.mean()),
+            "frac_exact": float((g == r).mean()), "n_rows_over_abs": int((mx > PC_MAX_ABS).sum()), "n_rows_under_cos": int((cos < PC_MIN_COS).sum()),
+-           "gate": f"every row max|diff| <= {PC_MAX_ABS} and cosine >= {PC_MIN_COS}"}
+-    res["pass"] = bool(res["n_rows_over_abs"] == 0 and res["n_rows_under_cos"] == 0 and np.isfinite(g).all())
++           "finite": finite,
++           "gate": f"got, reference, row max|diff| and row cosine all finite; every row max|diff| <= {PC_MAX_ABS} and cosine >= {PC_MIN_COS}"}
++    reasons = [f"nonfinite {k}" for k, ok in finite.items() if not ok]
++    if res["n_rows_over_abs"]:
++        reasons.append(f"{res['n_rows_over_abs']} rows max|diff| > {PC_MAX_ABS}")
++    if res["n_rows_under_cos"]:
++        reasons.append(f"{res['n_rows_under_cos']} rows cosine < {PC_MIN_COS}")
++    res["pass"] = bool(all(finite.values()) and res["n_rows_over_abs"] == 0 and res["n_rows_under_cos"] == 0)
++    res["fail_reason"] = None if res["pass"] else "; ".join(reasons)
+     return res
+ 
+ 

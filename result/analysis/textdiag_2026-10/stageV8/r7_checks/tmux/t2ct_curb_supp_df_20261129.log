@@ -1,0 +1,28 @@
+TMUX_RUN_START=2026-11-29 20:19:04  SESSION=t2ct_curb_supp_df_20261129
+TMUX_RUN_CMD=env -C /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_curb_supp_df.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/curb_supp_df /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/supp_df_curb_20261129.json 
+{
+ "tested_sha256": {
+  "run_t2ct_curb.sh": "df02df0b6638bd456076511a6ba3517a1765e579b7a7a9a808aa3b16ebc1a42c",
+  "check_t2ct_gnest.py": "e678fc24bd2c1628fa3375b4883f7af032248043850193f1519bdc839c4df0ab",
+  "tests/test_t2ct_curb.py": "701f930bcf57335a174e94e5a5a6a9ccc90c2a887ccc91e2867f3918073981dc",
+  "tests/test_t2ct_curb_supp_df.py": "a9a9a9d4d5a973b9ef323c6483efa45084c3487424ee0ac858ee4fc198f6fecc"
+ },
+ "baseline": {
+  "rc": 0,
+  "tail": "2 passed in 18.50s",
+  "failed": []
+ },
+ "mutant": {
+  "name": "df status ignored (run_t2ct_curb.sh line removed)",
+  "rc": 1,
+  "tail": "1 failed, 1 passed in 23.18s",
+  "failed": [
+   "FAILED tests/test_t2ct_curb_supp_df.py::test_df_nonzero_with_a_sufficient_number_is_refused"
+  ],
+  "detected": true
+ },
+ "pass": true
+}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=44
+TMUX_RUN_END=2026-11-29 20:19:48

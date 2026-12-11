@@ -1,0 +1,14 @@
+{
+ "dirs": [
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes",
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/verify",
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/score",
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/pairs"
+ ],
+ "files": [],
+ "n_files": 504,
+ "total_bytes": 204955163,
+ "cap_bytes": 1073741824,
+ "missing": [],
+ "pass": true
+}

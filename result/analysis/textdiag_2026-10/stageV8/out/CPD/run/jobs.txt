@@ -1,0 +1,15 @@
+coco mideval CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+coco decoding CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+coco near CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+coco collision CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+coco usage CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+nus mideval CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+nus decoding CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+nus near CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+nus collision CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+nus usage CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+flickr25k mideval CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+flickr25k decoding CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+flickr25k near CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+flickr25k collision CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD
+flickr25k usage CPD /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CPD

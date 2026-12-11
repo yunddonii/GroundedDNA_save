@@ -1,0 +1,85 @@
+98c98,120
+< *) echo "usage: run_lr05.sh smoke <gpu> | all \"<gpuA> <gpuB>\" | resume \"<gpuA> <gpuB>\""; exit 2;;
+---
+> resume3)
+>   # amendment r3 (decision_sgp_missing_order_20261105): label-only search 7..64 for the fixed restoration target -> ONE A0 decoder call with the first matching seed -> gate -> as resume. Existing hash 0, 1, 6 outputs and the smoke are reused.
+>   note() { local now; now=$(date '+%Y-%m-%d %H:%M KST'); printf '\n=== %s — [status only, no scientific claim] fixed_sgp_lr05 r3: %s ===\n' "$now" "$1" >> $REPLY; printf '%s\n' "- $now: fixed_sgp_lr05 r3: $1" >> $STATE; }
+>   END="SGP pilot ends as unfinished for an evaluation-reproducibility reason; model effect not evaluated; moving to the CURRENT selection freeze"
+>   read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 2 ] || { echo "give 2 GPUs"; exit 2; }
+>   floorm 4100 resume3 || exit 1; gpufree "${G[@]}" || exit 1
+>   ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; rc=1; }
+>   { grep -qx "0|$TS" $K/out/cells.txt && ls -d $RR/*_$TS+bs+64+e+60+proj_lr+0.0005 >/dev/null 2>&1; } || { echo "smoke completion not found"; rc=1; }
+>   [ -s $K/out/diag/restore_target.json ] && [ -s $K/out/diag/hs0/decoding/flickr25k_base_s42.json ] || { echo "target or hash-0 A0 output missing"; rc=1; }
+>   seed=""
+>   if [ $rc -eq 0 ]; then for hs in $(seq 7 64); do [ -e $K/out/diag/vocab_probe_hs$hs.json ] && { echo "refusing: probe for seed $hs already exists"; rc=1; break; }
+>       timeout 900 env PYTHONHASHSEED=$hs $ENVR $PY $K/vocab_probe_lr05.py --result_dir "$A0D" --caption_file $REF/$CAPF --slot2 C_condition --slot3 C_action --out $K/out/diag/vocab_probe_hs$hs.json > $K/out/diag/vocab_probe_hs$hs.log 2>&1 || { echo "label probe failed: seed $hs"; rc=1; break; }
+>       if env -u PYTHONPATH $PY $K/summarize_lr05.py --match-target $hs; then seed=$hs; break; fi; done; fi
+>   if [ $rc -eq 0 ] && [ -z "$seed" ]; then rc=1; note "no seed in 7..64 matches the restoration target; $END"; elif [ $rc -ne 0 ]; then note "label search: technical failure; $END; see lr05r3_cells.log"; fi
+>   if [ $rc -eq 0 ]; then echo "restoration seed: $seed"; dec_hs $seed "$A0D" $K/out/diag/hs$seed/decoding || { rc=1; note "A0 decoder call failed (seed $seed); $END"; }; fi
+>   if [ $rc -eq 0 ]; then if env -u PYTHONPATH $PY $K/summarize_lr05.py --parity-diag $seed; then note "A0 restoration test: seed $seed reproduced the stored decoder output within 1e-6 (codon + codeword, 4 axes); gate passed; comparison stays hash 0; continuing to B0 decoder and the 2 cells"; else rc=1; note "A0 restoration test: seed $seed did NOT reproduce the stored decoder output; $END; $K/out/diag"; fi; fi
+>   if [ $rc -eq 0 ]; then dec_hs 0 "$B0D" $K/out/hs0/B0/decoding || { echo "B0 decoder failed"; rc=1; }; fi
+>   if [ $rc -eq 0 ]; then floorm 4100 cells && gpufree "${G[@]}" || rc=1; fi
+>   if [ $rc -eq 0 ]; then cell ${G[0]} $TB 3600 & p1=$!; cell ${G[1]} $TA 3600 & p2=$!; wait $p1 || rc=1; wait $p2 || rc=1; env -u PYTHONPATH $PY $K/summarize_lr05.py --check-cells || rc=1; fi
+>   if [ $rc -eq 0 ]; then export DEC_HS=0; floorm 4100 scoring && batch new B1 A1 || rc=1; fi
+>   if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $K/summarize_lr05.py || rc=1; fi
+>   note "runner finished rc=$rc; summary (if rc 0): stageV6/fixed_sgp_lr05/SUMMARY_FIXED_SGP_LR05.md; log /data/yschoi/gdna_p3exec_authority/runs/lr05r3_cells.log";;
+> *) echo "usage: run_lr05.sh smoke <gpu> | all \"<gpuA> <gpuB>\" | resume \"<gpuA> <gpuB>\" | resume3 \"<gpuA> <gpuB>\""; exit 2;;
+65a66,81
+> def all_finite(v):
+>     try:
+>         return all(math.isfinite(float(x)) for x in v)
+>     except (TypeError, ValueError):
+>         return False
+> 
+> 
+> def match_target(hs):
+>     """Amendment r3: this seed's label-only probe equals the fixed restoration target on all four axes, in full order AND membership."""
+>     try:
+>         t = json.load(open(os.path.join(OUT, "diag", "restore_target.json"))); pr = json.load(open(os.path.join(OUT, "diag", f"vocab_probe_hs{hs}.json")))["axes"]
+>     except (OSError, KeyError, ValueError):
+>         return False
+>     return set(pr) == set(t) and len(t) == 4 and all(pr[ax]["order_sha256"] == t[ax]["order_sha256"] and pr[ax]["membership_sha256"] == t[ax]["membership_sha256"] for ax in t)
+> 
+> 
+67c83
+<     """Amendment r2 gate: this hash's A0 decoder output reproduces the stored one (codon AND codeword own_slot, 4 axes, 1e-6), same identity fields, equal label-only vocabulary membership, gstrat parity. Writes diag/gate.json on a pass."""
+---
+>     """Amendment r2 / r3 gate: this hash's A0 decoder output reproduces the stored one (codon AND codeword own_slot, 4 axes, finite, 1e-6), same identity fields, equal label-only vocabulary membership including this seed, gstrat parity (finite). A seed outside 0, 1, 6 must also match the restoration target. Writes diag/gate.json on a pass."""
+81a98,99
+>         if not (all_finite(x) and all_finite(y)):
+>             bad.append(f"{lv} own_slot not finite"); continue
+86c104,106
+<         probes = {h: json.load(open(os.path.join(OUT, "diag", f"vocab_probe_hs{h}.json"))) for h in (0, 1, 6)}
+---
+>         probes = {h: json.load(open(os.path.join(OUT, "diag", f"vocab_probe_hs{h}.json"))) for h in sorted({0, 1, 6, hs})}
+>         if hs not in (0, 1, 6) and not match_target(hs):
+>             bad.append(f"seed {hs}: probe does not match the restoration target")
+94a115
+>         gv = [lf["S"]["value"], ls["S"]["value"]] + [lf["per_axis"][a]["lift_own"] for a in AX] + [ls["per_axis"][a]["lift_own"] for a in AX]
+97c118,120
+<         if not gd <= 1e-6:
+---
+>         if not all_finite(gv):
+>             bad.append("gstrat values not finite")
+>         elif not gd <= 1e-6:
+175a199,200
+>     if "--match-target" in sys.argv:
+>         sys.exit(0 if match_target(int(sys.argv[sys.argv.index("--match-target") + 1])) else 1)
+74a75,91
+> 
+> ## Amendment r3 (written 2026-11-05 12:08:31 KST, after the r2 gate failure and before any further probe or call; decision_sgp_missing_order_20261105; owner's option A only)
+> State: r2 gate FAILED (hash 0, 1, 6: no single call reproduced all four axes). Cells 0 / 2, scorer calls 7 / 16. SGP LR05's effect is unevaluated.
+> Prediction under test: the order pair missing from hash 0, 1, 6 reproduces the stored A0 decoder output. Restoration target (out/diag/restore_target.json), an ESTIMATE from axis-wise observations, not proof of the historical full order:
+> ```
+> C_primary_object order ef6b1b5de7514731e91f21ed7b00b1624b0747489f6b4c45eed4902706bdc311 membership 418a61f553156214d4a4b0539578a87862853aa7611d775c8747418e2fc1a105 from hash 6
+> C_condition order a93589eb78741c59c6a0a42129278d12f681e3f0ffe24a00221714c63bebf0f9 membership df0d6b36d8a97c4c5ea1f60c4d5ed9460da58654d0c43932903ea50ac00ff58e from hash 0
+> C_action order dfeff3e0b77ef7906e00bd54caacb00f583bfae5059521a1701ae5d0e0231cbc membership 4172641436b7ad6f5f43d1ad6f2851057cb205e31fa15220e00740644ea999a2 from hash 0
+> C_scene_type order 9118b6e53ff6b8a3471613ed3f1a82b5ad9f74964b3fddfc4e4c2289cae951a9 membership c638fb3dca98e7a7648b4753e73b50c31386340e058cbeb643f4e94602ee2f8e from hash 0
+> ```
+> Search: label-only probe for PYTHONHASHSEED 7, 8, ... 64 ascending; no model, no AP. The FIRST seed whose four-axis order AND membership digests all equal the target is selected. No match by 64 -> stop.
+> Test: exactly ONE A0 decoder call with that seed. Same gate: codon and codeword own_slot on all four axes within 1e-6, every identity field, gstrat parity. No retry with another seed, no axis-wise assembly, no tolerance change.
+> Gate repairs (not a tolerance change): every compared AP and gstrat value must be finite before the max (a trailing NaN could slip past max); the selected seed's probe is included in the membership check and its full order must match the target.
+> On a pass: B0 decoder hash 0 -> B1 / A1 cells -> checks -> 8 scorer calls -> summary, as already authorized. The comparison hash stays 0; the restoration seed is never used for comparison.
+> On any failure (gate fail, no seed, unresolved cause): the SGP pilot ends as "unfinished for an evaluation-reproducibility reason; model effect not evaluated", and the work moves to the CURRENT selection freeze. No further hash search or gate change. Option B (axis-wise pass after the fact) was not adopted.
+> Budget: 17 scorer calls in total (7 used + 1 + B0 1 + 8). Cells 2. Smoke not repeated; existing hash 0, 1, 6 decoder and probe outputs reused. Recipe, guards and gain unchanged. Training, core and scorer sources unedited. New names lr05r3_cells / lr05r3_monitor; marker LR05R3_RUN=1 (ownership only). PYTHONHASHSEED only on the decoder and probe commands.
+> This is finite debugging of a pre-fixed evaluator's order dependence, not a search over model settings; it proves no model contribution, no invariance of past verdicts, and no global .00135 error bound. No terminal or official access.

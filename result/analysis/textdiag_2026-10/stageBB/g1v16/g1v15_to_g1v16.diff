@@ -1,0 +1,57 @@
+1a2,8
+> # G1V16 (2026-11-27; supervision 78e8d221 section 2 / fa18c088 section 2): a COPY of tools/g1v15.sh (unchanged there) with ONE arm, vb2:
+> #   the pinned VB2 Flickr smoke command (stageBB/cmds, PINS_BB_VB2; reference run 2026-11-25 07:03, pre-D-b tree) with only the tag
+> #   changed (VB2SMK -> G1V16VB2SMK), on the CURRENT tree (= POST_APPLY), same GPU index as the reference (2), timeout 600 s; then
+> #   check_g1v16.py (G1V15 rules with arm vb2 + the args.txt F1 rule). Manifest G1V16_MANIFEST.json (g1v16_manifest.py). One attempt;
+> #   a failure is reported, never retried, and adds no VB2 cells. Scope: this one Flickr 2-epoch run.
+> #   Usage: g1v16.sh | G1V16_OUT=<scratch> g1v16.sh --gates-only
+> # ---- g1v15.sh header ----
+19,20c26,27
+< [ $# -le 1 ] && { [ "$MODE" = run ] || [ "$MODE" = --gates-only ]; } || { echo "usage: g1v15.sh [--gates-only]"; exit 2; }
+< [ "$MODE" = run ] || [ -n "${G1V15_OUT:-}" ] || { echo "--gates-only needs G1V15_OUT (a scratch directory)"; exit 2; }
+---
+> [ $# -le 1 ] && { [ "$MODE" = run ] || [ "$MODE" = --gates-only ]; } || { echo "usage: g1v16.sh [--gates-only]"; exit 2; }
+> [ "$MODE" = run ] || [ -n "${G1V16_OUT:-}" ] || { echo "--gates-only needs G1V16_OUT (a scratch directory)"; exit 2; }
+23,27c30,36
+< O=${G1V15_OUT:-$BB/out/G1V15_smoke}; MAN=$TOOLS/G1V15_MANIFEST.json
+< [ -f $MAN ] || { echo "no $MAN (g1v15_manifest.py make)"; exit 1; }
+< $PY -I $TOOLS/g1v15_manifest.py verify --manifest $MAN || { echo "manifest does not verify: refused before training"; exit 1; }
+< postcheck(){ $PY -I $TOOLS/g1v15_manifest.py verify --manifest $MAN && ( cd /home/yschoi/gdna_textdiag && sha256sum -c --quiet $DEV/POST_APPLY_SHA256.txt ); }
+< [ ! -e "$O" ] || { echo "$O exists; G1V15 runs once"; exit 1; }
+---
+> G16=$BB/g1v16; O=${G1V16_OUT:-$BB/out/G1V16_smoke}; MAN=$G16/G1V16_MANIFEST.json; PINS=$G16/PINS_G1V16.txt
+> # (G1V16) the current-tree traced trainer set (PINS_BB_VTB2) + the reference pin and command + the tools, before and after the run
+> ( cd $G16 && sha256sum -c --quiet $PINS ) || { echo "PINS_G1V16 broken: refused before training"; exit 1; }
+> [ -f $MAN ] || { echo "no $MAN (g1v16_manifest.py make)"; exit 1; }
+> $PY -I $G16/g1v16_manifest.py verify --manifest $MAN || { echo "manifest does not verify: refused before training"; exit 1; }
+> postcheck(){ $PY -I $G16/g1v16_manifest.py verify --manifest $MAN && ( cd /home/yschoi/gdna_textdiag && sha256sum -c --quiet $DEV/POST_APPLY_SHA256.txt ) && ( cd $G16 && sha256sum -c --quiet $PINS ); }
+> [ ! -e "$O" ] || { echo "$O exists; G1V16 runs once"; exit 1; }
+34,35c43,44
+<   local refdir reflog; refdir=$($PY -I $TOOLS/g1v15_manifest.py get --manifest $MAN --arm $arm --key ref_dir) || return 1
+<   reflog=$($PY -I $TOOLS/g1v15_manifest.py get --manifest $MAN --arm $arm --key ref_log) || return 1
+---
+>   local refdir reflog; refdir=$($PY -I $G16/g1v16_manifest.py get --manifest $MAN --arm $arm --key ref_dir) || return 1
+>   reflog=$($PY -I $G16/g1v16_manifest.py get --manifest $MAN --arm $arm --key ref_log) || return 1
+61c70
+< print(f"[G1V15] command: 1 replaced token ({rt} -> {nt}), {len(tok)} tokens")
+---
+> print(f"[G1V16] command: 1 replaced token ({rt} -> {nt}), {len(tok)} tokens")
+72,73c81,82
+<   $PY -I $TOOLS/check_g1v15.py --arm $arm --new "${M[0]}" --ref "$refdir" --new_log $so/$tag.log --ref_log "$reflog" --out $so/g1v15_ok.json
+<   local c=$?; echo "[$arm] G1V15 check rc=$c"
+---
+>   $PY -I $G16/check_g1v16.py --new "${M[0]}" --ref "$refdir" --new_log $so/$tag.log --ref_log "$reflog" --out $so/g1v16_ok.json
+>   local c=$?; echo "[$arm] G1V16 check rc=$c"
+79,81c88,89
+< run_arm cpd td1_flickr_V6fK64apG0PSCPDSMK_s42 td1_flickr_V6fK64apG0PSG1V15CPDSMK_s42 $V8/cmds $V8/PINS_CPD.txt \
+<   "$V8/gen_step.py $V8/compare_step.py $V8/check_step.py" || exit $?
+< run_arm fz td1_flickr_V6fK64apG0PSFZSMK_s42 td1_flickr_V6fK64apG0PSG1V15FZSMK_s42 $BB/cmds $BB/PINS_BB_FZ.txt \
+---
+> # the one named file changed since the VB2 reference that the trainer does not import: the D-b consumer document (amended 11-25).
+> run_arm vb2 td1_flickr_V6fK64apG0PSVB2SMK_s42 td1_flickr_V6fK64apG0PSG1V16VB2SMK_s42 $BB/cmds $BB/PINS_BB_VB2.txt \
+84,85c92,93
+< [ "$MODE" = --gates-only ] && { echo "G1V15 gates passed for both arms (no training)"; exit 0; }
+< echo "G1V15 both arms passed"; exit 0
+---
+> [ "$MODE" = --gates-only ] && { echo "G1V16 gates passed (no training)"; exit 0; }
+> echo "G1V16 vb2 passed"; exit 0

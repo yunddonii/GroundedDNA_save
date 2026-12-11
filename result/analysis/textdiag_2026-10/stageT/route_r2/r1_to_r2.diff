@@ -1,0 +1,46 @@
+1a2
+> # Terminal evaluation r1 + storage-route amendment r2 (route_r2/AMENDMENT_TERMINAL_STORAGE_20261105.md; storage only: run dirs, codes and the refit bundle on /data; no recipe / source / seed / split change; no deletion). PREPARED, NOT RUN, NOT ACTIVE until review. Original r1 header follows.
+17c18
+< B=/home/yschoi/GroundedDNA/result/analysis/textdiag_stageV6_axes_20261021; R=/home/yschoi/GroundedDNA/result; OUT=$ST/codes_terminal_coco
+---
+> ROUTE=/data/yschoi/gdna_terminal_route; B=$ROUTE/bundle; R=$ROUTE/result; OUT=$ROUTE/codes_terminal_coco; QR=$ST/route_r2/queue_route.sh; AMEND=$ST/route_r2/AMENDMENT_TERMINAL_STORAGE_20261105.md
+19,20c20,21
+< approve() { local ph=$1 sha; sha=$(sha256sum $PLAN | cut -d' ' -f1)
+<   [ -n "${APPROVAL_FILE:-}" ] && [ -f "$APPROVAL_FILE" ] && grep -qx "approve $ph plan=$sha" "$APPROVAL_FILE" || { echo "refusing $ph: no 'approve $ph plan=$sha' line in APPROVAL_FILE"; exit 3; }; }
+---
+> approve() { local ph=$1 sha asha; sha=$(sha256sum $PLAN | cut -d' ' -f1); asha=$(sha256sum $AMEND | cut -d' ' -f1)
+>   [ -n "${APPROVAL_FILE:-}" ] && [ -f "$APPROVAL_FILE" ] && grep -qx "approve $ph plan=$sha amendment=$asha" "$APPROVAL_FILE" || { echo "refusing $ph: no 'approve $ph plan=$sha amendment=$asha' line in APPROVAL_FILE"; exit 3; }; }
+22c23,24
+<   sha256sum -c --quiet $ST/TERMINAL_PINS_20261102.txt || { echo "terminal pin broken"; exit 1; }; echo "pins hold: amend21 + terminal"; }
+---
+>   sha256sum -c --quiet $ST/TERMINAL_PINS_20261102.txt || { echo "terminal pin broken"; exit 1; }
+>   sha256sum -c --quiet $ST/route_r2/TERMINAL_PINS_r2.txt || { echo "r2 pin broken"; exit 1; }; echo "pins hold: amend21 + terminal + r2"; }
+33c35,36
+<   fk=$(df -k --output=avail /home | tail -1); [ "$fk" -ge $((22 * 1024 * 1024)) ] || { echo "disk guard"; exit 1; }
+---
+>   mkdir -p $ROUTE $R $B; fk=$(df -k --output=avail $ROUTE | tail -1); [ "$fk" -ge $((22 * 1024 * 1024)) ] || { echo "disk guard: < 22 GiB free on the output filesystem"; exit 1; }
+>   hk=$(df -k --output=avail /home | tail -1); [ "$hk" -ge $((4100 * 1024)) ] || { echo "disk guard: /home below the 4100 MiB reserve (logs only go there)"; exit 1; }
+36,37c39,40
+<   bash $Q ${G[0]} $B 1800 $C/${ON}_smoke1_s42.cmd > $ST/gate_terminal_on.log 2>&1 & p1=$!
+<   bash $Q ${G[1]} $B 1800 $C/${OFF}_smoke1_s42.cmd > $ST/gate_terminal_off.log 2>&1 & p2=$!
+---
+>   bash $QR $ROUTE ${G[0]} $B 1800 $C/${ON}_smoke1_s42.cmd > $ST/gate_terminal_on.log 2>&1 & p1=$!
+>   bash $QR $ROUTE ${G[1]} $B 1800 $C/${OFF}_smoke1_s42.cmd > $ST/gate_terminal_off.log 2>&1 & p2=$!
+62,64c65
+<   GW=$B/deleted_gate_smoke_weights_terminal_coco.txt
+<   for t in ${ON}_smoke1_s42 ${OFF}_smoke1_s42; do for f in $R/*_${t}+bs*/model_state_dict.pth $R/*_${t}+bs*/model_state_dict_best.pth; do
+<     [ -f "$f" ] || continue; echo "$(date '+%F %T') $f $(sha256sum "$f" | cut -c1-16) $(stat -c %s "$f")" >> $GW; rm -f "$f"; done; done
+---
+>   echo "smoke weights kept on the route (r2: no deletion)"
+70c71
+<     lo=$($T $nm env PRUNE_LOG=$B/pruned_best_checkpoints_terminal_coco.txt bash $LQ ${G[$i]} 5400 $f 2>&1); lrc=$?
+---
+>     lo=$($T $nm bash $QR $ROUTE ${G[$i]} $B 5400 $f 2>&1); lrc=$?
+81c82
+<     $EV timeout 1800 $PY $ST/dense_test_codes.py --mode encode --workers 16 --runs "${ds[@]}" --out_dir $ST/codes_terminal_coco_limit64/$tag --limit 64 > $ST/encode_limit64_$tag.log 2>&1 || { echo "limit-64 path check failed ($tag)"; exit 1; }
+---
+>     $EV timeout 1800 $PY $ST/dense_test_codes.py --mode encode --workers 16 --runs "${ds[@]}" --out_dir $ROUTE/codes_terminal_coco_limit64/$tag --limit 64 > $ST/encode_limit64_$tag.log 2>&1 || { echo "limit-64 path check failed ($tag)"; exit 1; }
+95c96
+< *) echo "usage: run_terminal_coco.sh pins|refit|encode|score"; exit 2;;
+---
+> *) echo "usage: run_terminal_coco_r2.sh pins|refit|encode|score"; exit 2;;

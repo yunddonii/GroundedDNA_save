@@ -1,0 +1,93 @@
+{
+ "tags": {
+  "tau": "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42",
+  "nest": "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42"
+ },
+ "run_dirs": {
+  "tau": "/home/yschoi/GroundedDNA/result/261128+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42+bs+64+e+60+proj_lr+0.001",
+  "nest": "/home/yschoi/GroundedDNA/result/261128+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXBNSMK_s42+bs+64+e+60+proj_lr+0.001"
+ },
+ "checks": {
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 runner rc 0": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 cell log names the round-7 route": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 cell log has no Traceback": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 no 11-24 CPD reference key missing": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 every shared key equal to the 11-24 CPD line except path / date / tag / stop / seed / cibhash_dynamic_tau_space": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args use_gumbel_softmax = False": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args hash_target_mode = siglip_cos": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args num_semantic_parts = 5": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args num_codebooks = 5": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args random_seed = 42": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args epoch_checkpoint_every = 5": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args stop_after_epoch = 4": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args epoch = 60": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args lr_schedule_horizon = 60": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args sinkhorn_schedule_horizon = 45": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args routing_plan_detach_pool = True": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 args cibhash_dynamic_tau_space = centered": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 tag line names the tag": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 log.csv epochs 0..4 in order": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 log.csv train_* columns = the 11-24 reference set, train_loss included": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 every train_* value present and finite in every row": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 eval_mAP_at_R finite at epoch 4": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 checkpoint root: file bytes = runtime record sha, epoch right": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 checkpoint e004: file bytes = runtime record sha, epoch right": true,
+  "td1_coco_V6c1fK64apG0PSLT10W15CPDXTSMK_s42 root and e004 hold the same keys and bit-identical tensors (compact_save.check_equal)": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 runner rc 0": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 cell log names the round-7 route": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 cell log has no Traceback": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 no 11-24 CPD reference key missing": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 every shared key equal to the 11-24 CPD line except path / date / tag / stop / seed / cibhash_dynamic_tau_space": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args use_gumbel_softmax = False": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args hash_target_mode = siglip_cos": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args num_semantic_parts = 5": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args num_codebooks = 5": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args random_seed = 42": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args epoch_checkpoint_every = 5": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args stop_after_epoch = 14": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args epoch = 60": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args lr_schedule_horizon = 60": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args sinkhorn_schedule_horizon = 10": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args routing_plan_detach_pool = True": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 args cibhash_dynamic_tau_space = raw": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 tag line names the tag": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 log.csv epochs 0..14 in order": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 log.csv train_* columns = the 11-24 reference set, train_loss included": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 every train_* value present and finite in every row": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 eval_mAP_at_R finite at epoch 14": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 checkpoint root: file bytes = runtime record sha, epoch right": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 checkpoint e004: file bytes = runtime record sha, epoch right": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 checkpoint e009: file bytes = runtime record sha, epoch right": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 checkpoint e014: file bytes = runtime record sha, epoch right": true,
+  "td1_flickr_V6fK64apG0PSCPDXBNSMK_s42 root and e014 hold the same keys and bit-identical tensors (compact_save.check_equal)": true,
+  "smoke tau wall time recorded (10 .. 3,600 s)": true,
+  "smoke nest wall time recorded (10 .. 3,600 s)": true,
+  "tau_evidence.json pass (centered dynamic temperature live in the real first training step)": true,
+  "nest_smoke.json pass (epochs 0-9 of the stop-14 Flickr base = the 11-24 CPD Flickr s42 run)": true
+ },
+ "new_keys_since_1124": {
+  "tau": [
+   "clip_suffix_lr",
+   "clip_text_suffix",
+   "clip_text_suffix_lr",
+   "clip_vision_suffix",
+   "train_clip_text_blocks",
+   "train_clip_vision_blocks"
+  ],
+  "nest": [
+   "clip_suffix_lr",
+   "clip_text_suffix",
+   "clip_text_suffix_lr",
+   "clip_vision_suffix",
+   "train_clip_text_blocks",
+   "train_clip_vision_blocks"
+  ]
+ },
+ "smoke_wall_s": {
+  "tau": 295,
+  "nest": 423
+ },
+ "guard_s": 10800
+}

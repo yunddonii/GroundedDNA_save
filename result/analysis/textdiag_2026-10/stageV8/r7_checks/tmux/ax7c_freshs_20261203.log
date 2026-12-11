@@ -1,0 +1,11 @@
+TMUX_RUN_START=2026-12-03 00:08:24  SESSION=ax7c_freshs_20261203
+TMUX_RUN_CMD=env CUDA_VISIBLE_DEVICES=5 HF_HUB_OFFLINE=1 timeout 3600 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/tools/qwen3_axes_v7c.py --dataset mscoco --split pilot --rows_file /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/fresh500_coco_rows.json --rows_tag fresh500 --sample_seed 1 --out_dir /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot_v7c 
+mscoco pilot: 500 images, shard 0/1 500, remaining 500, prompt cdf57b766118
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 278/750 [00:00<00:00, 2779.15it/s]Loading weights:  74%|███████▍  | 556/750 [00:00<00:00, 2253.56it/s]Loading weights: 100%|██████████| 750/750 [00:00<00:00, 2926.62it/s]
+  [200/500] 245s 0.82 img/s retried=0 still_bad=0
+  [400/500] 489s 0.82 img/s retried=0 still_bad=0
+  [500/500] 610s 0.82 img/s retried=0 still_bad=0
+DONE -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot_v7c/mscoco_axes_v7c_pilot_fresh500_samp1.shard0of1.jsonl
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=697
+TMUX_RUN_END=2026-12-03 00:20:01

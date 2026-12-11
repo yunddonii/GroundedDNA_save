@@ -1,0 +1,92 @@
+--- orig_cpdt/remote_test_codes.py	2026-11-30 13:09:36.022032057 +0900
++++ remote_test_codes.py	2026-12-03 11:30:51.532666110 +0900
+@@ -1,4 +1,14 @@
+-"""(2026-11-30) stageT/dense_test_codes.py with ONE change: items come from the setting1 lists (DL.ImgRtvDataset, the class the source-cache
++"""(2026-12-03, ROT official stage) copy of stageCPDT/remote_test_codes.py (diff remote_test_codes_vs_cpdt.diff). Changes, nothing else:
++  (a) mode_encode records, per endpoint, the readout wiring of the loaded model (args free_router_readout / rank, the built
++      FreeAnchorRouter's readout, the free_router.* tensor names and shapes present after the load); load_run's own check (no missing
++      non-backbone key, no unexpected key) and FreeAnchorRouter._load_from_state_dict's readout-mismatch error stay the load gate;
++  (b) mode_pc adds PC2R when --ro_ref is given: the run's validation query (val) and opt_train gallery rows are encoded through this
++      remote path (EX.encode_split), projected with the frozen GF projection, and compared with the stored roscore SR code file of the same
++      endpoint (rows, paths, labels, row-identical codes, legacy mAP@R from evaluate_retrieval as sr_codes.py calls it vs the roscore
++      sidecar, gallery unique-code ratio, routing mode of every encode forward = free_router); thresholds as PC2 (mAP 1e-3, unique 2e-3);
++  (c) TD / output names only. PC1 / PC2, ListDS, Loader and the encode loop are unchanged.
++---- original header (stageCPDT/remote_test_codes.py) ----
++(2026-11-30) stageT/dense_test_codes.py with ONE change: items come from the setting1 lists (DL.ImgRtvDataset, the class the source-cache
+ path also uses; img_paths / img_labels, nothing decoded by it) and images are opened from the remote copy /home/yschoi/remote_data_ailab/<DS>/images
+ (same relative path), because /data now returns Input/output error for the v6prov source caches and the MSCOCO images. The image_path string
+ stored in the codes stays the original <dataset_dir>/<DS>/images/... string. Tokens, global feature, model loading, encode_split and the npz
+@@ -92,9 +102,56 @@
+     ok = (paths_same and labels_same and pc1["max_abs_residual_half"] <= 2e-3 and pc1["max_abs_dense_half"] <= 2e-3 and pc1["max_abs_global"] <= 2e-3
+           and pc1["min_row_cos"] > 0.99999 and pc2["abs_diff_mAP_at_R"] < 1e-3 and pc2["abs_diff_unique"] < 2e-3)
+     out = {"mode": "pc", "run": a.run, "remote": REMOTE, "dense_cache": args.siglip2_feature_cache_dir, "PC1": pc1, "PC2": pc2, "pass": bool(ok)}
++    if a.ro_ref:   # (b) PC2R: remote path + GF projection vs the stored roscore SR code file and sidecar of this endpoint
++        out["PC2R"] = pc2r(a, args, model, dev, bb, tr, val_idx, opt_idx); out["pass"] = bool(ok and out["PC2R"]["ok"])
++        out["wiring"] = wiring(args, model)
+     with open(a.out, "x") as f:
+         json.dump(out, f, indent=1)
+-    print(json.dumps(out, indent=1)); return 0 if ok else 1
++    print(json.dumps(out, indent=1)); return 0 if out["pass"] else 1
++
++
++def wiring(args, model):
++    """(a) readout wiring of a loaded model (no forward)."""
++    fr = getattr(model, "free_router", None)
++    return {"args_free_router_readout": getattr(args, "free_router_readout", None), "args_free_router_readout_rank": getattr(args, "free_router_readout_rank", None),
++            "model_free_router_readout": getattr(model, "free_router_readout", None), "router_readout": getattr(fr, "readout", None),
++            "router_rank": getattr(fr, "rank", None), "router_tensors": {k: list(v.shape) for k, v in (fr.state_dict().items() if fr is not None else [])}}
++
++
++def pc2r(a, args, model, dev, bb, tr, val_idx, opt_idx):
++    """(b) val / opt_train rows through this remote path -> GF codes vs the stored roscore SR npz + sidecar (same endpoint)."""
++    import hashlib
++    from torch.utils.data import Subset
++    from evaluation_siglip2 import evaluate_retrieval, resolve_map_at_r
++    sys.path.insert(0, os.path.join(TD, "stageRA")); from slot_aware_projection import gf_batch_project_to_valid
++    ref = np.load(a.ro_ref); side = json.load(open(a.ro_sidecar))
++    r = {"ro_ref": a.ro_ref, "ro_sidecar": a.ro_sidecar, "same_rows": bool(np.array_equal(ref["q_rows"], val_idx) and np.array_equal(ref["g_rows"], opt_idx)),
++         "sidecar_ckpt_matches": side.get("checkpoint_sha256") == hashlib.sha256(open(os.path.join(a.run, "model_state_dict.pth"), "rb").read()).hexdigest()}
++    t0 = time.time(); enc = {}; modes = set()
++    hook = model.register_forward_hook(lambda mod, inp, out: modes.add(out.get("routing_mode") if isinstance(out, dict) else None))
++    for nm, ix in (("q", val_idx), ("g", opt_idx)):
++        acc = []
++        for b in Loader(Subset(tr, ix.tolist()), bb, dev, a.batch, a.workers):
++            one = type("OneBatch", (), {"dataset": range(b["cached_visual_tokens_raw"].shape[0]), "__iter__": lambda self, b=b: iter([b])})()
++            acc.append(EX.encode_split(model, one, dev, split_name="pc2r-" + nm))
++        enc[nm] = {k: np.concatenate([x[k] for x in acc]) for k in acc[0]}
++        g = gf_batch_project_to_valid(enc[nm]["base_indices"], gc_min_frac=0.40, gc_max_frac=0.60, max_run=3, progress=False)
++        assert g["n_failed"] == 0 and g["compliance_rate"] == 1.0, g["n_failed"]
++        enc[nm]["base_indices"] = g["projected_codes"].astype(np.int64)
++        r[nm] = {"rows": int(len(ix)), "paths_equal": [str(p) for p in enc[nm]["image_paths"]] == [str(p) for p in ref[nm + "_paths"]],
++                 "labels_equal": bool(np.array_equal(enc[nm]["multi_hot_labels"].astype(np.int64), ref[nm + "_labels"].astype(np.int64))),
++                 "rows_code_identical": int((enc[nm]["base_indices"].astype(np.int8) == ref[nm + "_dna"]).all(1).sum())}
++    hook.remove(); r["routing_modes_seen"] = sorted(str(x) for x in modes)     # caption-free encode must route with the student
++    leg = evaluate_retrieval(enc["q"], enc["g"], distance_mode=str(getattr(args, "dna_distance_mode", "base")), precision_at_k_list=(1, 5, 10, 50, 100),
++                             remove_self_match=False, map_at_r=resolve_map_at_r(args.dataset))
++    uq = lambda c: len({x.tobytes() for x in np.ascontiguousarray(np.asarray(c).astype(np.int8))}) / len(c)
++    r.update({"tool_legacy_mAP_at_R": leg.get("mAP_at_R"), "roscore_legacy_mAP_at_R": side["legacy_mAP_at_R"],
++              "tool_unique_gallery": uq(enc["g"]["base_indices"]), "roscore_unique_gallery": uq(ref["g_dna"]), "seconds": round(time.time() - t0, 1)})
++    r["abs_diff_mAP_at_R"] = abs(r["tool_legacy_mAP_at_R"] - r["roscore_legacy_mAP_at_R"]); r["abs_diff_unique"] = abs(r["tool_unique_gallery"] - r["roscore_unique_gallery"])
++    r["ok"] = bool(r["same_rows"] and r["sidecar_ckpt_matches"] and r["routing_modes_seen"] == ["free_router"] and r["q"]["paths_equal"] and r["g"]["paths_equal"] and r["q"]["labels_equal"] and r["g"]["labels_equal"]
++                   and r["abs_diff_mAP_at_R"] < 1e-3 and r["abs_diff_unique"] < 2e-3)
++    print("PC2R", json.dumps({k: v for k, v in r.items() if k not in ("q", "g")}), flush=True)
++    return r
+ 
+ 
+ def mode_encode(a, dev, bb):
+@@ -111,6 +168,7 @@
+     rep["resolved"] = []
+     for d, (args_k, model_k, ep_k) in zip(a.runs, runs):
+         r0 = resolve_inference_epoch(os.path.join(d, "model_state_dict.pth"), args_k)
++        rep.setdefault("wiring", []).append({"endpoint": d, **wiring(args_k, model_k)})   # (a)
+         rep["resolved"].append({"endpoint": d, "load_run_epoch": ep_k, "model_current_epoch": int(model_k._current_epoch),
+                                 "model_sinkhorn_epsilon": model_k._current_sinkhorn_epsilon(), "resolved_epoch": r0.epoch, "source": r0.source,
+                                 "effective_sinkhorn_epsilon": r0.effective_sinkhorn_epsilon, "sinkhorn_schedule_horizon": r0.sinkhorn_schedule_horizon,
+@@ -144,6 +202,7 @@
+     ap.add_argument("--mode", required=True, choices=["pc", "encode"]); ap.add_argument("--run"); ap.add_argument("--runs", nargs="+")
+     ap.add_argument("--out"); ap.add_argument("--out_dir"); ap.add_argument("--limit", type=int, default=0)
+     ap.add_argument("--pc_rows", type=int, default=64); ap.add_argument("--batch", type=int, default=64); ap.add_argument("--workers", type=int, default=32)
++    ap.add_argument("--ro_ref"); ap.add_argument("--ro_sidecar")
+     a = ap.parse_args()
+     dev = "cuda" if torch.cuda.is_available() else "cpu"; bb = DC.load_backbone(dev)
+     sys.exit(mode_pc(a, dev, bb) if a.mode == "pc" else mode_encode(a, dev, bb))

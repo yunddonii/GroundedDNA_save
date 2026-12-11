@@ -1,0 +1,7 @@
+OK  N1 TW args as BU0TFS fail exactly the window items: ['routing_adaptive_topp_max = 0.9 (BU0 0.95)', 'routing_adaptive_topp_min = 0.55 (BU0 0.6)']
+OK  P1 scratch args with the BU0TFS window pass every args item: []
+OK  N2 window .65/1.0 fails the mask-applied item (and the max item): ['routing_adaptive_topp_max = 0.99 (BU0 0.95)', 'window 0 < min <= max < 1 (mask applied)']
+OK  P2 real TW log passes every log item: []
+OK  N3 one val row at k = 4.0 fails exactly the val mask-active item: ['mechanism: val_routing_mean_effective_k finite, >= 1 and < 4 in every row (mask active)']
+OK  N4 epoch-0 k equal to BU0's fails exactly the differs item: ["mechanism: epoch-0 train_routing_mean_effective_k differs from BU0's"]
+ALL OK 6/6

@@ -1,0 +1,16 @@
+TMUX_RUN_START=2026-11-24 17:38:07  SESSION=v8_CPD_smoke
+TMUX_RUN_CMD=bash stageV8/run_step.sh smoke CPD 0 
+=== td1_flickr_V6fK64apG0PSCPDSMK_s42 rc=0 2026-11-24 17:39:09
+[PASS] td1_flickr_V6fK64apG0PSCPDSMK_s42 rc 0, one run dir
+[PASS] td1_flickr_V6fK64apG0PSCPDSMK_s42 args = CURRENT + parser additions + arm flags (stop 1)
+[PASS] td1_flickr_V6fK64apG0PSCPDSMK_s42 run dir is under the stage route
+[PASS] td1_flickr_V6fK64apG0PSCPDSMK_s42 2 finite epochs
+[PASS] td1_flickr_V6fK64apG0PSCPDSMK_s42 train_loss_wasserstein at epoch 0 differs from CURRENT (the change is live)
+[PASS] td1_flickr_V6fK64apG0PSCPDSMK_s42 train_loss_cibhash_ntxent at epoch 0 differs from CURRENT (the change is live)
+[PASS] smoke readings (mideval, decoding, near, collision stages, usage) present, finite, correctly shaped
+[PASS] smoke cell wall time recorded (10 s .. 3,600 s)
+guards (s): {'coco_T10W15': 8400, 'nus_base': 3600, 'flickr25k_base': 3600}
+run_step smoke CPD rc=0 2026-11-24 17:40:13
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=126
+TMUX_RUN_END=2026-11-24 17:40:13

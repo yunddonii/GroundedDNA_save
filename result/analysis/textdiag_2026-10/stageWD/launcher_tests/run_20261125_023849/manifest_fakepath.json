@@ -1,0 +1,25 @@
+{
+ "n_expected": 2,
+ "n_present": 2,
+ "items": [
+  {
+   "arm": "CPD",
+   "dataset": "flickr25k",
+   "epoch": 4,
+   "ckpt_dir": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/launcher_tests/run_20261125_023849/does_not_exist/epoch_ckpt/e004",
+   "status": "present",
+   "model_sha256": "552891b7e07708a639121f8c0a9df4b8c7663cd7ac6e94d167fdae809248617d",
+   "args_sha256": "14125dc07dcf99d35d0bf136ff230a2bb8c5eb697fae84fbd5cd8f5013a35d15"
+  },
+  {
+   "arm": "CPD",
+   "dataset": "flickr25k",
+   "epoch": 9,
+   "ckpt_dir": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/launcher_tests/run_20261125_023849/fake_run_e009/epoch_ckpt/e009",
+   "status": "present",
+   "model_sha256": "d2f2b07c93b08f4b93c24edd63c26446aa44c11bbac0cd43a2bf10e088cef260",
+   "args_sha256": "14125dc07dcf99d35d0bf136ff230a2bb8c5eb697fae84fbd5cd8f5013a35d15"
+  }
+ ],
+ "note": "FAKE manifest with a nonexistent path"
+}

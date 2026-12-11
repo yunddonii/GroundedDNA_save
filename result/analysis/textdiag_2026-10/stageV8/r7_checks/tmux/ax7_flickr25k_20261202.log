@@ -1,0 +1,11 @@
+TMUX_RUN_START=2026-12-02 22:30:54  SESSION=ax7_flickr25k_20261202
+TMUX_RUN_CMD=env CUDA_VISIBLE_DEVICES=2 HF_HUB_OFFLINE=1 timeout 3600 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/tools/qwen3_axes_v7.py --dataset flickr25k --split pilot --pilot_n 500 --out_dir /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot 
+flickr25k pilot: 500 images, shard 0/1 500, remaining 500, prompt 50c1bb6541b6
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 210/750 [00:00<00:00, 2082.81it/s]Loading weights: 100%|██████████| 750/750 [00:00<00:00, 3946.26it/s]
+  [200/500] 215s 0.93 img/s retried=74 still_bad=70
+  [400/500] 462s 0.87 img/s retried=163 still_bad=151
+  [500/500] 572s 0.87 img/s retried=203 still_bad=187
+DONE -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot/flickr25k_axes_v7_pilot.shard0of1.jsonl
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=655
+TMUX_RUN_END=2026-12-02 22:41:49

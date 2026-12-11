@@ -1,0 +1,21 @@
+TMUX_RUN_START=2026-11-29 04:08:12  SESSION=srbdna_20261129
+TMUX_RUN_CMD=env OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 timeout -k 60 1800 /home/yschoi/.conda/envs/dna_hashing/bin/python -I srb_dna_rescore.py --out out_20261129/SRB_DNA_s42.json 
+[srb-dna] oh_final: label legacy bits 0.6237 pack 0.6211 packbio 0.6093
+[srb-dna] cibhash_estar: label legacy bits 0.6257 pack 0.6006 packbio 0.5860
+[srb-dna] cibhash_final: label legacy bits 0.5932 pack 0.5670 packbio 0.5548
+[srb-dna] cimon_estar: label legacy bits 0.5743 pack 0.5668 packbio 0.5536
+[srb-dna] cimon_final: label legacy bits 0.5738 pack 0.5666 packbio 0.5534
+[srb-dna] mls3rduh_estar: label legacy bits 0.5275 pack 0.5228 packbio 0.5206
+[srb-dna] greedyhash_estar: label legacy bits 0.4710 pack 0.4676 packbio 0.4592
+[srb-dna] bihalf_estar: label legacy bits 0.5873 pack 0.5828 packbio 0.5774
+[srb-dna] bihalf_final: label legacy bits 0.5869 pack 0.5822 packbio 0.5767
+[srb-dna] oh_estar: label legacy bits 0.6237 pack 0.6212 packbio 0.6088
+[srb-dna] sdc_paper_estar: label legacy bits 0.6317 pack 0.6112 packbio 0.5947
+[srb-dna] sdc_paper_final: label legacy bits 0.6320 pack 0.6109 packbio 0.5959
+[srb-dna] hhch_estar: label legacy bits 0.3899 pack 0.3906 packbio 0.3904
+[srb-dna] hhch_final: label legacy bits 0.3885 pack 0.3890 packbio 0.3886
+[srb-dna] crovca_estar: label legacy bits 0.6581 pack 0.6444 packbio 0.6320
+[srb-dna] wrote out_20261129/SRB_DNA_s42.json (407.9 s), controls pass
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=412
+TMUX_RUN_END=2026-11-29 04:15:04

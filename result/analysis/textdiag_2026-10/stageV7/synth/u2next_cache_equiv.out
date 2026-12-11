@@ -1,0 +1,9 @@
+PASS bank values equal 
+PASS loss equal within 1e-12 relative (3934.0315743722 vs 3934.0315743722)
+PASS gradients on the Q parameters equal within 1e-9 relative (max abs diff 3.428e-15, max |grad| 1.357e+00)
+PASS gradient is non-trivial (the loss depends on Q) 
+PASS parameters after one Adam step equal within 1e-9 
+PASS state-dict keys unchanged 
+PASS H1 demonstrated: after a no-grad first read the cached grad read has no graph (so the first read must be grad-enabled) 
+PASS H2 demonstrated: an unrelated parametrised weight is cached too and goes stale inside the context 
+CACHE EQUIV PASS

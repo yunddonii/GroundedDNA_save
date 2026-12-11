@@ -1,0 +1,7 @@
+coco Q10 cocod3 /home/yschoi/GroundedDNA/result/261023+mscoco_setting1_td1_coco_V6c1fK64apG0PSS_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+coco Q40 cocod3 /home/yschoi/GroundedDNA/result/261023+mscoco_setting1_td1_coco_V6c1fK64apG0PSS_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044
+nus Q10 nusd3 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PSS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+nus Q40 nusd3 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PSS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k Q10 flickr25kd3 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PSS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+flickr25k Q40 flickr25kd3 /home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PSS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009
+coco D cocod3 /home/yschoi/GroundedDNA/result/261023+mscoco_setting1_td1_coco_V6c1fK64apG0PSS_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044

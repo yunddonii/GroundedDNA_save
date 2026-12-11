@@ -1,0 +1,10 @@
+{
+ "arm": "BHC",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "b95500fa23e3dd920c85f062222432c30f40657150db8a1e03dbbf12467d54cc",
+  "compare.json": "aaa731360ba8c66ffbebf50c9530ec9a4334643a553f0309f450162b8c812f61"
+ },
+ "screen_state": "FAIL"
+}

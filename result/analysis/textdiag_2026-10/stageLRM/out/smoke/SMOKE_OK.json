@@ -1,0 +1,47 @@
+{
+ "lrm": "smoke",
+ "pass": true,
+ "pins_sha256": "cfdc801b2d052caf13dcca9b5b42e29756148b954796e943d9fd28151861f4ed",
+ "pins_at_start_copy_sha256": "cfdc801b2d052caf13dcca9b5b42e29756148b954796e943d9fd28151861f4ed",
+ "runner_sha256": "8605498f3c355b94604a36ac5db502990cfa146ed56c7ab3a9a16a32ca3a21ad",
+ "check_sha256": "b71819af7eb2d2d50fb030e78c5b740701a3557dbd6081e849417ba407837a7f",
+ "timings": [
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0_smoke1_s42",
+   "gpu": "1",
+   "uuid": "GPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+   "start": "2026-12-04 23:14:07",
+   "end": "2026-12-04 23:15:08",
+   "seconds": "61",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSQU0_smoke1_s42",
+   "gpu": "2",
+   "uuid": "GPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+   "start": "2026-12-04 23:14:07",
+   "end": "2026-12-04 23:15:12",
+   "seconds": "65",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSCURBRPL_N9_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-04 23:14:07",
+   "end": "2026-12-04 23:19:03",
+   "seconds": "296",
+   "rc": "0"
+  }
+ ],
+ "gpu_map": [
+  "0\tGPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+  "1\tGPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+  "2\tGPU-65da79f2-d9fe-007d-c5dd-7f3599156777"
+ ],
+ "sizes": [
+  "232888616\t/home/yschoi/GroundedDNA/result/261204+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURBRPL_N9_s42+bs+64+e+60+proj_lr+0.001",
+  "58261720\t/home/yschoi/GroundedDNA/result/261204+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+  "58262551\t/home/yschoi/GroundedDNA/result/261204+flickr25k_setting1_td1_flickr_V6fK64apG0PSQU0_smoke1_s42+bs+64+e+60+proj_lr+0.001"
+ ]
+}

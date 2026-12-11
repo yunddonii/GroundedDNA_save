@@ -1,0 +1,76 @@
+1c1,3
+< """TCRTSR checks (no model code). Copy of stageSR/tcsr/tcsr_check.py (0a769601) with three changes, see tcrtsr_check_vs_tcsr.diff:
+---
+> """TCX SR checks (no model code; adapted from stageSR/tcrtsr/tcrtsr_check.py, diff in tcxsr_check_vs_tcrtsr.diff): dataset-aware
+> (run folder pattern for mscoco / nuswide / flickr25k, n_query / n_gallery from the entry), schema tcxsr_manifest/1.
+> Original header follows. TCRTSR checks (no model code). Copy of stageSR/tcsr/tcsr_check.py (0a769601) with three changes, see tcrtsr_check_vs_tcsr.diff:
+20a23
+> import re
+26,27c29
+< N_Q, N_G = 1000, 9000
+< SCHEMA = "tcrtsr_manifest/1"
+---
+> SCHEMA = "tcxsr_manifest/1"
+30c32
+< class TCRTSRError(RuntimeError):
+---
+> class TCXSRError(RuntimeError):
+45c47
+<         if "+mscoco_setting1_" in x:
+---
+>         if re.search(r"\+(mscoco|nuswide|flickr25k)_setting1_", x):
+52c54
+<         raise TCRTSRError("manifest sha256 differs from the fixed value")
+---
+>         raise TCXSRError("manifest sha256 differs from the fixed value")
+55c57
+<         raise TCRTSRError("manifest schema / entries invalid")
+---
+>         raise TCXSRError("manifest schema / entries invalid")
+62c64
+<         raise TCRTSRError(f"{e.get('name')}: invalid epoch {ep!r}")
+---
+>         raise TCXSRError(f"{e.get('name')}: invalid epoch {ep!r}")
+99c101
+<                 raise TCRTSRError(f"two different PIN hashes for {p}")
+---
+>                 raise TCXSRError(f"two different PIN hashes for {p}")
+112c114
+<         except (OSError, ValueError, KeyError, TCRTSRError) as ex:
+---
+>         except (OSError, ValueError, KeyError, TCXSRError) as ex:
+164,165c166,168
+<         "n_query_1000": side.get("n_query") == N_Q,
+<         "n_gallery_9000": side.get("n_gallery") == N_G,
+---
+>         "n_query_equal_entry": side.get("n_query") == e["n_query"],
+>         "n_gallery_equal_entry": side.get("n_gallery") == e["n_gallery"],
+>         "dataset_equal_entry": str(side.get("dataset", "")).lower().startswith({"coco": "ms", "nus": "nus", "flickr": "flickr"}[e["dataset"]]),
+195c198
+<                 print(f"[tcrtsr-check] static {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
+---
+>                 print(f"[tcxsr-check] static {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
+197c200
+<                 print(f"[tcrtsr-check] static: {len(bad)} of {len(res)} entries refused; nothing may run", file=sys.stderr)
+---
+>                 print(f"[tcxsr-check] static: {len(bad)} of {len(res)} entries refused; nothing may run", file=sys.stderr)
+199c202
+<             print(f"[tcrtsr-check] static: all {len(res)} entries ok")
+---
+>             print(f"[tcxsr-check] static: all {len(res)} entries ok")
+206c209
+<                 print(f"[tcrtsr-check] {e['name']}: refused: {bad}", file=sys.stderr)
+---
+>                 print(f"[tcxsr-check] {e['name']}: refused: {bad}", file=sys.stderr)
+208c211
+<             print(f"[tcrtsr-check] {e['name']}: identity ok")
+---
+>             print(f"[tcxsr-check] {e['name']}: identity ok")
+222,224c225,227
+<         raise TCRTSRError(f"unknown command {cmd!r}")
+<     except (TCRTSRError, OSError, ValueError, KeyError, IndexError) as ex:
+<         print(f"[tcrtsr-check] refused: {type(ex).__name__}: {ex}", file=sys.stderr)
+---
+>         raise TCXSRError(f"unknown command {cmd!r}")
+>     except (TCXSRError, OSError, ValueError, KeyError, IndexError) as ex:
+>         print(f"[tcxsr-check] refused: {type(ex).__name__}: {ex}", file=sys.stderr)

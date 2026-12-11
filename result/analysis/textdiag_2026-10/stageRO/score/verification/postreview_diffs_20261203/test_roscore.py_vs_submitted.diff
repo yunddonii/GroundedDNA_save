@@ -1,0 +1,161 @@
+--- verification/submitted_8e1c039f/tests/test_roscore.py	2026-12-03 09:06:18.692801243 +0900
++++ tests/test_roscore.py	2026-12-03 09:34:10.796064509 +0900
+@@ -629,3 +629,158 @@
+     assert torch.allclose(out, ref, atol=1e-6)
+     src = open(os.path.join(PKG, "ro_mech.py")).read()
+     assert "fr.forward =" not in src and ".forward = " not in src                     # nothing is patched
++
++
++# ------------------------------------------------------------------ audit 2026-12-03 fixes (audit_RO_TSOT_score_package_20261203.txt)
++def test_verdict_r2_is_binding():
++    base = "CURB"
++    m = {(ds, X, at): (False, False) for ds in V.DATASETS for X in "PL" for at in V.ARM_TYPES}
++    m[("coco", "P", "RO")] = (True, True); m[("flickr", "P", "RO")] = (True, False)      # COCO + Flickr(R1 only): R1 2/3, R2 1/3
++    m[("coco", "L", "RO")] = m[("nus", "L", "RO")] = (True, True)                          # COCO + NUS: candidate under R2
++    v = V.judge(tables_for(base, m), base)
++    assert v["binding_reading"] == "R2" and V.BINDING == "R2"
++    P, L = v["arms"]["RO"]["P"], v["arms"]["RO"]["L"]
++    assert P["R1"]["seed_expansion_candidate"] and not P["binding"]["seed_expansion_candidate"] and P["binding"]["reading"] == "R2"
++    assert L["binding"]["seed_expansion_candidate"] and L["binding"]["n_datasets_met"] == 2
++    md = V.render(v)
++    assert "BINDING reading: R2" in md and "VERDICT (R2, binding)" in md and "not evidence that the intervention worsened" in v["scope"]
++
++
++def stream_harness(tmp_path, base_rows, arm_rows, eps="9 59", base_rc=0, arm_rc=0, eps_rc=0, fail_at="none"):
++    src = open(RUNNER).read()
++    check = src[src.index("check_lists() {"):src.index("extract_one() {")]
++    stream = src[src.index("stream() {"):src.index("pids=(); names=()")]
++    py = tmp_path / "pyeps.sh"
++    py.write_text("#!/usr/bin/env bash\nif [ \"$1 $2\" = \"-I -c\" ]; then printf '%s\\n' \"$STUB_EPS\"; exit \"$STUB_EPS_RC\"; fi\nexit 0\n")
++    py.chmod(0o755)
++    calls = tmp_path / "calls.log"
++    sh = tmp_path / "stream.sh"
++    sh.write_text("set -u\nR=" + str(tmp_path) + "\nS=" + str(tmp_path) + "\nOUT=" + str(tmp_path / "out") + "\nMAN=m\nMAN_SHA=s\nPINSJ=p\nEMB=e\n"
++                  + "PY=" + str(py) + "\n" + check + stream
++                  + "entries() { case \"$3\" in BASE) printf '%s' \"$STUB_BASE\"; return \"$STUB_BASE_RC\" ;; ARMS) printf '%s' \"$STUB_ARMS\"; "
++                    "return \"$STUB_ARMS_RC\" ;; esac; return 9; }\n"
++                  + "extract_one() { echo \"$2\" >> " + str(calls) + "; [ \"$2\" = \"$STUB_FAIL_AT\" ] && return 30; return 0; }\n"
++                  + "stream nus CURB\nexit $?\n")
++    env = {**os.environ, "STUB_BASE": base_rows, "STUB_ARMS": arm_rows, "STUB_EPS": eps, "STUB_BASE_RC": str(base_rc),
++           "STUB_ARMS_RC": str(arm_rc), "STUB_EPS_RC": str(eps_rc), "STUB_FAIL_AT": fail_at}
++    r = subprocess.run(["bash", str(sh)], capture_output=True, text=True, timeout=60, env=env)
++    got = calls.read_text().split() if calls.exists() else []
++    return r.returncode, got, r.stdout
++
++
++def rows_for(ds, base, names_eps):
++    out = []
++    for i, (nm, ep) in enumerate(names_eps):
++        arm, at = nm.split("_")[0], ("BASE" if nm.split("_")[0] == base else nm.split("_")[0][len(base):])
++        out.append("\t".join([str(i), nm, arm, at, "42", str(ep), "/e", "/o.npz", "60", "8", "-", "shared", "0", "/m.json"]))
++    return "\n".join(out)
++
++
++NB = [("CURB_nus_s42_e009", 9), ("CURB_nus_s42_e059", 59)]
++NA = [("CURBRO_nus_s42_e009", 9), ("CURBTSOT_nus_s42_e009", 9), ("CURBRO_nus_s42_e059", 59), ("CURBTSOT_nus_s42_e059", 59)]
++
++
++def test_stream_normal_order(tmp_path):
++    rc, got, out = stream_harness(tmp_path, rows_for("nus", "CURB", NB), rows_for("nus", "CURB", NA))
++    assert got == [n for n, _ in NB] + [n for n, _ in NA]                     # both base controls first, then the four arms
++    assert rc == 13 and "codes missing" in out                                 # next step (stub writes no codes)
++
++
++@pytest.mark.parametrize("case", ["base_gen_rc", "base_partial", "arms_partial", "arms_gen_rc", "arms_duplicate", "base_order",
++                                  "eps_wrong", "eps_rc", "arm_wrong_epoch"])
++def test_stream_bad_list_means_zero_calls(tmp_path, case):
++    b, a = rows_for("nus", "CURB", NB), rows_for("nus", "CURB", NA)
++    kw = {}
++    if case == "base_gen_rc":
++        kw = dict(base_rc=7)
++    elif case == "base_partial":
++        b = rows_for("nus", "CURB", NB[:1])
++    elif case == "arms_partial":
++        a = rows_for("nus", "CURB", NA[:3])
++    elif case == "arms_gen_rc":
++        kw = dict(arm_rc=124)
++    elif case == "arms_duplicate":
++        a = rows_for("nus", "CURB", NA[:3] + NA[2:3])
++    elif case == "base_order":
++        b = rows_for("nus", "CURB", NB[::-1])
++    elif case == "eps_wrong":
++        kw = dict(eps="9")
++    elif case == "eps_rc":
++        kw = dict(eps_rc=124)
++    elif case == "arm_wrong_epoch":
++        a = rows_for("nus", "CURB", NA[:3] + [("CURBTSOT_nus_s42_e059", 9)])
++    rc, got, out = stream_harness(tmp_path, b, a, **kw)
++    assert rc != 0 and got == [], (case, rc, got, out)
++
++
++@pytest.mark.parametrize("fail_at,calls", [("CURB_nus_s42_e009", ["CURB_nus_s42_e009"]),
++                                           ("CURB_nus_s42_e059", ["CURB_nus_s42_e009", "CURB_nus_s42_e059"])])
++def test_stream_failed_base_control_means_no_arm_call(tmp_path, fail_at, calls):
++    rc, got, out = stream_harness(tmp_path, rows_for("nus", "CURB", NB), rows_for("nus", "CURB", NA), fail_at=fail_at)
++    assert rc == 30 and got == calls
++
++
++def test_real_manifest_lists_pass_the_exact_check(tmp_path):
++    src = open(RUNNER).read()
++    ent = src[src.index("entries() {"):src.index("extract_one() {")]                # entries() + check_lists(), real python
++    sh = tmp_path / "lists.sh"
++    body = "set -u\nPY=" + PY + "\nMAN=" + REAL_MAN + "\n" + ent
++    for ds in ("coco", "nus", "flickr"):
++        for base in ("CURB", "CPDXB"):
++            body += (f"b=$(entries {ds} {base} BASE) || exit 11\na=$(entries {ds} {base} ARMS) || exit 12\n"
++                     f"e=$(timeout 120 \"$PY\" -I -c 'import json,sys; print(\" \".join(str(x) for x in json.load(open(sys.argv[1]))[\"epochs\"][sys.argv[2]]))' \"$MAN\" {ds}) || exit 13\n"
++                     f"check_lists {ds} {base} \"$b\" \"$a\" \"$e\" || exit 14\necho ok {ds} {base}\n")
++    sh.write_text(body + "exit 0\n")
++    r = subprocess.run(["bash", str(sh)], capture_output=True, text=True, timeout=300)
++    assert r.returncode == 0 and r.stdout.count("ok ") == 6, (r.stdout, r.stderr)
++
++
++def mech_tensors(seed=0):
++    import torch
++    g = torch.Generator().manual_seed(seed)
++    A = {"deployed student anchors": torch.randn(2, 4, 8, generator=g), "teacher anchors": torch.randn(2, 4, 8, generator=g)}
++    tgt = torch.rand(2, 6, 4, generator=g)
++    tgt[0, :2] = 0                                                         # legitimate sparse zero target rows
++    tgt[1] = 0                                                             # an image with no valid target row at all
++    P = {"routing_matrix_premask": torch.rand(2, 6, 4, generator=g), "postmask target": tgt, "free_plan_premask": torch.rand(2, 6, 4, generator=g)}
++    return A, P
++
++
++def test_mech_positive_zero_target_rows(MECH):
++    import torch
++    A, P = mech_tensors()
++    assert MECH.tensor_problems(A, P) == []
++    tgt, stu, pre = P["postmask target"], P["free_plan_premask"], P["routing_matrix_premask"]
++    valid = (tgt.sum(-1) > 0) & torch.ones(2, 1, dtype=torch.bool)
++    ag_post, n_post = MECH.top_slot_agreement(tgt, stu, valid)
++    ag_pre, n_pre = MECH.top_slot_agreement(pre, stu, pre.sum(-1) > 0)
++    kl = MECH.loss_kl_rows(tgt, stu, valid)
++    assert n_post.tolist() == [4, 0] and torch.isnan(ag_post[1]) and torch.isnan(kl[1])      # NA with its count, not a failure
++    assert MECH.agreement_problems(ag_pre.clone(), ag_pre, n_pre, ag_post, n_post, kl) == []
++
++
++@pytest.mark.parametrize("bad", ["nan_plan", "inf_plan", "neg_plan", "nan_anchor", "inf_anchor", "all_nan_target"])
++def test_mech_invalid_numbers_are_rejected(MECH, bad):
++    A, P = mech_tensors()
++    if bad == "nan_plan":
++        P["routing_matrix_premask"][0, 3, 1] = float("nan")
++    elif bad == "inf_plan":
++        P["free_plan_premask"][1, 0, 0] = float("inf")
++    elif bad == "neg_plan":
++        P["postmask target"][0, 4, 2] = -1e-3
++    elif bad == "nan_anchor":
++        A["teacher anchors"][1, 2, 0] = float("nan")
++    elif bad == "inf_anchor":
++        A["deployed student anchors"][0, 0, 5] = -float("inf")
++    elif bad == "all_nan_target":                                           # was silently NA before the audit fix
++        P["postmask target"][:] = float("nan")
++    assert MECH.tensor_problems(A, P), bad
++
++
++def test_mech_nonfinite_agreement_on_supported_rows_rejected(MECH):
++    import torch
++    n = torch.tensor([3, 0])
++    ok = torch.tensor([0.5, float("nan")], dtype=torch.float64)                # NaN only on the unsupported image: fine
++    assert MECH.agreement_problems(ok, ok, n, ok, n, ok) == []
++    bad = torch.tensor([float("nan"), 0.0], dtype=torch.float64)               # NaN on a supported image
++    assert MECH.agreement_problems(bad, ok, n, ok, n, ok) and MECH.agreement_problems(ok, ok, n, ok, n, bad)

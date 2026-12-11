@@ -1,0 +1,78 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/ro_verdict.py	2026-12-03 09:33:34.147412145 +0900
++++ ro_seed_verdict.py	2026-12-03 12:18:26.951853350 +0900
+@@ -1,4 +1,7 @@
+-"""RO / TSOT verdict for ONE base (stageRO/DESIGN_RO_TSOT.md "Verdict" + Amendment 1 item 5). Reads the six ro_table JSONs of the base
++"""(RO seed expansion; copy of stageRO/score/ro_verdict.py 9718bda3, diff ro_seed_verdict_vs_ro_verdict.diff: arm RO only, one
++verdict per seed (--seed 43 / 44) from the tables RO_TABLE_<base>_s<seed>_<ds>_e<ep>.json, and every table must carry that seed.
++The R2-binding rule, the 2-of-3 rule and the wording are unchanged.)
++RO / TSOT verdict for ONE base (stageRO/DESIGN_RO_TSOT.md "Verdict" + Amendment 1 item 5). Reads the six ro_table JSONs of the base
+ (3 datasets x endpoints P and L); recomputes no score. The two arms are judged separately, P and L separately, the two bases in separate
+ invocations (never pooled).
+ Per arm x endpoint: per dataset the table's "dataset met" (primary AND every applicable guard; NA = not met). "seed-expansion candidate"
+@@ -18,15 +21,15 @@
+ 
+ DATASETS = ("coco", "nus", "flickr")
+ EPOCHS = {"coco": {"P": 44, "L": 59}, "nus": {"P": 9, "L": 59}, "flickr": {"P": 9, "L": 59}}
+-ARM_TYPES = ("RO", "TSOT")
++ARM_TYPES = ("RO",)
+ NEED = 2
+ BINDING = "R2"          # supervision decision before any arm metric (audit_RO_TSOT_score_package_20261203.txt 882917ee); not a CLI choice
+ 
+ 
+-def judge(tables, base):
++def judge(tables, base, seed=None):
+     """tables: {(ds, 'P'|'L'): table JSON}. Returns the verdict record."""
+     out = {"schema": "ro_verdict/1", "base": base, "rule": f"candidate iff dataset met on >= {NEED} of 3 (per arm x endpoint)",
+-           "binding_reading": BINDING, "readings": {"R2": "BINDING: provisional Flickr SR guards not evaluable (Flickr not met)",
++           "seed": seed, "binding_reading": BINDING, "readings": {"R2": "BINDING: provisional Flickr SR guards not evaluable (Flickr not met)",
+                                                      "R1": "descriptive sensitivity only: provisional Flickr SR guards evaluated"}, "arms": {}}
+     for at in ARM_TYPES:
+         out["arms"][at] = {}
+@@ -36,8 +39,8 @@
+                 met = []
+                 for ds in DATASETS:
+                     t = tables[(ds, X)]
+-                    if t.get("base") != base or t.get("dataset") != ds or t.get("epoch") != EPOCHS[ds][X]:
+-                        raise ValueError(f"table {ds} {X} belongs to another base / dataset / endpoint")
++                    if t.get("base") != base or t.get("dataset") != ds or t.get("epoch") != EPOCHS[ds][X] or t.get("seed") != seed:
++                        raise ValueError(f"table {ds} {X} belongs to another base / dataset / endpoint / seed")
+                     it = t["arms"][at]
+                     v = it[f"dataset_met_{r}"]
+                     if not isinstance(v, bool):
+@@ -59,7 +62,7 @@
+ 
+ 
+ def render(v):
+-    L = [f"# RO / TSOT verdict — base {v['base']} (seed 42; validation)", "", v["rule"] + ". BINDING reading: R2 (Flickr SR guards not "
++    L = [f"# RO verdict — base {v['base']} (seed {v['seed']}; validation)", "", v["rule"] + ". BINDING reading: R2 (Flickr SR guards not "
+          "evaluable); R1 = descriptive sensitivity only.",
+          "", "| arm | endpoint | coco | nus | flickr R2 | VERDICT (R2, binding) | flickr R1 | R1 (sensitivity only) |", "|---|---|---|---|---|---|---|---|"]
+     for at, rows in v["arms"].items():
+@@ -78,6 +81,7 @@
+     ap.add_argument("--tables", required=True)
+     ap.add_argument("--base", required=True)
+     ap.add_argument("--out", required=True)
++    ap.add_argument("--seed", required=True, type=int, choices=(43, 44))
+     a = ap.parse_args(argv)
+     md = os.path.splitext(a.out)[0] + ".md"
+     if os.path.exists(a.out) or os.path.exists(md):
+@@ -87,8 +91,8 @@
+         tables = {}
+         for ds in DATASETS:
+             for X, ep in EPOCHS[ds].items():
+-                tables[(ds, X)] = json.load(open(os.path.join(a.tables, f"RO_TABLE_{a.base}_{ds}_e{ep:03d}.json")))
+-        v = judge(tables, a.base)
++                tables[(ds, X)] = json.load(open(os.path.join(a.tables, f"RO_TABLE_{a.base}_s{a.seed}_{ds}_e{ep:03d}.json")))
++        v = judge(tables, a.base, a.seed)
+         text = render(v)
+     except (OSError, KeyError, ValueError) as ex:
+         print(f"[ro-verdict] refused: {type(ex).__name__}: {ex}", file=sys.stderr)
+@@ -97,7 +101,7 @@
+         json.dump(v, f, indent=1)
+     with open(md, "x") as f:
+         f.write(text)
+-    print(f"[ro-verdict] {a.base} -> {a.out}")
++    print(f"[ro-verdict] {a.base} s{a.seed} -> {a.out}")
+     return 0
+ 
+ 

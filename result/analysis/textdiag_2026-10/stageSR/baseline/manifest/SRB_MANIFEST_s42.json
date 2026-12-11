@@ -1,0 +1,597 @@
+{
+ "label": "substitute-feature exploratory comparison; post hoc on the selection validation set (E* was chosen on the same 1,000 validation queries by the D6 raw 15-base Hamming mAP@R)",
+ "dataset": "mscoco",
+ "bits": 30,
+ "seed": 42,
+ "created": "2026-11-25 22:24:46 KST",
+ "methods": {
+  "cibhash": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_cibhash_mscoco_30b_seed42/attempt_001/260916/cibhash_mscoco_30b_P0s1_seed42_p73e0d3743fbb",
+   "saved_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 4,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_cibhash_mscoco_30b_seed42/attempt_001/260916/cibhash_mscoco_30b_P0s1_seed42_p73e0d3743fbb/epoch_004.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "listed",
+    "epoch": 59,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_cibhash_mscoco_30b_seed42/attempt_001/260916/cibhash_mscoco_30b_P0s1_seed42_p73e0d3743fbb/epoch_059.pth",
+    "recorded_sha256": "pending"
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 4,
+     "provenance_estar": 4,
+     "refit_dir_suffix": 4
+    },
+    "refit_dir": "cibhash_mscoco_30b_P0refit_seed42_p73e0d3743fbb_e4",
+    "candidates": 12,
+    "config_method_aliases": [
+     "cibhash"
+    ],
+    "cited_val_raw15_map_at_r": 0.6006,
+    "cited_val_binary_map_at_r": 0.6257,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  },
+  "cimon": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_cimon_mscoco_30b_seed42/attempt_001/260916/cimon_mscoco_30b_P0s1_seed42_pe866f51dfef7",
+   "saved_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59,
+    64,
+    69,
+    74,
+    79,
+    84,
+    89,
+    94,
+    99,
+    104,
+    109,
+    114,
+    119,
+    124,
+    129,
+    134,
+    139,
+    144,
+    149
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 139,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_cimon_mscoco_30b_seed42/attempt_001/260916/cimon_mscoco_30b_P0s1_seed42_pe866f51dfef7/epoch_139.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "listed",
+    "epoch": 149,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_cimon_mscoco_30b_seed42/attempt_001/260916/cimon_mscoco_30b_P0s1_seed42_pe866f51dfef7/epoch_149.pth",
+    "recorded_sha256": "pending"
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 139,
+     "provenance_estar": 139,
+     "refit_dir_suffix": 139
+    },
+    "refit_dir": "cimon_mscoco_30b_P0refit_seed42_pe866f51dfef7_e139",
+    "candidates": 30,
+    "config_method_aliases": [
+     "cimon"
+    ],
+    "cited_val_raw15_map_at_r": 0.5668,
+    "cited_val_binary_map_at_r": 0.5743,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  },
+  "mls3rduh": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_mls3rduh_mscoco_30b_seed42/attempt_001/260916/mls3rduh_mscoco_30b_P0s1_seed42_p5b38be2f14ee",
+   "saved_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59,
+    64,
+    69,
+    74,
+    79,
+    84,
+    89,
+    94,
+    99,
+    104,
+    109,
+    114,
+    119,
+    124,
+    129,
+    134,
+    139,
+    144,
+    149
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 149,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_mls3rduh_mscoco_30b_seed42/attempt_001/260916/mls3rduh_mscoco_30b_P0s1_seed42_p5b38be2f14ee/epoch_149.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "same_as_estar",
+    "epoch": 149
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 149,
+     "provenance_estar": 149,
+     "refit_dir_suffix": 149
+    },
+    "refit_dir": "mls3rduh_mscoco_30b_P0refit_seed42_p5b38be2f14ee_e149",
+    "candidates": 30,
+    "config_method_aliases": [
+     "mls3rduh"
+    ],
+    "cited_val_raw15_map_at_r": 0.5228,
+    "cited_val_binary_map_at_r": 0.5275,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  },
+  "greedyhash": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_greedyhash_mscoco_30b_seed42/attempt_001/260916/greedyhash_mscoco_30b_P0s1_seed42_p6045c5280ff6",
+   "saved_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 59,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_greedyhash_mscoco_30b_seed42/attempt_001/260916/greedyhash_mscoco_30b_P0s1_seed42_p6045c5280ff6/epoch_059.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "same_as_estar",
+    "epoch": 59
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 59,
+     "provenance_estar": 59,
+     "refit_dir_suffix": 59
+    },
+    "refit_dir": "greedyhash_mscoco_30b_P0refit_seed42_p6045c5280ff6_e59",
+    "candidates": 12,
+    "config_method_aliases": [
+     "greedyhash",
+     "greedy-hash",
+     "greedy_hash"
+    ],
+    "cited_val_raw15_map_at_r": 0.4676,
+    "cited_val_binary_map_at_r": 0.471,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  },
+  "bihalf": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_bihalf_mscoco_30b_seed42/attempt_001/260916/bihalf_mscoco_30b_P0s1_seed42_pb50160cb3fdb",
+   "saved_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59,
+    64,
+    69,
+    74,
+    79,
+    84,
+    89,
+    94,
+    99,
+    104,
+    109,
+    114,
+    119,
+    124,
+    129,
+    134,
+    139,
+    144,
+    149
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 119,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_bihalf_mscoco_30b_seed42/attempt_001/260916/bihalf_mscoco_30b_P0s1_seed42_pb50160cb3fdb/epoch_119.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "listed",
+    "epoch": 149,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_bihalf_mscoco_30b_seed42/attempt_001/260916/bihalf_mscoco_30b_P0s1_seed42_pb50160cb3fdb/epoch_149.pth",
+    "recorded_sha256": "pending"
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 119,
+     "provenance_estar": 119,
+     "refit_dir_suffix": 119
+    },
+    "refit_dir": "bihalf_mscoco_30b_P0refit_seed42_pb50160cb3fdb_e119",
+    "candidates": 30,
+    "config_method_aliases": [
+     "bihalf",
+     "bi-half",
+     "bi_half"
+    ],
+    "cited_val_raw15_map_at_r": 0.5828,
+    "cited_val_binary_map_at_r": 0.5873,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  },
+  "oh": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_oh_mscoco_30b_seed42/attempt_001/260916/oh_mscoco_30b_P0s1_seed42_p390d15d28dad",
+   "saved_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59,
+    64,
+    69,
+    74,
+    79,
+    84,
+    89,
+    94,
+    99,
+    104,
+    109,
+    114,
+    119,
+    124,
+    129,
+    134,
+    139,
+    144,
+    149,
+    154,
+    159,
+    164,
+    169,
+    174,
+    179,
+    184,
+    189,
+    194,
+    199
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 169,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_oh_mscoco_30b_seed42/attempt_001/260916/oh_mscoco_30b_P0s1_seed42_p390d15d28dad/epoch_169.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "listed",
+    "epoch": 199,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_oh_mscoco_30b_seed42/attempt_001/260916/oh_mscoco_30b_P0s1_seed42_p390d15d28dad/epoch_199.pth",
+    "recorded_sha256": "6dbdc9ae15dc01d387f0bc241ac339d35ae31dda891f47bc389a26d6013c9663"
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 169,
+     "provenance_estar": 169,
+     "refit_dir_suffix": 169
+    },
+    "refit_dir": "oh_mscoco_30b_P0refit_seed42_p390d15d28dad_e169",
+    "candidates": 40,
+    "config_method_aliases": [
+     "oh"
+    ],
+    "cited_val_raw15_map_at_r": 0.6212,
+    "cited_val_binary_map_at_r": 0.6237,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  },
+  "sdc_paper": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_sdc-paper_mscoco_30b_seed42/attempt_001/260916/sdc_paper_mscoco_30b_P0s1_seed42_p2d53ff86dd4c",
+   "saved_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59,
+    64,
+    69,
+    74,
+    79,
+    84,
+    89,
+    94,
+    99
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 94,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_sdc-paper_mscoco_30b_seed42/attempt_001/260916/sdc_paper_mscoco_30b_P0s1_seed42_p2d53ff86dd4c/epoch_094.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "listed",
+    "epoch": 99,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_sdc-paper_mscoco_30b_seed42/attempt_001/260916/sdc_paper_mscoco_30b_P0s1_seed42_p2d53ff86dd4c/epoch_099.pth",
+    "recorded_sha256": "pending"
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 94,
+     "provenance_estar": 94,
+     "refit_dir_suffix": 94
+    },
+    "refit_dir": "sdc_paper_mscoco_30b_P0refit_seed42_p2d53ff86dd4c_e94",
+    "candidates": 20,
+    "config_method_aliases": [
+     "sdc"
+    ],
+    "cited_val_raw15_map_at_r": 0.6112,
+    "cited_val_binary_map_at_r": 0.6317,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  },
+  "hhch": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_hhch_mscoco_30b_seed42/attempt_001/260916/hhch_mscoco_30b_P0s1_seed42_p1af8d0487e55",
+   "saved_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59,
+    64,
+    69,
+    74,
+    79
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 64,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_hhch_mscoco_30b_seed42/attempt_001/260916/hhch_mscoco_30b_P0s1_seed42_p1af8d0487e55/epoch_064.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "listed",
+    "epoch": 79,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_hhch_mscoco_30b_seed42/attempt_001/260916/hhch_mscoco_30b_P0s1_seed42_p1af8d0487e55/epoch_079.pth",
+    "recorded_sha256": "pending"
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 64,
+     "provenance_estar": 64,
+     "refit_dir_suffix": 64
+    },
+    "refit_dir": "hhch_mscoco_30b_P0refit_seed42_p1af8d0487e55_e64",
+    "candidates": 16,
+    "config_method_aliases": [
+     "hhch"
+    ],
+    "cited_val_raw15_map_at_r": 0.3906,
+    "cited_val_binary_map_at_r": 0.3899,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  },
+  "crovca": {
+   "p0s1_dir": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_crovca_mscoco_30b_seed42/attempt_001/260916/crovca_mscoco_30b_P0s1_seed42_pcaa800974797",
+   "saved_epochs": [
+    4
+   ],
+   "estar": {
+    "status": "listed",
+    "epoch": 4,
+    "path": "/home/yschoi/GroundedDNA/params_baseline_d6/u0_crovca_mscoco_30b_seed42/attempt_001/260916/crovca_mscoco_30b_P0s1_seed42_pcaa800974797/epoch_004.pth",
+    "recorded_sha256": "pending"
+   },
+   "final": {
+    "status": "NA",
+    "reason": "only epoch_004 saved"
+   },
+   "final_definition": "last saved epoch file; whether it is the protocol's final epoch is read from the checkpoint config (max_epoch) at extraction and recorded in the sidecar",
+   "selection": {
+    "rule": "D6 P0s1: max validation raw 15-base Hamming mAP@R over the saved candidates",
+    "estar_checks": {
+     "constant": 4,
+     "provenance_estar": 4,
+     "refit_dir_suffix": 4
+    },
+    "refit_dir": "crovca_mscoco_30b_P0refit_seed42_pcaa800974797_e4",
+    "candidates": 1,
+    "config_method_aliases": [
+     "crovca"
+    ],
+    "cited_val_raw15_map_at_r": 0.6444,
+    "cited_val_binary_map_at_r": 0.6581,
+    "cited_from": "discussion_v11 memo a1 (2026-11-25 inventory); the source logs are on /data and unreadable now -> unverifiable at this time"
+   }
+  }
+ },
+ "substitute_features": {
+  "path": "/home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/visual_global.f16.npy",
+  "sha256": "pending (hashed at extraction)",
+  "image_ids": "/home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/image_ids.json",
+  "image_ids_sha256": "be22d7000f6bc7b53dc89a89390cac6d2b8aab603838ef8c2567a90a4e2ed091",
+  "opt_train_rows": "/home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/opt_train_rows.npy",
+  "opt_train_rows_sha256": "997e61d449bd72ae8c06aebb7b36f3bfaa42eb9b149d4f8c3b8b14347e573c29",
+  "train_all_rows": "/home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/train_all_rows.npy",
+  "train_all_rows_sha256": "9e1c19b3fdc185411bd1a987deb6a9fda2531116aac060a84c4d878854d1c099",
+  "n_opt_train": 9000,
+  "n_validation": 1000,
+  "meta_sha256": "70b57598e1fc324eeddae4451a6a6b79bb904a0c5b906aef05f48afbd0a5e8b6",
+  "backbone": "openai/clip-vit-base-patch16",
+  "hf_provenance": {
+   "checkpoint": "openai/clip-vit-base-patch16",
+   "model_revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+   "transformers_version": "5.8.0",
+   "model_weight_file": "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/blobs/ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0",
+   "model_weight_sha256": "ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0",
+   "tokenizer_files_sha256": {
+    "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/blobs/580c79c6862f31d1f9bd08dd1a415ba0d0502cd9": "a83e0809aa4c3af7208b2df632a7a69668c6d48775b3c3fe4e1b1199d1f8b8f4",
+    "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/blobs/a104224724ffb0721da7bee21ab59081b10fccef": "3f74b6a4d97fee70b3b96921a687fc5e3f2fb583f5f81e7c178c0c22281beade",
+    "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/blobs/4297ea6a8d2bae1fea8f48b45e257814dcb11f69": "3f0c4f7d2086b61b38487075278ea9ed04edb53a03cbb045b86c27190fa8fb69",
+    "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/blobs/76e821f1b6f0a9709293c3b6b51ed90980b3166b": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+    "/home/yschoi/.cache/huggingface/hub/models--openai--clip-vit-base-patch16/blobs/9bfb42aa97dcd61e89f279ccaee988bccb4fabae": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf"
+   }
+  },
+  "canonical_transform": {
+   "resize": [
+    224,
+    224
+   ],
+   "interpolation": "bilinear",
+   "crop": false,
+   "normalization": "openai_clip"
+  },
+  "image_normalize_mean": [
+   0.48145466,
+   0.4578275,
+   0.40821073
+  ],
+  "image_normalize_std": [
+   0.26862954,
+   0.26130258,
+   0.27577711
+  ],
+  "dtype": "float16 on disk -> float32 into the head",
+  "source_cache": "/data/yschoi/groundeddna_cache_v6prov/mscoco_clip_tokens",
+  "row_mapping": "population path (canonical, train.txt-relative) -> image_ids.json index"
+ },
+ "original_features": {
+  "path": "/data/yschoi/groundeddna_cache_v6prov/mscoco_clip_tokens",
+  "status": "unreadable (/data I/O errors since 2026-11-23)",
+  "closeness_record": {
+   "current_oh_global_feature_cos_min": 0.9999998211860657,
+   "current_oh_global_feature_cos_mean": 1.0,
+   "current_oh_global_feature_max_abs": 0.00390625
+  },
+  "closeness_record_source": {
+   "path": "/home/yschoi/GroundedDNA/result/analysis/current_vs_oh_decoding_20261109/oh/coco_T10W15_s42.audit.json",
+   "sha256": "08f94686b7eba1b41000f452e49056ef4ac41f9f1d2db2a4eb17cfca4c6b3447"
+  },
+  "note": "input-feature closeness; it does not bound head outputs or bits"
+ },
+ "template": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_coco_s42.npz",
+  "sha256": "f44f7eb00acfeb600e9d68bce7c58fcba9f289e15dfa9c1f2db42bf4591cdd98",
+  "n_query": 1000,
+  "n_gallery": 9000,
+  "role": "population (rows, paths, labels) copied into every baseline code file"
+ },
+ "current_selection_history": "CURRENT s42 COCO endpoint e044 (N44), fixed in Phase 3 by validation on the same carved validation rows; its selection bias is NOT assumed equal to or cancelling the baselines' E* selection",
+ "provenance_record": {
+  "path": "/home/yschoi/GroundedDNA/docs/paper_draft/tables/d6_validation_selected_30bit/provenance.json",
+  "sha256": "fd55b529c0b773dddbc2a6b0ca8cf7e91f03b54a6647d021642a410886b78cc9"
+ },
+ "forbidden_fragments": [
+  "P0refit",
+  "_dnaeval",
+  "refit",
+  "official",
+  "quarantine",
+  "setting1/test.txt",
+  "setting1/database.txt",
+  "setting1/query.txt",
+  "/stageT/out",
+  "/stageTA/out"
+ ],
+ "tool_sha256": {
+  "srb_manifest": "d68b2436c5634273a27076ff51fa663705694c9d3d65765e810dc98284db8802",
+  "srb_common": "047420af20f6aef7cc114dcdebae1f8c18405eb07a7b12a326624417adf08ea5"
+ },
+ "n_listed_checkpoints": 15
+}

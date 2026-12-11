@@ -1,0 +1,63 @@
+== train_loss_xmodal_commit
+coco   P BU0 0.8372 arm 1.0410 d +0.3181/+0.1374/+0.1559 mean +0.2038 up3 down0
+coco   L BU0 0.8152 arm 0.9491 d +0.2874/+0.0988/+0.0157 mean +0.1340 up3 down0
+nus    P BU0 1.6641 arm 1.7958 d +0.0589/+0.1804/+0.1559 mean +0.1317 up3 down0
+nus    L BU0 1.6898 arm 1.7030 d +0.0016/+0.4168/-0.3787 mean +0.0132 up2 down1
+flickr P BU0 2.0340 arm 2.9572 d +0.4697/+1.0520/+1.2478 mean +0.9232 up3 down0
+flickr L BU0 1.0601 arm 1.2204 d +0.0787/+0.0904/+0.3119 mean +0.1603 up3 down0
+== val_loss_xmodal_commit
+coco   P BU0 0.4163 arm 0.4645 d +0.0762/+0.0305/+0.0377 mean +0.0481 up3 down0
+coco   L BU0 0.3828 arm 0.4517 d +0.0913/+0.0644/+0.0509 mean +0.0688 up3 down0
+nus    P BU0 0.4517 arm 0.3179 d -0.1309/-0.1393/-0.1311 mean -0.1338 up0 down3
+nus    L BU0 0.3483 arm 0.3197 d -0.0328/-0.0266/-0.0266 mean -0.0287 up0 down3
+flickr P BU0 0.3662 arm 0.1917 d -0.1555/-0.1787/-0.1895 mean -0.1746 up0 down3
+flickr L BU0 0.2796 arm 0.2432 d -0.0343/-0.0443/-0.0307 mean -0.0364 up0 down3
+== train_free_plan_agree
+coco   P BU0 0.4347 arm 0.4745 d +0.0523/+0.0327/+0.0345 mean +0.0398 up3 down0
+coco   L BU0 0.4360 arm 0.4759 d +0.0518/+0.0379/+0.0300 mean +0.0399 up3 down0
+nus    P BU0 0.5082 arm 0.5108 d +0.0126/+0.0080/-0.0127 mean +0.0027 up2 down1
+nus    L BU0 0.5511 arm 0.5622 d +0.0065/+0.0180/+0.0088 mean +0.0111 up3 down0
+flickr P BU0 0.4390 arm 0.4576 d +0.0216/+0.0116/+0.0226 mean +0.0186 up3 down0
+flickr L BU0 0.4986 arm 0.5152 d +0.0211/+0.0146/+0.0142 mean +0.0166 up3 down0
+== train_free_anchor_cos
+coco   P BU0 0.5262 arm 0.5233 d -0.0101/+0.0064/-0.0049 mean -0.0028 up1 down2
+coco   L BU0 0.5227 arm 0.5260 d -0.0048/+0.0097/+0.0051 mean +0.0033 up2 down1
+nus    P BU0 0.4721 arm 0.4583 d -0.0087/-0.0170/-0.0156 mean -0.0138 up0 down3
+nus    L BU0 0.4732 arm 0.4669 d -0.0046/-0.0073/-0.0069 mean -0.0063 up0 down3
+flickr P BU0 0.4482 arm 0.4383 d -0.0011/-0.0282/-0.0005 mean -0.0099 up0 down3
+flickr L BU0 0.4884 arm 0.4702 d -0.0145/-0.0214/-0.0188 mean -0.0182 up0 down3
+== train_routing_mean_effective_k
+coco   P BU0 1.9116 arm 1.9301 d +0.0216/+0.0190/+0.0147 mean +0.0184 up3 down0
+coco   L BU0 1.8906 arm 1.9038 d +0.0095/+0.0230/+0.0070 mean +0.0132 up3 down0
+nus    P BU0 1.5454 arm 1.5539 d +0.0290/+0.0078/-0.0113 mean +0.0085 up2 down1
+nus    L BU0 1.4056 arm 1.4115 d +0.0046/+0.0094/+0.0036 mean +0.0059 up3 down0
+flickr P BU0 2.3628 arm 2.4210 d +0.0500/+0.0351/+0.0894 mean +0.0582 up3 down0
+flickr L BU0 1.8057 arm 1.8573 d +0.0294/+0.0637/+0.0617 mean +0.0516 up3 down0
+== train_routing_fraction_top1
+coco   P BU0 0.3444 arm 0.3346 d -0.0114/-0.0111/-0.0068 mean -0.0098 up0 down3
+coco   L BU0 0.3553 arm 0.3480 d -0.0060/-0.0138/-0.0021 mean -0.0073 up0 down3
+nus    P BU0 0.5055 arm 0.4984 d -0.0203/-0.0109/+0.0100 mean -0.0071 up1 down2
+nus    L BU0 0.6190 arm 0.6148 d -0.0031/-0.0078/-0.0015 mean -0.0041 up0 down3
+flickr P BU0 0.1549 arm 0.1377 d -0.0143/-0.0098/-0.0275 mean -0.0172 up0 down3
+flickr L BU0 0.3884 arm 0.3636 d -0.0154/-0.0285/-0.0306 mean -0.0248 up0 down3
+== val_routing_mean_effective_k
+coco   P BU0 2.9662 arm 2.7716 d -0.2637/-0.1894/-0.1308 mean -0.1947 up0 down3
+coco   L BU0 2.9707 arm 2.7676 d -0.2704/-0.2093/-0.1298 mean -0.2032 up0 down3
+nus    P BU0 1.9791 arm 1.9583 d -0.0320/-0.0503/+0.0199 mean -0.0208 up1 down2
+nus    L BU0 1.8175 arm 1.8205 d +0.0147/-0.0314/+0.0259 mean +0.0031 up2 down1
+flickr P BU0 3.1142 arm 2.9471 d -0.1615/-0.1824/-0.1573 mean -0.1670 up0 down3
+flickr L BU0 2.6777 arm 2.6305 d -0.0611/-0.0304/-0.0502 mean -0.0472 up0 down3
+== val_routing_fraction_top1
+coco   P BU0 0.0536 arm 0.0802 d +0.0390/+0.0262/+0.0146 mean +0.0266 up3 down0
+coco   L BU0 0.0517 arm 0.0811 d +0.0409/+0.0293/+0.0179 mean +0.0294 up3 down0
+nus    P BU0 0.2368 arm 0.2453 d +0.0134/+0.0230/-0.0107 mean +0.0086 up2 down1
+nus    L BU0 0.3257 arm 0.3243 d -0.0102/+0.0146/-0.0084 mean -0.0013 up1 down2
+flickr P BU0 0.0325 arm 0.0390 d +0.0043/+0.0072/+0.0078 mean +0.0065 up3 down0
+flickr L BU0 0.0771 arm 0.0887 d +0.0167/+0.0088/+0.0096 mean +0.0117 up3 down0
+== eval_mean_per_codebook_unique_ratio
+coco   P BU0 0.0055 arm 0.0055 d -0.0002/+0.0002/+0.0001 mean +0.0000 up2 down1
+coco   L BU0 0.0055 arm 0.0055 d -0.0003/+0.0001/+0.0000 mean -0.0001 up2 down1
+nus    P BU0 0.0046 arm 0.0046 d +0.0000/-0.0000/-0.0002 mean -0.0001 up0 down2
+nus    L BU0 0.0050 arm 0.0052 d +0.0001/+0.0003/+0.0003 mean +0.0002 up3 down0
+flickr P BU0 0.0086 arm 0.0085 d -0.0003/+0.0000/-0.0001 mean -0.0001 up0 down2
+flickr L BU0 0.0099 arm 0.0101 d +0.0000/+0.0004/+0.0001 mean +0.0002 up3 down0

@@ -1,0 +1,13 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/cmds/td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42.cmd
++++ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/cmdgen_20261203/cmds/td1_coco_V6c1fK64apG0PSLT10W15CPDXBRO_N59_s42.cmd
+@@ -7,3 +7,3 @@
+ --tag
+-td1_coco_V6c1fK64apG0PSLT10W15CPDXB_N59_s42
++td1_coco_V6c1fK64apG0PSLT10W15CPDXBRO_N59_s42
+ --axis_center
+@@ -141 +141,5 @@
+ --routing_plan_detach_pool
++--free_router_readout
++per_slot_lowrank
++--free_router_readout_rank
++192

@@ -1,0 +1,15 @@
+coco 42 mideval
+coco 42 decoding
+coco 42 near
+coco 42 collision
+coco 42 viewdiag
+nus 42 mideval
+nus 42 decoding
+nus 42 near
+nus 42 collision
+nus 42 viewdiag
+flickr25k 42 mideval
+flickr25k 42 decoding
+flickr25k 42 near
+flickr25k 42 collision
+flickr25k 42 viewdiag

@@ -1,0 +1,62 @@
+{
+ "pass": true,
+ "arm": "vb2",
+ "checks": {
+  "A log.csv: same header, >= 2 epoch rows, every cell equal": true,
+  "A log.csv: real schema, exactly epochs 0 and 1, full rows, finite train_* / val_* (both runs)": true,
+  "A config: both tags are single strings": true,
+  "A config: new keys = the 3 declared parser keys (vb2)": true,
+  "A config: the new keys at their defaults (value and type)": true,
+  "A config: 'date' = each run directory's own date prefix": true,
+  "A config: every shared key equal (run-location keys up to tag and date)": true,
+  "A checkpoint: same keys, every tensor equal": true,
+  "A checkpoint: no clip_text_suffix.* key": true,
+  "A checkpoint: clip_vision_suffix.* count = 32 (vb2)": true,
+  "A criterion state: present in both, same keys, every tensor equal": true,
+  "A model and criterion floating tensors finite (both runs; no sentinel declared)": true,
+  "A runtime sidecar: same epoch and effective epsilon": true,
+  "A runtime sidecar: epoch 1 and a finite positive epsilon (both runs)": true,
+  "A training log: no [clip-text-suffix] / text-prefix loader line": true,
+  "A training log: the [clip-suffix] lines are the same list": true,
+  "A training log: the [optimizer] lines are the same list": true,
+  "B args.txt: keys = reference + exactly the 3 D-b keys at their defaults; shared keys equal except run-location keys (each its own run)": true
+ },
+ "info": {
+  "log_rows": 2,
+  "log_differences_first3": [],
+  "log_problems_new": [],
+  "log_problems_ref": [],
+  "config_extra": [
+   "clip_text_suffix",
+   "clip_text_suffix_lr",
+   "train_clip_text_blocks"
+  ],
+  "config_missing": [],
+  "config_unequal": [],
+  "config_loc_unequal": [],
+  "tags": [
+   "td1_flickr_V6fK64apG0PSG1V16VB2SMK_s42",
+   "td1_flickr_V6fK64apG0PSVB2SMK_s42"
+  ],
+  "checkpoint_tensors": 93,
+  "checkpoint_unequal_first3": [],
+  "vision_suffix_tensors": 32,
+  "checkpoint_nonfinite": [
+   [],
+   []
+  ],
+  "criterion_tensors": 7,
+  "criterion_unequal_first3": [],
+  "criterion_nonfinite": [
+   [],
+   []
+  ],
+  "text_suffix_lines": [],
+  "clip_suffix_lines": 5,
+  "optimizer_lines": 0,
+  "args_problems": []
+ },
+ "new": "/home/yschoi/GroundedDNA/result/261127+flickr25k_setting1_td1_flickr_V6fK64apG0PSG1V16VB2SMK_s42+bs+64+e+60+proj_lr+0.001",
+ "ref": "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSVB2SMK_s42+bs+64+e+60+proj_lr+0.001",
+ "scope": "one Flickr 2-epoch smoke (epochs 0-1); not COCO / NUS / the full horizon"
+}

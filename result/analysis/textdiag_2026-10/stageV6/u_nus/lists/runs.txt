@@ -1,0 +1,6 @@
+nus V6K64apG0PS_N14 42 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6K64apG0PS_N14_s42+bs+64+e+60+proj_lr+0.001
+nus V6K64apG0PS_N14 43 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6K64apG0PS_N14_s43+bs+64+e+60+proj_lr+0.001
+nus V6K64apG0PS_N14 44 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6K64apG0PS_N14_s44+bs+64+e+60+proj_lr+0.001
+nus V6K64apG0PS_N9 42 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6K64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001
+nus V6K64apG0PS_N9 43 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6K64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001
+nus V6K64apG0PS_N9 44 /home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6K64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001

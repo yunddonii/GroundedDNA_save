@@ -1,0 +1,8 @@
+TMUX_RUN_START=2026-12-01 21:25:54  SESSION=fgr_judge_validity_20261201
+TMUX_RUN_CMD=env -u PYTHONPATH CUDA_VISIBLE_DEVICES=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 timeout 3600 /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/vlm_judge.py /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/run1/validity_tasks.jsonl /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageFGR/real/run1/validity_answers.jsonl 0 1 
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 244/729 [00:00<00:00, 2409.20it/s]Loading weights: 100%|██████████| 729/729 [00:00<00:00, 5610.61it/s]
+shard 0: 16/594 3s
+shard 0 done 594 pairs 78s
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=178
+TMUX_RUN_END=2026-12-01 21:28:52

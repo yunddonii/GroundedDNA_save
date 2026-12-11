@@ -49,6 +49,25 @@ PROJECTION_TIE_POLICY: str = (
     "then_run_asc_then_gc_asc"
 )
 
+# (2026-10-30, text-path addendum PB, adopted by the user) Global-first tie-break: the constraints and the
+# minimum number of edited bases are those of dp_base_hamming_v1; among the minimum-edit solutions the bases of
+# the first codon (the global slot, bases 0..2) are edited first. Edit cost 999 on a global base and 1000 on a
+# local one, i.e. cost = 1000*D - G with G <= 3, so one more edit always costs >= 997 more: the policy is
+# lexicographic (min total edits, then max global edits = min local edits). Remaining ties follow the v1 order.
+# It minimises edited LOCAL BASES, not edited local codons.
+PROJECTION_POLICY_DP: str = "dp_base_hamming_v1"
+PROJECTION_POLICY_GLOBAL_FIRST: str = "dp_base_hamming_global_first_v1"
+GLOBAL_FIRST_N_BASES: int = 3
+GLOBAL_FIRST_TIE_POLICY: str = (
+    "dp_base_hamming_global_first_v1:lexicographic(min_total_edits,max_global_slot_edits);"
+    "global_slot=bases_0-2;edit_cost_global_999_local_1000;remaining_ties=dp_base_hamming_v1_order("
+    "prev_base_ACGT_then_run_asc_then_gc_asc;terminal_base_ACGT_then_run_asc_then_gc_asc)"
+)
+PROJECTION_POLICIES: Dict[str, str] = {
+    PROJECTION_POLICY_DP: PROJECTION_TIE_POLICY,
+    PROJECTION_POLICY_GLOBAL_FIRST: GLOBAL_FIRST_TIE_POLICY,
+}
+
 
 def _validate_constraint_parameters(
     gc_min_frac: float,
@@ -306,6 +325,87 @@ def project_to_valid(
     return out, best_cost
 
 
+def project_to_valid_global_first(
+    code: np.ndarray,
+    gc_min_frac: float = DEFAULT_GC_MIN_FRAC,
+    gc_max_frac: float = DEFAULT_GC_MAX_FRAC,
+    max_run:     int   = DEFAULT_MAX_HOMOPOLYMER_RUN,
+    n_global:    int   = GLOBAL_FIRST_N_BASES,
+) -> Tuple[np.ndarray, int]:
+    """``project_to_valid`` with the global-first tie-break (policy dp_base_hamming_global_first_v1).
+
+    Same state space (last base, run length, GC count so far), same constraints, same minimum number of edited
+    bases; an edit at positions ``< n_global`` costs 999, elsewhere 1000. Returns ``(proj_code int8 [L], edit
+    count)``, or ``(copy of code, -1)`` when no valid sequence exists -- exactly as ``project_to_valid``.
+    """
+    gc_min_frac, gc_max_frac, max_run = _validate_constraint_parameters(
+        gc_min_frac, gc_max_frac, max_run)
+    c = _validated_code_array(code, ndim=1)
+    L = c.shape[0]
+    if is_valid(c, gc_min_frac, gc_max_frac, max_run):
+        return c.copy(), 0
+    gc_min, gc_max = _resolve_gc_count_range(L, gc_min_frac, gc_max_frac)
+    INF = 10 ** 12
+    R = max_run + 1
+    G = L + 1
+    step = np.where(np.arange(L) < int(n_global), 999, 1000).astype(np.int64)
+    dp = np.full((NUM_BASES, R, G), INF, dtype=np.int64)
+    parent = np.full((L, NUM_BASES, R, G, 3), -1, dtype=np.int64)
+    for b in range(NUM_BASES):
+        g0 = int(_IS_GC[b])
+        if g0 < G:
+            dp[b][1][g0] = 0 if int(c[0]) == b else int(step[0])
+    for i in range(1, L):
+        new_dp = np.full((NUM_BASES, R, G), INF, dtype=np.int64)
+        for b in range(NUM_BASES):
+            for r in range(1, max_run + 1):
+                for g in range(G):
+                    base_cost = dp[b][r][g]
+                    if base_cost >= INF:
+                        continue
+                    for bp in range(NUM_BASES):
+                        if bp == b:
+                            rp = r + 1
+                            if rp > max_run:
+                                continue
+                        else:
+                            rp = 1
+                        gp = g + int(_IS_GC[bp])
+                        if gp >= G:
+                            continue
+                        cand = base_cost + (0 if int(c[i]) == bp else int(step[i]))
+                        if cand < new_dp[bp][rp][gp]:
+                            new_dp[bp][rp][gp] = cand
+                            parent[i][bp][rp][gp][0] = b
+                            parent[i][bp][rp][gp][1] = r
+                            parent[i][bp][rp][gp][2] = g
+        dp = new_dp
+    best_cost = INF
+    best_state: Optional[Tuple[int, int, int]] = None
+    for b in range(NUM_BASES):
+        for r in range(1, max_run + 1):
+            for g in range(gc_min, gc_max + 1):
+                if dp[b][r][g] < best_cost:
+                    best_cost = int(dp[b][r][g])
+                    best_state = (b, r, g)
+    if best_state is None:
+        return c.copy(), -1
+    out = np.zeros(L, dtype=np.int8)
+    b, r, g = best_state
+    out[L - 1] = b
+    for i in range(L - 1, 0, -1):
+        prev = parent[i][b][r][g]
+        b, r, g = int(prev[0]), int(prev[1]), int(prev[2])
+        out[i - 1] = b
+    return out, int((out != c).sum())
+
+
+_PROJECT_ONE = {
+    PROJECTION_POLICY_DP: project_to_valid,
+    PROJECTION_POLICY_GLOBAL_FIRST: project_to_valid_global_first,
+}
+
+
 def batch_project_to_valid(
     codes: np.ndarray,
     gc_min_frac: float = DEFAULT_GC_MIN_FRAC,
@@ -313,6 +413,8 @@ def batch_project_to_valid(
     max_run:     int   = DEFAULT_MAX_HOMOPOLYMER_RUN,
     progress:    bool  = True,
     allow_projection_failures: bool = False,
+    *,
+    policy:      str   = PROJECTION_POLICY_DP,
 ) -> Dict[str, np.ndarray]:
     """Per-row projection over a ``[N, L]`` batch.
 
@@ -324,8 +426,14 @@ def batch_project_to_valid(
           "was_valid"       : np.ndarray [N]    bool   (input already valid),
           "compliance_rate" : float    fraction of OUTPUT rows that are valid,
           "mean_edit_distance": float (over all N),
+          "projection_policy": str     the full tie-policy string (non-default policies only),
         }
+    ``policy`` selects the tie-break among minimum-edit solutions (PROJECTION_POLICIES); the default is the
+    original dp_base_hamming_v1, unchanged.
     """
+    if policy not in _PROJECT_ONE:
+        raise ValueError(f"unknown projection policy {policy!r}; expected one of {sorted(_PROJECT_ONE)}")
+    project_one = _PROJECT_ONE[policy]
     gc_min_frac, gc_max_frac, max_run = _validate_constraint_parameters(
         gc_min_frac, gc_max_frac, max_run)
     arr = _validated_code_array(codes, ndim=2)
@@ -347,7 +455,7 @@ def batch_project_to_valid(
             out_codes[i] = arr[i]
             edits[i]     = 0
             continue
-        proj, cost = project_to_valid(arr[i], gc_min_frac, gc_max_frac, max_run)
+        proj, cost = project_one(arr[i], gc_min_frac, gc_max_frac, max_run)
         out_codes[i] = proj
         edits[i]     = cost
 
@@ -368,4 +476,6 @@ def batch_project_to_valid(
         "n_failed":          n_failed,
         "compliance_rate":   compliance_rate,
         "mean_edit_distance": mean_edit,
+        # (2026-10-31) the default policy keeps the original key set; validators of sealed outputs require it
+        **({} if policy == PROJECTION_POLICY_DP else {"projection_policy": PROJECTION_POLICIES[policy]}),
     }

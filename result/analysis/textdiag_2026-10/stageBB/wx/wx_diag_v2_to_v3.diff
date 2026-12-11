@@ -1,0 +1,202 @@
+32a33,43
+> (v3, 2026-11-27, supervision fa18c088 section 3; v2 kept in v2_preserved/)
+>   W2a  config.pt is READ for every entry before any forward (config_preflight, inside "static"; again in "real"): torch.load with no
+>        swallowed exception, a non-empty dict with str keys; its keys = the args.txt keys + only the 4 training-end keys; every args.txt
+>        value = str(config value) without the dash padding; the loader's sign-restored args (WD.load_args) equal the config value of every
+>        key (numbers by value incl. sign, bools / None by identity, the rest by str) except the one documented loader override (device ->
+>        cpu). The summary (config sha, negative keys restored, digest of the restored args) is recorded with the effective args.
+>   W2b  the dataset's train list dataset_dir/<dataset>/setting1/train.txt (read by WD.build_trainset -> load_dataset, in file order) is in
+>        the manifest (train_list + sha) and the read set; static refuses a changed list; real refuses args that name another list; Part B
+>        records the digests of the 512 selected dataset rows and of their cache rows.
+>   W3   state_digest covers named_parameters + named_buffers (persistent and non-persistent, e.g. the whitening mu / W) with dtype and
+>        shape. per_batch_copy_buffers_changed lists the per-batch MODEL COPY's own buffers only; the per-batch criterion is not covered.
+34c45
+<         wx_diag.py static --manifest M --manifest_sha SHA      (every entry's byte identity, no forward)
+---
+>         wx_diag.py static --manifest M --manifest_sha SHA      (every entry's byte identity + the config preflight, no forward)
+206a218,326
+> _WD = []
+> 
+> 
+> def load_wd():
+>     """stageWD/wdiag.py loaded once from its pinned path (not by module name)."""
+>     if not _WD:
+>         import importlib.util
+>         spec = importlib.util.spec_from_file_location("wdiag_for_wx", f"{TD}/stageWD/wdiag.py")
+>         WD = importlib.util.module_from_spec(spec)
+>         spec.loader.exec_module(WD)
+>         _WD.append(WD)
+>     return _WD[0]
+> 
+> 
+> # (v3 W2a) config.pt is the trainer's Config.save_arg dict; args.txt is its print_info (value right-aligned with '-' fill, so a negative
+> # value's minus sign merges into the padding and the loader restores it from config.pt -- dna_utils/args_txt_sign.py, which SWALLOWS a
+> # config load failure). Here config.pt is read with no swallowed exception and the restored args are compared with it key by key.
+> CFG_EXTRA_OK = frozenset({"_best_mid_epoch", "_best_mid_mAP", "_best_mid_metric", "_val_protocol"})   # written after args.txt
+> LOADER_OVERRIDES = {"device": "cpu"}                                                                   # WD.load_args: CPU diagnostic
+> 
+> 
+> def raw_args(path):
+>     import re
+>     out = {}
+>     for line in open(path):
+>         m = re.match(r"^([A-Za-z0-9_]+)-{2,}(.*)$", line.rstrip("\n"))
+>         if m:
+>             out[m.group(1)] = m.group(2)
+>     return out
+> 
+> 
+> def read_config(path):
+>     cfg = torch.load(path, map_location="cpu", weights_only=False)        # a missing / unreadable file raises here
+>     if not isinstance(cfg, dict) or not cfg or not all(isinstance(k, str) for k in cfg):
+>         raise ValueError(f"{path}: not a non-empty dict with str keys")
+>     return cfg
+> 
+> 
+> def _same(cv, lv):
+>     if isinstance(cv, bool) or cv is None:
+>         return lv is cv
+>     if isinstance(cv, (int, float)):
+>         return isinstance(lv, (int, float)) and not isinstance(lv, bool) and math.isfinite(float(cv)) and float(lv) == float(cv)
+>     return str(lv) == str(cv)
+> 
+> 
+> def config_link(entry, ns):
+>     """(v3 W2a) problems, summary. ns = the loader's restored args (WD.load_args(run_dir), before any CTRL override)."""
+>     probs = []
+>     if not os.path.isfile(entry["config"]) or sha256(entry["config"]) != entry["config_sha256"]:
+>         return ["config.pt missing or its bytes differ from the manifest"], None
+>     try:
+>         cfg = read_config(entry["config"])
+>     except Exception as ex:                                                  # noqa: BLE001 -- reported, never swallowed
+>         return [f"config.pt unreadable: {type(ex).__name__}: {ex}"], None
+>     raw = raw_args(entry["args"])
+>     if not raw:
+>         return ["args.txt has no key lines"], None
+>     missing, extra = sorted(set(raw) - set(cfg)), sorted(set(cfg) - set(raw))
+>     if missing:
+>         probs.append(f"args.txt keys missing in config.pt: {missing[:5]}")
+>     if set(extra) - CFG_EXTRA_OK:
+>         probs.append(f"config.pt keys outside args.txt beyond the training-end keys: {sorted(set(extra) - CFG_EXTRA_OK)[:5]}")
+>     bad_raw = [k for k in raw if k in cfg and str(cfg[k]).lstrip("-") != raw[k]]
+>     if bad_raw:
+>         probs.append(f"args.txt values are not the printed config values: {bad_raw[:5]}")
+>     vals = vars(ns)
+>     if set(vals) != set(raw):
+>         probs.append(f"loader keys differ from args.txt keys: {sorted(set(vals) ^ set(raw))[:5]}")
+>     bad = [k for k in raw if k in cfg and not (vals.get(k) == LOADER_OVERRIDES[k] if k in LOADER_OVERRIDES else _same(cfg[k], vals.get(k)))]
+>     if bad:
+>         probs.append(f"loader (sign-restored) args differ from config.pt: {bad[:5]}")
+>     neg = {k: cfg[k] for k in raw if k in cfg and isinstance(cfg[k], (int, float)) and not isinstance(cfg[k], bool) and cfg[k] < 0}
+>     summ = {"config": entry["config"], "config_sha256": entry["config_sha256"], "n_config_keys": len(cfg), "n_args_keys": len(raw),
+>             "training_end_keys": extra, "negative_values_restored": neg, "loader_overrides": dict(LOADER_OVERRIDES),
+>             "restored_args_sha256": hashlib.sha256(json.dumps({k: str(vals[k]) for k in sorted(vals)}).encode()).hexdigest()}
+>     return probs, summ
+> 
+> 
+> def config_preflight(man, load_args=None):
+>     """(v3 W2a) every entry's config read + link, before any forward. {entry name: problems}."""
+>     la = load_args or load_wd().load_args
+>     bad = {}
+>     for e in man["entries"]:
+>         try:
+>             p, _ = config_link(e, la(e["run_dir"]))
+>         except Exception as ex:                                              # noqa: BLE001 -- a loader failure refuses the entry
+>             p = [f"loader failed: {type(ex).__name__}: {ex}"]
+>         bad[e["name"]] = p
+>     return bad
+> 
+> 
+> def train_list_check(args, entry):
+>     """(v3 W2b) the list the loader will read (args dataset_dir / dataset / setting) is the manifest's, with the manifest's bytes."""
+>     tl = os.path.join(str(args.dataset_dir), str(args.dataset), str(args.setting), "train.txt")
+>     if tl != entry.get("train_list") or not os.path.isfile(tl) or sha256(tl) != entry.get("train_list_sha256"):
+>         return f"the train list the loader reads ({tl}) is not the manifest's, or its bytes differ"
+>     return None
+> 
+> 
+> def selected_rows_digest(rows, feat_cache_rows):
+>     """(v3 W2b) digests of the Part B rows in batch order (dataset rows and their cache rows)."""
+>     r = np.asarray(rows, dtype=np.int64)
+>     fc = np.asarray(feat_cache_rows, dtype=np.int64)
+>     return {"n": int(len(r)), "dataset_rows_sha256": hashlib.sha256(r.tobytes()).hexdigest(),
+>             "cache_rows_sha256": hashlib.sha256(np.ascontiguousarray(fc[r]).tobytes()).hexdigest(),
+>             "note": "the 8 x 64 rows in batch order; they depend on the train list order (its sha is in the manifest)"}
+> 
+> 
+208,212c328
+<     spec_path = f"{TD}/stageWD/wdiag.py"
+<     import importlib.util
+<     spec = importlib.util.spec_from_file_location("wdiag_for_wx", spec_path)
+<     WD = importlib.util.module_from_spec(spec)
+<     spec.loader.exec_module(WD)
+---
+>     WD = load_wd()
+274a391,396
+>     cp, csum = config_link(entry, WD.load_args(entry["run_dir"]))           # (v3 W2a) the same loader, before the CTRL override
+>     if cp:
+>         raise RuntimeError(f"config.pt check failed: {cp}")
+>     why = train_list_check(args, entry)                                        # (v3 W2b)
+>     if why:
+>         raise RuntimeError(why)
+290a413,416
+>     res["config"] = csum
+>     res["ctrl_overrides"] = ({"clip_text_suffix": True, "train_clip_text_blocks": "", "siglip2_feature_cache_dir": "<VB2 _pfx10 cache> + 't'"}
+>                              if entry["kind"] == "CTRL" else {})
+>     res["train_list"] = {"path": entry["train_list"], "sha256": entry["train_list_sha256"]}
+340a467,473
+> def _tensor_digest(v):
+>     t = v.detach().cpu().contiguous()
+>     h = hashlib.sha256(f"{t.dtype}|{tuple(t.shape)}|".encode())
+>     h.update(t.numpy().tobytes() if t.dtype != torch.bfloat16 else t.view(torch.int16).numpy().tobytes())
+>     return h.hexdigest()
+> 
+> 
+342,345c475,477
+<     h = {}
+<     for k, v in list(m.state_dict().items()):
+<         if torch.is_tensor(v):
+<             h[k] = hashlib.sha256(v.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+---
+>     """(v3 W3) every parameter and every buffer (persistent and non-persistent), with dtype and shape."""
+>     h = {f"param:{k}": _tensor_digest(v) for k, v in m.named_parameters()}
+>     h.update({f"buffer:{k}": _tensor_digest(v) for k, v in m.named_buffers()})
+365a498
+>     sel = selected_rows_digest(rows, getattr(tr, "_feat_cache_rows"))           # (v3 W2b)
+414c547
+<     out = {"rows": int(len(rows)), "row_seed": ROW_SEED, "batches": N_BATCH, "batch": BATCH, "rows_check": rc,
+---
+>     out = {"rows": int(len(rows)), "row_seed": ROW_SEED, "batches": N_BATCH, "batch": BATCH, "rows_check": rc, "selected_rows": sel,
+416,418c549,555
+<            "state_policy": {"master_unchanged": True, "per_batch_copy_buffers_changed": sorted(changed_buffers),
+<                             "note": "a fresh deep copy per batch (E-T2 policy); its disposable buffers may change during the train-mode "
+<                                     "forward + criterion; the master model and every checkpoint are never changed; no optimizer, no refit"},
+---
+>            "state_policy": {"master_unchanged": True, "master_digest_scope": "every named parameter and named buffer (persistent and "
+>                                                                              "non-persistent) of the master model, before vs after Part B",
+>                             "per_batch_copy_buffers_changed": sorted(changed_buffers),
+>                             "note": "a fresh deep copy of the model per batch (E-T2 policy); the listed names are that MODEL COPY's own "
+>                                     "buffers that changed during the train-mode forward + criterion; the per-batch criterion (a fresh "
+>                                     "DNACodonHashLoss, discarded after the batch) is not covered by this list; the master model and every "
+>                                     "checkpoint are never changed; no optimizer, no refit"},
+455,456c592,594
+<         for k in ("checkpoint", "runtime", "args", "config", "whiten_npz", "text_part", "text_prefix_l10", "text_prefix_mask", "text_prefix_eos", "opt_rows"):
+<             if not os.path.isfile(e[k]) or sha256(e[k]) != e[f"{k}_sha256"]:
+---
+>         for k in ("checkpoint", "runtime", "args", "config", "whiten_npz", "text_part", "text_prefix_l10", "text_prefix_mask", "text_prefix_eos", "opt_rows",
+>                   "train_list"):
+>             if not e.get(k) or not os.path.isfile(e[k]) or sha256(e[k]) != e.get(f"{k}_sha256"):
+460a599,600
+>         if e.get("train_list") and e["train_list"] not in rs:                       # (v3 W2b)
+>             p.append("the train list is not in the read set")
+504c644,647
+<         return 1 if any(bad.values()) else 0
+---
+>         cfg = config_preflight(man)                                             # (v3 W2a) every entry, before any forward
+>         for k, v in cfg.items():
+>             print(f"[wx-config] {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
+>         return 1 if any(bad.values()) or any(cfg.values()) else 0
+509c652
+<     bad = static_check({"entries": e})[a.entry]
+---
+>     bad = static_check({"entries": e})[a.entry] + config_preflight({"entries": e})[a.entry]

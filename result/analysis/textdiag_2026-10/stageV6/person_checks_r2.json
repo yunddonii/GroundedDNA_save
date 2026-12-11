@@ -1,0 +1,211 @@
+{
+ "axes_v6r1": {
+  "n": 500,
+  "person_primary_share": 0.338,
+  "agesex_or_group_share_of_person": 0.3846,
+  "person_fallback_share_of_person": 0.5148,
+  "appearance_clause_share_of_person": 0.8639,
+  "gt_person_precision": 0.9941,
+  "person_terms": [
+   [
+    "person",
+    87
+   ],
+   [
+    "man",
+    31
+   ],
+   [
+    "woman",
+    27
+   ],
+   [
+    "child",
+    16
+   ],
+   [
+    "boy",
+    5
+   ],
+   [
+    "girl",
+    1
+   ],
+   [
+    "people",
+    1
+   ],
+   [
+    "young man",
+    1
+   ]
+  ],
+  "head_term_agreement_greedy_vs_sampled": 0.938,
+  "head_term_auc": {
+   "mean_auc": 0.9578,
+   "n_elements": 10,
+   "per_element": {
+    "person": 0.8574,
+    "man": 0.9221,
+    "woman": 0.9485,
+    "dog": 0.988,
+    "child": 0.8917,
+    "airplane": 0.9921,
+    "toilet": 0.9985,
+    "cat": 0.998,
+    "sign": 0.9861,
+    "sheep": 0.9953
+   }
+  }
+ },
+ "axes_v6r2": {
+  "n": 500,
+  "person_primary_share": 0.37,
+  "agesex_or_group_share_of_person": 0.8216,
+  "person_fallback_share_of_person": 0.1784,
+  "appearance_clause_share_of_person": 0.9622,
+  "gt_person_precision": 0.9946,
+  "person_terms": [
+   [
+    "man",
+    63
+   ],
+   [
+    "person",
+    33
+   ],
+   [
+    "woman",
+    24
+   ],
+   [
+    "young woman",
+    17
+   ],
+   [
+    "young man",
+    15
+   ],
+   [
+    "boy",
+    10
+   ],
+   [
+    "girl",
+    8
+   ],
+   [
+    "group of adults",
+    7
+   ],
+   [
+    "elderly man",
+    4
+   ],
+   [
+    "elderly woman",
+    3
+   ],
+   [
+    "baby",
+    1
+   ]
+  ],
+  "head_term_agreement_greedy_vs_sampled": 0.942,
+  "head_term_auc": {
+   "mean_auc": 0.9513,
+   "n_elements": 14,
+   "per_element": {
+    "man": 0.897,
+    "person": 0.7874,
+    "woman": 0.8732,
+    "dog": 0.9911,
+    "young woman": 0.9107,
+    "young man": 0.9626,
+    "toilet": 0.9985,
+    "airplane": 0.9904,
+    "cat": 1.0,
+    "sign": 0.9844,
+    "clock": 0.9763,
+    "boy": 0.9531,
+    "sheep": 0.9953,
+    "train": 0.9976
+   }
+  }
+ },
+ "axes_v6r2b": {
+  "n": 500,
+  "person_primary_share": 0.37,
+  "agesex_or_group_share_of_person": 0.8216,
+  "person_fallback_share_of_person": 0.1784,
+  "appearance_clause_share_of_person": 0.9622,
+  "gt_person_precision": 0.9946,
+  "person_terms": [
+   [
+    "man",
+    63
+   ],
+   [
+    "person",
+    33
+   ],
+   [
+    "woman",
+    24
+   ],
+   [
+    "young woman",
+    17
+   ],
+   [
+    "young man",
+    15
+   ],
+   [
+    "boy",
+    10
+   ],
+   [
+    "girl",
+    8
+   ],
+   [
+    "group of adults",
+    7
+   ],
+   [
+    "elderly man",
+    4
+   ],
+   [
+    "elderly woman",
+    3
+   ],
+   [
+    "baby",
+    1
+   ]
+  ],
+  "head_term_agreement_greedy_vs_sampled": 0.942,
+  "head_term_auc": {
+   "mean_auc": 0.9513,
+   "n_elements": 14,
+   "per_element": {
+    "man": 0.897,
+    "person": 0.7874,
+    "woman": 0.8732,
+    "dog": 0.9911,
+    "young woman": 0.9107,
+    "young man": 0.9626,
+    "toilet": 0.9985,
+    "airplane": 0.9904,
+    "cat": 1.0,
+    "sign": 0.9844,
+    "clock": 0.9763,
+    "boy": 0.9531,
+    "sheep": 0.9953,
+    "train": 0.9976
+   }
+  }
+ }
+}

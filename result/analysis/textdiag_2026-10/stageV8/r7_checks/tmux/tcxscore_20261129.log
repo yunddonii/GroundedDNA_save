@@ -1,0 +1,98 @@
+TMUX_RUN_START=2026-11-29 00:50:08  SESSION=tcxscore_20261129
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/run_tcxscore.sh 
+[tcxsr-check] static CTRL_coco_s42_e044: ok
+[tcxsr-check] static BASE_coco_s42_e044: ok
+[tcxsr-check] static TC_coco_s42_e044: ok
+[tcxsr-check] static BASE_coco_s43_e044: ok
+[tcxsr-check] static TC_coco_s43_e044: ok
+[tcxsr-check] static BASE_coco_s44_e044: ok
+[tcxsr-check] static TC_coco_s44_e044: ok
+[tcxsr-check] static BASE_coco_s42_e059: ok
+[tcxsr-check] static TC_coco_s42_e059: ok
+[tcxsr-check] static BASE_coco_s43_e059: ok
+[tcxsr-check] static TC_coco_s43_e059: ok
+[tcxsr-check] static BASE_coco_s44_e059: ok
+[tcxsr-check] static TC_coco_s44_e059: ok
+[tcxsr-check] static BASE_coco_s42_e019: ok
+[tcxsr-check] static TC_coco_s42_e019: ok
+[tcxsr-check] static BASE_coco_s43_e019: ok
+[tcxsr-check] static TC_coco_s43_e019: ok
+[tcxsr-check] static BASE_coco_s44_e019: ok
+[tcxsr-check] static TC_coco_s44_e019: ok
+[tcxsr-check] static BASE_coco_s42_e004: ok
+[tcxsr-check] static TC_coco_s42_e004: ok
+[tcxsr-check] static BASE_coco_s43_e004: ok
+[tcxsr-check] static TC_coco_s43_e004: ok
+[tcxsr-check] static BASE_coco_s44_e004: ok
+[tcxsr-check] static TC_coco_s44_e004: ok
+[tcxsr-check] static CTRL_nus_s42_e009: ok
+[tcxsr-check] static BASE_nus_s42_e009: ok
+[tcxsr-check] static TC_nus_s42_e009: ok
+[tcxsr-check] static BASE_nus_s43_e009: ok
+[tcxsr-check] static TC_nus_s43_e009: ok
+[tcxsr-check] static BASE_nus_s44_e009: ok
+[tcxsr-check] static TC_nus_s44_e009: ok
+[tcxsr-check] static BASE_nus_s42_e059: ok
+[tcxsr-check] static TC_nus_s42_e059: ok
+[tcxsr-check] static BASE_nus_s43_e059: ok
+[tcxsr-check] static TC_nus_s43_e059: ok
+[tcxsr-check] static BASE_nus_s44_e059: ok
+[tcxsr-check] static TC_nus_s44_e059: ok
+[tcxsr-check] static BASE_nus_s42_e004: ok
+[tcxsr-check] static TC_nus_s42_e004: ok
+[tcxsr-check] static BASE_nus_s43_e004: ok
+[tcxsr-check] static TC_nus_s43_e004: ok
+[tcxsr-check] static BASE_nus_s44_e004: ok
+[tcxsr-check] static TC_nus_s44_e004: ok
+[tcxsr-check] static CTRL_flickr_s42_e009: ok
+[tcxsr-check] static BASE_flickr_s42_e009: ok
+[tcxsr-check] static TC_flickr_s42_e009: ok
+[tcxsr-check] static BASE_flickr_s43_e009: ok
+[tcxsr-check] static TC_flickr_s43_e009: ok
+[tcxsr-check] static BASE_flickr_s44_e009: ok
+[tcxsr-check] static TC_flickr_s44_e009: ok
+[tcxsr-check] static BASE_flickr_s42_e059: ok
+[tcxsr-check] static TC_flickr_s42_e059: ok
+[tcxsr-check] static BASE_flickr_s43_e059: ok
+[tcxsr-check] static TC_flickr_s43_e059: ok
+[tcxsr-check] static BASE_flickr_s44_e059: ok
+[tcxsr-check] static TC_flickr_s44_e059: ok
+[tcxsr-check] static BASE_flickr_s42_e004: ok
+[tcxsr-check] static TC_flickr_s42_e004: ok
+[tcxsr-check] static BASE_flickr_s43_e004: ok
+[tcxsr-check] static TC_flickr_s43_e004: ok
+[tcxsr-check] static BASE_flickr_s44_e004: ok
+[tcxsr-check] static TC_flickr_s44_e004: ok
+[tcxsr-check] static: all 63 entries ok
+[tcxscore] preflight ok; start 2026-11-29 00:50:27 KST
+[tcxscore] stream 0 rc=0
+[tcxscore] stream 1 rc=0
+[tcxscore] stream 2 rc=0
+[tcxscore] nus TC_nus_s43_e059 gate pass 01:13:20
+[tcxscore] nus BASE_nus_s44_e059 extract 01:13:21
+[tcxscore] nus BASE_nus_s44_e059 gate pass 01:15:16
+[tcxscore] nus TC_nus_s44_e059 extract 01:15:16
+[tcxscore] nus TC_nus_s44_e059 gate pass 01:17:29
+[tcxscore] nus pass e059 complete 2026-11-29 01:20:47
+[tcxscore] nus BASE_nus_s42_e004 extract 01:20:47
+[tcxscore] nus BASE_nus_s42_e004 gate pass 01:22:34
+[tcxscore] nus TC_nus_s42_e004 extract 01:22:34
+[tcxscore] nus TC_nus_s42_e004 gate pass 01:24:03
+[tcxscore] nus BASE_nus_s43_e004 extract 01:24:03
+[tcxscore] nus BASE_nus_s43_e004 gate pass 01:25:38
+[tcxscore] nus TC_nus_s43_e004 extract 01:25:38
+[tcxscore] nus TC_nus_s43_e004 gate pass 01:27:21
+[tcxscore] nus BASE_nus_s44_e004 extract 01:27:21
+[tcxscore] nus BASE_nus_s44_e004 gate pass 01:28:59
+[tcxscore] nus TC_nus_s44_e004 extract 01:28:59
+[tcxscore] nus TC_nus_s44_e004 gate pass 01:30:42
+[tcxscore] nus pass e004 complete 2026-11-29 01:33:17
+[tcxscore] nus D-a complete 2026-11-29 01:54:00
+[tcxscore] post-run pins rc=0
+[tcx-cap] 435 files, total 245281031 bytes, cap 2147483648, missing 0 -> ok
+[tcx-cap] 144 files, total 497842 bytes, cap 209715200, missing 0 -> ok
+[tcxscore] output bytes 246011663
+[tcxscore] all done 2026-11-29 02:25:27 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=5719
+TMUX_RUN_END=2026-11-29 02:25:27

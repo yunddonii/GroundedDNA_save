@@ -1,0 +1,6 @@
+1a2
+> # (v3 2026-11-27: only MAN_SHA changed, manifest v3 with the train lists; v2 in v2_preserved/)
+11c12
+< MAN_SHA=601b8b9840b034e882fc4464cf731e17617fd53c16dfb3e604d50cf3c5624903
+---
+> MAN_SHA=532b064850039c1f5f11bc2f8844a5c5e9c07f08ae2a2a6a129d80b2e6277ef2

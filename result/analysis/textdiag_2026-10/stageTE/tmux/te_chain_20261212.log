@@ -1,0 +1,89 @@
+TMUX_RUN_START=2026-12-12 00:51:55  SESSION=te_chain_20261212
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/chain_te.sh 0\ 1\ 2\ 3 0\ 1\ 2\ 3\ 4\ 5 
+[chain] TE chain start 2026-12-12 00:51:55 KST; chain sha 6ff7668e6ccb3942f73c348a516a914454e9b45b34959195011b269708ef7f5c
+[chain] step 1 smoke start 2026-12-12 00:51:55 KST
+[te] /home free 87589 MiB (floor 21500)
+[te] smoke start 2026-12-12 00:52:27 KST; pins 2a07044f2c0f20e4d2a64ff9a7a963573b12295e07d4e3d084aab04f742ba642; runner 014d99de34dd37d6a7a011277d7b66b58af810b314316e8fc5c28e99a8a34440; GPUs 0 1 2 3
+[te] td1_flickr_V6fK64apG0PSBU0TEAU_smoke1_s42 rc=0 65 s 2026-12-12 00:53:32
+[te] td1_flickr_V6fK64apG0PSBU0TEAD_smoke1_s42 rc=0 65 s 2026-12-12 00:53:32
+[te] td1_flickr_V6fK64apG0PSBU0TEBU_smoke1_s42 rc=0 68 s 2026-12-12 00:53:35
+[te] td1_flickr_V6fK64apG0PSBU0TEBD_smoke1_s42 rc=0 68 s 2026-12-12 00:53:35
+[te] smoke ok 2026-12-12 00:53:56 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/out/smoke/SMOKE_OK.json
+[chain] step 1 smoke rc=0 2026-12-12 00:53:56 KST
+[chain] step 2 cells start 2026-12-12 00:53:56 KST
+[te] SMOKE_OK admitted
+[te] /home free 87366 MiB (floor 51200)
+[te] cells start 2026-12-12 00:54:13 KST; pins 2a07044f2c0f20e4d2a64ff9a7a963573b12295e07d4e3d084aab04f742ba642; runner 014d99de34dd37d6a7a011277d7b66b58af810b314316e8fc5c28e99a8a34440; GPUs 0 1 2 3 4 5
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEAU_N59_s43 rc=0 3388 s 2026-12-12 01:50:41
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEAU_N59_s44 rc=0 3451 s 2026-12-12 01:51:44
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEAU_N59_s42 rc=0 3496 s 2026-12-12 01:52:29
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEAD_N59_s42 rc=0 3515 s 2026-12-12 01:52:48
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEAD_N59_s43 rc=0 3549 s 2026-12-12 01:53:22
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEAD_N59_s44 rc=0 3557 s 2026-12-12 01:53:30
+[te] td1_nus_V6fK64apG0PSBU0TEAU_N59_s44 rc=0 3556 s 2026-12-12 02:51:00
+[te] td1_nus_V6fK64apG0PSBU0TEAU_N59_s43 rc=0 3665 s 2026-12-12 02:51:46
+[te] td1_nus_V6fK64apG0PSBU0TEAD_N59_s42 rc=0 3616 s 2026-12-12 02:53:04
+[te] td1_nus_V6fK64apG0PSBU0TEAU_N59_s42 rc=0 3669 s 2026-12-12 02:53:38
+[te] td1_nus_V6fK64apG0PSBU0TEAD_N59_s43 rc=0 3633 s 2026-12-12 02:53:55
+[te] td1_nus_V6fK64apG0PSBU0TEAD_N59_s44 rc=0 3629 s 2026-12-12 02:53:59
+[te] td1_flickr_V6fK64apG0PSBU0TEAU_N59_s44 rc=0 1826 s 2026-12-12 03:21:26
+[te] td1_flickr_V6fK64apG0PSBU0TEAU_N59_s43 rc=0 1815 s 2026-12-12 03:22:01
+[te] td1_flickr_V6fK64apG0PSBU0TEAD_N59_s42 rc=0 1762 s 2026-12-12 03:22:26
+[te] td1_flickr_V6fK64apG0PSBU0TEAU_N59_s42 rc=0 1834 s 2026-12-12 03:24:12
+[te] td1_flickr_V6fK64apG0PSBU0TEAD_N59_s44 rc=0 1841 s 2026-12-12 03:24:40
+[te] td1_flickr_V6fK64apG0PSBU0TEAD_N59_s43 rc=0 1848 s 2026-12-12 03:24:43
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEBU_N59_s43 rc=0 3439 s 2026-12-12 04:19:20
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEBU_N59_s44 rc=0 3598 s 2026-12-12 04:21:24
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEBD_N59_s42 rc=0 3551 s 2026-12-12 04:21:37
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEBD_N59_s44 rc=0 3542 s 2026-12-12 04:23:42
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEBU_N59_s42 rc=0 3616 s 2026-12-12 04:24:28
+[te] td1_coco_V6c1fK64apG0PSLT10W15BU0TEBD_N59_s43 rc=0 3593 s 2026-12-12 04:24:36
+[te] td1_nus_V6fK64apG0PSBU0TEBU_N59_s43 rc=0 3679 s 2026-12-12 05:20:39
+[te] td1_nus_V6fK64apG0PSBU0TEBD_N59_s42 rc=0 3599 s 2026-12-12 05:21:36
+[te] td1_nus_V6fK64apG0PSBU0TEBU_N59_s44 rc=0 3696 s 2026-12-12 05:23:00
+[te] td1_nus_V6fK64apG0PSBU0TEBD_N59_s44 rc=0 3639 s 2026-12-12 05:24:21
+[te] td1_nus_V6fK64apG0PSBU0TEBD_N59_s43 rc=0 3617 s 2026-12-12 05:24:53
+[te] td1_nus_V6fK64apG0PSBU0TEBU_N59_s42 rc=0 3710 s 2026-12-12 05:26:18
+[te] td1_flickr_V6fK64apG0PSBU0TEBD_N59_s42 rc=0 1757 s 2026-12-12 05:50:53
+[te] td1_flickr_V6fK64apG0PSBU0TEBU_N59_s43 rc=0 1826 s 2026-12-12 05:51:05
+[te] td1_flickr_V6fK64apG0PSBU0TEBU_N59_s44 rc=0 1818 s 2026-12-12 05:53:18
+[te] td1_flickr_V6fK64apG0PSBU0TEBD_N59_s44 rc=0 1793 s 2026-12-12 05:54:14
+[te] td1_flickr_V6fK64apG0PSBU0TEBD_N59_s43 rc=0 1839 s 2026-12-12 05:55:32
+[te] td1_flickr_V6fK64apG0PSBU0TEBU_N59_s42 rc=0 1793 s 2026-12-12 05:56:11
+[te] cells ok 2026-12-12 05:57:04 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/out/cells/CELLS_OK.json
+[te] table written 2026-12-12 05:57:13 KST: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/out/table/TABLE_TE.md
+[chain] step 2 cells rc=0 2026-12-12 05:57:13 KST
+[chain] step 3 sr_manifest start 2026-12-12 05:57:13 KST
+[te-sr-manifest] 90 entries -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/sr/te_sr_manifest.json sha256 58989a923a258a46fc210792e9841d3f0cf78241ac047817039fa0d247d91e6e
+[chain] step 3 sr_manifest rc=0 2026-12-12 05:57:20 KST
+[chain] step 4 sr_pins start 2026-12-12 05:57:20 KST
+[te-sr-pins] 513 entries (76 sources, 425 data, 11 own, + JSON)
+[te-sr-pins] PINS_TESR.txt e8c3b68dcf7570ae09bcc65b40f5fe30a06223070a5595b222bde680376fe747  PINS_TESR.json 42354a7f52f4216b4e69258d4857b3b38e2e009ce4e49d7eb4f9a7a9500346ba  manifest 58989a923a258a46fc210792e9841d3f0cf78241ac047817039fa0d247d91e6e
+[chain] step 4 sr_pins rc=0 2026-12-12 05:57:28 KST
+[chain] step 5 sr_run start 2026-12-12 05:57:28 KST (log sr/run_te_sr.log)
+[chain] step 5 sr_run rc=0 2026-12-12 07:13:06 KST
+[tesr] nus e009 BU0TEBD_nus_s44_e009 extract 06:19:06
+[tesr] nus e009 BU0TEBD_nus_s44_e009 gate pass 06:20:40
+[tesr] nus e009 BU0TEBU_nus_s42_e009 extract 06:20:40
+[tesr] nus e009 BU0TEBU_nus_s42_e009 gate pass 06:22:56
+[tesr] nus e009 BU0TEBU_nus_s43_e009 extract 06:22:56
+[tesr] nus e009 BU0TEBU_nus_s43_e009 gate pass 06:24:49
+[tesr] nus e009 BU0TEBU_nus_s44_e009 extract 06:24:49
+[tesr] nus e009 BU0TEBU_nus_s44_e009 gate pass 06:26:41
+[tesr] nus e009 scoring + pairs done 2026-12-12 06:33:07
+[tesr] nus e009 D-a complete 2026-12-12 06:58:35
+[tesr] post-run pins rc=0
+[tcx-cap] 756 files, total 341586051 bytes, cap 1073741824, missing 0 -> ok
+[tcx-cap] 360 files, total 1244882 bytes, cap 209715200, missing 0 -> ok
+[tesr] output bytes 343047490
+[tesr] all done 2026-12-12 07:13:06 KST
+[chain] step 6 sr_report start 2026-12-12 07:13:06 KST
+[te-results] coco: retained (no neighbour satisfied the fixed acceptance rule on this round (BU0TEAD: not admissible, BU0TEAU: not admissible, BU0TEBD: not admissible, BU0TEBU: not admissible))
+[te-results] nus: BU0TEAD (only admissible neighbour)
+[te-results] flickr: retained (no neighbour satisfied the fixed acceptance rule on this round (BU0TEAD: not admissible, BU0TEAU: not admissible, BU0TEBD: not admissible, BU0TEBU: not admissible))
+[te-results] problems 0; BU0 cross-check mismatches 0
+[chain] step 6 sr_report rc=0 2026-12-12 07:13:07 KST
+[chain] TE chain done 2026-12-12 07:13:07 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=22872
+TMUX_RUN_END=2026-12-12 07:13:07

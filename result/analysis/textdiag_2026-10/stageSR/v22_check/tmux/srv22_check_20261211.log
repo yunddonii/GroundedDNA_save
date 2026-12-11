@@ -1,0 +1,18 @@
+TMUX_RUN_START=2026-12-11 00:31:52  SESSION=srv22_check_20261211
+TMUX_RUN_CMD=timeout --kill-after=30 3600 env -u PYTHONPATH OMP_NUM_THREADS=8 /home/yschoi/.conda/envs/dna_hashing/bin/python -I -B /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/v22_check/check_v22.py /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/v22_check/out_20261211 
+[C2] e009 s42 equal=True
+[C2] e009 s43 equal=True
+[C2] e009 s44 equal=True
+[C2] e059 s42 equal=True
+[C2] e059 s43 equal=True
+[C2] e059 s44 equal=True
+[C4] e009 s42 q2_equal=True extra=44+6 differs_v21=True
+[C4] e009 s43 q2_equal=True extra=44+6 differs_v21=True
+[C4] e009 s44 q2_equal=True extra=44+6 differs_v21=True
+[C4] e059 s42 q2_equal=True extra=44+6 differs_v21=True
+[C4] e059 s43 q2_equal=True extra=44+6 differs_v21=True
+[C4] e059 s44 q2_equal=True extra=44+6 differs_v21=True
+ALL_PASS {'C1_scorer_is_q2_path': True, 'C2_v21_reproduces_stored': True, 'C3_apply_coco_nus_unchanged': True, 'C4_v22_equals_q2_adapter': True, 'C5_apply_idempotent_and_refuses': True, 'C6_entry_point_compat': True}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=200
+TMUX_RUN_END=2026-12-11 00:35:12
