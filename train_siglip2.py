@@ -41,7 +41,7 @@ from tqdm import tqdm
 from dataloaders import load_dataset
 from config import set_random_seed, Config
 
-from model_siglip2 import SigLIP2SemanticOTModel, train_routing_mode_conflicts
+from model_siglip2 import SigLIP2SemanticOTModel, train_routing_mode_conflicts, validate_codon_input_mix_args
 from loss_siglip2  import DNACodonHashLoss
 # All training-side utilities live under `dna_utils` so that this script does
 # NOT depend on legacy `utils.py` (which transitively pulls in DWKM /
@@ -362,6 +362,17 @@ def _collect_split_data(model, loader, device, M: int, K_max: int):
     return z_per_cw, cp
 
 
+def _weighted_grad_norm(weight, loss, params) -> float:
+    """(2026-11-17, stage V8) L2 norm of d(weight * loss) / d(params) for the one-time first-batch report; 0.0 when the loss carries no
+    graph (e.g. the detached zero of a batch without any caption-relation positive), when the weight is 0, or when no parameter is
+    reached. retain_graph=True: the training backward that follows is unaffected."""
+    params = [q for q in params if q.requires_grad]
+    if not (torch.is_tensor(loss) and loss.requires_grad) or float(weight) == 0.0 or not params:
+        return 0.0
+    gs = [g for g in torch.autograd.grad(float(weight) * loss, params, retain_graph=True, allow_unused=True) if g is not None]
+    return float(torch.sqrt(sum((g.float() ** 2).sum() for g in gs))) if gs else 0.0
+
+
 def _build_active_loss_types(args) -> list:
     """Return ONLY the loss-dict keys that correspond to active losses for
     this run. "Active" = the gating lambda is > 0 OR the structural flag
@@ -448,6 +459,23 @@ def _build_active_loss_types(args) -> list:
     if _on('lambda_mec'):               keys.extend(['loss_mec', 'mec_acc'])   # (b-1)
     if _on('lambda_role'):              keys.append('loss_role')             # (P4)
     if _on('lambda_concept'):           keys.append('loss_concept')          # (stage 7, A)
+    if _on('lambda_caption_relation'):  keys.extend(['loss_caption_relation', 'caption_relation_coverage'])   # (2026-11-17, V8)
+    if str(getattr(args, 'text_hash_ntxent_view', 'aug')) == 'clean':  keys.append('text_hash_clean_discriminative')   # (2026-11-19)
+    if _on('lambda_slot_recon'):        # (2026-11-23, stage V8 R7 SDC)
+        keys.extend(['loss_slot_recon', 'slot_recon_l0', 'slot_recon_shuffled', 'slot_recon_active'])
+    if str(getattr(args, 'routing_pool_mode', 'soft') or 'soft') == 'hard_top1':   # (2026-11-23, R7 HPL) model outputs (routing_ keys)
+        keys.extend(['routing_pool_empty_frac', 'routing_pool_moved_mass']
+                    + [f'routing_pool_empty_frac_s{m}' for m in (1, 2, 3, 4)] + [f'routing_pool_slot_share_s{m}' for m in (1, 2, 3, 4)])
+    if str(getattr(args, 'codon_input_mix', 'top1') or 'top1') == 'top2_weighted':   # (2026-11-29, T2CT, D4) model outputs, flag on only
+        keys.extend([f'codon_mix_{t}_{q}_s{m}' for t in ('img', 'txt') for q in ('w1', 'changed') for m in (1, 2, 3, 4)])
+    if getattr(args, 'routing_dustbin_kappa', None) is not None:      # (2026-11-19, R6) model outputs, read like the other routing_ keys
+        keys.extend(['routing_null_share', 'routing_null_share_student', 'routing_null_eligible_frac', 'routing_empty_local_frac'])
+        if bool(getattr(args, 'null_to_global', False)):
+            keys.append('routing_null_global_weight')
+    if str(getattr(args, 'codon_bihalf', 'off') or 'off') == 'codeword':                                      # (2026-11-18, V8 BHC)
+        keys.extend(['bihalf_changed', 'bihalf_maxshare', 'bihalf_maxshare_argmax', 'bihalf_split_rows'])
+    if str(getattr(args, 'caption_relation_exclude', 'none') or 'none') == 'positive':                       # (2026-11-18, V8 RLX)
+        keys.append('caption_relation_excluded')
 
     # ---- routing-side alignment
     if _on('lambda_wasserstein'): keys.append('loss_wasserstein')
@@ -530,6 +558,8 @@ def _build_active_loss_types(args) -> list:
 
     # ---- routing diagnostics: always informative
     keys.extend(['routing_mean_effective_k', 'routing_fraction_top1'])
+    if _flag('routing_adaptive_topp_full_range'):                # (2026-12-09, stage TR) only with the flag
+        keys.append('routing_fraction_all_slots')
     if _flag('routing_specificity_marginal'):
         keys.extend([
             'routing_visual_specificity_mean',
@@ -610,6 +640,82 @@ def _mid_train_eval(model, loader, device, distance_mode: str, codebook_size: in
     )
     collapse = evaluate_code_collapse(ext_db, codebook_size=codebook_size)
     return retrieval, collapse
+
+
+def _validate_u2_args(args) -> None:
+    """(2026-11-13, stage V7 U2) rigid text-anchored local banks and the W-free text_code_kl target.
+    Defaults (no npz, target own_text) always pass. Refused: anything that writes, reshapes or re-initialises the local
+    banks, and a caption_centroid target outside the path it was designed for."""
+    npz = getattr(args, "u2_local_codebook_npz", None)
+    target = str(getattr(args, "text_code_kl_target", "own_text") or "own_text")
+    sphere = bool(getattr(args, "u2_sphere_local", False))
+    if not npz:
+        if target != "own_text":
+            raise ValueError("--text_code_kl_target caption_centroid needs --u2_local_codebook_npz")
+        if sphere:
+            raise ValueError("--u2_sphere_local needs --u2_local_codebook_npz")
+        return
+    if not os.path.isfile(npz):
+        raise ValueError(f"--u2_local_codebook_npz {npz!r} is not a file")
+    bad = []
+    if str(getattr(args, "codebook_update", "gradient")) != "ema":
+        bad.append("--codebook_update must be ema")
+    if bool(getattr(args, "share_codebook", False)):
+        bad.append("--share_codebook")
+    if int(getattr(args, "codebook_K_max", 0) or 0) not in (0, int(getattr(args, "codebook_size", 0) or 0)):
+        bad.append("--codebook_K_max (adaptive K)")
+    if float(getattr(args, "codebook_repel_strength", 0.0) or 0.0) > 0.0:
+        bad.append("--codebook_repel_strength")
+    if str(getattr(args, "text_init_codebook", "none") or "none") != "none":
+        bad.append("--text_init_codebook")
+    if str(getattr(args, "ema_writer", "caption") or "caption") != "caption":
+        bad.append("--ema_writer notext")
+    if getattr(args, "concept_codebook_npz", None):
+        bad.append("--concept_codebook_npz")
+    if bad:
+        raise ValueError("--u2_local_codebook_npz cannot be combined with: " + "; ".join(bad))
+    if sphere:
+        # (2026-11-14, U2S) the projection must be the only transform between the routed token and the quantiser, and
+        # nothing may read the quantiser input as if it were the raw token.
+        sb = []
+        if str(getattr(args, "vq_distance_mode", "euclidean") or "euclidean") != "euclidean":
+            sb.append("--vq_distance_mode must be euclidean")
+        if bool(getattr(args, "vq_loss_cosine", False)):
+            sb.append("--vq_loss_cosine")
+        if bool(getattr(args, "local_residual_quant", False)):
+            sb.append("--local_residual_quant")
+        if float(getattr(args, "routed_cls_add_gamma", 0.0) or 0.0) > 0.0:
+            sb.append("--routed_cls_add_gamma")
+        if str(getattr(args, "text_inject_train_only", "none") or "none") != "none":
+            sb.append("--text_inject_train_only")
+        if bool(getattr(args, "pq_slot_subspace", False)):
+            sb.append("--pq_slot_subspace")
+        if bool(getattr(args, "quant_center_local", False)):
+            sb.append("--quant_center_local")
+        if str(getattr(args, "codon_input_source", "quantized") or "quantized") != "quantized":
+            sb.append("--codon_input_source must be quantized")
+        if float(getattr(args, "codon_residual_gamma", 0.0) or 0.0) > 0.0:
+            sb.append("--codon_residual_gamma")
+        if bool(getattr(args, "codon_text_anchor", False)):
+            sb.append("--codon_text_anchor")
+        if bool(getattr(args, "mm_ema", False)):
+            sb.append("--mm_ema")
+        if float(getattr(args, "lambda_cw_xmodal", 0.0) or 0.0) > 0.0:
+            sb.append("--lambda_cw_xmodal")
+        if sb:
+            raise ValueError("--u2_sphere_local cannot be combined with: " + "; ".join(sb))
+    if target == "caption_centroid":
+        why = []
+        if not float(getattr(args, "lambda_text_code_kl", 0.0) or 0.0) > 0.0:
+            why.append("--lambda_text_code_kl must be > 0")
+        if not bool(getattr(args, "text_code_kl_skip_global", False)):
+            why.append("--text_code_kl_skip_global is required (the target covers the local slots only)")
+        if float(getattr(args, "text_code_kl_share", 0.0) or 0.0) > 0.0:
+            why.append("--text_code_kl_share")
+        if str(getattr(args, "text_code_kl_path", "text") or "text") != "text":
+            why.append("--text_code_kl_path must be text")
+        if why:
+            raise ValueError("--text_code_kl_target caption_centroid: " + "; ".join(why))
 
 
 def _validate_ema_writer_args(args) -> None:
@@ -902,10 +1008,20 @@ def _validate_routing_space_args(args) -> None:
     deployment anchors must live in the CLIP space), --axis_center none and no null centroid / global-caption
     route; the grounding loss needs --routing_space adapted (under clip_dense the plan has no trainable input).
     (2026-10-28, addendum PDT) also checks --routing_plan_detach_pool: Sinkhorn router, --lambda_wasserstein > 0,
-    --routing_space adapted, and none of the pooling variants the detach does not cover."""
+    --routing_space adapted, and none of the pooling variants the detach does not cover.
+    (2026-12-03, arm TSOT) --routing_sparse_ot_teacher_only: needs --routing_sparse_ot_gamma_per_eps and an active
+    --routing_adaptive_topp (refused with --no_routing_adaptive_topp = SOT everywhere), caption routing in training
+    (train_routing_mode text, text supervision), no --anchor_mix / scheduled sampling / --bidirectional_prune_only,
+    --plan_distill_target postmask (Amendment 1); every other SOT refusal still applies."""
     space = str(getattr(args, "routing_space", "adapted") or "adapted")
     lam = float(getattr(args, "lambda_ground_distill", 0.0) or 0.0)
     _sot = getattr(args, "routing_sparse_ot_gamma_per_eps", None)
+    # (2026-12-03, arm TSOT) --routing_sparse_ot_teacher_only: gamma reaches the caption-routed call only and replaces the
+    # top-p mask there; caption-free calls keep the entropic plan + the confidence-adaptive top-p mask, so the mask must
+    # stay ON (refused with --no_routing_adaptive_topp, which is the SOT-everywhere setting) and captions must route.
+    _tsot = bool(getattr(args, "routing_sparse_ot_teacher_only", False))
+    if _tsot and _sot is None:
+        raise ValueError("--routing_sparse_ot_teacher_only requires --routing_sparse_ot_gamma_per_eps")
     if _sot is not None:
         # (2026-10-29, addendum SOT) the sparse plan replaces the routing mask; the solver covers relaxed slot marginals
         # and gamma >= 0.5 (checked to machine precision for gamma >= 10; here gamma at the smallest epsilon >= 1).
@@ -914,7 +1030,26 @@ def _validate_routing_space_args(args) -> None:
             sot.append("--routing_sparse_ot_gamma_per_eps must be > 0")
         if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
             sot.append("--routing_sparse_ot_gamma_per_eps needs --router_type sinkhorn")
-        if bool(getattr(args, "routing_adaptive_topp", False)) and not bool(getattr(args, "no_routing_adaptive_topp", False)):
+        if _tsot:
+            if bool(getattr(args, "no_routing_adaptive_topp", False)):
+                sot.append("--routing_sparse_ot_teacher_only with --no_routing_adaptive_topp is the SOT-everywhere setting "
+                           "(caption-free calls would lose the top-p mask): drop one of the two")
+            elif not bool(getattr(args, "routing_adaptive_topp", False)):
+                sot.append("--routing_sparse_ot_teacher_only keeps the top-p mask on caption-free calls: add --routing_adaptive_topp")
+            for bad, name in (
+                    (str(getattr(args, "train_routing_mode", "text")) != "text", "--train_routing_mode other than text"),
+                    (bool(getattr(args, "disable_text_supervision", False)), "--disable_text_supervision"),
+                    (bool(getattr(args, "anchor_mix", False)), "--anchor_mix"),
+                    (float(getattr(args, "anchor_ss_p_start", 0.0) or 0.0) > 0.0
+                     or float(getattr(args, "anchor_ss_p_end", 0.0) or 0.0) > 0.0,
+                     "--anchor_ss_p_start/--anchor_ss_p_end > 0 (rows of one caption-routed call would be routed by other anchors)"),
+                    (bool(getattr(args, "bidirectional_prune_only", False)), "--bidirectional_prune_only")):
+                if bad:
+                    sot.append(f"--routing_sparse_ot_teacher_only does not combine with {name}")
+            # (Amendment 1, item 2) the distillation target is the plan the teacher pools with: the sparse plan
+            if str(getattr(args, "plan_distill_target", "premask") or "premask") != "postmask":
+                sot.append("--routing_sparse_ot_teacher_only needs --plan_distill_target postmask (the sparse teacher plan is the target)")
+        elif bool(getattr(args, "routing_adaptive_topp", False)) and not bool(getattr(args, "no_routing_adaptive_topp", False)):
             sot.append("--routing_sparse_ot_gamma_per_eps replaces the top-p mask: add --no_routing_adaptive_topp")
         for flag in ("routing_topk", "routing_topp"):
             if getattr(args, flag, None) is not None:
@@ -1058,6 +1193,81 @@ def _validate_text_code_kl_share_args(args) -> None:
         raise ValueError("; ".join(problems))
 
 
+def _validate_ek_args(args) -> None:
+    """(2026-12-08, stage EK) startup validator for --dna_entropy_weight and --text_code_kl_geometry; runs before the seed,
+    the model or any loader. Defaults (1.0 / cosine) always pass."""
+    problems = []
+    w = float(getattr(args, "dna_entropy_weight", 1.0))
+    if not math.isfinite(w) or w < 0.0:
+        problems.append(f"--dna_entropy_weight must be finite and >= 0 (got {w})")
+    elif w != 1.0 and float(getattr(args, "lambda_dna", 0.0)) <= 0.0:
+        problems.append("--dna_entropy_weight != 1.0 needs --lambda_dna > 0 (otherwise it has no effect)")
+    geo = str(getattr(args, "text_code_kl_geometry", "cosine") or "cosine")
+    if geo not in ("cosine", "euclidean"):
+        problems.append(f"--text_code_kl_geometry must be cosine or euclidean (got {geo!r})")
+    elif geo == "euclidean":
+        if str(getattr(args, "vq_distance_mode", "euclidean")) != "euclidean":
+            problems.append("--text_code_kl_geometry euclidean needs --vq_distance_mode euclidean")
+        if float(getattr(args, "lambda_text_code_kl", 0.0)) <= 0.0:
+            problems.append("--text_code_kl_geometry euclidean needs --lambda_text_code_kl > 0 (otherwise it has no effect)")
+        if float(getattr(args, "text_code_kl_share", 0.0)) > 0.0:
+            problems.append("--text_code_kl_geometry euclidean is not defined with --text_code_kl_share > 0")
+        if str(getattr(args, "text_code_kl_target", "own_text") or "own_text") != "own_text":
+            problems.append("--text_code_kl_geometry euclidean is not defined with --text_code_kl_target other than own_text")
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
+def _validate_entropy_topk_args(args) -> None:
+    """(2026-12-09, stage TK) startup validator for --routing_entropy_adaptive_topk; runs before the seed, the model or any
+    loader. Off (default) always passes. On, it must be the only routing mask: the confidence-adaptive top-p mask must be off
+    (--no_routing_adaptive_topp when --routing_adaptive_topp is given) and no other mask, sparse OT or dustbin may be set."""
+    if not bool(getattr(args, "routing_entropy_adaptive_topk", False)):
+        return
+    problems = []
+    if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+        problems.append("--routing_entropy_adaptive_topk needs --router_type sinkhorn")
+    if bool(getattr(args, "routing_adaptive_topp", False)) and not bool(getattr(args, "no_routing_adaptive_topp", False)):
+        problems.append("--routing_entropy_adaptive_topk replaces the top-p mask: add --no_routing_adaptive_topp")
+    for flag in ("routing_topk", "routing_topp", "routing_sparse_ot_gamma_per_eps", "routing_dustbin_kappa"):
+        if getattr(args, flag, None) is not None:
+            problems.append(f"--routing_entropy_adaptive_topk does not combine with --{flag}")
+    for flag in ("routing_ambiguity_topk", "routing_perplexity_topk", "routing_codebook_choice"):
+        if bool(getattr(args, flag, False)):
+            problems.append(f"--routing_entropy_adaptive_topk does not combine with --{flag}")
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
+def _validate_topp_range_args(args) -> None:
+    """(2026-12-09, stage TR) startup validator for --routing_adaptive_topp_full_range; runs before the seed, the model or any
+    loader. Off (default) always passes. On, it modifies the max-probability signal of the active confidence-adaptive top-p
+    mask only: the mask must be on with a valid window, the router sinkhorn, the signal not the entropy one, and no mask that
+    replaces or refuses the window (entropy-adaptive top-k, sparse OT, teacher-only sparse OT, perplexity top-k)."""
+    if not bool(getattr(args, "routing_adaptive_topp_full_range", False)):
+        return
+    problems = []
+    if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+        problems.append("--routing_adaptive_topp_full_range needs --router_type sinkhorn")
+    if not bool(getattr(args, "routing_adaptive_topp", False)) or bool(getattr(args, "no_routing_adaptive_topp", False)):
+        problems.append("--routing_adaptive_topp_full_range needs the active top-p mask (--routing_adaptive_topp, "
+                        "no --no_routing_adaptive_topp)")
+    lo, hi = float(getattr(args, "routing_adaptive_topp_min", 0.5)), float(getattr(args, "routing_adaptive_topp_max", 0.9))
+    if not 0.0 < lo <= hi < 1.0:
+        problems.append(f"--routing_adaptive_topp_full_range needs 0 < routing_adaptive_topp_min <= routing_adaptive_topp_max "
+                        f"< 1 (got {lo}, {hi})")
+    if bool(getattr(args, "routing_adaptive_topp_entropy", False)):
+        problems.append("--routing_adaptive_topp_full_range applies to the max-probability signal, not to "
+                        "--routing_adaptive_topp_entropy")
+    for flag in ("routing_entropy_adaptive_topk", "routing_perplexity_topk", "routing_sparse_ot_teacher_only"):
+        if bool(getattr(args, flag, False)):
+            problems.append(f"--routing_adaptive_topp_full_range does not combine with --{flag}")
+    if getattr(args, "routing_sparse_ot_gamma_per_eps", None) is not None:
+        problems.append("--routing_adaptive_topp_full_range does not combine with --routing_sparse_ot_gamma_per_eps")
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
 def _validate_cibhash_path_args(args) -> None:
     """(2026-10-13, T1/T2) startup validator for --cibhash_dynamic_tau_space and --cibhash_path.
     Runs right after _validate_text_code_kl_share_args, before the seed, the model, any
@@ -1097,6 +1307,136 @@ def _validate_cibhash_path_args(args) -> None:
             problems.append("--cibhash_slot_negatives local requires --cibhash_mode per_codebook")
         if str(getattr(args, "cibhash_local_target", "instance")) != "instance":
             problems.append("--cibhash_slot_negatives local requires --cibhash_local_target instance")
+    # (2026-11-17, stage V8 arm CWQ)
+    stage = str(getattr(args, "cibhash_visual_token_stage", "prevq") or "prevq")
+    if stage not in ("prevq", "quantized"):
+        problems.append(f"--cibhash_visual_token_stage must be prevq|quantized (got {stage!r})")
+    if stage == "quantized":
+        if float(getattr(args, "lambda_cibhash_ntxent", 0.0)) <= 0.0:
+            problems.append("--cibhash_visual_token_stage quantized requires --lambda_cibhash_ntxent > 0 (the flag would be inert)")
+        if str(getattr(args, "cibhash_ntxent_source", "continuous_code")) != "visual_token":
+            problems.append("--cibhash_visual_token_stage quantized requires --cibhash_ntxent_source visual_token")
+        if bool(getattr(args, "cibhash_visual_projection_head", False)):
+            problems.append("--cibhash_visual_token_stage quantized does not read the projection-head tokens; "
+                            "disable --cibhash_visual_projection_head")
+        if int(getattr(args, "cibhash_local_queue", 0) or 0) > 0:
+            problems.append("--cibhash_visual_token_stage quantized does not support --cibhash_local_queue > 0")
+        if int(getattr(args, "vq_bypass_epochs", 0) or 0) > 0:
+            problems.append("--cibhash_visual_token_stage quantized needs the quantiser from epoch 0; disable --vq_bypass_epochs")
+    # (2026-11-18, stage V8 round 3, arm BHC) balanced base assignment needs a codon head that reads the codeword only
+    bh = str(getattr(args, "codon_bihalf", "off") or "off")
+    if bh not in ("off", "codeword"):
+        problems.append(f"--codon_bihalf must be off|codeword (got {bh!r})")
+    if bh == "codeword":
+        if float(getattr(args, "lambda_quant", 0.0) or 0.0) <= 0.0:
+            problems.append("--codon_bihalf codeword requires --lambda_quant > 0 (the commitment term is where the balanced target acts)")
+        if not bool(getattr(args, "disable_global_gate", False)):
+            problems.append("--codon_bihalf codeword requires --disable_global_gate (the codon head must read the codeword only)")
+        if float(getattr(args, "codon_residual_gamma", 0.0) or 0.0) != 0.0:
+            problems.append("--codon_bihalf codeword requires --codon_residual_gamma 0 (the codon head must read the codeword only)")
+        if str(getattr(args, "codon_input_source", "quantized") or "quantized") != "quantized":
+            problems.append("--codon_bihalf codeword requires --codon_input_source quantized (the codon head must read the codeword only)")
+        if bool(getattr(args, "use_gumbel_softmax", False)):
+            problems.append("--codon_bihalf codeword requires Gumbel off (--no_gumbel_softmax)")
+        if bool(getattr(args, "codon_text_anchor", False)):
+            problems.append("--codon_bihalf codeword does not support --codon_text_anchor")
+        if getattr(args, "concept_codebook_npz", None):
+            problems.append("--codon_bihalf codeword does not support --concept_codebook_npz (fixed concept codons)")
+    # (2026-11-18, stage V8 round 3, arm RLX) relation positives leave the instance NT-Xent denominator
+    rx = str(getattr(args, "caption_relation_exclude", "none") or "none")
+    if rx not in ("none", "positive"):
+        problems.append(f"--caption_relation_exclude must be none|positive (got {rx!r})")
+    if rx == "positive":
+        if float(getattr(args, "lambda_caption_relation", 0.0) or 0.0) <= 0.0:
+            problems.append("--caption_relation_exclude positive requires --lambda_caption_relation > 0 (it reuses the bound relation table)")
+        if float(getattr(args, "lambda_cibhash_ntxent", 0.0) or 0.0) <= 0.0:
+            problems.append("--caption_relation_exclude positive requires --lambda_cibhash_ntxent > 0 (the instance term it edits)")
+        if str(getattr(args, "cibhash_ntxent_source", "continuous_code")) != "visual_token":
+            problems.append("--caption_relation_exclude positive requires --cibhash_ntxent_source visual_token")
+        if str(getattr(args, "cibhash_local_target", "instance") or "instance") != "instance":
+            problems.append("--caption_relation_exclude positive requires --cibhash_local_target instance")
+        if str(getattr(args, "cibhash_slot_negatives", "none") or "none") != "none":
+            problems.append("--caption_relation_exclude positive does not support --cibhash_slot_negatives")
+        if int(getattr(args, "cibhash_local_queue", 0) or 0) > 0:
+            problems.append("--caption_relation_exclude positive does not support --cibhash_local_queue > 0")
+    # (2026-11-17, stage V8 A / B / C) caption-relation term on the extra clean forward
+    lam_rel = float(getattr(args, "lambda_caption_relation", 0.0) or 0.0)
+    rel_npz = getattr(args, "caption_relation_npz", None)
+    rel_stage = str(getattr(args, "caption_relation_stage", "prevq") or "prevq")
+    if rel_stage not in ("prevq", "quantized", "bridge", "codon"):
+        problems.append(f"--caption_relation_stage must be prevq|quantized|bridge|codon (got {rel_stage!r})")
+    if lam_rel < 0.0:
+        problems.append(f"--lambda_caption_relation must be >= 0 (got {lam_rel})")
+    th_view = str(getattr(args, "text_hash_ntxent_view", "aug") or "aug")          # (2026-11-19, TXD / TXS)
+    th_target = str(getattr(args, "text_hash_ntxent_target", "instance") or "instance")
+    if lam_rel == 0.0 and (rel_stage != "prevq" or (rel_npz and th_view != "clean")):
+        problems.append("--caption_relation_npz / --caption_relation_stage need --lambda_caption_relation > 0 (inert otherwise)")
+    if th_target == "relation" and th_view != "clean":
+        problems.append("--text_hash_ntxent_target relation needs --text_hash_ntxent_view clean")
+    if th_view == "clean":
+        if lam_rel > 0.0:
+            problems.append("--text_hash_ntxent_view clean is not combined with the image-image relation term (--lambda_caption_relation 0)")
+        if th_target not in ("instance", "relation"):
+            problems.append("--text_hash_ntxent_view clean supports --text_hash_ntxent_target instance|relation")
+        if not rel_npz or not os.path.isfile(str(rel_npz)):
+            problems.append(f"--text_hash_ntxent_view clean needs an existing --caption_relation_npz (own-caption validity / relation; got {rel_npz!r})")
+        if not float(getattr(args, "lambda_text_hash_ntxent", 0.0) or 0.0) > 0.0 or str(getattr(args, "text_hash_ntxent_mode", "global")) != "per_codebook" \
+                or not bool(getattr(args, "text_hash_ntxent_skip_global", False)) or float(getattr(args, "text_hash_counterfactual_weight", 0.0) or 0.0) > 0.0:
+            problems.append("--text_hash_ntxent_view clean needs --lambda_text_hash_ntxent > 0, --text_hash_ntxent_mode per_codebook, --text_hash_ntxent_skip_global and no counterfactual")
+        if not bool(getattr(args, "use_paired_aug_ntxent", False)):
+            problems.append("--text_hash_ntxent_view clean needs --use_paired_aug_ntxent (cached clean + augmented views)")
+        if not float(getattr(args, "val_split_ratio", 0.0) or 0.0) > 0.0:
+            problems.append("--text_hash_ntxent_view clean needs the P0 stage-1 split (--val_split_ratio > 0)")
+        if bool(getattr(args, "disable_text_supervision", False)):
+            problems.append("--text_hash_ntxent_view clean is incompatible with --disable_text_supervision")
+    dk = getattr(args, "routing_dustbin_kappa", None)                  # (2026-11-19, R6 NUL / NULG)
+    if bool(getattr(args, "null_to_global", False)) and dk is None:
+        problems.append("--null_to_global needs --routing_dustbin_kappa")
+    if dk is not None:
+        if not float(dk) > 0.0:
+            problems.append(f"--routing_dustbin_kappa must be > 0 (got {dk})")
+        if str(getattr(args, "free_router", "none") or "none") != "anchors":
+            problems.append("--routing_dustbin_kappa needs --free_router anchors (eligibility comes from the image-only student anchors)")
+        if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+            problems.append("--routing_dustbin_kappa needs --router_type sinkhorn")
+        if bool(getattr(args, "null_to_global", False)) and str(getattr(args, "c_global_source", "siglip2_global")) != "siglip2_global":
+            problems.append("--null_to_global needs --c_global_source siglip2_global")
+        for flag, on in (("--use_null_centroid", bool(getattr(args, "use_null_centroid", False))),
+                         ("--null_free_marginal", bool(getattr(args, "null_free_marginal", False))),
+                         ("--routing_mass_alpha > 0", float(getattr(args, "routing_mass_alpha", 0.0) or 0.0) > 0.0),
+                         ("--route_global_text", bool(getattr(args, "route_global_text", False))),
+                         ("--routing_sparse_ot_gamma_per_eps", getattr(args, "routing_sparse_ot_gamma_per_eps", None) is not None),
+                         ("--bidirectional_prune_only", bool(getattr(args, "bidirectional_prune_only", False))),
+                         ("--bidirectional_token_prune", bool(getattr(args, "bidirectional_token_prune", False))),
+                         ("--lambda_ground_distill > 0", float(getattr(args, "lambda_ground_distill", 0.0) or 0.0) > 0.0),
+                         ("--lambda_slot_diversity > 0", float(getattr(args, "lambda_slot_diversity", 0.0) or 0.0) > 0.0),
+                         ("--lambda_routing_text > 0", float(getattr(args, "lambda_routing_text", 0.0) or 0.0) > 0.0),
+                         ("--routing_specificity_marginal", bool(getattr(args, "routing_specificity_marginal", False))),
+                         ("--routing_centered_consensus_mask", bool(getattr(args, "routing_centered_consensus_mask", False))),
+                         ("--routing_cls_verified_consensus_mask", bool(getattr(args, "routing_cls_verified_consensus_mask", False))),
+                         ("--routing_text_evidence_penalty > 0", float(getattr(args, "routing_text_evidence_penalty", 0.0) or 0.0) > 0.0),
+                         ("--routing_hard", bool(getattr(args, "routing_hard", False))),
+                         ("--use_per_cb_attn_pool", bool(getattr(args, "use_per_cb_attn_pool", False))),
+                         ("--slot_sequential_residual", bool(getattr(args, "slot_sequential_residual", False)))):
+            if on:
+                problems.append(f"--routing_dustbin_kappa is not combined with {flag}")
+    if th_target != "relation" and float(getattr(args, "text_hash_relation_alpha", 0.5)) != 0.5:
+        problems.append("--text_hash_relation_alpha is used only with --text_hash_ntxent_target relation (inert otherwise)")
+    if lam_rel > 0.0:
+        if not rel_npz or not os.path.isfile(str(rel_npz)):
+            problems.append(f"--lambda_caption_relation > 0 needs an existing --caption_relation_npz (got {rel_npz!r})")
+        if not bool(getattr(args, "use_paired_aug_ntxent", False)):
+            problems.append("--lambda_caption_relation > 0 needs --use_paired_aug_ntxent (cached clean + augmented views)")
+        if not float(getattr(args, "val_split_ratio", 0.0) or 0.0) > 0.0:
+            problems.append("--lambda_caption_relation > 0 needs the P0 stage-1 split (--val_split_ratio > 0): the relation is bound to opt_train rows")
+        if bool(getattr(args, "disable_text_supervision", False)):
+            problems.append("--lambda_caption_relation > 0 is incompatible with --disable_text_supervision")
+        if rel_stage == "bridge" and str(getattr(args, "codebook_update", "ema")) != "gradient":
+            problems.append("--caption_relation_stage bridge needs --codebook_update gradient (under EMA it equals 'quantized')")
+        if rel_stage == "codon" and (getattr(args, "concept_codebook_npz", None) or str(getattr(args, "codon_input_source", "quantized") or "quantized") != "quantized"):
+            problems.append("--caption_relation_stage codon reads the codon heads on the quantised codewords; refuse --concept_codebook_npz / --codon_input_source != quantized")
+        if rel_stage in ("quantized", "bridge", "codon") and int(getattr(args, "vq_bypass_epochs", 0) or 0) > 0:
+            problems.append(f"--caption_relation_stage {rel_stage} needs the quantiser from epoch 0; disable --vq_bypass_epochs")
     if path not in ("text", "notext", "both"):
         problems.append(f"--cibhash_path must be text|notext|both (got {path!r})")
     if path in ("notext", "both"):
@@ -1116,6 +1456,91 @@ def _validate_cibhash_path_args(args) -> None:
         problems.append(f"--cibhash_path both needs 0 < --cibhash_notext_weight < 1 (got {w})")
     if problems:
         raise ValueError("; ".join(problems))
+
+
+# (2026-11-23, stage V8 R7; audit_R7_implementation item 2) The epoch means of the log divide by len(loader.dataset), although the training
+# loader drops the last short batch (4,480 of 4,500 Flickr rows are processed), so every training column is scaled by processed / N.
+# That convention is kept for every existing column (the stored CURRENT logs and the identity checks depend on it). The R7 DIAGNOSTIC
+# columns alone are divided by the rows on which the value was actually observed, so an active share of 1 reads 1 and the HPL patch
+# shares sum to 1; a column never observed in an epoch (e.g. the shuffle reading with B < 2 everywhere) is NaN, never 0.
+_R7_DIAG_KEYS = frozenset({"loss_slot_recon", "slot_recon_l0", "slot_recon_shuffled", "slot_recon_active"})
+
+
+def _is_r7_diag(key: str) -> bool:
+    # (2026-11-29, T2CT) codon_mix_ columns: mean over the rows they were observed on (view 1 / validation forward).
+    return key in _R7_DIAG_KEYS or key.startswith("routing_pool_") or key.startswith("codon_mix_")
+
+
+_MODEL_OUTPUT_LOG_PREFIXES = ("routing_", "bidirectional_", "soft_grounded_", "cosine_grounded_", "codon_mix_")
+
+
+def _log_column_value(key: str, out: dict, loss_dict: dict):
+    """one batch's value of one log column: the model output for the diagnostic prefixes (routing_, bidirectional_,
+    soft_grounded_, cosine_grounded_, and (2026-11-29, T2CT) codon_mix_), the loss dict for every other key.
+    (2026-11-29) moved out of the epoch loop unchanged so the selection is testable; None = not observed."""
+    if key.startswith(_MODEL_OUTPUT_LOG_PREFIXES):
+        return out.get(key, None)
+    return loss_dict.get(key, None)
+
+
+def _epoch_accumulate(sums: dict, counts: dict, key: str, value, batch_rows: int) -> None:
+    """one batch's value of one log column; `value` None = not observed in this batch (skipped)."""
+    if value is None:
+        return
+    if isinstance(value, torch.Tensor):
+        value = value.detach().mean().item()
+    sums[key] += float(value) * batch_rows
+    if _is_r7_diag(key):
+        counts[key] = counts.get(key, 0) + int(batch_rows)
+
+
+def _epoch_means(sums: dict, counts: dict, n_dataset: int, keys) -> dict:
+    out = {}
+    for k in keys:
+        if _is_r7_diag(k):
+            c = counts.get(k, 0)
+            out[k] = (sums[k] / c) if c > 0 else float("nan")
+        else:
+            out[k] = sums[k] / max(n_dataset, 1)
+    return out
+
+
+def _validate_r7_args(args) -> None:
+    """(2026-11-23, stage V8 R7) startup validator for --routing_pool_mode (HPL) and --lambda_slot_recon (SDC).
+    Runs with the other validators, before the seed, the model or any DataLoader. Defaults always pass."""
+    problems = []
+    mode = str(getattr(args, "routing_pool_mode", "soft") or "soft")
+    lam = float(getattr(args, "lambda_slot_recon", 0.0) or 0.0)
+    if mode not in ("soft", "hard_top1"):
+        problems.append(f"--routing_pool_mode must be soft|hard_top1 (got {mode!r})")
+    if lam < 0.0:
+        problems.append(f"--lambda_slot_recon must be >= 0 (got {lam})")
+    if mode == "hard_top1" or lam > 0.0:
+        what = "--routing_pool_mode hard_top1" if mode == "hard_top1" else "--lambda_slot_recon > 0"
+        if str(getattr(args, "router_type", "sinkhorn") or "sinkhorn") != "sinkhorn":
+            problems.append(f"{what} needs the Sinkhorn router (--router_type sinkhorn)")
+        for flag, on in (("--route_global_text", bool(getattr(args, "route_global_text", False))),
+                         ("--slot_sequential_residual", bool(getattr(args, "slot_sequential_residual", False))),
+                         ("--use_per_cb_attn_pool", bool(getattr(args, "use_per_cb_attn_pool", False)))):
+            if on:
+                problems.append(f"{what} needs the default local pooling: not combined with {flag}")
+    if mode == "hard_top1":
+        for flag, on in (("--routing_hard", bool(getattr(args, "routing_hard", False))),
+                         ("--routing_plan_detach_pool", bool(getattr(args, "routing_plan_detach_pool", False))),
+                         ("--routing_dustbin_kappa", getattr(args, "routing_dustbin_kappa", None) is not None)):
+            if on:
+                problems.append(f"--routing_pool_mode hard_top1 is not combined with {flag}")
+    if lam > 0.0:
+        if not bool(getattr(args, "use_paired_aug_ntxent", False)):
+            problems.append("--lambda_slot_recon > 0 needs --use_paired_aug_ntxent (the two augmented forwards)")
+        if str(getattr(args, "cibhash_ntxent_source", "continuous_code")) != "visual_token":
+            problems.append("--lambda_slot_recon > 0 needs --cibhash_ntxent_source visual_token (the term reads the same pre-VQ slot tokens)")
+        if not getattr(args, "siglip2_feature_cache_dir", None):
+            problems.append("--lambda_slot_recon > 0 needs cached patch tokens (--siglip2_feature_cache_dir)")
+        if bool(getattr(args, "use_decoder", False)):
+            problems.append("--lambda_slot_recon > 0 is not combined with --use_decoder")
+    if problems:
+        raise ValueError("stage V8 R7 arguments refused:\n  - " + "\n  - ".join(problems))
 
 
 def _validate_free_router_args(args) -> None:
@@ -1138,7 +1563,9 @@ def _validate_free_router_args(args) -> None:
         routing_text_evidence_penalty > 0, routing_token_ot_evidence, routing_specificity_marginal,
         lambda_path_consistency > 0;
       * two-stage (freeze_epoch >= 1) with --text_code_kl_path notext or --cibhash_path != text
-        (after the freeze every training forward is already caption-free).
+        (after the freeze every training forward is already caption-free);
+      * (2026-12-03, arm RO) --free_router_readout per_slot_lowrank without --free_router anchors or with
+        --free_router_readout_rank < 1; a non-default rank with the shared readout (inert). rank <= D: model build.
     """
     mode = str(getattr(args, "free_router", "none") or "none")
     lam = float(getattr(args, "lambda_plan_distill", 0.0) or 0.0)
@@ -1151,9 +1578,10 @@ def _validate_free_router_args(args) -> None:
         if mode != "anchors" or lam <= 0.0:
             problems.append("--plan_distill_target postmask requires --free_router anchors and --lambda_plan_distill > 0 (inert otherwise)")
         if not (bool(getattr(args, "routing_adaptive_topp", False)) or getattr(args, "routing_topp", None) is not None
-                or getattr(args, "routing_topk", None) is not None or bool(getattr(args, "routing_ambiguity_topk", False))):
-            problems.append("--plan_distill_target postmask needs a routing mask (adaptive top-p, top-p, top-k or ambiguity top-k); "
-                            "without one the post-mask plan equals the pre-mask plan")
+                or getattr(args, "routing_topk", None) is not None or bool(getattr(args, "routing_ambiguity_topk", False))
+                or bool(getattr(args, "routing_entropy_adaptive_topk", False))):     # (2026-12-09, stage TK)
+            problems.append("--plan_distill_target postmask needs a routing mask (adaptive top-p, top-p, top-k, ambiguity top-k or "
+                            "entropy-adaptive top-k); without one the post-mask plan equals the pre-mask plan")
     # (2026-10-22, addendum Z: D3) selective plan distillation
     sel = str(getattr(args, "plan_distill_select", "all") or "all")
     keep = float(getattr(args, "plan_distill_keep", 1.0))
@@ -1168,6 +1596,18 @@ def _validate_free_router_args(args) -> None:
             problems.append("--plan_distill_select kl_lowest requires --free_router anchors and --lambda_plan_distill > 0 (inert otherwise)")
         if keep == 1.0:
             problems.append("--plan_distill_select kl_lowest with --plan_distill_keep 1.0 keeps every patch (inert)")
+    # (2026-12-03, arm RO) per-slot low-rank student readout
+    ro = str(getattr(args, "free_router_readout", "shared") or "shared")
+    rk = getattr(args, "free_router_readout_rank", 192)
+    if ro not in ("shared", "per_slot_lowrank"):
+        problems.append(f"--free_router_readout must be shared|per_slot_lowrank (got {ro!r})")
+    elif ro == "per_slot_lowrank":
+        if mode != "anchors":
+            problems.append("--free_router_readout per_slot_lowrank requires --free_router anchors (inert otherwise)")
+        if rk is None or int(rk) < 1:
+            problems.append(f"--free_router_readout_rank must be >= 1 (got {rk})")
+    elif rk is not None and int(rk) != 192:
+        problems.append("--free_router_readout_rank is used only with --free_router_readout per_slot_lowrank (inert otherwise)")
     lad = float(getattr(args, "lambda_anchor_distill", 0.0) or 0.0)
     if lad < 0.0:
         problems.append(f"--lambda_anchor_distill must be >= 0 (got {lad})")
@@ -1326,10 +1766,16 @@ def main(args: Config):
     _validate_routing_key_source_args(args)
     _validate_routing_space_args(args)                   # (2026-10-25, addenda AA / AB)
     _validate_text_code_kl_share_args(args)
+    _validate_ek_args(args)                              # (2026-12-08, stage EK)
+    _validate_entropy_topk_args(args)                    # (2026-12-09, stage TK)
+    _validate_topp_range_args(args)                      # (2026-12-09, stage TR)
     _validate_cibhash_path_args(args)
     _validate_free_router_args(args)
+    _validate_r7_args(args)                              # (2026-11-23, stage V8 R7 HPL / SDC)
     _validate_epoch_checkpoint_args(args)
     _validate_ema_writer_args(args)                      # (2026-11-01, DW)
+    _validate_u2_args(args)                              # (2026-11-13, stage V7 U2)
+    validate_codon_input_mix_args(args)                  # (2026-11-29, stage T2CT)
 
     # Seed before constructing the model, loaders, optimizer, or any auxiliary
     # clustering state. Keeping this inside main also covers programmatic
@@ -1385,6 +1831,12 @@ def main(args: Config):
         and os.path.exists(os.path.join(feature_cache_dir, "visual_tokens_aug0.f16.npy"))
         and os.path.exists(os.path.join(feature_cache_dir, "visual_tokens_aug1.f16.npy"))
     )
+    # (2026-11-25, stage BB) a layer-10 prefix cache holds its token views as visual_prefix_l10_aug{0,1}
+    if feature_cache_dir is not None and not _aug_cache_present:
+        _aug_cache_present = (
+            os.path.exists(os.path.join(feature_cache_dir, "visual_prefix_l10_aug0.f16.npy"))
+            and os.path.exists(os.path.join(feature_cache_dir, "visual_prefix_l10_aug1.f16.npy"))
+        )
     force_pixel_decode = bool(
         (getattr(args, "use_decoder", False)
          and getattr(args, "decoder_target", "siglip_feat") == "pixel")
@@ -1604,6 +2056,13 @@ def main(args: Config):
             json.dump(model.anchor_memory_meta, _f, indent=1)
         print(f"[anchor-memory] provenance -> {_am_path}: {model.anchor_memory_meta}")
 
+    # (2026-11-13, stage V7 U2) record the fixed centroid file beside args.txt
+    if getattr(model, "u2_meta", None):
+        _u2_path = os.path.join(args.save_log_path, "u2_codebook.json")
+        with open(_u2_path, "w") as _f:
+            json.dump(model.u2_meta, _f, indent=1)
+        print(f"[u2] rigid local banks: {model.u2_meta} -> {_u2_path}")
+
     # ---------- optimizer ---------------------------------------------------
     backbone_params = [p for p in model.backbone.parameters()             if p.requires_grad]
     # v45: allow text_adapter to have its own LR (typically higher than proj_lr).
@@ -1626,6 +2085,20 @@ def main(args: Config):
         text_adapter_params = []
         other_params = [p for n, p in model.named_parameters()
                         if p.requires_grad and not n.startswith("backbone.")]
+    # (2026-11-25, stage BB) trained copy of CLIP vision blocks 10-11: its own group (lr --clip_suffix_lr, weight decay
+    # --weight_decay), appended last so param_groups[0] stays the group it was. Empty unless --train_clip_vision_blocks 10,11.
+    suffix_params = [p for n, p in model.named_parameters() if p.requires_grad and n.startswith("clip_vision_suffix.")]
+    if suffix_params:
+        _sid = {id(p) for p in suffix_params}
+        other_params = [p for p in other_params if id(p) not in _sid]
+        text_adapter_params = [p for p in text_adapter_params if id(p) not in _sid]
+    # (2026-11-25, stage BB D-b) trained copy of CLIP TEXT blocks 10-11: its own group (lr --clip_text_suffix_lr, weight decay
+    # --weight_decay), appended after the vision group, so the groups before it are unchanged. Empty unless --train_clip_text_blocks 10,11.
+    text_suffix_params = [p for n, p in model.named_parameters() if p.requires_grad and n.startswith("clip_text_suffix.")]
+    if text_suffix_params:
+        _tid = {id(p) for p in text_suffix_params}
+        other_params = [p for p in other_params if id(p) not in _tid]
+        text_adapter_params = [p for p in text_adapter_params if id(p) not in _tid]
     param_groups = []
     if backbone_params:
         param_groups.append({'params': backbone_params, 'lr': args.backbone_lr,
@@ -1634,9 +2107,35 @@ def main(args: Config):
         param_groups.append({'params': text_adapter_params, 'lr': float(text_adapter_lr)})
     if other_params:
         param_groups.append({'params': other_params, 'lr': args.proj_lr})
+    if suffix_params:
+        param_groups.append({'params': suffix_params, 'lr': float(args.clip_suffix_lr),
+                             'weight_decay': args.weight_decay, 'name': 'clip_vision_suffix'})
+        _exp = getattr(model, "clip_vision_suffix_trainable_names", None)
+        _got = [n for n, p in model.named_parameters() if p.requires_grad and n.startswith("clip_vision_suffix.")]
+        print(f"[clip-suffix] optimizer group: {len(suffix_params)} tensors, {sum(p.numel() for p in suffix_params):,} params "
+              f"@ lr={float(args.clip_suffix_lr)} weight_decay={args.weight_decay}", flush=True)
+        if _exp is None or sorted(_got) != sorted(_exp):
+            raise RuntimeError("[clip-suffix] the trained parameter names differ from the model's declared list")
+    if text_suffix_params:
+        param_groups.append({'params': text_suffix_params, 'lr': float(args.clip_text_suffix_lr),
+                             'weight_decay': args.weight_decay, 'name': 'clip_text_suffix'})
+        _texp = getattr(model, "clip_text_suffix_trainable_names", None)
+        _tgot = [n for n, p in model.named_parameters() if p.requires_grad and n.startswith("clip_text_suffix.")]
+        print(f"[clip-text-suffix] optimizer group: {len(text_suffix_params)} tensors, {sum(p.numel() for p in text_suffix_params):,} params "
+              f"@ lr={float(args.clip_text_suffix_lr)} weight_decay={args.weight_decay}", flush=True)
+        if _texp is None or sorted(_tgot) != sorted(_texp):
+            raise RuntimeError("[clip-text-suffix] the trained parameter names differ from the model's declared list")
     if not param_groups:
         raise RuntimeError("No trainable parameters in the model.")
     optimizer = torch.optim.Adam(param_groups)
+    if getattr(model, "slot_decoder", None) is not None:      # (2026-11-23, stage V8 R7 SDC) the decoder must be trained
+        _opt_ids = {id(p) for g in optimizer.param_groups for p in g['params']}
+        _dec = [p for p in model.slot_decoder.parameters()]
+        _in = sum(1 for p in _dec if id(p) in _opt_ids)
+        print(f"[slot_recon] decoder: {_in} of {len(_dec)} tensors in the optimizer, "
+              f"{sum(p.numel() for p in _dec):,} params; lambda {float(args.lambda_slot_recon)}", flush=True)
+        if _in != len(_dec):
+            raise RuntimeError("[slot_recon] the decoder parameters are not all in the optimizer")
     # ---- LR scheduler ------------------------------------------------------
     # The legacy default was StepLR(step_size=10, gamma=1e-4) which decayed
     # lr to ~0 after epoch 10 and froze training. Default is now 'cosine'
@@ -1667,6 +2166,19 @@ def main(args: Config):
     # Reads its weights / hyperparams via getattr fallbacks on `args`, so no
     # config.py edits are required. See `loss_siglip2.DNACodonHashLoss`.
     criterion = DNACodonHashLoss(args).to(args.device)
+    # (2026-11-17, stage V8 A / B / C) bind the caption relation to this run's opt_train rows.
+    _rel_on = (float(getattr(args, "lambda_caption_relation", 0.0) or 0.0) > 0.0
+               or str(getattr(args, "text_hash_ntxent_view", "aug")) == "clean")      # (2026-11-19, TXD / TXS) clean forward + binding
+    _rel_snap_checked = [False]
+    _rel_grad_reported = [False]
+    if _rel_on:
+        if not _p0_stage1:
+            raise ValueError("--lambda_caption_relation > 0 runs only in P0 stage 1 (the relation is bound to opt_train rows)")
+        criterion.bind_caption_relation(trainset, _opt_idx, args.siglip2_feature_cache_dir, args.qwen_text_cache_path)
+        print(f"[caption_relation] bound {criterion._caption_relation.path} to {len(_opt_idx)} opt_train rows; "
+              f"stage {args.caption_relation_stage}, lambda {args.lambda_caption_relation}; text-hash view "
+              f"{getattr(args, 'text_hash_ntxent_view', 'aug')}, target {getattr(args, 'text_hash_ntxent_target', 'instance')}, "
+              f"alpha {getattr(args, 'text_hash_relation_alpha', 0.5)}", flush=True)
 
     # Loss components recorded per epoch in log.csv. After the 2026-05-13
     # cleanup of inactive R-series / v15 / `loss_global` terms, this list
@@ -1743,6 +2255,7 @@ def main(args: Config):
     # ---------- loop --------------------------------------------------------
     def one_epoch(train, loader, epoch):
         result = {k: 0.0 for k in loss_types}
+        _r7_counts: dict = {}                              # (2026-11-23, R7) rows on which each R7 diagnostic column was observed
 
         for i, batch in tqdm(enumerate(loader)):
             # ---- cached SigLIP2 features (when extract_siglip2_features.py
@@ -1754,6 +2267,10 @@ def main(args: Config):
             cached_ht  = batch.get("has_text",                 None)
             cached_tt  = batch.get("cached_text_tokens",       None)
             cached_ttm = batch.get("cached_text_token_mask",   None)
+            # (2026-11-25, stage BB D-b) text layer-10 prefix: handed to the model only when it has --clip_text_suffix
+            _tsfx_on = getattr(model, "clip_text_suffix", None) is not None
+            _tpfx_kw = ({k: (batch[k].to(args.device) if batch.get(k) is not None else None)
+                         for k in ("cached_text_prefix_l10", "cached_text_prefix_mask", "cached_text_prefix_eos")} if _tsfx_on else {})
             _counterfactual_on = (
                 bool(train)
                 and float(
@@ -1809,9 +2326,11 @@ def main(args: Config):
                 # so the encoder runs on img_tr1 (and img_tr2 for view 2).
                 # KEEP cached text inputs -- text-supervised compositional
                 # code is a core contribution; routing centroids must come
-                # from the Qwen captions when available. Caption is
-                # image-content-agnostic, so the same text is correct for
-                # both augmented views of the same image.
+                # from the Qwen captions when available. (Corrected
+                # 2026-11-17: the caption describes the CLEAN image; a crop
+                # or jitter can remove or change what it mentions, so the
+                # same text is not guaranteed to be correct for both
+                # augmented views. It is reused here as an approximation.)
                 cached_vt = cached_vg = None
                 # `cached_tp`, `cached_ht`, `cached_tt`, `cached_ttm`
                 # deliberately preserved (v162 grounded text routing needs
@@ -1874,6 +2393,7 @@ def main(args: Config):
                     cached_text_foil_token_mask=cached_tftm,
                     mec_image_ids=(batch.get("image_path")
                                    if getattr(model, "mec", None) is not None else None),
+                    **_tpfx_kw,
                 )
 
             # ---- v29 paired-aug NtXent: forward a SECOND augmented view --
@@ -1901,6 +2421,9 @@ def main(args: Config):
                         cached_text_foil_raw=cached_tf,
                         cached_text_foil_valid=cached_tfv,
                         compute_text_foil=False,
+                        # (2026-11-25, stage BB D-b, E4) view 2 reuses view 1's live caption features, detached: same values
+                        # (no dropout), no second graph through the text blocks; view 2's forward itself and its EMA writes stay.
+                        **({"text_part_live_override": out["text_part_live"].detach()} if (_tsfx_on and "text_part_live" in out) else {}),
                     )
             elif v29_aug_live and ('img_tr2' in batch):
                 pix_v2 = batch['img_tr2'].to(args.device)
@@ -1982,6 +2505,68 @@ def main(args: Config):
                     cached_has_text=None,
                 )
 
+            # ---- (2026-11-17, stage V8 A / B / C) extra canonical clean forward ------
+            # Train-only. Caption-routed exactly like the two augmented forwards; reads the cached clean (whole-image
+            # resize) tokens; writes no codebook EMA and advances no revival counter (_ema_skip_once). Only its slot tokens
+            # are used, by the caption-relation term.
+            out_clean = None
+            if train and _rel_on:
+                if not v29_aug_cached or 'idx' not in batch:
+                    raise RuntimeError("[caption_relation] needs the cached clean / augmented views and batch['idx']")
+                _snap = None
+                if not _rel_snap_checked[0]:                # first clean forward: prove it writes no model state and draws no RNG
+                    _snap = {"buf:" + n: b.detach().clone() for n, b in model.named_buffers()}
+                    _snap.update({"quantizer." + k: getattr(model.quantizer, k).detach().clone()
+                                  for k in ("codebooks", "cluster_size", "embed_avg", "embed_sqavg", "_revive_step")
+                                  if isinstance(getattr(model.quantizer, k, None), torch.Tensor)})
+                    _snap["rng:cpu"] = torch.get_rng_state()
+                    if torch.cuda.is_available():
+                        for _di in range(torch.cuda.device_count()):
+                            _snap[f"rng:cuda{_di}"] = torch.cuda.get_rng_state(_di)
+                # trackers of the caption tokens that this forward's text path would advance once more (read only by
+                # --eval_routing_mode text_prototype / the CLS-verified mask): restored right after the forward.
+                _tp_keep = {n: b_.detach().clone() for n, b_ in model.named_buffers()
+                            if n in ("text_prototype_ema", "_text_prototype_initialized",
+                                     "cls_mask_text_prototype_ema", "_cls_mask_text_prototype_initialized")}
+                model.quantizer._ema_skip_once = True
+                out_clean = model(
+                    pixel_values=None,
+                    part_input_ids=None,
+                    part_attention_mask=None,
+                    return_routing=True,
+                    cached_visual_tokens_raw=batch['cached_visual_tokens_raw'].to(args.device),
+                    cached_visual_global=batch['cached_visual_global'].to(args.device),
+                    cached_text_part_raw=cached_tp,
+                    cached_has_text=cached_ht,
+                    cached_text_tokens=cached_tt,
+                    cached_text_token_mask=cached_ttm,
+                    cached_text_foil_raw=cached_tf,
+                    cached_text_foil_valid=cached_tfv,
+                    compute_text_foil=False,
+                )
+                if _tp_keep:
+                    _bufs_after = dict(model.named_buffers())
+                    with torch.no_grad():
+                        for _n, _v in _tp_keep.items():
+                            _bufs_after[_n].copy_(_v)
+                if _snap is not None:
+                    _bufs = dict(model.named_buffers())
+
+                    def _now(k):
+                        if k == "rng:cpu":
+                            return torch.get_rng_state()
+                        if k.startswith("rng:cuda"):
+                            return torch.cuda.get_rng_state(int(k[8:]))
+                        if k.startswith("buf:"):
+                            return _bufs[k[4:]].detach()
+                        return getattr(model.quantizer, k.split(".", 1)[1]).detach()
+                    _chg = [k for k, v in _snap.items() if not torch.equal(v, _now(k))]
+                    if _chg:
+                        raise RuntimeError(f"[caption_relation] the clean forward changed model state or RNG: {_chg[:10]}")
+                    _rel_snap_checked[0] = True
+                    print(f"[caption_relation] first clean forward: {sum(k.startswith('buf:') for k in _snap)} buffers, "
+                          f"quantizer state and {sum(k.startswith('rng:') for k in _snap)} RNG states unchanged", flush=True)
+
             # ---- labels ----------------------------------------------------
             mh_labels = batch.get('label',
                           batch.get('labels',
@@ -2012,8 +2597,33 @@ def main(args: Config):
                 enable_counterfactual=bool(train),
                 outputs_notext=out_notext,   # TD (2026-10-07); None when off
                 outputs_notext_view2=out_notext_view2,   # (2026-10-13, T2); None when off
+                outputs_clean=out_clean,                 # (2026-11-17, stage V8); None when off
+                rows=(batch['idx'] if out_clean is not None else None),
             )
             loss = loss_dict['loss']
+
+            # (2026-11-17, stage V8) one-time report, first training batch: weighted gradient norms of the instance and the
+            # caption-relation terms on the SHARED visual adapter, and (gradient bank) of the relation and VQ terms on the bank.
+            if train and _rel_on and not _rel_grad_reported[0]:
+                _rel_grad_reported[0] = True
+                _va = list(model.visual_adapter.parameters())
+                _rep = {"visual_adapter_instance": _weighted_grad_norm(criterion.lambda_cibhash_ntxent, loss_dict['loss_cibhash_ntxent'], _va)}
+                if criterion.lambda_caption_relation > 0.0:
+                    _rep["visual_adapter_relation"] = _weighted_grad_norm(criterion.lambda_caption_relation, loss_dict['loss_caption_relation'], _va)
+                if criterion.text_hash_ntxent_view == "clean":                       # (2026-11-19, TXD / TXS) head + STE path
+                    _rep["visual_adapter_text_hash"] = _weighted_grad_norm(criterion.lambda_text_hash_ntxent, loss_dict['loss_text_hash_ntxent_add'], _va)
+                    _rep["codon_heads_text_hash"] = _weighted_grad_norm(criterion.lambda_text_hash_ntxent, loss_dict['loss_text_hash_ntxent_add'],
+                                                                        list(model.codon_heads.parameters()))
+                    _rep["text_adapter_text_hash"] = _weighted_grad_norm(criterion.lambda_text_hash_ntxent, loss_dict['loss_text_hash_ntxent_add'],
+                                                                         list(model.text_adapter.parameters()))
+                if str(getattr(args, "caption_relation_stage", "prevq")) == "codon":   # (2026-11-18, CIR) head + STE path
+                    _rep["codon_heads_relation"] = _weighted_grad_norm(criterion.lambda_caption_relation, loss_dict['loss_caption_relation'],
+                                                                       list(model.codon_heads.parameters()))
+                _cb = model.quantizer.codebooks
+                if isinstance(_cb, torch.nn.Parameter):
+                    _rep["bank_relation"] = _weighted_grad_norm(criterion.lambda_caption_relation, loss_dict['loss_caption_relation'], [_cb])
+                    _rep["bank_vq"] = _weighted_grad_norm(criterion.lambda_vq, loss_dict['loss_vq'], [_cb])
+                print("[caption_relation] first-batch weighted gradient norms: " + json.dumps(_rep), flush=True)
 
             # ---- backward (train only) ------------------------------------
             if train:
@@ -2024,26 +2634,12 @@ def main(args: Config):
             # ---- accumulate -----------------------------------------------
             B = (cached_vt.shape[0] if using_cache else pixel_values.shape[0])
             for k in loss_types:
-                if (
-                    k.startswith("routing_")
-                    or k.startswith("bidirectional_")
-                    or k.startswith("soft_grounded_")
-                    or k.startswith("cosine_grounded_")
-                ):
-                    v = out.get(k, None)
-                else:
-                    v = loss_dict.get(k, None)
-                if v is None:
-                    continue
-                if isinstance(v, torch.Tensor):
-                    v = v.detach().mean().item()
-                result[k] += float(v) * B
+                v = _log_column_value(k, out, loss_dict)
+                _epoch_accumulate(result, _r7_counts, k, v, B)
 
-        # mean over the dataset
+        # mean over the dataset (existing columns); R7 diagnostic columns: mean over the rows they were observed on
         n = len(loader.dataset)
-        for k in loss_types:
-            result[k] = result[k] / max(n, 1)
-        return result
+        return _epoch_means(result, _r7_counts, n, loss_types)
 
     # ---------- writers + epoch loop ---------------------------------------
     train_writer, val_writer = get_summarywriter(loss_types, args.save_log_path)
@@ -2151,6 +2747,12 @@ def main(args: Config):
                   f"per_codebook={info['split_count_per_codebook']}, "
                   f"active_K={info['active_K_per_codebook']}")
 
+        _sfx_groups = [g for g in optimizer.param_groups if g.get("name") == "clip_vision_suffix"]   # (2026-11-25, stage BB)
+        if _sfx_groups:
+            print(f"[clip-suffix] epoch {e}: effective lr {_sfx_groups[0]['lr']:.3e}, weight_decay {_sfx_groups[0]['weight_decay']}", flush=True)
+        _tsfx_groups = [g for g in optimizer.param_groups if g.get("name") == "clip_text_suffix"]   # (2026-11-25, stage BB D-b)
+        if _tsfx_groups:
+            print(f"[clip-text-suffix] epoch {e}: effective lr {_tsfx_groups[0]['lr']:.3e}, weight_decay {_tsfx_groups[0]['weight_decay']}", flush=True)
         _set_epoch_training_mode(model, criterion, True)
         train_result = one_epoch(train=True, loader=train_loader, epoch=e)
         if scheduler is not None:

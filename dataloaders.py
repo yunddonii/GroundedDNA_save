@@ -49,16 +49,28 @@ class _SigLIP2FeatureCache:
         if not os.path.isdir(cache_dir):
             raise FileNotFoundError(f"[siglip2-cache] dir not found: {cache_dir}")
         meta_p   = os.path.join(cache_dir, "meta.json")
+        if not os.path.exists(meta_p):
+            raise FileNotFoundError(f"[siglip2-cache] missing {meta_p}")
+        with open(meta_p, "r") as f:
+            self.meta = json.load(f)
+        # (2026-11-25, stage BB) a cache may hold the CLIP vision layer-10 INPUT instead of the final tokens
+        # (meta visual_input = clip_prefix_l10; files visual_prefix_l10{,_aug<i>}.f16.npy, [N,197,768]). The rows
+        # are served under the same batch keys; only a model built with --clip_vision_suffix accepts them.
+        self.visual_input = self.meta.get("visual_input", "tokens")
+        if self.visual_input not in ("tokens", "clip_prefix_l10"):
+            raise ValueError(f"[siglip2-cache] unknown meta visual_input {self.visual_input!r}")
+        # (2026-11-25, supervision prefix review P1) a prefix cache is usable only after its builder passed every positive control
+        if self.visual_input == "clip_prefix_l10" and self.meta.get("positive_controls_pass") is not True:
+            raise ValueError("[siglip2-cache] clip_prefix_l10 cache without positive_controls_pass true in meta.json (failed or unfinished build)")
+        self._vt_stem = "visual_prefix_l10" if self.visual_input == "clip_prefix_l10" else "visual_tokens"
         ids_p    = os.path.join(cache_dir, "image_ids.json")
-        vt_p     = os.path.join(cache_dir, "visual_tokens.f16.npy")
+        vt_p     = os.path.join(cache_dir, f"{self._vt_stem}.f16.npy")
         vg_p     = os.path.join(cache_dir, "visual_global.f16.npy")
         tp_p     = os.path.join(cache_dir, "text_part.f16.npy")
         ht_p     = os.path.join(cache_dir, "has_text.bool.npy")
-        for p in (meta_p, ids_p, vt_p, vg_p, tp_p, ht_p):
+        for p in (ids_p, vt_p, vg_p, tp_p, ht_p):
             if not os.path.exists(p):
                 raise FileNotFoundError(f"[siglip2-cache] missing {p}")
-        with open(meta_p, "r") as f:
-            self.meta = json.load(f)
         # Which frozen backbone produced these features is part of the
         # experiment, not an optional annotation. The rebuilt caches carry it;
         # the legacy ones do not, and every runner still pointed at the legacy
@@ -80,6 +92,8 @@ class _SigLIP2FeatureCache:
         self.id_to_row = {iid: i for i, iid in enumerate(self.image_ids)}
         # mmap_mode='r' -> file stays on disk, no full RAM load
         self.visual_tokens = np.load(vt_p, mmap_mode="r")
+        if self.visual_input == "clip_prefix_l10" and tuple(self.visual_tokens.shape[1:]) != (197, 768):
+            raise ValueError(f"[siglip2-cache] a clip_prefix_l10 cache must hold [N,197,768], got {tuple(self.visual_tokens.shape)}")
         self.visual_global = np.load(vg_p, mmap_mode="r")
         self.text_part     = np.load(tp_p, mmap_mode="r")
         self.has_text      = np.load(ht_p, mmap_mode="r")
@@ -491,13 +505,21 @@ class _SigLIP2FeatureCache:
         self.visual_global_aug = []   # list of memmaps [N, D_proj]
         if declared_aug_views is not None:
             aug_pattern = re.compile(
-                r"^visual_(tokens|global)_aug([0-9]+)\.f16\.npy$"
+                r"^visual_(tokens|global|prefix_l10)_aug([0-9]+)\.f16\.npy$"
             )
-            actual_aug = {"tokens": set(), "global": set()}
+            actual_aug = {"tokens": set(), "global": set(), "prefix_l10": set()}
             for name in os.listdir(cache_dir):
                 match = aug_pattern.fullmatch(name)
                 if match is not None:
                     actual_aug[match.group(1)].add(int(match.group(2)))
+            # (2026-11-25, stage BB) in a prefix cache the token views are the prefix files; mixing the two kinds is refused
+            if self.visual_input == "clip_prefix_l10":
+                if actual_aug["tokens"]:
+                    raise ValueError("[siglip2-cache] a clip_prefix_l10 cache must not also hold visual_tokens_aug files")
+                actual_aug["tokens"] = actual_aug["prefix_l10"]
+            elif actual_aug["prefix_l10"]:
+                raise ValueError("[siglip2-cache] visual_prefix_l10 files in a cache whose meta does not declare visual_input clip_prefix_l10")
+            del actual_aug["prefix_l10"]
             expected_aug = set(range(declared_aug_views))
             if (
                 actual_aug["tokens"] != expected_aug
@@ -513,7 +535,7 @@ class _SigLIP2FeatureCache:
             if declared_aug_views is not None else range(8)
         )
         for i in aug_indices:  # legacy caches stop at the first missing pair
-            t_p = os.path.join(cache_dir, f"visual_tokens_aug{i}.f16.npy")
+            t_p = os.path.join(cache_dir, f"{self._vt_stem}_aug{i}.f16.npy")
             g_p = os.path.join(cache_dir, f"visual_global_aug{i}.f16.npy")
             if not (os.path.exists(t_p) and os.path.exists(g_p)):
                 break
@@ -542,6 +564,31 @@ class _SigLIP2FeatureCache:
         if self.visual_tokens_aug:
             print(f"[siglip2-cache] loaded {len(self.visual_tokens_aug)} "
                   f"paired-aug view(s) from {cache_dir}.")
+        # (2026-11-25, stage BB D-b) the CLIP TEXT layer-10 input of the slot 1-4 captions (meta text_input clip_text_prefix_l10,
+        # written by stageBB/text_prefix/build_text_prefix.py). Served under cached_text_prefix_{l10,mask,eos}; only a model built
+        # with --clip_text_suffix accepts them. The whole mask contract (mask == arange(L) <= eos, 1 <= eos < L) is checked here.
+        self.text_input = self.meta.get("text_input")
+        self.text_prefix = self.text_prefix_mask = self.text_prefix_eos = None
+        if self.text_input is not None:
+            if self.text_input != "clip_text_prefix_l10":
+                raise ValueError(f"[siglip2-cache] unknown meta text_input {self.text_input!r}")
+            if self.meta.get("text_positive_controls_pass") is not True:
+                raise ValueError("[siglip2-cache] clip_text_prefix_l10 cache without text_positive_controls_pass true in meta.json")
+            _L = (self.meta.get("text_prefix") or {}).get("storage_length")
+            if _GDNA_N_PARTS != 5 or not isinstance(_L, int) or isinstance(_L, bool) or _L < 2:
+                raise ValueError(f"[siglip2-cache] text prefix needs 5 semantic parts and an integer storage_length (got {_GDNA_N_PARTS}, {_L!r})")
+            _n = len(self.image_ids)
+            self.text_prefix = np.load(os.path.join(cache_dir, "text_prefix_l10.f16.npy"), mmap_mode="r")
+            self.text_prefix_mask = np.load(os.path.join(cache_dir, "text_prefix_mask.bool.npy"))
+            self.text_prefix_eos = np.load(os.path.join(cache_dir, "text_prefix_eos.i16.npy"))
+            if (self.text_prefix.dtype != np.float16 or self.text_prefix.ndim != 4 or tuple(self.text_prefix.shape[:3]) != (_n, 4, _L)
+                    or self.text_prefix_mask.dtype != np.bool_ or tuple(self.text_prefix_mask.shape) != (_n, 4, _L)
+                    or self.text_prefix_eos.dtype != np.int16 or tuple(self.text_prefix_eos.shape) != (_n, 4)):
+                raise ValueError(f"[siglip2-cache] text prefix arrays must be f16 [N,4,{_L},H] / bool [N,4,{_L}] / int16 [N,4] with N={_n}")
+            _e = self.text_prefix_eos.astype(np.int64)
+            if _e.min() < 1 or _e.max() >= _L or not np.array_equal(self.text_prefix_mask, np.arange(_L)[None, None, :] <= _e[..., None]):
+                raise ValueError("[siglip2-cache] text prefix mask is not arange(L) <= eos (contiguous, 1 <= eos < L); refused")
+            print(f"[siglip2-cache] text prefix {tuple(self.text_prefix.shape)} from {cache_dir}.")
 
     def lookup_row(self, image_id: str) -> Optional[int]:
         return self.id_to_row.get(image_id)
@@ -557,6 +604,10 @@ class _SigLIP2FeatureCache:
             "cached_text_part_raw":     torch.from_numpy(np.asarray(self.text_part[row_idx],     dtype=np.float32))[:_GDNA_N_PARTS],
             "has_text":                 bool(self.has_text[row_idx]),
         }
+        if self.text_prefix is not None:                       # (2026-11-25, stage BB D-b)
+            out["cached_text_prefix_l10"] = torch.from_numpy(np.asarray(self.text_prefix[row_idx], dtype=np.float32))
+            out["cached_text_prefix_mask"] = torch.from_numpy(np.asarray(self.text_prefix_mask[row_idx], dtype=np.bool_))
+            out["cached_text_prefix_eos"] = torch.from_numpy(np.asarray(self.text_prefix_eos[row_idx], dtype=np.int64))
         if self.text_tokens is not None:
             out["cached_text_tokens"]     = torch.from_numpy(np.asarray(self.text_tokens    [row_idx], dtype=np.float32))[:_GDNA_N_PARTS]
             out["cached_text_token_mask"] = torch.from_numpy(np.asarray(self.text_token_mask[row_idx], dtype=np.bool_))[:_GDNA_N_PARTS]

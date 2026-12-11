@@ -208,6 +208,46 @@ class DNACodonHashLoss(nn.Module):
         # v150: cibhash NtXent input source -- "continuous_code" (legacy) or
         # "visual_token" (pre-VQ semantic_visual_tokens [B, M, D]).
         self.cibhash_ntxent_source = str(getattr(cfg, "cibhash_ntxent_source", "continuous_code"))
+        # (2026-11-18, stage V8 arm BHC) the balanced one-hot (training forwards) replaces the argmax one-hot as the
+        # commitment target; monitoring keys are returned whenever the flag is on (zeros on forwards without it).
+        self.codon_bihalf = str(getattr(cfg, "codon_bihalf", "off") or "off")
+        if self.codon_bihalf not in ("off", "codeword"):
+            raise ValueError(f"[DNACodonHashLoss] codon_bihalf must be 'off' or 'codeword' (got {self.codon_bihalf!r})")
+        # (2026-11-17, stage V8 arm CWQ) tokens the visual_token NT-Xent reads: "prevq" (unchanged) or
+        # "quantized" (the STE-quantised slot tokens, i.e. the codewords).
+        self.cibhash_visual_token_stage = str(getattr(cfg, "cibhash_visual_token_stage", "prevq") or "prevq")
+        # (2026-11-17, stage V8 A / B / C) caption-relation SupCon term on the extra canonical clean forward.
+        self.lambda_caption_relation = float(getattr(cfg, "lambda_caption_relation", 0.0) or 0.0)
+        # (2026-11-23, stage V8 R7 arm SDC) weight of the per-slot patch-feature reconstruction (0 = off; the model then has no decoder)
+        self.lambda_slot_recon = float(getattr(cfg, "lambda_slot_recon", 0.0) or 0.0)
+        if self.lambda_slot_recon < 0.0:
+            raise ValueError(f"--lambda_slot_recon must be >= 0 (got {self.lambda_slot_recon})")
+        self.caption_relation_stage = str(getattr(cfg, "caption_relation_stage", "prevq") or "prevq")
+        if self.caption_relation_stage not in ("prevq", "quantized", "bridge", "codon"):
+            raise ValueError(f"--caption_relation_stage must be prevq|quantized|bridge|codon, got {self.caption_relation_stage!r}")
+        self._caption_relation = None
+        _rel_npz = getattr(cfg, "caption_relation_npz", None)
+        # (2026-11-19, stage V8 round 5, arms TXD / TXS) the local text-DNA NT-Xent on the clean forward ("clean"; own caption validity
+        # from the relation table) instead of the augmented view 1 ("aug", unchanged). Target "relation" (TXS) = own caption +
+        # relation positives (mass alpha), candidates own | positives | negatives.
+        self.text_hash_ntxent_view = str(getattr(cfg, "text_hash_ntxent_view", "aug") or "aug")
+        if self.text_hash_ntxent_view not in ("aug", "clean"):
+            raise ValueError(f"--text_hash_ntxent_view must be aug|clean, got {self.text_hash_ntxent_view!r}")
+        self.text_hash_relation_alpha = float(getattr(cfg, "text_hash_relation_alpha", 0.5))
+        if self.lambda_caption_relation > 0.0 or self.text_hash_ntxent_view == "clean":
+            if not _rel_npz:
+                raise ValueError("--lambda_caption_relation > 0 / --text_hash_ntxent_view clean need --caption_relation_npz")
+            from dna_utils.caption_relation import CaptionRelation
+            self._caption_relation = CaptionRelation(_rel_npz)
+        self._caption_relation_reported = False
+        # (2026-11-18, stage V8 round 3, arm RLX) relation positives leave the instance NT-Xent denominator (training batches)
+        self.caption_relation_exclude = str(getattr(cfg, "caption_relation_exclude", "none") or "none")
+        if self.caption_relation_exclude not in ("none", "positive"):
+            raise ValueError(f"--caption_relation_exclude must be none|positive, got {self.caption_relation_exclude!r}")
+        if self.caption_relation_exclude == "positive" and self.lambda_caption_relation <= 0.0:
+            raise ValueError("--caption_relation_exclude positive needs --lambda_caption_relation > 0 (the relation table)")
+        if self.cibhash_visual_token_stage not in ("prevq", "quantized"):
+            raise ValueError(f"--cibhash_visual_token_stage must be prevq|quantized, got {self.cibhash_visual_token_stage!r}")
         # (2026-10-13, T1/T2) caption space of the dynamic temperature; forward(s) the per-slot contrastive acts on.
         self.cibhash_dynamic_tau_space = str(getattr(cfg, "cibhash_dynamic_tau_space", "raw") or "raw")
         self.cibhash_path = str(getattr(cfg, "cibhash_path", "text") or "text")
@@ -234,6 +274,19 @@ class DNACodonHashLoss(nn.Module):
         self.text_code_kl_share            = float(getattr(cfg, "text_code_kl_share",            0.0))
         self.text_code_kl_share_tau        = float(getattr(cfg, "text_code_kl_share_tau",        0.0))
         self.text_code_kl_path             = str(getattr(cfg, "text_code_kl_path", "text") or "text")
+        # (2026-12-08, stage EK BU0TKE) logit geometry: 'cosine' (default, unchanged) or 'euclidean'.
+        self.text_code_kl_geometry         = str(getattr(cfg, "text_code_kl_geometry", "cosine") or "cosine")
+        if self.text_code_kl_geometry not in ("cosine", "euclidean"):
+            raise ValueError(f"[text_code_kl_geometry] unknown value {self.text_code_kl_geometry!r}")
+        # (2026-11-13, stage V7 U2-T+) W-free target in the fixed centred caption space; 'own_text' = unchanged.
+        self.text_code_kl_target           = str(getattr(cfg, "text_code_kl_target", "own_text") or "own_text")
+        _tct = getattr(cfg, "text_code_kl_target_tau", None)
+        self.text_code_kl_target_tau       = None if _tct is None else float(_tct)
+        if self.text_code_kl_target not in ("own_text", "caption_centroid"):
+            raise ValueError(f"--text_code_kl_target must be own_text or caption_centroid, got {self.text_code_kl_target!r}")
+        # (2026-11-14, stage V7 U2S) the VQ terms and both xmodal_commit directions read the tokens the quantisers
+        # consumed ('quantizer_input' / 'codeword_text_tokens') instead of the raw tokens. Off = unchanged.
+        self.u2_sphere_local               = bool(getattr(cfg, "u2_sphere_local", False))
         if not (0.0 <= self.text_code_kl_share < 1.0):
             raise ValueError(f"--text_code_kl_share must be in [0, 1), got {self.text_code_kl_share}")
         if self.text_code_kl_share > 0.0 and self.text_code_kl_share_tau <= 0.0:
@@ -467,6 +520,18 @@ class DNACodonHashLoss(nn.Module):
             raise ValueError(f"--cibhash_ntxent_slot_norm must be computed|all, got {self.cibhash_ntxent_slot_norm!r}")
         self.text_hash_ntxent_target = str(getattr(cfg, "text_hash_ntxent_target", "instance") or "instance")
         self.text_hash_ntxent_target_tau = float(getattr(cfg, "text_hash_ntxent_target_tau", 0.2))
+        if self.text_hash_ntxent_target not in ("instance", "axis_soft", "relation"):
+            raise ValueError(f"--text_hash_ntxent_target must be instance|axis_soft|relation, got {self.text_hash_ntxent_target!r}")
+        if self.text_hash_ntxent_view == "clean":           # (2026-11-19, TXD / TXS) contract of the clean text-DNA term
+            if self.text_hash_ntxent_target not in ("instance", "relation"):
+                raise ValueError("--text_hash_ntxent_view clean supports --text_hash_ntxent_target instance|relation")
+            if (self.lambda_text_hash_ntxent <= 0.0 or self.text_hash_ntxent_mode != "per_codebook" or not self.text_hash_ntxent_skip_global
+                    or float(self.text_hash_counterfactual_weight) > 0.0):
+                raise ValueError("--text_hash_ntxent_view clean needs lambda_text_hash_ntxent > 0, per_codebook, skip_global and no counterfactual")
+        if self.text_hash_ntxent_target == "relation" and self.text_hash_ntxent_view != "clean":
+            raise ValueError("--text_hash_ntxent_target relation needs --text_hash_ntxent_view clean")
+        if not (0.0 <= self.text_hash_relation_alpha <= 1.0):
+            raise ValueError(f"--text_hash_relation_alpha must be in [0, 1], got {self.text_hash_relation_alpha}")
         self._axis_mean_ema = None                  # per-axis caption mean, EMA over batches
         self.cibhash_local_queue = int(getattr(cfg, "cibhash_local_queue", 0) or 0)
         self._q_v = self._q_t = None                # (stage 8, B2) FIFO of past slot tokens / captions
@@ -606,6 +671,8 @@ class DNACodonHashLoss(nn.Module):
         # ---------- internal hyperparameters ------------------------------
         self.beta_vq                  = float(getattr(cfg, "beta_vq",                  0.25))
         self.eta_base_balance         = float(getattr(cfg, "eta_base_balance",         1.0))
+        # (2026-12-08, stage EK BU0DE0) weight of loss_entropy inside loss_dna; 1.0 = the existing expression.
+        self.dna_entropy_weight       = float(getattr(cfg, "dna_entropy_weight",       1.0))
         self.tau_codebook_assignment  = float(getattr(cfg, "tau_codebook_assignment",  0.1))
         self.rho_cb_uncorr            = float(getattr(cfg, "rho_cb_uncorr",            0.1))
         self.bu_warmup_epochs         = int  (getattr(cfg, "bu_warmup_epochs",         0))
@@ -1246,6 +1313,60 @@ class DNACodonHashLoss(nn.Module):
             shared = w.to(p_t.dtype) @ p_t.detach()                                 # [B, K]
             return (1.0 - s_row) * p_t.detach() + s_row * shared
 
+    def _u2_fixed_target(self, outputs: Dict[str, Any]) -> Dict[str, Any]:
+        """(2026-11-13, stage V7 U2-T+) {} unless --text_code_kl_target caption_centroid; otherwise
+        {fixed_target [B, M-1, K] = softmax(cos(caption_m - tmean_m, E_m) / tau), fixed_mask [B]} from the model's
+        fixed centroid buffers and the raw cached captions. No trainable module enters; everything is detached."""
+        if self.text_code_kl_target != "caption_centroid":
+            return {}
+        E = outputs.get("u2_E"); mu = outputs.get("u2_tmean"); cap = outputs.get("u2_caption_raw")
+        if E is None or mu is None or cap is None:
+            raise ValueError("[U2-T+] --text_code_kl_target caption_centroid needs the model's u2_E, u2_tmean and "
+                             "u2_caption_raw outputs (rigid local banks and a caption-routed forward)")
+        L = int(E.shape[0])
+        with torch.no_grad():
+            c = F.normalize(cap[:, 1:1 + L, :].float() - mu.float().unsqueeze(0), dim=-1)       # [B, M-1, P]
+            tau = self.text_code_kl_target_tau if self.text_code_kl_target_tau is not None else float(self.text_code_kl_tau_t)
+            logits = torch.einsum("bmp,mkp->bmk", c, F.normalize(E.float(), dim=-1)) / max(float(tau), 1e-6)
+            target = F.softmax(logits, dim=-1)
+        mask = outputs.get("has_text_mask")
+        if mask is None:
+            mask = torch.ones(cap.shape[0], dtype=torch.bool, device=cap.device)
+        return {"fixed_target": target.detach(), "fixed_mask": mask.to(torch.bool)}
+
+    @staticmethod
+    def _tck_euclidean_logits(z: torch.Tensor, C: torch.Tensor, active: Optional[torch.Tensor],
+                              tau: float) -> torch.Tensor:
+        """(2026-12-08, stage EK BU0TKE) text_code_kl logits in the quantizer's geometry.
+
+            logit[b, k] = -||z_b - c_k||^2 / (2 tau sg(||z_b||) sg(s)),   s = sqrt(mean_{active k} ||c_k||^2)
+
+        z [B, D] (unnormalized slot tokens), C [K, D] (unnormalized codewords of one codebook), active [K] bool or None.
+        The squared distance is computed as the quantizer does ((z - c)^2 summed), so for the SAME token, bank snapshot and active
+        support the row argmax over active codewords is the quantizer's Euclidean argmin (it does not promise equality to stored
+        assignment ids made from another bank snapshot, e.g. after an EMA write). With positive unclamped norms the square expands to
+            logit_k = (||c_k|| / s) cos(z, c_k) / tau - ||c_k||^2 / (2 tau ||z|| s) - ||z|| / (2 tau s),
+        so unequal codeword norms change both the angular coefficient and a norm bias; only when every active codeword has norm s
+        does the FORWARD softmax equal the cosine softmax cos/tau (same bank / support / tau, nonzero z). The scales are detached, so the
+        backward is not the cosine one (no normalization derivative; the token gradient can have a radial component): the detached
+        scaling is part of the intervention. Each row is shifted so its largest active logit is 0 (softmax / log-softmax unchanged in
+        exact arithmetic); this makes every row's maximum over active entries exactly 0, above the caller's finite inactive sentinel
+        (-1e9), so an inactive entry can neither win nor get representable mass (other active entries may still lie below -1e9).
+        Non-finite active logits are refused."""
+        d2 = ((z.unsqueeze(1) - C.unsqueeze(0)) ** 2).sum(dim=-1)                       # [B, K]
+        cn2 = (C.detach() ** 2).sum(dim=-1)                                              # [K]
+        if active is not None:
+            if not bool(active.any()):
+                raise ValueError("[text_code_kl_geometry euclidean] a codebook has no active codeword")
+            cn2 = cn2[active]
+        s = cn2.mean().clamp_min(1e-24).sqrt().clamp_min(1e-12)                          # scalar
+        zn = z.detach().norm(dim=-1, keepdim=True).clamp_min(1e-12)                      # [B, 1]
+        lg = -d2 / (2.0 * float(tau) * zn * s)
+        sel = lg if active is None else lg[:, active]
+        if not bool(torch.isfinite(sel).all()):
+            raise ValueError("[text_code_kl_geometry euclidean] non-finite logit on the active support")
+        return lg - sel.max(dim=1, keepdim=True).values.detach()
+
     def _loss_text_code_kl_per_codebook(
         self,
         z_visual: torch.Tensor,           # [B, M, D]  semantic_visual_tokens (pre-VQ)
@@ -1254,6 +1375,8 @@ class DNACodonHashLoss(nn.Module):
         codebook_active_mask: Optional[torch.Tensor] = None,  # [M, K] bool
         share_feats: Optional[torch.Tensor] = None,           # [B, M, Dp] caption features (K1' sharing); None = no sharing
         share_mask: Optional[torch.Tensor] = None,            # [B] bool has-text mask (K1' sharing)
+        fixed_target: Optional[torch.Tensor] = None,          # [B, M-1, K] (U2-T+) W-free target for local slots; None = unchanged
+        fixed_mask: Optional[torch.Tensor] = None,            # [B] bool rows with a caption (U2-T+)
     ) -> torch.Tensor:
         """v144: per-codebook text -> code KL distillation with confidence
         weighting.
@@ -1307,6 +1430,12 @@ class DNACodonHashLoss(nn.Module):
             # Cosine similarity logits.
             logits_v = z_v_n[:, m, :] @ C_m.T / tau_v                # [B, K]
             logits_t = z_t_n[:, m, :] @ C_m.T / tau_t                # [B, K]
+            if self.text_code_kl_geometry == "euclidean":
+                # (2026-12-08, stage EK BU0TKE) replace both logit sets by the scaled negative squared
+                # Euclidean distance (the quantizer's metric); masking / softmax / KL below are unchanged.
+                _act = None if codebook_active_mask is None else codebook_active_mask[m].to(dtype=torch.bool)
+                logits_v = self._tck_euclidean_logits(z_visual[:, m, :], codebooks[m], _act, tau_v)
+                logits_t = self._tck_euclidean_logits(z_text[:, m, :], codebooks[m], _act, tau_t)
 
             if codebook_active_mask is not None:
                 # Mask inactive codewords by setting logits to -inf so
@@ -1328,6 +1457,12 @@ class DNACodonHashLoss(nn.Module):
                     raise ValueError(f"[text_code_kl_share] caption features have {share_feats.shape[1]} slots, "
                                      f"the visual tokens {M}")
                 p_t = self._text_code_kl_soft_targets(p_t, share_feats[:, m, :], share_mask)
+            if fixed_target is not None:
+                # (2026-11-13, U2-T+) local slot m reads the fixed caption-centroid target (computed without any
+                # trainable module); the confidence weighting below is computed from it as before.
+                if m < 1 or fixed_target.shape[1] < m or fixed_target.shape[2] != K_cb:
+                    raise ValueError(f"[U2-T+] fixed target {tuple(fixed_target.shape)} does not cover slot {m} with K={K_cb}")
+                p_t = fixed_target[:, m - 1, :].to(p_v_log.dtype)
 
             # Per-sample text entropy and confidence.
             with torch.no_grad():
@@ -1336,6 +1471,8 @@ class DNACodonHashLoss(nn.Module):
                 if conf_thresh > 0.0:
                     mask = conf > conf_thresh                                  # [B]
                     conf = torch.where(mask, conf, torch.zeros_like(conf))
+                if fixed_target is not None and fixed_mask is not None:
+                    conf = torch.where(fixed_mask.to(device=conf.device, dtype=torch.bool), conf, torch.zeros_like(conf))
 
             # KL(p_t.detach() || p_v) per sample.
             kl_per_sample = F.kl_div(
@@ -1619,6 +1756,7 @@ class DNACodonHashLoss(nn.Module):
         axis_text: Optional[torch.Tensor] = None,     # [B, M, D_text] centred, normalised
         queue: Optional[Tuple[torch.Tensor, torch.Tensor]] = None,   # ([Q, M, D], [Q, M, D_text])
         slot_negatives: str = "none",
+        exclude_pos=None,                              # (2026-11-18, V8 RLX) M - 1 bool [B, B]: pairs removed from local slot m's denominator
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """v150: per-codebook NtXent on pre-VQ routed visual tokens.
 
@@ -1691,6 +1829,13 @@ class DNACodonHashLoss(nn.Module):
             N = 2 * B
             eye = torch.eye(N, device=sim.device, dtype=torch.bool)
             sim = sim.masked_fill(eye, -1e9)
+            if m > 0 and exclude_pos is not None:
+                # (2026-11-18, stage V8 arm RLX) the relation positives of axis m leave the denominator in both views;
+                # the augmentation partner (i, i +- B) is never removed because the mask has a False diagonal.
+                _ex = torch.as_tensor(exclude_pos[m - 1], device=sim.device).bool()
+                if _ex.shape != (B, B) or bool(_ex.diagonal().any()):
+                    raise ValueError("caption-relation exclusion mask must be [B, B] with a False diagonal")
+                sim = sim.masked_fill(_ex.repeat(2, 2), -1e9)
             if m > 0 and slot_negatives == "local":
                 # (2026-10-28, addendum SN) the other local slots of the SAME image (both views) are appended as
                 # candidates at the static temperature; the positive column and the same-slot columns are unchanged.
@@ -1714,6 +1859,144 @@ class DNACodonHashLoss(nn.Module):
             ntxent = torch.stack(ntxent_per_cb).mean()
         kl = visual_tokens_view1.new_zeros(())
         return ntxent, kl
+
+    def bind_caption_relation(self, trainset, opt_idx, cache_dir, caption_file) -> None:
+        """(stage V8) pin the caption relation to the trainer's opt_train rows (refuses any mismatch)."""
+        if self._caption_relation is None:
+            raise RuntimeError("bind_caption_relation() without --lambda_caption_relation > 0")
+        self._caption_relation.bind(trainset, opt_idx, cache_dir, caption_file)
+
+    def _caption_relation_tokens(self, outputs_clean: Dict[str, Any]) -> torch.Tensor:
+        """(stage V8) the clean forward's slot tokens read by the caption-relation term, per --caption_relation_stage."""
+        st = self.caption_relation_stage
+        if st == "prevq":
+            t = outputs_clean.get("semantic_visual_tokens")
+        elif st == "codon":                                     # (2026-11-18, CIR) [B, M, L, 4] codon probabilities
+            t = outputs_clean.get("continuous_codes_per_codebook")
+        elif st == "quantized":
+            t = outputs_clean.get("quantized_tokens")
+        else:                                                   # bridge: forward = codeword, unit gradient to bank and to z
+            q, z = outputs_clean.get("quantized_tokens_raw"), outputs_clean.get("quantizer_input")
+            if q is None or z is None:
+                raise ValueError("--caption_relation_stage bridge needs 'quantized_tokens_raw' and 'quantizer_input' from the clean forward")
+            t = q + (z - z.detach())
+        if t is None:
+            raise ValueError(f"--caption_relation_stage {st}: the clean forward did not provide its tokens")
+        return t
+
+    @staticmethod
+    def _text_hash_relation_ce(i_loc: torch.Tensor, t_loc: torch.Tensor, valid: torch.Tensor, masks, tau: float, alpha: float):
+        """(2026-11-19, TXD / TXS) local text-DNA cross-entropy on [B, K, D] image / text soft codes (K = 4 local slots, D = 12).
+        logits[k, i, j] = cos(i_loc[i, k], t_loc[j, k]) / tau, two directions (image -> text rows, text -> image rows).
+        masks None (TXD): candidates = every batch column, target = own (the CURRENT diagonal CE).
+        masks = 4 symmetric (pos, neg) [B, B] (TXS): candidates C_i = {i} | P_i | N_i, target Q_i = (1 - a_i) e_i + a_i 1[P_i] / |P_i|,
+        a_i = alpha if P_i is non-empty else 0; the text -> image direction applies the same rule to its own rows (the relation
+        is symmetric), so each row of each direction is a distribution over its own candidates (Q is not transposed).
+        valid [K, B] bool = own caption validity of axis k (relation table); an invalid anchor contributes 0 in both directions.
+        Reduction: sum over valid anchors, slots and the two directions / (2 K B) (the CURRENT mean when every row is valid).
+        A row whose only candidate is its own column gives exactly 0. Returns (loss, fraction of the 2 K B anchors that are valid
+        and have >= 2 candidates)."""
+        B, K, _ = i_loc.shape
+        i_n = F.normalize(i_loc.float(), dim=-1); t_n = F.normalize(t_loc.float(), dim=-1)
+        logits = torch.einsum("bkd,ckd->kbc", i_n, t_n) / max(float(tau), 1e-6)            # [K, B, B]
+        eye = torch.eye(B, dtype=torch.bool, device=logits.device)
+        total = logits.new_zeros(()); disc = 0.0
+        for k in range(K):
+            v = valid[k].to(logits.device).bool()
+            if masks is None:
+                cand = torch.ones(B, B, dtype=torch.bool, device=logits.device); Q = eye.float()
+            else:
+                pos, neg = masks[k]; pos = pos.to(logits.device).bool(); neg = neg.to(logits.device).bool()
+                if pos.shape != (B, B) or bool((pos & neg).any()) or bool((pos & eye).any()) or bool((neg & eye).any()) \
+                        or not torch.equal(pos, pos.T) or not torch.equal(neg, neg.T):
+                    raise ValueError("text-hash relation masks must be [B, B], disjoint, symmetric and off the diagonal")
+                cand = eye | pos | neg
+                npos = pos.sum(dim=1)
+                a = (npos > 0).float() * float(alpha)                                        # alpha_i = 0 without positives
+                Q = (1.0 - a)[:, None] * eye.float() + a[:, None] * pos.float() / npos.clamp_min(1).float()[:, None]
+            for lg in (logits[k], logits[k].T):
+                lp = F.log_softmax(lg.masked_fill(~cand, float("-inf")), dim=1).masked_fill(~cand, 0.0)
+                ce = -(Q * lp).sum(dim=1)                                                   # [B]
+                total = total + (ce * v.float()).sum()
+                disc += float((v & (cand.sum(dim=1) > 1)).sum())
+        return total / float(2 * K * B), logits.new_tensor(disc / float(2 * K * B))
+
+    def _loss_text_hash_clean(self, outputs_clean: Dict[str, Any], rows: torch.Tensor):
+        """(2026-11-19, TXD / TXS) the local text-DNA term on the clean forward: soft RAW image code and the text code of the
+        same forward, per local slot flattened to L*4; own validity = the relation table's per-axis caption validity."""
+        u_c, t_c = outputs_clean.get("continuous_code"), outputs_clean.get("text_continuous_code")
+        if u_c is None or t_c is None:
+            raise ValueError("--text_hash_ntxent_view clean: the clean forward did not provide continuous_code / text_continuous_code")
+        if self._caption_relation is None or not self._caption_relation.bound:
+            raise RuntimeError("--text_hash_ntxent_view clean: the caption relation is not bound to the training rows")
+        B, R, _ = u_c.shape; M = int(getattr(self, "num_codebooks", 6)); L = R // M
+        if u_c.shape != t_c.shape or R % M or M < 2:
+            raise ValueError(f"--text_hash_ntxent_view clean: codes {tuple(u_c.shape)} / {tuple(t_c.shape)} do not split into num_codebooks={M}")
+        i_loc = u_c.reshape(B, M, L * 4)[:, 1:]; t_loc = t_c.reshape(B, M, L * 4)[:, 1:]
+        r = rows.detach().cpu().numpy(); rel = self._caption_relation
+        o = rel.pos2opt[np.asarray(r, dtype=np.int64)]
+        if (o < 0).any():
+            raise ValueError("--text_hash_ntxent_view clean: a training row outside the bound opt_train rows")
+        valid = torch.as_tensor(np.stack([ax[2][o] for ax in rel.axes]))                     # [4, B] own caption valid
+        masks = None
+        if self.text_hash_ntxent_target == "relation":
+            masks = [(torch.as_tensor(p), torch.as_tensor(n)) for p, n in rel.masks(r)]
+        tau = max(float(getattr(self, "text_hash_ntxent_temperature", 0.07)), 1e-6)
+        return self._text_hash_relation_ce(i_loc, t_loc, valid, masks, tau, self.text_hash_relation_alpha)
+
+    @staticmethod
+    def _codon_relation_logits(p: torch.Tensor, temperature: float) -> torch.Tensor:
+        """(2026-11-18, CIR) p [B, L, 4] codon probabilities of one slot -> logits [B, B] = -EH / (T / 2), EH_ij = (1 / L)
+        sum_l (1 - sum_b p_ilb p_jlb) = expected normalised Hamming distance (the normalised Hamming distance for one-hot p).
+        T / 2: EH spans [0, 1], cosine spans [-1, 1]; halving T gives the same logit span (for +-1 symbol codes cos = 1 - 2 EH).
+        EH_ii = 1 - sum p^2 / L > 0 unless p is one-hot (the self pair is never in pos | neg)."""
+        p = p.float()
+        agree = torch.einsum("ilb,jlb->ij", p, p) / float(p.shape[1])
+        return -(1.0 - agree) / (max(float(temperature), 1e-6) / 2.0)
+
+    @staticmethod
+    def _loss_caption_relation(tokens: torch.Tensor, masks, temperature: float, similarity: str = "cos"):
+        """(stage V8) SupCon L_out on the local slots 1-4. tokens [B, M, D] (similarity cos) or codon probabilities
+        [B, M, L, 4] (similarity eh, 2026-11-18 CIR: s = _codon_relation_logits); masks: 4 (pos, neg) bool [B, B] (local axis
+        m - 1 for slot m), symmetric, False on the diagonal. For anchor i: P = pos[i], A = pos[i] | neg[i] (unknown pairs are
+        in neither); loss_i = -(1 / |P|) sum_{p in P} [s_ip - logsumexp_{a in A} s_ia], s = cos / temperature. Anchors with
+        |P| = 0 are skipped; a slot's loss is the mean over its covered anchors (0 if it has none); the term is the FIXED mean over
+        the M - 1 local slots (an uncovered slot contributes 0, so sparse coverage does not up-weight the covered slots).
+        Returns (loss, coverage [M - 1] = covered-anchor fraction per local slot, detached)."""
+        if similarity not in ("cos", "eh"):
+            raise ValueError(f"caption relation similarity must be cos|eh, got {similarity!r}")
+        if similarity == "eh" and (tokens.dim() != 4 or tokens.shape[-1] != 4):
+            raise ValueError(f"caption relation (eh) needs codon probabilities [B, M, L, 4], got {tuple(tokens.shape)}")
+        if similarity == "cos" and tokens.dim() != 3:
+            raise ValueError(f"caption relation (cos) needs tokens [B, M, D], got {tuple(tokens.shape)}")
+        B, M = tokens.shape[0], tokens.shape[1]
+        if len(masks) != M - 1:
+            raise ValueError(f"caption relation has {len(masks)} local axes but the tokens have {M - 1} local slots")
+        T = max(float(temperature), 1e-6)
+        per_slot, cov = [], []
+        for m in range(1, M):
+            pos, neg = masks[m - 1]
+            pos = pos.to(tokens.device).bool(); neg = neg.to(tokens.device).bool()
+            if pos.shape != (B, B) or neg.shape != (B, B) or bool((pos & neg).any()):
+                raise ValueError("caption relation masks must be [B, B] and disjoint")
+            npos = pos.sum(dim=1)
+            covered = npos > 0
+            cov.append(covered.float().mean().detach())
+            if not bool(covered.any()):
+                per_slot.append(tokens.new_zeros((), dtype=torch.float32))
+                continue
+            if similarity == "eh":
+                s = DNACodonHashLoss._codon_relation_logits(tokens[:, m], T)
+            else:
+                v = F.normalize(tokens[:, m, :].float(), dim=-1, eps=1e-8)
+                s = (v @ v.T) / T
+            s_den = s.masked_fill(~(pos | neg), float("-inf"))
+            lse = torch.logsumexp(s_den[covered], dim=1)                         # [n_cov]
+            s_pos = s[covered].masked_fill(~pos[covered], 0.0)
+            li = -(s_pos.sum(dim=1) / npos[covered].float() - lse)
+            per_slot.append(li.mean())
+        loss = torch.stack(per_slot).sum() / float(M - 1)
+        return loss, torch.stack(cov)
 
     def _loss_cibhash_per_codebook(
         self,
@@ -2115,7 +2398,11 @@ class DNACodonHashLoss(nn.Module):
         loss_base_balance = F.kl_div(
             log_base_usage, uniform, reduction="batchmean"
         )
-        loss = loss_entropy + self.eta_base_balance * loss_base_balance
+        if self.dna_entropy_weight == 1.0:
+            loss = loss_entropy + self.eta_base_balance * loss_base_balance
+        else:
+            # (2026-12-08, stage EK BU0DE0) entropy half re-weighted (0.0 removes it); loss_entropy is still logged.
+            loss = self.dna_entropy_weight * loss_entropy + self.eta_base_balance * loss_base_balance
         return {
             "loss_dna":          loss,
             "loss_entropy":      loss_entropy,
@@ -2759,6 +3046,8 @@ class DNACodonHashLoss(nn.Module):
         enable_counterfactual: bool = True,
         outputs_notext: Optional[Dict[str, Any]] = None,
         outputs_notext_view2: Optional[Dict[str, Any]] = None,   # (2026-10-13, T2) caption-free forward of view 2
+        outputs_clean: Optional[Dict[str, Any]] = None,          # (2026-11-17, stage V8) extra canonical clean forward
+        rows: Optional[torch.Tensor] = None,                     # (2026-11-17, stage V8) trainset positions of the batch
     ) -> Dict[str, torch.Tensor]:
         # ---- pull required tensors from the model output dict ------------
         u                            = outputs.get("continuous_code")          # [B, 18, 4]
@@ -2820,11 +3109,20 @@ class DNACodonHashLoss(nn.Module):
         else:
             loss_hash_hard = u.new_zeros(())
         # codon-side quantization commitment (None-safe)
-        if u_hard is not None:
+        u_bal = outputs.get("dna_hash_code_balanced") if self.codon_bihalf == "codeword" else None   # (2026-11-18, V8 BHC)
+        if u_bal is not None:
+            loss_quant = self._loss_quant(u, u_bal)
+        elif u_hard is not None:
             loss_quant = self._loss_quant(u, u_hard)
         else:
             loss_quant = u.new_zeros(())
-        loss_vq     = self._loss_vq(z, q)
+        z_vq = z
+        if self.u2_sphere_local:
+            z_vq = outputs.get("quantizer_input")
+            if z_vq is None or tuple(z_vq.shape) != tuple(q.shape):
+                raise ValueError("[U2S] --u2_sphere_local needs the model's 'quantizer_input' output with the shape of "
+                                 "'quantized_tokens_raw' (the token the quantiser consumed)")
+        loss_vq     = self._loss_vq(z_vq, q)
         loss_anchor = self._loss_anchor(
             text_part_tokens, local_codebook_mean_anchors, ref=u,
         )
@@ -2895,7 +3193,16 @@ class DNACodonHashLoss(nn.Module):
         #       compositional claim that each codebook encodes a distinct
         #       semantic part. R must be divisible by M (= num_codebooks).
         lam_th_nt = float(getattr(self, "lambda_text_hash_ntxent", 0.0))
-        if text_cc is not None and lam_th_nt > 0.0:
+        text_hash_clean_discriminative = u.new_zeros(())     # (2026-11-19, TXD / TXS) monitoring
+        if lam_th_nt > 0.0 and self.text_hash_ntxent_view == "clean":
+            # the term moves to the clean forward (replaces, never adds); validation calls have no clean forward -> 0
+            if outputs_clean is not None and rows is not None:
+                loss_text_hash_ntxent_add, text_hash_clean_discriminative = self._loss_text_hash_clean(outputs_clean, rows)
+            elif (outputs_clean is None) != (rows is None):
+                raise RuntimeError("--text_hash_ntxent_view clean needs BOTH the clean forward and the batch rows (or neither)")
+            else:
+                loss_text_hash_ntxent_add = u.new_zeros(())
+        elif text_cc is not None and lam_th_nt > 0.0:
             tau = max(float(getattr(self, "text_hash_ntxent_temperature", 0.07)), 1e-6)
             th_mode = str(getattr(self, "text_hash_ntxent_mode", "global"))
             B = text_cc.shape[0]
@@ -3155,6 +3462,16 @@ class DNACodonHashLoss(nn.Module):
             q_v = outputs.get("quantized_tokens_raw")         # [B, M, D]  visual quantized (sg target for text)
             t_v = outputs.get("text_part_tokens")             # [B, M, D]  text encoder output (post text_adapter)
             q_t = outputs.get("text_quantized_tokens")        # [B, M, D]  text quantized (sg target for visual)
+            if self.u2_sphere_local:
+                # (2026-11-14, U2S) both directions compare the tokens the quantisers consumed with the codewords.
+                z_v = outputs.get("quantizer_input")
+                if z_v is None:
+                    raise ValueError("[U2S] --u2_sphere_local needs the model's 'quantizer_input' output")
+                if t_v is not None:
+                    t_v = outputs.get("codeword_text_tokens")
+                    if t_v is None:
+                        raise ValueError("[U2S] --u2_sphere_local needs the model's 'codeword_text_tokens' output "
+                                         "whenever 'text_part_tokens' is present")
             # v176: optionally skip cb0 (C_global) — architectural mismatch
             # because C_global uses pooled visual_global (not text-anchored).
             start_m = 1 if self.xmodal_commit_skip_global else 0
@@ -3289,7 +3606,8 @@ class DNACodonHashLoss(nn.Module):
             # (2026-10-14) teacher = the pre-mask plan (default) or the plan the teacher actually
             # pools with, after the routing masks (local_routing_matrix); the student stays pre-mask.
             _pt = outputs.get("routing_matrix_premask") if self.plan_distill_target == "premask" \
-                else outputs.get("local_routing_matrix")
+                else (outputs.get("routing_matrix_with_null") if outputs.get("routing_matrix_with_null") is not None   # (2026-11-19, R6)
+                      else outputs.get("local_routing_matrix"))
             if _ps is not None and _pt is not None:
                 if tuple(_ps.shape) != tuple(_pt.shape):
                     raise ValueError(
@@ -3484,6 +3802,7 @@ class DNACodonHashLoss(nn.Module):
         # hash (paired-augmented; None-safe). Activates only when the
         # corresponding lambdas are >0 and the trainer forwarded a second
         # augmented view via `outputs_view2`.
+        caption_relation_excluded = u.new_zeros(())          # (2026-11-18, V8 RLX) monitoring
         loss_cibhash_ntxent_v = u.new_zeros(())
         loss_cibhash_kl_v     = u.new_zeros(())
         if outputs_view2 is not None and (
@@ -3504,6 +3823,14 @@ class DNACodonHashLoss(nn.Module):
                 float(getattr(self, "cibhash_dynamic_tau_alpha", 0.0))
                 if getattr(self, "cibhash_dynamic_tau", False) else 0.0
             )
+            # (2026-11-18, stage V8 arm RLX) relation positives of the batch rows, removed from the instance denominator
+            _excl = None
+            if self.caption_relation_exclude == "positive" and rows is not None:
+                if self._caption_relation is None or not self._caption_relation.bound:
+                    raise RuntimeError("--caption_relation_exclude positive: the caption relation is not bound to the training rows")
+                _excl = [torch.as_tensor(np.asarray(p)).bool() for p, _ in self._caption_relation.masks(rows.detach().cpu().numpy())]
+                _nb = int(rows.numel())
+                caption_relation_excluded = u.new_tensor(sum(float(p.sum()) for p in _excl) / (len(_excl) * max(_nb * (_nb - 1), 1)))
             # (2026-10-13, T2) the per-slot contrastive on a pair of forwards; the dynamic-tau
             # caption features (_ttp_raw) and the axis_soft text come from the caption path.
             def _cibhash_pair(_o1, _o2):
@@ -3514,12 +3841,21 @@ class DNACodonHashLoss(nn.Module):
                     # v150: NtXent on pre-VQ semantic_visual_tokens [B, M, D].
                     # Optional projection heads isolate this dominant instance
                     # objective from the semantic VQ/DNA representation.
-                    sv_v1 = _o1.get("cibhash_visual_tokens")
-                    sv_v2 = _o2.get("cibhash_visual_tokens")
-                    if sv_v1 is None:
-                        sv_v1 = _o1.get("semantic_visual_tokens")
-                    if sv_v2 is None:
-                        sv_v2 = _o2.get("semantic_visual_tokens")
+                    if self.cibhash_visual_token_stage == "quantized":
+                        # (2026-11-17, stage V8 arm CWQ) contrast the codewords: the STE-quantised
+                        # slot tokens of both forwards (value = codeword, gradient to the pre-VQ token).
+                        sv_v1 = _o1.get("quantized_tokens")
+                        sv_v2 = _o2.get("quantized_tokens")
+                        if sv_v1 is None or sv_v2 is None:
+                            raise ValueError("--cibhash_visual_token_stage quantized needs 'quantized_tokens' "
+                                             "(the STE-quantised slot tokens) from both forwards")
+                    else:
+                        sv_v1 = _o1.get("cibhash_visual_tokens")
+                        sv_v2 = _o2.get("cibhash_visual_tokens")
+                        if sv_v1 is None:
+                            sv_v1 = _o1.get("semantic_visual_tokens")
+                        if sv_v2 is None:
+                            sv_v2 = _o2.get("semantic_visual_tokens")
                     if sv_v1 is not None and sv_v2 is not None:
                         _axis_text = _queue = None
                         if self.cibhash_local_target == "axis_soft":
@@ -3538,6 +3874,7 @@ class DNACodonHashLoss(nn.Module):
                             axis_text=_axis_text,
                             queue=_queue,
                             slot_negatives=self.cibhash_slot_negatives,
+                            exclude_pos=_excl,
                         )
                         if self.cibhash_local_queue > 0 and _axis_text is not None and self.training:
                             self._enqueue(F.normalize(sv_v1.detach().float(), dim=-1), _axis_text)
@@ -3613,6 +3950,7 @@ class DNACodonHashLoss(nn.Module):
                     codebook_active_mask=_src.get("codebook_active_mask"),
                     share_feats=(outputs.get("text_part_transformed") if self.text_code_kl_share > 0.0 else None),
                     share_mask=(outputs.get("has_text_mask") if self.text_code_kl_share > 0.0 else None),
+                    **self._u2_fixed_target(outputs),
                 )
 
         # v172: per-patch routing supervision via text similarity.
@@ -3826,6 +4164,45 @@ class DNACodonHashLoss(nn.Module):
             + self.lambda_text_preq_contrastive     * loss_text_preq_contrastive
             + self.lambda_text_visual_hash_contrastive * loss_text_visual_hash_contrastive
         )
+        # (2026-11-17, stage V8 A / B / C) caption-relation term on the clean forward; training batches only.
+        loss_caption_relation = u.new_zeros(())
+        caption_relation_coverage = u.new_zeros(())
+        if self.lambda_caption_relation > 0.0 and outputs_clean is not None and rows is not None:
+            if self._caption_relation is None or not self._caption_relation.bound:
+                raise RuntimeError("the caption relation is not bound to the training rows (bind_caption_relation)")
+            _rel = self._caption_relation.masks(rows.detach().cpu().numpy())
+            _tok = self._caption_relation_tokens(outputs_clean)
+            _rm = [(torch.as_tensor(p, device=_tok.device), torch.as_tensor(n, device=_tok.device)) for p, n in _rel]
+            if self.caption_relation_stage == "codon":          # (2026-11-18, CIR) expected-Hamming similarity on codon probabilities
+                loss_caption_relation, _cov = self._loss_caption_relation(_tok, _rm, self.cibhash_temperature, similarity="eh")
+            else:
+                loss_caption_relation, _cov = self._loss_caption_relation(_tok, _rm, self.cibhash_temperature)
+            caption_relation_coverage = _cov.mean()
+            total = total + self.lambda_caption_relation * loss_caption_relation
+            if not self._caption_relation_reported:
+                self._caption_relation_reported = True
+                _B = int(rows.numel()); _off = float(_B * (_B - 1))
+                print("[caption_relation] first training batch: stage " + self.caption_relation_stage
+                      + (f" (similarity -EH / {self.cibhash_temperature / 2.0:g}, tokens {tuple(_tok.shape)})" if self.caption_relation_stage == "codon" else "")
+                      + "; per local axis pos / neg / unknown pair fraction and anchor coverage: "
+                      + "; ".join(f"{float(p.sum()) / _off:.3f} / {float(n.sum()) / _off:.3f} / {1 - float(p.sum() + n.sum()) / _off:.3f} cov {float(c):.2f}"
+                                  for (p, n), c in zip(_rm, _cov)), flush=True)
+        elif self.lambda_caption_relation > 0.0 and (outputs_clean is None) != (rows is None):
+            raise RuntimeError("the caption-relation term needs BOTH the clean forward and the batch rows (or neither)")
+        # (2026-11-23, stage V8 R7 arm SDC) per-slot patch-feature reconstruction, computed by the model in each forward.
+        # Training: .5 x (view 1 + view 2); validation: the single forward (the total then is a diagnostic only).
+        # Added only when active (default total unchanged).
+        if self.lambda_slot_recon > 0.0:
+            _sr_fw = [outputs] + ([outputs_view2] if outputs_view2 is not None else [])
+            if any(o.get("slot_recon_loss") is None for o in _sr_fw):
+                raise RuntimeError("--lambda_slot_recon > 0 but a forward carries no 'slot_recon_loss' (model built without the decoder?)")
+            _k = float(len(_sr_fw))
+            loss_slot_recon = sum(o["slot_recon_loss"] for o in _sr_fw) / _k
+            slot_recon_l0 = sum(o["slot_recon_l0"].detach() for o in _sr_fw) / _k
+            slot_recon_active = sum(o["slot_recon_active"].detach() for o in _sr_fw) / _k
+            _sh = [o.get("slot_recon_shuffled") for o in _sr_fw]
+            slot_recon_shuffled = None if any(x is None for x in _sh) else sum(x.detach() for x in _sh) / _k   # None = NA (B < 2)
+            total = total + self.lambda_slot_recon * loss_slot_recon
         # TD (2026-10-07): added only when active so the default total is
         # bit-identical to the legacy sum.
         if self.lambda_path_consistency > 0.0 and outputs_notext is not None:
@@ -4237,4 +4614,20 @@ class DNACodonHashLoss(nn.Module):
         }
         if self.lambda_concept > 0.0:                       # (stage 7) only when it is on
             _ret["loss_concept"] = loss_concept
+        if self.lambda_caption_relation > 0.0:              # (2026-11-17, stage V8) only when it is on
+            _ret["loss_caption_relation"] = loss_caption_relation
+            _ret["caption_relation_coverage"] = caption_relation_coverage
+        if self.codon_bihalf == "codeword":                  # (2026-11-18, stage V8 BHC) monitoring only, no gradient
+            for _k in ("bihalf_changed", "bihalf_maxshare", "bihalf_maxshare_argmax", "bihalf_split_rows"):
+                _v = outputs.get(_k)
+                _ret[_k] = _v.detach() if isinstance(_v, torch.Tensor) else u.new_zeros(())
+        if self.lambda_slot_recon > 0.0:                    # (2026-11-23, stage V8 R7 SDC) only when it is on
+            _ret["loss_slot_recon"] = loss_slot_recon
+            _ret["slot_recon_l0"] = slot_recon_l0
+            _ret["slot_recon_active"] = slot_recon_active
+            _ret["slot_recon_shuffled"] = slot_recon_shuffled   # None when NA; the trainer skips None
+        if self.caption_relation_exclude == "positive":     # (2026-11-18, stage V8 RLX) monitoring only
+            _ret["caption_relation_excluded"] = caption_relation_excluded
+        if self.text_hash_ntxent_view == "clean":           # (2026-11-19, TXD / TXS) monitoring only
+            _ret["text_hash_clean_discriminative"] = text_hash_clean_discriminative
         return _ret

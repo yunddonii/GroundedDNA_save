@@ -658,6 +658,18 @@ class Config():
                  'used only where captions do not route). E >= 1 = two stages: '
                  'from epoch E the student is frozen and EVERY training forward '
                  'routes with it (captions remain loss targets only).')
+        # (2026-12-03, stageRO arm RO) per-slot low-rank readout of the student router. Default 'shared' = unchanged.
+        siglip2_arg.add_argument('--free_router_readout', dest='free_router_readout',
+            choices=['shared', 'per_slot_lowrank'], default='shared',
+            help="(2026-12-03, arm RO) readout of the --free_router student. shared (default) = the unchanged shared "
+                 "value map W_v (identity init). per_slot_lowrank = a_m = q_m + W_o[m] W_c[m] u_m with u_m the "
+                 "attention-pooled LayerNormed keys, W_c [L, r, D], W_o [L, D, r], no W_v; init W_c[m] = U^T, "
+                 "W_o[m] = U for one orthonormal U [D, r] from the student's own generator (identical initial readout matrices across slots). "
+                 "Requires --free_router anchors. A checkpoint of the other readout mode refuses to load.")
+        siglip2_arg.add_argument('--free_router_readout_rank', dest='free_router_readout_rank',
+            type=int, default=192,
+            help='(2026-12-03, arm RO) rank r of --free_router_readout per_slot_lowrank, 1 <= r <= D. Must stay 192 '
+                 '(the default) with the shared readout, where it is unused.')
         # (2026-10-09, Stage S1) routing KEYS from a packed cache. Default = no change.
         siglip2_arg.add_argument('--routing_key_source', dest='routing_key_source',
             choices=['residual', 'packed_residual', 'packed_dense'], default='residual',
@@ -701,6 +713,44 @@ class Config():
                  'the pooled values keep their gradient and every forward value is unchanged. Needs the Sinkhorn router, '
                  '--lambda_wasserstein > 0 and the default pooling (no slot_sequential_residual / per-cb attention '
                  'pool / route_global_text) with --routing_space adapted.')
+        # (2026-11-25, stage BB; docs/research_supervision_20261031/plan_backbone_adaptation_20261125.md v2 section 3)
+        siglip2_arg.add_argument('--clip_vision_suffix', dest='clip_vision_suffix', action='store_true', default=False,
+            help='(2026-11-25, stage BB) the cache holds the CLIP vision layer-10 INPUT (meta visual_input clip_prefix_l10, '
+                 '[N,197,768]); the model runs a separate deep copy of vision blocks 10-11 (module clip_vision_suffix) and '
+                 'rebuilds the packed [residual | dense] tokens itself. The cached global feature (global slot input and '
+                 'siglip_cos target) stays frozen. Needs --routing_key_source packed_residual and --freeze_backbone. '
+                 'Off (default) = unchanged.')
+        siglip2_arg.add_argument('--train_clip_vision_blocks', dest='train_clip_vision_blocks', type=str, default='',
+            choices=['', '10,11'],
+            help='(2026-11-25, stage BB) with --clip_vision_suffix: "10,11" trains both copied blocks (arm VB2); '
+                 '"" (default) keeps them frozen (arm FZ).')
+        siglip2_arg.add_argument('--clip_suffix_lr', dest='clip_suffix_lr', type=float, default=1e-5,
+            help='(2026-11-25, stage BB) learning rate of the trained clip_vision_suffix parameter group (weight decay = '
+                 '--weight_decay). With the cosine scheduler and --lr_eta_min equal to this value the group stays flat.')
+        # (2026-11-25, stage BB D-b; DB_TEXT_CONSUMERS v3.1 sections 3-5) trainable copy of CLIP TEXT blocks 10-11
+        siglip2_arg.add_argument('--clip_text_suffix', dest='clip_text_suffix', action='store_true', default=False,
+            help='(2026-11-25, stage BB D-b) the cache also holds the CLIP TEXT layer-10 input of the slot 1-4 captions (meta '
+                 'text_input clip_text_prefix_l10: text_prefix_l10 [N,4,16,512], mask, eos); the model runs a separate copy of '
+                 'text blocks 10-11 (module clip_text_suffix, causal + key-padding mask) -> the frozen final_layer_norm -> EOS '
+                 'row -> the frozen text_projection, and feeds these LIVE slot 1-4 features ONLY to the caption-anchor / '
+                 'text-code input; temperatures, statistics and targets keep the cached features (detached). Training '
+                 'caption forwards only; deployment never reads text. Needs --clip_vision_suffix. Off (default) = unchanged.')
+        siglip2_arg.add_argument('--train_clip_text_blocks', dest='train_clip_text_blocks', type=str, default='',
+            choices=['', '10,11'],
+            help='(2026-11-25, stage BB D-b) with --clip_text_suffix: "10,11" trains both copied text blocks (arm VTB2); '
+                 '"" (default) keeps them frozen.')
+        siglip2_arg.add_argument('--clip_text_suffix_lr', dest='clip_text_suffix_lr', type=float, default=1e-5,
+            help='(2026-11-25, stage BB D-b) learning rate of the trained clip_text_suffix parameter group (weight decay = '
+                 '--weight_decay); flat with the cosine scheduler when --lr_eta_min equals it.')
+        siglip2_arg.add_argument('--routing_pool_mode', dest='routing_pool_mode', type=str, default='soft',
+            choices=['soft', 'hard_top1'],
+            help='(2026-11-23, stage V8 R7 arm HPL) how the local slots pool the patches. soft (default) = unchanged: '
+                 'plan-weighted mean. hard_top1 = hard pooling + empty-slot soft fallback: each patch gives its whole '
+                 'post-mask row mass to its top slot of this forward\'s plan (first index on ties; zero-mass rows give '
+                 'nothing); a slot that receives no patch keeps the soft token for that image. Straight-through surrogate '
+                 'gradient to the plan (forward hard, dW/dP = I). Only the pooling weights change: the plan, the Wasserstein '
+                 'term, the mask and the distillation targets are untouched. Same operation in training, validation and '
+                 'extraction. Needs the Sinkhorn router and the default pooling.')
         siglip2_arg.add_argument('--routing_sparse_ot_gamma_per_eps', dest='routing_sparse_ot_gamma_per_eps',
             type=float, default=None,
             help='(2026-10-29, stage V6 addendum SOT) the plan used downstream (slot pooling, the Wasserstein term, the '
@@ -711,6 +761,16 @@ class Config():
                  '(the student side of plan distillation). Needs the Sinkhorn router, --sinkhorn_lambda_b, '
                  '--no_routing_adaptive_topp and no other routing mask or visual-mask marginal, no null centroid, no '
                  '--routing_hard; gamma at the smallest epsilon >= 1. None (default) = off.')
+        siglip2_arg.add_argument('--routing_sparse_ot_teacher_only', dest='routing_sparse_ot_teacher_only',
+            action='store_true', default=False,
+            help='(2026-12-03, stageRO arm TSOT) apply --routing_sparse_ot_gamma_per_eps ONLY in caption-routed router '
+                 'calls (training forwards whose routing_mode is text): there the quadratic UOT plan replaces the '
+                 'confidence-adaptive top-p mask (pooling, the Wasserstein term, the postmask distillation target). Every '
+                 'caption-free call (the student call, codebook-mean / student-anchor routing, validation, extraction, '
+                 'deployment) keeps the entropic plan + top-p mask exactly. Requires --routing_sparse_ot_gamma_per_eps '
+                 'and an active --routing_adaptive_topp (so NOT --no_routing_adaptive_topp, the SOT-everywhere setting) and '
+                 '--plan_distill_target postmask. '
+                 'Off (default) = unchanged.')
         siglip2_arg.add_argument('--routing_perplexity_topk',
             dest='routing_perplexity_topk', action='store_true', default=False,
             help='v84a: per-patch top-k routing where k = ceil(M^H_norm). '
@@ -718,6 +778,20 @@ class Config():
                  'confident patches (H≈0) get k=1 (hard routing), uniform '
                  'patches (H=log M) get k=M (dense). Zero hyperparameters. '
                  'Mutually exclusive with --routing_adaptive_topp.')
+        siglip2_arg.add_argument('--routing_entropy_adaptive_topk',
+            dest='routing_entropy_adaptive_topk', action='store_true', default=False,
+            help='(2026-12-09, stage TK) entropy-adaptive top-k routing mask: per patch row, '
+                 'k = clamp(floor(exp(H) + .5), 1, M) with H the entropy of the row-normalized plan; keep the k largest slots '
+                 '(ties -> lower slot index) and keep the row mass. A more concentrated patch never keeps more slots. '
+                 'It replaces the confidence-adaptive top-p mask: needs --no_routing_adaptive_topp when --routing_adaptive_topp '
+                 'is given, and refuses every other routing mask and sparse OT. Off (default) = unchanged.')
+        siglip2_arg.add_argument('--routing_adaptive_topp_full_range',
+            dest='routing_adaptive_topp_full_range', action='store_true', default=False,
+            help='(2026-12-09, stage TR) confidence-adaptive top-p mask with the max-probability signal divided by its range: '
+                 's = (1 - q_max) / (1 - 1/M) in [0, 1], tau = tau_min + s (tau_max - tau_min), so a one-hot row gets tau_min '
+                 'and a uniform row gets tau_max (without it, s <= 1 - 1/M and tau never reaches tau_max). Needs the active '
+                 'mask (--routing_adaptive_topp, no --no_routing_adaptive_topp), --router_type sinkhorn and the max-probability '
+                 'signal (not --routing_adaptive_topp_entropy). Off (default) = unchanged.')
         siglip2_arg.add_argument('--routing_codebook_choice',
             dest='routing_codebook_choice', action='store_true', default=False,
             help='v85: after patch-wise routing masks, let each codebook '
@@ -987,6 +1061,22 @@ class Config():
                  "caption-routed training tokens, exactly as before. 'notext' = a no-grad caption-free prepass of the same "
                  "view before each caption-routed training forward supplies the local slots' tokens at the same update "
                  "point; the global slot, the teacher's read and every loss are unchanged.")
+        siglip2_arg.add_argument('--u2_local_codebook_npz', dest='u2_local_codebook_npz',
+            type=str, default=None,
+            help="(2026-11-13, stage V7 U2) rigid text-anchored LOCAL codebooks. Path to an npz with E [M-1, K, P] (centred, "
+                 "row-normalised caption centroids of the local axes, opt_train captions only) and tmean [M-1, P]. Local bank m "
+                 "becomes E_m Q_m^T with Q_m (D x P, orthonormal columns, orthogonal parametrisation, the only trainable part; "
+                 "scale 1, no offset); bank 0 stays the EMA bank. EMA write and dead-code revival touch bank 0 only. "
+                 "None (default) = the EMA codebook for every bank, exactly as before.")
+        siglip2_arg.add_argument('--u2_q_seed', dest='u2_q_seed',
+            type=int, default=2026,
+            help='(2026-11-13, U2) seed of the initial Q_m (drawn inside a forked CPU RNG, so the global RNG stream is unchanged).')
+        siglip2_arg.add_argument('--u2_sphere_local', dest='u2_sphere_local', action='store_true', default=False,
+            help="(2026-11-14, stage V7 U2S) spherical local quantisation; requires --u2_local_codebook_npz. With s = sqrt(d_model): "
+                 "local bank m = s * E_m Q_m^T, and the token each quantiser consumes on a local slot (image and text) is "
+                 "u = s * z / max(|z|, 1e-6). The VQ codebook / commitment terms and both xmodal_commit directions read these "
+                 "consumed inputs (outputs 'quantizer_input' / 'codeword_text_tokens'); semantic_visual_tokens and "
+                 "text_part_tokens stay raw for every other consumer. Slot 0 and its EMA bank are untouched. Off = unchanged.")
         siglip2_arg.add_argument('--codebook_ema_eps', dest='codebook_ema_eps',
             type=float, default=1e-5,
             help='Laplace-smoothed denominator for EMA codebook normalization.')
@@ -1039,6 +1129,14 @@ class Config():
         # with its column marginal left FREE (tau_b = 0 for that column) and
         # excluded from the slot mass budget, so it only takes mass that
         # patches actually prefer to give it.
+        # (2026-11-19, stage V8 R6 NUL / NULG; stageV8/DESIGN_R6_NULL_GLOBAL.md, revised design C2)
+        siglip2_arg.add_argument('--routing_dustbin_kappa', dest='routing_dustbin_kappa', type=float, default=None,
+            help='(R6) dustbin column in every Sinkhorn router call (teacher, student, deployment): patch n may send mass to it only '
+                 'if its best local cost to the image-only student anchors exceeds mean + kappa * std over the image (detached; '
+                 'the same eligibility and cost for every call of the image); free column marginal. None (default) = off.')
+        siglip2_arg.add_argument('--null_to_global', dest='null_to_global', action='store_true', default=False,
+            help='(R6 NULG) global token g\' = (1 - w) g + w z_null, z_null = dustbin-weighted pool of the local value tokens, '
+                 'w = dustbin share of the plan mass (w = 0 -> g exactly). Needs --routing_dustbin_kappa.')
         siglip2_arg.add_argument('--null_free_marginal', dest='null_free_marginal',
             action='store_true', default=False,
             help='(a-2) leave the null column of the Sinkhorn plan unconstrained.')
@@ -2146,6 +2244,13 @@ class Config():
             dest='text_code_kl_share_tau', type=float, default=0.0,
             help="K1' (2026-10-12): softmax temperature on the caption-feature "
                  'cosine between batch rows (required > 0 when share > 0).')
+        # (2026-12-08, stage EK BU0TKE) geometry of the text_code_kl logits. 'euclidean':
+        # logit_k = -||z - c_k||^2 / (2 tau sg(||z||) sg(s_m)), s_m = rms norm of the active codewords
+        # of codebook m; its argmax is the quantizer's Euclidean argmin. 'cosine' (default) = unchanged.
+        loss_arg.add_argument('--text_code_kl_geometry',
+            dest='text_code_kl_geometry', type=str, default='cosine', choices=['cosine', 'euclidean'],
+            help='Stage EK (2026-12-08): cosine (default, unchanged) or euclidean (scaled negative squared '
+                 'distance; mode = the Euclidean quantizer codeword).')
         loss_arg.add_argument('--lambda_plan_distill',
             dest='lambda_plan_distill', type=float, default=0.0,
             help='Stage PD (2026-10-13): weight of KL(caption-routed transport '
@@ -2179,6 +2284,15 @@ class Config():
                  'the axis-centred anchors the router used in this forward, detached; reaches '
                  'ONLY the --free_router student. Active while captions route (stage 1). '
                  'Requires --free_router anchors and --lambda_plan_distill > 0.')
+        loss_arg.add_argument('--text_code_kl_target',
+            dest='text_code_kl_target', type=str, default='own_text', choices=['own_text', 'caption_centroid'],
+            help="(2026-11-13, stage V7 U2-T+) target distribution of text_code_kl on the local slots. 'own_text' (default) = "
+                 "softmax(cos(text token, codeword) / tau_t), exactly as before. 'caption_centroid' = softmax(cos(caption - "
+                 "tmean, E_m) / tau) in the fixed centred CLIP caption space of --u2_local_codebook_npz (no trainable module "
+                 "involved); rows without a caption get zero weight. Requires --u2_local_codebook_npz.")
+        loss_arg.add_argument('--text_code_kl_target_tau',
+            dest='text_code_kl_target_tau', type=float, default=None,
+            help="(2026-11-13, U2-T+) temperature of the 'caption_centroid' target; None = --text_code_kl_tau_t.")
         loss_arg.add_argument('--text_code_kl_path',
             dest='text_code_kl_path', type=str, default='text',
             choices=['text', 'notext'],
@@ -2312,8 +2426,15 @@ class Config():
                                 'segment instead of only the whole hash.')
         # v176: skip cb0 (C_global) from text_hash_ntxent per_codebook.
         # Only valid in per_codebook mode. Global mode ignores this flag.
+        loss_arg.add_argument('--text_hash_ntxent_view', dest='text_hash_ntxent_view', type=str, default='aug', choices=['aug', 'clean'],
+            help='(2026-11-19, stage V8 TXD / TXS) forward the local per_codebook text-DNA NT-Xent reads: aug = augmented view 1 '
+                 '(unchanged); clean = the extra caption-routed clean forward (no EMA write), own-caption validity from '
+                 '--caption_relation_npz, invalid anchors 0 (sum / (8B)); training batches only. Replaces the term, never adds.')
+        loss_arg.add_argument('--text_hash_relation_alpha', dest='text_hash_relation_alpha', type=float, default=0.5,
+            help='(2026-11-19, TXS) with --text_hash_ntxent_target relation: target mass on the relation positives (the own caption '
+                 'keeps 1 - alpha); rows without a positive keep the own caption only.')
         loss_arg.add_argument('--text_hash_ntxent_target', dest='text_hash_ntxent_target',
-            type=str, default='instance', choices=['instance', 'axis_soft'],
+            type=str, default='instance', choices=['instance', 'axis_soft', 'relation'],
             help='(stage 9) target of the per_codebook text-hash InfoNCE on the LOCAL codons: '
                  'instance = own caption only (unchanged); axis_soft = soft target over the '
                  'batch, softmax(cos of per-axis-centred axis-m captions / tau), so slot m\'s '
@@ -2385,6 +2506,11 @@ class Config():
                  "shows mean per-position entropy 0.745 (severe G/T bias). "
                  "Larger eta enforces uniform A/C/G/T usage more strongly. "
                  "Try 1.0 (default), 5.0, 10.0.")
+        # (2026-12-08, stage EK BU0DE0) weight of the per-position entropy half inside loss_dna:
+        # loss_dna = w * loss_entropy + eta * loss_base_balance. 1.0 (default) keeps the existing expression.
+        loss_arg.add_argument('--dna_entropy_weight',  type=float, default=1.0,
+            help="Stage EK (2026-12-08): weight of loss_entropy inside loss_dna. 1.0 (default) = unchanged; "
+                 "0.0 removes the entropy half and keeps eta x base balance.")
         loss_arg.add_argument('--lambda_vq',           type=float, default=0.25)
         loss_arg.add_argument('--lambda_quant',        type=float, default=0.05)
         # ---------- v119: CIBHash-style per-codebook hash supervision ---------
@@ -2478,6 +2604,62 @@ class Config():
                  '[B, M, D] from the router (D-dim continuous, full cosine '
                  'granularity). KL term is implicitly disabled in visual_token '
                  'mode (Bernoulli KL undefined on continuous vectors).')
+        loss_arg.add_argument('--cibhash_visual_token_stage',
+            dest='cibhash_visual_token_stage', type=str, default='prevq',
+            choices=['prevq', 'quantized'],
+            help='(2026-11-17, stage V8 arm CWQ) which slot tokens the visual_token NT-Xent reads. '
+                 'prevq (default, unchanged): the pre-VQ semantic_visual_tokens (or the projection-head '
+                 'tokens). quantized: the STE-quantised slot tokens (forward value = the codeword chosen '
+                 'for each slot, gradient to the pre-VQ token), so the contrast is between codewords. '
+                 'Needs --cibhash_ntxent_source visual_token and --lambda_cibhash_ntxent > 0; refused with '
+                 '--cibhash_visual_projection_head, --cibhash_local_queue > 0 and --vq_bypass_epochs > 0.')
+        # (2026-11-18, stage V8 round 3, arm RLX) relation positives leave the instance NT-Xent denominator.
+        loss_arg.add_argument('--caption_relation_exclude', dest='caption_relation_exclude', type=str, default='none',
+            choices=['none', 'positive'],
+            help='(2026-11-18, stage V8 arm RLX) none (default, unchanged). positive: in the per-slot instance NT-Xent of the two '
+                 'augmented views, for each local slot m the image pairs that the caption-relation table marks POSITIVE on '
+                 'axis m (the pairs the caption-relation term pulls together) are removed from the denominator in both views '
+                 '(logit -1e9, as in FNE-LEO); the augmentation partner and the global slot are unchanged; training batches '
+                 'only (rows given). Needs --lambda_caption_relation > 0 (the bound table), --cibhash_ntxent_source '
+                 'visual_token, --lambda_cibhash_ntxent > 0, --cibhash_local_target instance, no slot negatives, no local queue.')
+        # (2026-11-18, stage V8 round 3, arm BHC) Bi-half-style balanced base assignment at the codeword level.
+        loss_arg.add_argument('--codon_bihalf', dest='codon_bihalf', type=str, default='off',
+            choices=['off', 'codeword'],
+            help='(2026-11-18, stage V8 arm BHC; adapted from Bi-half Net, Li & van Gemert, AAAI 2021) off (default, '
+                 'unchanged). codeword: on every TRAINING forward, for each slot and codon position, the codewords present '
+                 'in the mini-batch (row mass = number of images using each) are transported to the four bases with equal '
+                 'column mass (exact EMD, cost 1 - p_head(base), i.e. Bi-half eq. 7 for one-hot targets); each codeword '
+                 'takes the base holding the largest share of its row, so one codeword gets one base. This balanced '
+                 'one-hot replaces the argmax one-hot as the straight-through training code and as the target of the '
+                 'codon commitment term lambda_quant * MSE(p, target) (an application of the form of the pull term of '
+                 'Bi-half eq. 9 to the head probabilities p: gradient 2 lambda_quant (p - target) / numel in p, reaching the '
+                 'logits through the softmax Jacobian; no active term of the CURRENT recipe reads the straight-through code). '
+                 'Evaluation and extraction keep the head argmax. Needs --lambda_quant > 0, '
+                 '--disable_global_gate, codon_residual_gamma 0, --codon_input_source quantized and Gumbel off.')
+        # (2026-11-23, stage V8 R7 arm SDC) per-slot patch-feature reconstruction (training-only decoder).
+        loss_arg.add_argument('--lambda_slot_recon', dest='lambda_slot_recon', type=float, default=0.0,
+            help='(stage V8 R7 SDC) weight of the per-slot patch-feature reconstruction: a shared four-layer MLP decoder '
+                 '(pre-VQ local slot token + slot embedding + positional encoding -> patch feature) reconstructs the frozen '
+                 'cached patch tokens (unit direction, standardised per feature over the batch) of the patches each local '
+                 'slot pooled (the forward\'s pooling weights, no gradient). Training: mean of the two augmented forwards; '
+                 'validation: the single forward (diagnostic). The decoder is not used to make codes. 0 (default) = off, '
+                 'no module. The SDC arm pairs it with --cibhash_local_target none --cibhash_ntxent_slot_norm all.')
+        # (2026-11-17, stage V8 arms A / B / C) caption-relation SupCon term on an EXTRA canonical clean forward.
+        loss_arg.add_argument('--lambda_caption_relation', dest='lambda_caption_relation', type=float, default=0.0,
+            help='(stage V8 A / B / C) weight of a SupCon term on the local slots 1-4 of an extra caption-routed forward of the '
+                 'canonical clean view (no EMA write). Positives = caption-relation positives between different training '
+                 'images, denominator = positives + relation negatives; unknown pairs leave numerator and denominator; '
+                 'anchors without a positive are skipped. 0 (default) = off, no extra forward.')
+        loss_arg.add_argument('--caption_relation_npz', dest='caption_relation_npz', type=str, default=None,
+            help='(stage V8) relation table (stagePCM/relation/pcm_rel_<dataset>.npz + .json, opt_train captions only).')
+        loss_arg.add_argument('--caption_relation_stage', dest='caption_relation_stage', type=str, default='prevq',
+            choices=['prevq', 'quantized', 'bridge', 'codon'],
+            help='(stage V8) tokens the caption-relation term reads on the clean forward: prevq = pre-VQ slot tokens (A); '
+                 'quantized = STE tokens z + sg(q - z), forward = codeword, gradient to z only (B); bridge = q + z - sg(z), '
+                 'forward = codeword, unit gradient to the selected codeword and to z; needs --codebook_update gradient (C); '
+                 '(2026-11-18, CIR) codon = the local codon probabilities continuous_codes_per_codebook[:, 1:] [B, 4, 3, 4] '
+                 '(softmax before argmax), similarity s = -EH / (T / 2) with EH_ij = (1/3) sum_l (1 - sum_b p_ilb p_jlb) '
+                 '(expected normalised Hamming; T / 2 makes the logit span of EH in [0, 1] equal to that of cosine in [-1, 1]).')
         loss_arg.add_argument('--cibhash_visual_token_bit_kl',
             dest='cibhash_visual_token_bit_kl',
             action='store_true', default=False,
@@ -2507,6 +2689,21 @@ class Config():
                  'prototype InfoNCE loss but does NOT bottleneck codon '
                  'output. Use with --lambda_vq 0 --lambda_quant 0 '
                  '--lambda_anchor 0 --lambda_bu 0.')
+        # (2026-11-29, stage T2CT) top-2 codeword mix as the codon-head input of the local slots.
+        loss_arg.add_argument('--codon_input_mix',
+            dest='codon_input_mix', type=str, default='top1',
+            choices=['top1', 'top2_weighted'],
+            help='(2026-11-29, stage T2CT) top1 (default, unchanged): every codon head reads the STE token of its nearest '
+                 'codeword. top2_weighted: the codon heads of the local slots 1-4 read z + sg(w1 C[k1] + w2 C[k2] - z), '
+                 'with k1 / k2 the two nearest active codewords (stable order, k1 = the assigned index), d the Euclidean '
+                 'distances, w1 = d2 / (d1 + d2) (1 when d1 = d2 = 0; a row with < 2 finite active codewords is refused), w2 = 1 - w1, weights without '
+                 'gradient. Computed inside the quantiser on the codebooks of the same call, before the EMA write. The '
+                 'global slot, the assignment, the EMA statistics and every other consumer of the quantised tokens stay '
+                 'top-1. Applied on every forward (training views, validation, extraction) and to the text-DNA codon '
+                 'input. Needs --disable_global_gate, --codon_input_source quantized, codon_residual_gamma 0, Gumbel off, '
+                 'the shared linear codon head (no hidden layer, chunk LayerNorm, text anchor, tree / per-position / '
+                 'full-linear variant, BiHalf), euclidean EMA quantisation without --mm_ema. Flag on only: log columns '
+                 'codon_mix_{img,txt}_{w1,changed}_s1..s4 (mean over the rows observed on view 1 / the validation forward).')
         loss_arg.add_argument('--lambda_proto_cluster',
             dest='lambda_proto_cluster', type=float, default=0.0,
             help='v138: weight for paired-view prototype-cluster InfoNCE. '

@@ -94,6 +94,43 @@ def _log_sinkhorn(
     return log_u.unsqueeze(-1) + log_K + log_v.unsqueeze(1)
 
 
+def entropy_adaptive_topk_mask(
+    P: torch.Tensor,
+    target_row_sum: torch.Tensor,
+    mass_floor: float = 1e-12,
+) -> tuple:
+    """(2026-12-09, stage TK) Entropy-adaptive top-k mask per patch row (contract v1, review_20261207/topp_fix_design.md).
+
+    For each row P_n over the M slots: r_n = sum_m P_nm; rows with r_n <= mass_floor are returned unchanged (k reported as 0).
+    Otherwise q_n = P_n / r_n, H_n = -sum q log q (0 log 0 = 0), k_n = clamp(floor(exp(H_n) + .5), 1, M) (round half up of the
+    perplexity), the k_n largest entries are kept (ties -> the lower slot index: stable descending sort), and the kept entries are
+    rescaled so the row keeps target_row_sum (undetached, exactly as the other routing masks). k is non-decreasing in H, so a more
+    concentrated row (lower entropy) never keeps more slots than a less concentrated one. Non-finite or negative input raises.
+    Shapes: P [..., M], target_row_sum [..., 1] -> (P_masked [..., M], k [...] long)."""
+    if not bool(torch.isfinite(P).all()):
+        raise ValueError("entropy_adaptive_topk: non-finite routing plan")
+    if bool((P < 0).any()):
+        raise ValueError("entropy_adaptive_topk: negative routing plan entry")
+    M = P.shape[-1]
+    r = P.sum(dim=-1, keepdim=True)                                            # [..., 1]
+    live = r > mass_floor                                                      # [..., 1]
+    q = (P / r.clamp_min(mass_floor)).float()                                  # [..., M]
+    ent = -(q * q.clamp_min(1e-12).log()).sum(dim=-1)                          # [...]
+    k = torch.floor(torch.exp(ent) + 0.5).clamp(1, M).long()                   # [...]
+    _, idx = torch.sort(q, dim=-1, descending=True, stable=True)               # [..., M]
+    rank = torch.arange(M, device=P.device).view(*([1] * (P.dim() - 1)), M)
+    keep_sorted = rank < k.unsqueeze(-1)                                       # [..., M]
+    keep = torch.zeros_like(P, dtype=torch.bool).scatter_(-1, idx, keep_sorted)
+    P_masked = P * keep.to(P.dtype)
+    # (supervision groundeddna-20, 12-09) divide a live row by its actual retained mass (> 0: the row's largest entry >= r/M is always
+    # kept); a clamp at 1e-12 would under-scale a live row whose retained mass is below 1e-12. Non-live rows get 1 (never 0/0).
+    kept = P_masked.sum(dim=-1, keepdim=True)
+    row_sum = torch.where(live, kept, torch.ones_like(kept))
+    P_new = torch.where(live, P_masked / row_sum * target_row_sum, P)
+    k = torch.where(live.squeeze(-1), k, torch.zeros_like(k))
+    return P_new, k
+
+
 class SemanticSinkhornRouter(nn.Module):
     """Soft balanced router using Sinkhorn OT (text-centroid similarity).
 
@@ -147,7 +184,30 @@ class SemanticSinkhornRouter(nn.Module):
         part_marginal:    Optional[torch.Tensor] = None,  # [B, M] (a-1)
         free_part_mask:   Optional[torch.Tensor] = None,  # [M] bool (a-2)
         sparse_ot_gamma:  Optional[float] = None,         # (2026-10-29, addendum SOT)
+        dustbin:          Optional[tuple] = None,         # (2026-11-19, R6 NUL / NULG) (c_null [B], eligible [B, N] bool)
+        entropy_adaptive_topk: bool = False,              # (2026-12-09, stage TK) replaces the routing mask (block 4f')
+        adaptive_topp_full_range: bool = False,           # (2026-12-09, stage TR) block 4e signal on [0, 1]
     ) -> Dict[str, torch.Tensor]:
+        # (2026-12-09, stage TR) the full-range signal only modifies the max-probability signal of the block-4e window
+        if adaptive_topp_full_range:
+            if adaptive_topp_min is None or adaptive_topp_max is None:
+                raise ValueError("adaptive_topp_full_range needs the adaptive top-p window (adaptive_topp_min / _max)")
+            if not 0.0 < float(adaptive_topp_min) <= float(adaptive_topp_max) < 1.0:
+                raise ValueError(f"adaptive_topp_full_range needs 0 < adaptive_topp_min <= adaptive_topp_max < 1 "
+                                 f"(got {adaptive_topp_min}, {adaptive_topp_max}); the window would be ignored")
+            if adaptive_topp_use_entropy:
+                raise ValueError("adaptive_topp_full_range applies to the max-probability signal; the entropy signal "
+                                 "is already on [0, 1]")
+        # (2026-12-09, stage TK) the entropy-adaptive top-k mask is the only routing mask of its call
+        if entropy_adaptive_topk:
+            _eatk_bad = [n for n, v in (("topk_per_patch", topk_per_patch), ("topp_per_patch", topp_per_patch),
+                                        ("ambiguity_topk_threshold", ambiguity_topk_threshold),
+                                        ("adaptive_topp_min", adaptive_topp_min), ("adaptive_topp_max", adaptive_topp_max),
+                                        ("codebook_choice_capacity", codebook_choice_capacity),
+                                        ("sparse_ot_gamma", sparse_ot_gamma), ("dustbin", dustbin)) if v is not None]
+            _eatk_bad += [n for n, v in (("perplexity_topk", perplexity_topk),) if v]
+            if _eatk_bad:
+                raise ValueError("entropy_adaptive_topk does not combine with " + ", ".join(_eatk_bad))
         # ---- shape sanity ------------------------------------------------
         B, N, D = visual_tokens.shape
         Bt, M, Dt = text_part_tokens.shape
@@ -303,6 +363,34 @@ class SemanticSinkhornRouter(nn.Module):
                 pmv = pmv * part_mask.to(dtype)
             b = pmv / pmv.sum(dim=1, keepdim=True).clamp_min(1e-12)
 
+        # ---- 3b) (2026-11-19, R6) dustbin column ------------------------
+        # One extra LAST column with a free marginal (its scaling stays 1) and a caller-fixed, detached cost c_null per image.
+        # Only patches with eligible[b, n] may send mass to it: elsewhere its log-kernel is a finite -1e4 (exp = 0 in fp32), so
+        # the plan there is exactly 0 and every logsumexp / gradient stays finite, also when no patch of an image is eligible.
+        # The W cost below includes P_null * c_null. Note: the extra column changes the UOT row normaliser, so row masses differ
+        # from a separately solved 4-column plan; only this plan's own row mass is kept through the masks below.
+        free_mask_eff = free_part_mask
+        if dustbin is not None:
+            _bad = [n for n, v in (("sparse_ot_gamma", sparse_ot_gamma), ("part_marginal", part_marginal), ("cost_bias", cost_bias))
+                    if v is not None]
+            _bad += [n for n, v in (("specificity_weighted_marginal", specificity_weighted_marginal),
+                                    ("centered_consensus_mask", centered_consensus_mask)) if v]
+            if _bad:
+                raise ValueError("dustbin is not combined with " + ", ".join(_bad))
+            c_null, elig = dustbin
+            c_null = c_null.detach().to(device=device, dtype=log_K.dtype).reshape(B)
+            elig = elig.detach().to(device=device).bool().reshape(B, N) & visual_valid
+            log_k_null = torch.where(elig, (-c_null / max(eps_eff, 1e-6)).unsqueeze(1).expand(B, N),
+                                     torch.full((B, N), -1e4, device=device, dtype=log_K.dtype))
+            log_K = torch.cat([log_K, log_k_null.unsqueeze(-1)], dim=-1)                       # [B, N, M + 1]
+            cost = torch.cat([cost, c_null.view(B, 1, 1).expand(B, N, 1).to(cost.dtype)], dim=-1)
+            b = torch.cat([b, torch.ones(B, 1, device=device, dtype=b.dtype)], dim=1)          # ignored: free column
+            _free = torch.zeros(M + 1, dtype=torch.bool, device=device); _free[-1] = True
+            if free_part_mask is not None:
+                _free[:M] = free_part_mask.to(device).bool().reshape(M)
+            free_mask_eff = _free
+            M = M + 1
+
         log_a = torch.log(a.clamp_min(1e-12))
         log_b = torch.log(b.clamp_min(1e-12))
 
@@ -316,7 +404,7 @@ class SemanticSinkhornRouter(nn.Module):
             epsilon=eps_eff,
             lambda_a=uot_lambda_a,
             lambda_b=uot_lambda_b,
-            free_col_mask=(free_part_mask.to(device) if free_part_mask is not None else None),
+            free_col_mask=(free_mask_eff.to(device) if free_mask_eff is not None else None),
         )
         P = torch.exp(log_P)                             # [B, N, M]
         if centered_consensus_mask or hard_visual_mask:
@@ -462,7 +550,12 @@ class SemanticSinkhornRouter(nn.Module):
                     tau_signal = entropy_norm.clamp(0.0, 1.0)                  # [B, N, 1]
                 else:
                     p_max = P_prob.max(dim=-1, keepdim=True).values            # [B, N, 1]
-                    tau_signal = (1.0 - p_max).clamp(0.0, 1.0)                 # [B, N, 1]
+                    if adaptive_topp_full_range:
+                        # (2026-12-09, stage TR) p_max >= 1/M, so 1 - p_max only spans [0, 1 - 1/M]: divide by that range so a
+                        # one-hot row gets tau_min and a uniform row gets tau_max (the declared window end to end).
+                        tau_signal = ((1.0 - p_max) / (1.0 - 1.0 / M)).clamp(0.0, 1.0)   # [B, N, 1]
+                    else:
+                        tau_signal = (1.0 - p_max).clamp(0.0, 1.0)             # [B, N, 1]
                 tau = tau_min + tau_signal * (tau_max - tau_min)               # [B, N, 1]
                 sorted_P, sorted_idx = P_prob.sort(dim=-1, descending=True)    # [B, N, M]
                 cum = sorted_P.cumsum(dim=-1)                                  # [B, N, M]
@@ -508,6 +601,12 @@ class SemanticSinkhornRouter(nn.Module):
             P_masked = P * keep.to(P.dtype)
             row_sum = P_masked.sum(dim=-1, keepdim=True).clamp_min(1e-12)
             P = P_masked / row_sum * target_row_sum
+
+        # ---- 4f') (2026-12-09, stage TK) entropy-adaptive top-k mask per patch ----------
+        # k_n = clamp(floor(exp(H(q_n)) + .5), 1, M), keep the k_n largest slots (ties -> lower index), rows keep their mass.
+        # Refused above with every other routing mask, so P here is the unmasked plan (= routing_matrix_premask).
+        if entropy_adaptive_topk:
+            P, _ = entropy_adaptive_topk_mask(P, target_row_sum)
 
         # ---- 4g) optional codebook-choice token filtering (v85) ----------
         # Expert-choice-inspired second pass: after patch-wise masks propose
