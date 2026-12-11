@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-12-06 02:06:03  SESSION=qr_smoke_20261206
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageQR/run_qr.sh smoke 0\ 1 
+[qr] /home free 29676 MiB (floor 21500)
+[qr] smoke start 2026-12-06 02:06:18 KST; pins a68de85d1970d006619e386eb9ba55bee9e538909d3de82956ba0b0eb1776e43; runner aae50bb22a9fffca635fa285e975464bad0caaf087006397f279334fe8ba893a; GPUs 0 1
+[qr] td1_flickr_V6fK64apG0PSBU0QU0_smoke1_s42 rc=0 62 s 2026-12-06 02:07:20
+[qr] td1_flickr_V6fK64apG0PSBU0DN0_smoke1_s42 rc=0 64 s 2026-12-06 02:07:22
+[qr] smoke ok 2026-12-06 02:07:37 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageQR/out/smoke/SMOKE_OK.json
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=94
+TMUX_RUN_END=2026-12-06 02:07:37

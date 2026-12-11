@@ -1,0 +1,24 @@
+PRELAUNCH NOT official (key NOT_official_once_after_PC_finite_fix_20261203)  written 2026-12-03 23:24:48 KST
+PINS_NOT.txt 917141d924a7362134f79bac337ca50bd538a66af416632f4e6577e593ee3fac  (expected 917141d924a7362134f79bac337ca50bd538a66af416632f4e6577e593ee3fac)
+PINS_NOT --check --strict rc=0
+manifest /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/out/official_manifest.json b90c089bf81970aec87d0b58524f333bc840315621f1af9c6b6195e39c1900c6
+runner filled db3e4b84db5a4200187260dba6770baf80b888e8b1c60a288480b97175af9aaf  (pre-fill 0aa9d374fc3068604a63fb298d0edd3fee3509a288577f8e8d3297926c92b5fe; diff pcfix_20261203/run_not_official_MAN_SHA_fill.diff e8bc70dc91ad9026)
+source not_official_verify.py 4bfa3c60a76bc212a3ea05497109f9e6eff984ce4d4fc2373678559dca957511
+source not_features.py 48e19922133b0ea305c87ff3ca5d451af54eee0b194a93a2127bcb8bada252d6
+source not_encode.py 79afefc21586d7c5dd870a9dc0255890b3e8aba5a686b4110ffe47196bd6bb37
+source not_score.py 8e1886eaeecd7a4f0d7aa3b7ea0c987eb0d46f3cba370c80b79264dd767f4dfe
+source not_table.py 5a984bdc40390b929267fdd749aa4b1dc1e908ddd03b17f0818d805ccbaa7b7d
+source not_closure.py 4f3f52c9a95be06e865928be282e73f0f1cecef1f0884783cd82ae321c5704b4
+launcher ada5d8749bb274a441c874216f4ac3ea588ffe9ffb3c3d9ae34f201fd95fa2b0 stageT2CT/tmux_local_run.sh
+plan rc 0 23:24:31 (pcfix_20261203/PLAN_20261203.log cdf05b4c521a932f)
+absent: out/official yes; tmux/ yes; session absent
+/home free 26803 MiB
+GPUs chosen: 0 1 2 (COCO, NUS, Flickr)
+0, GPU-4ac2ea6b-1925-e1ba-5463-02827507d897, 11 MiB, 0 %
+1, GPU-47b162a4-5db7-e986-03ea-181752d39fd5, 11 MiB, 0 %
+2, GPU-65da79f2-d9fe-007d-c5dd-7f3599156777, 11 MiB, 0 %
+3, GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed, 11 MiB, 0 %
+4, GPU-09e3ce04-0bce-569f-5cc8-e58957758b82, 11 MiB, 0 %
+5, GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99, 11 MiB, 0 %
+compute apps: []
+command: mkdir -- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/tmux && GDNA_TMUX_STATE_DIR=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/tmux bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh not_official_20261203 timeout -k 300 50400 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/run_not_official.sh all "0 1 2"

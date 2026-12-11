@@ -1,0 +1,111 @@
+{
+ "tw": "cells",
+ "arm": "BU0TW",
+ "pass": true,
+ "pins_sha256": "ec239b79181ce9aca085200fbba82b4d1ba879d5896df5bdc97c868cce9c5e5b",
+ "pins_at_start_copy_sha256": "ec239b79181ce9aca085200fbba82b4d1ba879d5896df5bdc97c868cce9c5e5b",
+ "runner_sha256": "e51053fd2dab8cfe8e79997121bb6f28f6bd554ad30599a331e16c3d8559bf98",
+ "check_sha256": "6d158c32c0aedff1bfbc332a1101715f852c29795ac3d3e6ec6c88262c840763",
+ "timings": [
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s43",
+   "gpu": "1",
+   "uuid": "GPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+   "start": "2026-12-10 20:04:13",
+   "end": "2026-12-10 21:00:54",
+   "seconds": "3401",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s44",
+   "gpu": "2",
+   "uuid": "GPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+   "start": "2026-12-10 20:04:13",
+   "end": "2026-12-10 21:02:07",
+   "seconds": "3474",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-10 20:04:13",
+   "end": "2026-12-10 21:02:31",
+   "seconds": "3498",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0TW_N59_s44",
+   "gpu": "5",
+   "uuid": "GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99",
+   "start": "2026-12-10 20:04:13",
+   "end": "2026-12-10 21:04:21",
+   "seconds": "3608",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0TW_N59_s43",
+   "gpu": "4",
+   "uuid": "GPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+   "start": "2026-12-10 20:04:13",
+   "end": "2026-12-10 21:04:43",
+   "seconds": "3630",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0TW_N59_s42",
+   "gpu": "3",
+   "uuid": "GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+   "start": "2026-12-10 20:04:13",
+   "end": "2026-12-10 21:05:39",
+   "seconds": "3686",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TW_N59_s44",
+   "gpu": "5",
+   "uuid": "GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99",
+   "start": "2026-12-10 21:04:21",
+   "end": "2026-12-10 21:33:03",
+   "seconds": "1722",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TW_N59_s43",
+   "gpu": "4",
+   "uuid": "GPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+   "start": "2026-12-10 21:04:43",
+   "end": "2026-12-10 21:33:59",
+   "seconds": "1756",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TW_N59_s42",
+   "gpu": "3",
+   "uuid": "GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+   "start": "2026-12-10 21:05:39",
+   "end": "2026-12-10 21:34:32",
+   "seconds": "1733",
+   "rc": "0"
+  }
+ ],
+ "gpu_map": [
+  "0\tGPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+  "1\tGPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+  "2\tGPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+  "3\tGPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+  "4\tGPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+  "5\tGPU-bf4ed000-d77c-f059-2bb2-31ee39703e99"
+ ],
+ "sizes": [
+  "815126303\t/home/yschoi/GroundedDNA/result/261210+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815126359\t/home/yschoi/GroundedDNA/result/261210+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815126363\t/home/yschoi/GroundedDNA/result/261210+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0TW_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815125562\t/home/yschoi/GroundedDNA/result/261210+nuswide_setting1_td1_nus_V6fK64apG0PSBU0TW_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815125942\t/home/yschoi/GroundedDNA/result/261210+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TW_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815125567\t/home/yschoi/GroundedDNA/result/261210+nuswide_setting1_td1_nus_V6fK64apG0PSBU0TW_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815125903\t/home/yschoi/GroundedDNA/result/261210+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TW_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815125539\t/home/yschoi/GroundedDNA/result/261210+nuswide_setting1_td1_nus_V6fK64apG0PSBU0TW_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815125883\t/home/yschoi/GroundedDNA/result/261210+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TW_N59_s44+bs+64+e+60+proj_lr+0.001"
+ ]
+}

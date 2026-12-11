@@ -1,0 +1,7 @@
+M1_W_detached 7d893bc874f21d4b
+M2_val_row c458646796913d47
+M3_plain_view1 359b74d5f2b18109
+M4_finite_checks_removed a132b122c694e168
+M5_allow_nan_true 22e6b2a8cf5c5e30
+M6_args_diffs_ignored 606de14fdc8418a9
+M7_rows_in_opt_ignored 63ac48bf5b6ea036

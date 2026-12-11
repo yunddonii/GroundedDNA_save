@@ -1,0 +1,22 @@
+TMUX_RUN_START=2026-12-02 18:35:27  SESSION=at_main_20261202
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAT/out/launch_main.sh 
+0|cur_nus_s42|18:35:54
+0|cpd_coco_s42|18:35:54
+0|cpd_coco_s44|18:35:57
+0|cpd_coco_s43|18:35:57
+0|cur_nus_s43|18:35:59
+0|cur_nus_s44|18:35:59
+0|cur_flickr_s42|18:36:15
+0|cur_flickr_s43|18:36:16
+0|cur_flickr_s44|18:36:19
+0|cpd_nus_s42|18:36:24
+0|cpd_nus_s43|18:36:24
+0|cpd_nus_s44|18:36:25
+0|cur_coco_s44|18:36:38
+0|cur_coco_s43|18:36:43
+0|cpd_flickr_s43|18:36:44
+0|cpd_flickr_s42|18:36:45
+0|cpd_flickr_s44|18:36:46
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=79
+TMUX_RUN_END=2026-12-02 18:36:46

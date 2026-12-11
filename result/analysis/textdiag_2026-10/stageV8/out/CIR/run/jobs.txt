@@ -1,0 +1,15 @@
+coco mideval CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+coco decoding CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+coco near CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+coco collision CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+coco usage CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+nus mideval CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+nus decoding CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+nus near CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+nus collision CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+nus usage CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+flickr25k mideval CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+flickr25k decoding CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+flickr25k near CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+flickr25k collision CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR
+flickr25k usage CIR /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out CIR

@@ -1,0 +1,10 @@
+{
+ "arm": "CMR",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "d535e89f0c70f8e18cd42744cd3589559297a57d7af327576c45199ec840e97a",
+  "compare.json": "644aa2dd533d073bd713c430855f06269544b84c540e549d321b9cce9e4d9349"
+ },
+ "screen_state": "FAIL"
+}

@@ -1,0 +1,149 @@
+{
+ "sources": {
+  "WT/config.py": "30ca78e126dc99a555b0ce99f036ebb94f94627d5b8d8de0a94fe9431518aab6",
+  "WT/dataloaders.py": "fa7545908664502a5a4f20fe8d3441b42d5f441653d1310dc4fbf08c1bb14e27",
+  "WT/dna_utils/__init__.py": "385d762dc0332908c18c3a5beb1ba9421e51d49a106c4feba967cd70ec2152be",
+  "WT/dna_utils/ablation_spec.py": "057fc4fcb314b75dccc1e70e2a757a92b0bf27e540cc8c88d514070bcab84a27",
+  "WT/dna_utils/anchor_memory.py": "5557052ef461b4dac9410008c555b65c10096bbe390c61f03b38119aff895b43",
+  "WT/dna_utils/arch_exp.py": "c77f5da1608679593a2e03737bee283cdb9aeac2a6ecc9bb98f8f6983fcb302f",
+  "WT/dna_utils/args_txt_sign.py": "e890542004efbd9f048e3a475e1aeabb1e94c78903324e475becf279837d8544",
+  "WT/dna_utils/bio_constraints.py": "d523a9a2ee11c976c85a3c0a6fcbd682fd2652053dbff793433bdf30d74b0a59",
+  "WT/dna_utils/bit_slice.py": "6408ed0f2e84387a9eebcea259c9420fbe88efb8884aadeea18616ae09811669",
+  "WT/dna_utils/cache_provenance.py": "144f6c0e51517010898ab4d43cea1d0a06d6ca375d55e5e721550dd06453c73b",
+  "WT/dna_utils/caption_relation.py": "6bbeb458350f5b10410641b883472a55d5b83f081d1242fdc2f7ff74fae67e48",
+  "WT/dna_utils/csv_logger.py": "68450e316bf775989f547b2593131e767e24903b3bef0893bda7a27055cb8d6f",
+  "WT/dna_utils/dissection_iou.py": "b4eb54d46a8e7131ba417de9b9eddbdf59070302682d6cb3a6200bc686cc79c7",
+  "WT/dna_utils/dna_code_utils.py": "fa634b9a8cf05db7160f936c24ae72b51c39a828caed64343f64ea12c9251888",
+  "WT/dna_utils/extraction_validation.py": "bd126a04aac5d1b51eca0379180924d0ad9e80b8d6bae6c2784c86a12c88c8ca",
+  "WT/dna_utils/flat_geometry.py": "4c89632d344f4738ca43bce8dffbb97851e5b8d9380eb753f33f541528d77095",
+  "WT/dna_utils/gc_policy.py": "3262c0b68eee02357259068efaaa05eb4c6ce0a357e901dd764b27eb96e3b22c",
+  "WT/dna_utils/gpu_lease.py": "01f1564258fc7ebe6d65226c961b579e7a88f063ce4814d89e75b490875ee976",
+  "WT/dna_utils/native_protocol.py": "8d88fc4c3142ee2bebf64ab0a8b46047a0ebdb2ab0e88dc7f92105999f860345",
+  "WT/dna_utils/run_identity.py": "1ffc4e6b29f372e0b249325ad92bc67065069d7ca04af47748e925d9698f186d",
+  "WT/dna_utils/runtime_environment.py": "a78d51dbb134bcc400443a42b4c9fa46063b7bef356ab5b37b571a44f489a597",
+  "WT/dna_utils/runtime_state.py": "cdab32494012f3f7199c7f05af81af547f5ddcbeb2131e166787dab94d26e333",
+  "WT/dna_utils/text_description_processor.py": "e2028a9d007de711eebcb1b00e7a5fcb37e593d06c28231f3fa9bbf0a0541221",
+  "WT/dna_utils/train_only_codon_metric.py": "4356b30deb21fab61810dd9f82cb8e4263a3f2820514b11b09eefb7cc355a481",
+  "WT/dna_utils/training_utils.py": "f1a6ef9a0383312e4d52e0d693656c778ea620e53e69dc61f75d2510946cddb8",
+  "WT/dna_utils/visualization.py": "f71796319f19915371ae1ba12e25f6fa37a30429860c6d84a15aa222607c25bd",
+  "WT/dna_utils/vlm_qwen25_descriptions.py": "0f8df8be6fc69282b4b50ebf65f799c84c250bb7d63b11a4b64683d4aaf05fee",
+  "WT/loss_siglip2.py": "edb8498ff90a7f4d497ee8a0b5004067c4cd238b2cd46b0eba5d929c81ffc5fa",
+  "WT/model_siglip2.py": "8a641e9254c7f3e89774230de16350698318a611b9212f231fe6c55da8f10751",
+  "WT/models/__init__.py": "18106eb4dc331c9fbad2734a6e7bf5bc4d1870ba6cde514e9361baee10978444",
+  "WT/models/adapters.py": "a36a49fc3981ccc955dcd4b303f81ce95b214fb0b657d8ee13c2f758e8d9aa59",
+  "WT/models/cluster_attention_router.py": "2c69889d8d84b70fdf3fb2c571217da1ca06f76f0b49be8dd0d0485ffdc7c13e",
+  "WT/models/mec_head.py": "a3e64dc2e81218419dd0a4d3ae22c9774f5969176d5898eaa3daea1a72c4c85e",
+  "WT/models/pretrained_backbone.py": "e86953f0760c8f46649b2152b0d2e812053f549da75b9c5a97de05fbd5801b3f",
+  "WT/models/pretrained_backbone_clip.py": "c0237e43c6fcbd3fb9221bd147648b2e42fa59df280e5919d1699f4c33d4580a",
+  "WT/models/semantic_router.py": "728ac11ea40ec1ef09e0c28ba654820f1b195d26d8e1bc9f89b1762553279bde",
+  "WT/models/sparse_ot.py": "6fa00dcc68f27834bf93638cbeb94cfbe6b81f2fbc8e14b49fed403db77b1d25",
+  "WT/models/text_cross_attention_router.py": "559677f2659ab1a543e1fed145891a67ffc5a7eb38ecb4f197b0cfa76e3302ec",
+  "WT/models/text_encoder.py": "0ed8d4f6db5ce87f0f5c18ccc804a631fe0c2502ff218630c91b7217938c0a7b",
+  "WT/models/visual_encoder.py": "9d38599dcd07377c3e4b8f89a1da4f5965515529023761c26dae587592cf8565",
+  "WT/scripts/regen_viz_routing.py": "6d8b08d527e967af8ad10c82d6ff9f1ecedb829095904e572b63529ff6dfb153",
+  "WT/train_siglip2.py": "72379617f45a225a04c80744dd95552f7a65f24b755f095218a96836ed3ac4be",
+  "WT/val_split.py": "95e415c6f43b714fc349c44c5d449e667429bc0f15fb4af9c4389e82ca9eecc2",
+  "stageWD/fidelity_harness.py": "65868f5d18c7d562bcc11a6525bb85570efb425928d2f6da45ea674d3779bc8d",
+  "stageWD/run_harness.sh": "13158ed38f69c02dc0a2a874f943d55d8007a81e79a1c93597bddcf44c263145",
+  "stageWD/run_production.py": "0349d56fa0944539795264fdda22cea5782804c17c29c494a99cb418f2ff816c",
+  "stageWD/wdiag.py": "462e2c8c11154eae15c98396c3bfb79e8b487a5abca592001679c33f4f46dbb4"
+ },
+ "source_paths": {
+  "stageWD/": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/",
+  "WT/": "/home/yschoi/gdna_textdiag/"
+ },
+ "manifest": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/manifest.json",
+  "sha256": "a2c6abe6497a3db912c6235992a213761c0622cfee6b4c0679fcad153e8157b0"
+ },
+ "batches": {
+  "coco": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/coco.json",
+   "sha256": "437b54d5a0453eb762fddbedf66c3e141dfd4718cd46e79ecfa5b25a878dcd59"
+  },
+  "flickr25k": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/flickr25k.json",
+   "sha256": "7ffb07f87327eec47ba9e2ac9a591f5416cf1bff3a2e747efe32113b97c80405"
+  },
+  "nus": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/batches/nus.json",
+   "sha256": "9af8f02fc606f11af19230b78518aab3cd07b2c9863fb810202112812e9a0695"
+  }
+ },
+ "fidelity_outputs": {
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/fidelity_cpd_flickr_e004_followup.json": "74c8593915057d7ce6cda704156e9b97e36bb55b41d784c2e418ab20f1613af4",
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/fidelity_cpd_coco_e044_followup.json": "b9646b26194c4937ff47ead507db53d51c9cebbb10a048dfedb3fe8af89ab0a2"
+ },
+ "expected_items": [
+  [
+   "CPD",
+   "nus",
+   4
+  ],
+  [
+   "CPD",
+   "nus",
+   9
+  ],
+  [
+   "CPD",
+   "flickr25k",
+   4
+  ],
+  [
+   "CPD",
+   "flickr25k",
+   9
+  ],
+  [
+   "CPD",
+   "coco",
+   4
+  ],
+  [
+   "CPD",
+   "coco",
+   19
+  ],
+  [
+   "CPD",
+   "coco",
+   44
+  ],
+  [
+   "CURRENT",
+   "nus",
+   4
+  ],
+  [
+   "CURRENT",
+   "nus",
+   9
+  ],
+  [
+   "CURRENT",
+   "flickr25k",
+   4
+  ],
+  [
+   "CURRENT",
+   "flickr25k",
+   9
+  ],
+  [
+   "CURRENT",
+   "coco",
+   4
+  ],
+  [
+   "CURRENT",
+   "coco",
+   19
+  ],
+  [
+   "CURRENT",
+   "coco",
+   44
+  ]
+ ]
+}

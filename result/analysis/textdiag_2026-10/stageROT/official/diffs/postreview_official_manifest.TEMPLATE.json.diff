@@ -1,0 +1,31 @@
+--- verification/submitted_67195461/out/official_manifest.TEMPLATE.json	2026-12-03 11:44:07.060002024 +0900
++++ out/official_manifest.TEMPLATE.json	2026-12-03 12:08:31.774216221 +0900
+@@ -3,6 +3,12 @@
+  "files": {
+   "<CELLS_OK.json of stageROT/refit>": "__FILL__",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageROT/official/PINS_ROT.txt": "__FILL__",
++  "/home/yschoi/GroundedDNA/dataset/MSCOCO/setting1/test.txt": "__FILL__",
++  "/home/yschoi/GroundedDNA/dataset/MSCOCO/setting1/database.txt": "__FILL__",
++  "/home/yschoi/GroundedDNA/dataset/NUSWIDE/setting1/test.txt": "__FILL__",
++  "/home/yschoi/GroundedDNA/dataset/NUSWIDE/setting1/database.txt": "__FILL__",
++  "/home/yschoi/GroundedDNA/dataset/Flickr25k/setting1/test.txt": "__FILL__",
++  "/home/yschoi/GroundedDNA/dataset/Flickr25k/setting1/database.txt": "__FILL__",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/lexicon_action.txt": "__FILL__",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/lexicon_place.txt": "__FILL__",
+   "/home/yschoi/gdna_downloads/coco_captions_2014_20261125/extracted/captions_train2014.json": "__FILL__",
+@@ -10,6 +16,15 @@
+   "/home/yschoi/GroundedDNA/dataset/MSCOCO/annotations/instances_val2014.json": "__FILL__",
+   "/home/yschoi/.cache/huggingface/hub/models--sentence-transformers--all-mpnet-base-v2/snapshots/e8c3b32edf5434bc2275fc9bab85f82640a19130/model.safetensors": "__FILL__"
+  },
++ "population_lists": [
++  "/home/yschoi/GroundedDNA/dataset/MSCOCO/setting1/test.txt",
++  "/home/yschoi/GroundedDNA/dataset/MSCOCO/setting1/database.txt",
++  "/home/yschoi/GroundedDNA/dataset/NUSWIDE/setting1/test.txt",
++  "/home/yschoi/GroundedDNA/dataset/NUSWIDE/setting1/database.txt",
++  "/home/yschoi/GroundedDNA/dataset/Flickr25k/setting1/test.txt",
++  "/home/yschoi/GroundedDNA/dataset/Flickr25k/setting1/database.txt"
++ ],
++ "access": "building, static, entry and plan hash official lists / stored official codes and records = official access; released sequence only: manifest -> static -> MAN_SHA -> plan -> one all launch",
+  "targets": {
+   "mscoco": {
+    "dataset": "MSCOCO",

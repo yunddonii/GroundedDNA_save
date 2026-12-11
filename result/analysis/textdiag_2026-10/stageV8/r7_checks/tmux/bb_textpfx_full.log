@@ -1,0 +1,13 @@
+TMUX_RUN_START=2026-11-25 12:05:01  SESSION=bb_textpfx_full
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/text_prefix/run_full.sh 0 
+start 2026-11-25 12:05:05  GPU 0  logs /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/text_prefix/out/full_20261125
+=== flickr25k -> /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f_pfx10t 12:05:05
+=== flickr25k rc=0 12:05:26
+=== nuswide -> /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f_pfx10t 12:05:26
+=== nuswide rc=0 12:06:01
+=== mscoco -> /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f_pfx10t 12:06:01
+=== mscoco rc=0 12:06:33
+all three built 2026-11-25 12:06:33
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=92
+TMUX_RUN_END=2026-11-25 12:06:33

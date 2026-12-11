@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-11-26 18:06:56  SESSION=sr_d3_s42_20261126
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag3/d3/run_d3.sh 
+[d3] preflight ok; start 2026-11-26 18:06:56 KST
+[d3] done: 39 rows, 26.1 s -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag3/d3/out_d3_s42
+[d3] d3_shift rc=0 28s end 2026-11-26 18:07:24 KST
+[d3] post-run pins rc=0
+[d3] output bytes 1467151
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=28
+TMUX_RUN_END=2026-11-26 18:07:24

@@ -1,0 +1,18 @@
+{
+ "ckpt_dir": "/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+ "model_sha256": "4d0c54d1567720d3935f86dbd08994586dfa24ff8f8fa58b1087054b5f503871",
+ "tool_sha256": "4a7d9d758953c4b7416d12683c492d1352a5bd9e7f4b0fd055967267a2264533",
+ "epoch": 9,
+ "split": "random (multi-label split)",
+ "n_val": 500,
+ "n_db": 4500,
+ "device": "cuda",
+ "by_iters": {
+  "20": {
+   "eval_mAP_at_R": 0.7434946314085598,
+   "eval_mAP": 0.7434946314085598,
+   "eval_unique_code_ratio": 0.5862222222222222,
+   "eval_dead_code_ratio_mean": 0.03125
+  }
+ }
+}

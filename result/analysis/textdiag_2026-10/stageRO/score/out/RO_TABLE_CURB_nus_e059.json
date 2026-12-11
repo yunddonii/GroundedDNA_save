@@ -1,0 +1,783 @@
+{
+ "schema": "ro_table/1",
+ "dataset": "nus",
+ "epoch": 59,
+ "base": "CURB",
+ "arms": {
+  "RO": {
+   "primary": {
+    "n": 1050,
+    "diff": 0.017142857142857144,
+    "lo": -0.05338095238095238,
+    "hi": 0.11430952380952378,
+    "n_boot": 1000,
+    "seed": 0,
+    "met": false,
+    "rule": "d = 0 AND both labelled AND no shared label; queries with >= 1 label",
+    "n_query_used": 1050,
+    "n_query_excluded": 0
+   },
+   "own_precision": {
+    "slot1/object": {
+     "arm": 0.7302603089063177,
+     "base": 0.7211225660821153,
+     "diff": 0.009137742824202322,
+     "threshold": 0.7111225660821153,
+     "met": true,
+     "counts_arm": {
+      "S": 783812,
+      "E": 103915,
+      "J": 3699696,
+      "TP": 75885,
+      "FP": 28030
+     },
+     "counts_base": {
+      "S": 783812,
+      "E": 105437,
+      "J": 3699696,
+      "TP": 76033,
+      "FP": 29404
+     },
+     "provisional": false
+    },
+    "slot4/scene": {
+     "arm": 0.8351306727751416,
+     "base": 0.8259876370962783,
+     "diff": 0.00914303567886332,
+     "threshold": 0.8159876370962783,
+     "met": true,
+     "counts_arm": {
+      "S": 4149875,
+      "E": 201687,
+      "J": 6363760,
+      "TP": 168435,
+      "FP": 33252
+     },
+     "counts_base": {
+      "S": 4149875,
+      "E": 211439,
+      "J": 6363760,
+      "TP": 174646,
+      "FP": 36793
+     },
+     "provisional": false
+    }
+   },
+   "own_E1": {
+    "slot1/object": {
+     "arm": 0.09681530775236918,
+     "base": 0.09700412854102769,
+     "ratio_threshold": 0.9,
+     "threshold": 0.08730371568692492,
+     "met": true,
+     "counts_arm": {
+      "S": 783812,
+      "E": 103915,
+      "J": 3699696,
+      "TP": 75885,
+      "FP": 28030
+     },
+     "counts_base": {
+      "S": 783812,
+      "E": 105437,
+      "J": 3699696,
+      "TP": 76033,
+      "FP": 29404
+     },
+     "provisional": false
+    },
+    "slot4/scene": {
+     "arm": 0.040587969517154134,
+     "base": 0.0420846411036477,
+     "ratio_threshold": 0.9,
+     "threshold": 0.03787617699328293,
+     "met": true,
+     "counts_arm": {
+      "S": 4149875,
+      "E": 201687,
+      "J": 6363760,
+      "TP": 168435,
+      "FP": 33252
+     },
+     "counts_base": {
+      "S": 4149875,
+      "E": 211439,
+      "J": 6363760,
+      "TP": 174646,
+      "FP": 36793
+     },
+     "provisional": false
+    }
+   },
+   "A_ap": {
+    "object": {
+     "arm": 0.43008830289841704,
+     "base": 0.42414585011232164,
+     "diff": 0.005942452786095398,
+     "threshold": 0.41414585011232163,
+     "met": true,
+     "support_arm": 637,
+     "support_base": 637,
+     "axis_coverage_queries": 0.6066666666666667,
+     "queries_without_judged_gallery": 413,
+     "judged_exclusion_rate_mean": 0.6271407407407408,
+     "interval": {
+      "n": 637,
+      "diff": 0.005942452786095407,
+      "lo": 0.0008412898497753595,
+      "hi": 0.010751443707241381,
+      "n_boot": 1000,
+      "seed": 0
+     },
+     "provisional": false
+    },
+    "scene": {
+     "arm": 0.5978831569061525,
+     "base": 0.5994241618372723,
+     "diff": -0.0015410049311198604,
+     "threshold": 0.5894241618372723,
+     "met": true,
+     "support_arm": 844,
+     "support_base": 844,
+     "axis_coverage_queries": 0.8038095238095239,
+     "queries_without_judged_gallery": 206,
+     "judged_exclusion_rate_mean": 0.35865356512975566,
+     "interval": {
+      "n": 844,
+      "diff": -0.0015410049311199146,
+      "lo": -0.004022508093266037,
+      "hi": 0.001023869602129885,
+      "n_boot": 1000,
+      "seed": 0
+     },
+     "provisional": false
+    }
+   },
+   "legacy_map": {
+    "arm": 0.6776322135032036,
+    "base": 0.6794210095105945,
+    "diff": -0.0017887960073909026,
+    "threshold": 0.6714210095105945,
+    "met": true
+   },
+   "gf_tie_map": {
+    "arm": 0.49923455330374095,
+    "base": 0.5020416613639229,
+    "diff": -0.002807108060181973,
+    "threshold": 0.4940416613639229,
+    "met": true,
+    "n_query": {
+     "CURBRO_s42": 1050,
+     "CURB_s42": 1050
+    },
+    "rule": "arm >= base - .008"
+   },
+   "p_shared_d0": {
+    "arm": 0.9269021261641188,
+    "base": 0.9354838709677419,
+    "diff": -0.00858174480362306,
+    "threshold": 0.9254838709677419,
+    "met": true,
+    "rule": "arm >= base - .01 (NA when either side has no d = 0 pair)",
+    "support": {
+     "CURBRO_s42": {
+      "exact_tie_pairs_per_query": 5.42,
+      "n_labelled_queries": 1050
+     },
+     "CURB_s42": {
+      "exact_tie_pairs_per_query": 5.875238095238095,
+      "n_labelled_queries": 1050
+     }
+    },
+    "label": "label-overlap proxy P(>= 1 shared label | d = 0); unlabelled gallery items stay in the denominator; not confirmed-negative precision"
+   },
+   "s10": {
+    "applicable": false,
+    "met": "n/a",
+    "rule": "COCO only"
+   },
+   "report_only": {
+    "A_ap": {
+     "ambiguous": {
+      "arm": 0.7238988570845126,
+      "base": 0.7311344520798587
+     }
+    },
+    "near": {
+     "slot1/object": {
+      "CURBRO_s42": {
+       "E1": 0.34874306593928134,
+       "U1": 0.12334269813202446,
+       "precision": 0.4318295992745679,
+       "counts": {
+        "tp": 273349,
+        "hu": 359653,
+        "sh": 783812,
+        "un": 2915884,
+        "j": 3699696
+       }
+      },
+      "CURB_s42": {
+       "E1": 0.3423295382055901,
+       "U1": 0.12427792052084377,
+       "precision": 0.4254338816112839,
+       "counts": {
+        "tp": 268322,
+        "hu": 362380,
+        "sh": 783812,
+        "un": 2915884,
+        "j": 3699696
+       }
+      }
+     },
+     "slot4/scene": {
+      "CURBRO_s42": {
+       "E1": 0.19823874213078707,
+       "U1": 0.12474360682691286,
+       "precision": 0.7486717738985142,
+       "counts": {
+        "tp": 822666,
+        "hu": 276168,
+        "sh": 4149875,
+        "un": 2213885,
+        "j": 6363760
+       }
+      },
+      "CURB_s42": {
+       "E1": 0.20150944305551372,
+       "U1": 0.12659826504086708,
+       "precision": 0.7489738140084352,
+       "counts": {
+        "tp": 836239,
+        "hu": 280274,
+        "sh": 4149875,
+        "un": 2213885,
+        "j": 6363760
+       }
+      }
+     }
+    },
+    "primary_descriptive": {
+     "CURBRO_s42": {
+      "n_query": 1050,
+      "mean_count_per_query": 0.3961904761904762,
+      "total_count": 416,
+      "share_queries_with_any": 0.12380952380952381,
+      "total_d0_pairs": 5691,
+      "share_of_d0_pairs_inappropriate": 0.07309787383588122
+     },
+     "CURB_s42": {
+      "n_query": 1050,
+      "mean_count_per_query": 0.379047619047619,
+      "total_count": 398,
+      "share_queries_with_any": 0.12285714285714286,
+      "total_d0_pairs": 6169,
+      "share_of_d0_pairs_inappropriate": 0.06451612903225806
+     }
+    },
+    "descriptive": {
+     "CURBRO_s42": {
+      "P_d10_eq_0": 0.1580952380952381,
+      "distinct_gallery_code_rate": 0.6092063492063492,
+      "col_ties_stats": {
+       "share_q_ge10_at_d0": 0.1580952380952381,
+       "share_q_any_d0": 0.49238095238095236,
+       "median_d0": 0.0,
+       "mean_d0": 5.42,
+       "p90_d0": 16.0,
+       "median_d_rank10": 2.0,
+       "distinct_gallery_codes_rate": 0.6092063492063492,
+       "largest_gallery_code_group": 71,
+       "exact_tie_pairs_per_query": 5.42,
+       "P_label_shared_given_d0": 0.9269021261641188,
+       "label_unshared_d0_pairs_per_query": 0.3961904761904762,
+       "P_label_shared_given_d1to3": 0.913475766465045,
+       "P_label_shared_base": 0.4778700932224742,
+       "n_labelled_queries": 1050
+      }
+     },
+     "CURB_s42": {
+      "P_d10_eq_0": 0.16380952380952382,
+      "distinct_gallery_code_rate": 0.5921693121693121,
+      "col_ties_stats": {
+       "share_q_ge10_at_d0": 0.16380952380952382,
+       "share_q_any_d0": 0.4980952380952381,
+       "median_d0": 0.0,
+       "mean_d0": 5.875238095238095,
+       "p90_d0": 16.100000000000023,
+       "median_d_rank10": 2.0,
+       "distinct_gallery_codes_rate": 0.5921693121693121,
+       "largest_gallery_code_group": 105,
+       "exact_tie_pairs_per_query": 5.875238095238095,
+       "P_label_shared_given_d0": 0.9354838709677419,
+       "label_unshared_d0_pairs_per_query": 0.379047619047619,
+       "P_label_shared_given_d1to3": 0.9101644016898254,
+       "P_label_shared_base": 0.4778700932224742,
+       "n_labelled_queries": 1050
+      }
+     }
+    }
+   },
+   "dataset_met_R1": false,
+   "failed_R1": [
+    "primary"
+   ],
+   "dataset_met_R2": false,
+   "failed_R2": [
+    "primary"
+   ]
+  },
+  "TSOT": {
+   "primary": {
+    "n": 1050,
+    "diff": -0.02095238095238095,
+    "lo": -0.09333333333333334,
+    "hi": 0.04954761904761903,
+    "n_boot": 1000,
+    "seed": 0,
+    "met": false,
+    "rule": "d = 0 AND both labelled AND no shared label; queries with >= 1 label",
+    "n_query_used": 1050,
+    "n_query_excluded": 0
+   },
+   "own_precision": {
+    "slot1/object": {
+     "arm": 0.7229063700633613,
+     "base": 0.7211225660821153,
+     "diff": 0.0017838039812460016,
+     "threshold": 0.7111225660821153,
+     "met": true,
+     "counts_arm": {
+      "S": 783812,
+      "E": 109057,
+      "J": 3699696,
+      "TP": 78838,
+      "FP": 30219
+     },
+     "counts_base": {
+      "S": 783812,
+      "E": 105437,
+      "J": 3699696,
+      "TP": 76033,
+      "FP": 29404
+     },
+     "provisional": false
+    },
+    "slot4/scene": {
+     "arm": 0.8257163310287663,
+     "base": 0.8259876370962783,
+     "diff": -0.0002713060675120227,
+     "threshold": 0.8159876370962783,
+     "met": true,
+     "counts_arm": {
+      "S": 4149875,
+      "E": 212332,
+      "J": 6363760,
+      "TP": 175326,
+      "FP": 37006
+     },
+     "counts_base": {
+      "S": 4149875,
+      "E": 211439,
+      "J": 6363760,
+      "TP": 174646,
+      "FP": 36793
+     },
+     "provisional": false
+    }
+   },
+   "own_E1": {
+    "slot1/object": {
+     "arm": 0.1005827928125622,
+     "base": 0.09700412854102769,
+     "ratio_threshold": 0.9,
+     "threshold": 0.08730371568692492,
+     "met": true,
+     "counts_arm": {
+      "S": 783812,
+      "E": 109057,
+      "J": 3699696,
+      "TP": 78838,
+      "FP": 30219
+     },
+     "counts_base": {
+      "S": 783812,
+      "E": 105437,
+      "J": 3699696,
+      "TP": 76033,
+      "FP": 29404
+     },
+     "provisional": false
+    },
+    "slot4/scene": {
+     "arm": 0.04224850146088738,
+     "base": 0.0420846411036477,
+     "ratio_threshold": 0.9,
+     "threshold": 0.03787617699328293,
+     "met": true,
+     "counts_arm": {
+      "S": 4149875,
+      "E": 212332,
+      "J": 6363760,
+      "TP": 175326,
+      "FP": 37006
+     },
+     "counts_base": {
+      "S": 4149875,
+      "E": 211439,
+      "J": 6363760,
+      "TP": 174646,
+      "FP": 36793
+     },
+     "provisional": false
+    }
+   },
+   "A_ap": {
+    "object": {
+     "arm": 0.41035147521702264,
+     "base": 0.42414585011232164,
+     "diff": -0.013794374895299,
+     "threshold": 0.41414585011232163,
+     "met": false,
+     "support_arm": 637,
+     "support_base": 637,
+     "axis_coverage_queries": 0.6066666666666667,
+     "queries_without_judged_gallery": 413,
+     "judged_exclusion_rate_mean": 0.6271407407407408,
+     "interval": {
+      "n": 637,
+      "diff": -0.013794374895299031,
+      "lo": -0.022107660869252085,
+      "hi": -0.003617294667700581,
+      "n_boot": 1000,
+      "seed": 0
+     },
+     "provisional": false
+    },
+    "scene": {
+     "arm": 0.595434669488489,
+     "base": 0.5994241618372723,
+     "diff": -0.003989492348783319,
+     "threshold": 0.5894241618372723,
+     "met": true,
+     "support_arm": 844,
+     "support_base": 844,
+     "axis_coverage_queries": 0.8038095238095239,
+     "queries_without_judged_gallery": 206,
+     "judged_exclusion_rate_mean": 0.35865356512975566,
+     "interval": {
+      "n": 844,
+      "diff": -0.003989492348783394,
+      "lo": -0.008402208777367047,
+      "hi": 0.0005200257008069221,
+      "n_boot": 1000,
+      "seed": 0
+     },
+     "provisional": false
+    }
+   },
+   "legacy_map": {
+    "arm": 0.666575785767537,
+    "base": 0.6794210095105945,
+    "diff": -0.012845223743057521,
+    "threshold": 0.6714210095105945,
+    "met": false
+   },
+   "gf_tie_map": {
+    "arm": 0.490892533645459,
+    "base": 0.5020416613639229,
+    "diff": -0.011149127718463936,
+    "threshold": 0.4940416613639229,
+    "met": false,
+    "n_query": {
+     "CURBTSOT_s42": 1050,
+     "CURB_s42": 1050
+    },
+    "rule": "arm >= base - .008"
+   },
+   "p_shared_d0": {
+    "arm": 0.9207419898819561,
+    "base": 0.9354838709677419,
+    "diff": -0.01474188108578578,
+    "threshold": 0.9254838709677419,
+    "met": false,
+    "rule": "arm >= base - .01 (NA when either side has no d = 0 pair)",
+    "support": {
+     "CURBTSOT_s42": {
+      "exact_tie_pairs_per_query": 4.518095238095238,
+      "n_labelled_queries": 1050
+     },
+     "CURB_s42": {
+      "exact_tie_pairs_per_query": 5.875238095238095,
+      "n_labelled_queries": 1050
+     }
+    },
+    "label": "label-overlap proxy P(>= 1 shared label | d = 0); unlabelled gallery items stay in the denominator; not confirmed-negative precision"
+   },
+   "s10": {
+    "applicable": false,
+    "met": "n/a",
+    "rule": "COCO only"
+   },
+   "report_only": {
+    "A_ap": {
+     "ambiguous": {
+      "arm": 0.7465651417823348,
+      "base": 0.7311344520798587
+     }
+    },
+    "near": {
+     "slot1/object": {
+      "CURBTSOT_s42": {
+       "E1": 0.3564732359290238,
+       "U1": 0.12389724694123634,
+       "precision": 0.43611299279825433,
+       "counts": {
+        "tp": 279408,
+        "hu": 361270,
+        "sh": 783812,
+        "un": 2915884,
+        "j": 3699696
+       }
+      },
+      "CURB_s42": {
+       "E1": 0.3423295382055901,
+       "U1": 0.12427792052084377,
+       "precision": 0.4254338816112839,
+       "counts": {
+        "tp": 268322,
+        "hu": 362380,
+        "sh": 783812,
+        "un": 2915884,
+        "j": 3699696
+       }
+      }
+     },
+     "slot4/scene": {
+      "CURBTSOT_s42": {
+       "E1": 0.1816886050784662,
+       "U1": 0.12310711712668002,
+       "precision": 0.734498748209989,
+       "counts": {
+        "tp": 753985,
+        "hu": 272545,
+        "sh": 4149875,
+        "un": 2213885,
+        "j": 6363760
+       }
+      },
+      "CURB_s42": {
+       "E1": 0.20150944305551372,
+       "U1": 0.12659826504086708,
+       "precision": 0.7489738140084352,
+       "counts": {
+        "tp": 836239,
+        "hu": 280274,
+        "sh": 4149875,
+        "un": 2213885,
+        "j": 6363760
+       }
+      }
+     }
+    },
+    "primary_descriptive": {
+     "CURBTSOT_s42": {
+      "n_query": 1050,
+      "mean_count_per_query": 0.3580952380952381,
+      "total_count": 376,
+      "share_queries_with_any": 0.11714285714285715,
+      "total_d0_pairs": 4744,
+      "share_of_d0_pairs_inappropriate": 0.07925801011804384
+     },
+     "CURB_s42": {
+      "n_query": 1050,
+      "mean_count_per_query": 0.379047619047619,
+      "total_count": 398,
+      "share_queries_with_any": 0.12285714285714286,
+      "total_d0_pairs": 6169,
+      "share_of_d0_pairs_inappropriate": 0.06451612903225806
+     }
+    },
+    "descriptive": {
+     "CURBTSOT_s42": {
+      "P_d10_eq_0": 0.14,
+      "distinct_gallery_code_rate": 0.6195767195767196,
+      "col_ties_stats": {
+       "share_q_ge10_at_d0": 0.14,
+       "share_q_any_d0": 0.47714285714285715,
+       "median_d0": 0.0,
+       "mean_d0": 4.518095238095238,
+       "p90_d0": 15.100000000000023,
+       "median_d_rank10": 2.0,
+       "distinct_gallery_codes_rate": 0.6195767195767196,
+       "largest_gallery_code_group": 77,
+       "exact_tie_pairs_per_query": 4.518095238095238,
+       "P_label_shared_given_d0": 0.9207419898819561,
+       "label_unshared_d0_pairs_per_query": 0.3580952380952381,
+       "P_label_shared_given_d1to3": 0.8931195724782899,
+       "P_label_shared_base": 0.4778700932224742,
+       "n_labelled_queries": 1050
+      }
+     },
+     "CURB_s42": {
+      "P_d10_eq_0": 0.16380952380952382,
+      "distinct_gallery_code_rate": 0.5921693121693121,
+      "col_ties_stats": {
+       "share_q_ge10_at_d0": 0.16380952380952382,
+       "share_q_any_d0": 0.4980952380952381,
+       "median_d0": 0.0,
+       "mean_d0": 5.875238095238095,
+       "p90_d0": 16.100000000000023,
+       "median_d_rank10": 2.0,
+       "distinct_gallery_codes_rate": 0.5921693121693121,
+       "largest_gallery_code_group": 105,
+       "exact_tie_pairs_per_query": 5.875238095238095,
+       "P_label_shared_given_d0": 0.9354838709677419,
+       "label_unshared_d0_pairs_per_query": 0.379047619047619,
+       "P_label_shared_given_d1to3": 0.9101644016898254,
+       "P_label_shared_base": 0.4778700932224742,
+       "n_labelled_queries": 1050
+      }
+     }
+    }
+   },
+   "dataset_met_R1": false,
+   "failed_R1": [
+    "primary",
+    "A_ap/object",
+    "legacy_map",
+    "gf_tie_map",
+    "p_shared_d0"
+   ],
+   "dataset_met_R2": false,
+   "failed_R2": [
+    "primary",
+    "A_ap/object",
+    "legacy_map",
+    "gf_tie_map",
+    "p_shared_d0"
+   ]
+  }
+ },
+ "descriptive_rows": {
+  "CURB": {
+   "P_d10_eq_0": 0.16380952380952382,
+   "distinct_gallery_code_rate": 0.5921693121693121,
+   "mech": {
+    "pc_dep_all_rows": 0.448133006436388,
+    "pc_dep": 0.448133006436388,
+    "pc_T": 0.06763303815413212,
+    "pc_student_teacher_forward": 0.448133006436388,
+    "ct": 0.43651314777524325,
+    "ct_per_slot": [
+     0.43645098509876185,
+     0.4519570545377416,
+     0.41615253577251665,
+     0.44149201569195284
+    ],
+    "agree_pre": 0.5191350821866876,
+    "agree_post": 0.5191350826044704,
+    "kl_post": 0.8524548028359108,
+    "post_valid_row_coverage_pooled": 1.0,
+    "post_valid_row_coverage_mean_per_image": 1.0,
+    "images_with_no_valid_post_row": 0,
+    "patch_share_deployed": [
+     0.26560512025443583,
+     0.2247039215847933,
+     0.23440027071090874,
+     0.27529068744986207
+    ],
+    "patch_share_postmask_target": [
+     0.2686968401215411,
+     0.22394625622063694,
+     0.23671321288515623,
+     0.2706436907726657
+    ]
+   }
+  },
+  "CURBRO": {
+   "P_d10_eq_0": 0.1580952380952381,
+   "distinct_gallery_code_rate": 0.6092063492063492,
+   "mech": {
+    "pc_dep_all_rows": 0.15848664719389777,
+    "pc_dep": 0.15848664719389777,
+    "pc_T": 0.06763303815413212,
+    "pc_student_teacher_forward": 0.15848664719389777,
+    "ct": 0.5325575931497518,
+    "ct_per_slot": [
+     0.5264327930987135,
+     0.5541575986328837,
+     0.5155239188597841,
+     0.5341160620076261
+    ],
+    "agree_pre": 0.5801992219331719,
+    "agree_post": 0.5801992225461613,
+    "kl_post": 0.7709680617636122,
+    "post_valid_row_coverage_pooled": 1.0,
+    "post_valid_row_coverage_mean_per_image": 1.0,
+    "images_with_no_valid_post_row": 0,
+    "patch_share_deployed": [
+     0.2810589388598679,
+     0.21279208379745837,
+     0.225297582819669,
+     0.2808513945230047
+    ],
+    "patch_share_postmask_target": [
+     0.2686968401215411,
+     0.22394625622063694,
+     0.23671321288515623,
+     0.2706436907726657
+    ]
+   }
+  },
+  "CURBTSOT": {
+   "P_d10_eq_0": 0.14,
+   "distinct_gallery_code_rate": 0.6195767195767196,
+   "mech": {
+    "pc_dep_all_rows": 0.48347330724710663,
+    "pc_dep": 0.48347330724710663,
+    "pc_T": 0.08520917362571767,
+    "pc_student_teacher_forward": 0.48347330724710663,
+    "ct": 0.4539383239794009,
+    "ct_per_slot": [
+     0.4215721634545903,
+     0.5024654687932486,
+     0.4458388793492151,
+     0.4458767843205497
+    ],
+    "agree_pre": 0.46221574346224464,
+    "agree_post": 0.4590379008746356,
+    "kl_post": 0.7837471686697149,
+    "post_valid_row_coverage_pooled": 1.0,
+    "post_valid_row_coverage_mean_per_image": 1.0,
+    "images_with_no_valid_post_row": 0,
+    "patch_share_deployed": [
+     0.2627586396191735,
+     0.23558920573000783,
+     0.23823486993901866,
+     0.2634172847118001
+    ],
+    "patch_share_postmask_target": [
+     0.2554864633385706,
+     0.24191413767717534,
+     0.24837312079751012,
+     0.254226278186744
+    ]
+   }
+  }
+ },
+ "inputs": {
+  "RO": {
+   "score": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/score/CURB/nus/e059/nus_CURBRO_vs_CURB_s42.json",
+   "near": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/near/CURB/nus/e059/nus_CURBRO_vs_CURB_s42_near.json",
+   "primary": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/primary/CURB/nus/e059/nus_CURBRO_vs_CURB_s42_primary.json",
+   "verify_arm": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/verify/nus/e059/CURBRO_nus_s42_e059_verify.json"
+  },
+  "TSOT": {
+   "score": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/score/CURB/nus/e059/nus_CURBTSOT_vs_CURB_s42.json",
+   "near": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/near/CURB/nus/e059/nus_CURBTSOT_vs_CURB_s42_near.json",
+   "primary": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/primary/CURB/nus/e059/nus_CURBTSOT_vs_CURB_s42_primary.json",
+   "verify_arm": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/verify/nus/e059/CURBTSOT_nus_s42_e059_verify.json"
+  }
+ }
+}

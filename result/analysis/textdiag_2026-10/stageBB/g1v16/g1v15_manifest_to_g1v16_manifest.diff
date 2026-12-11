@@ -1,0 +1,30 @@
+1c1,4
+< """(2026-11-25, stage BB D-b; supervision 15:1x item 1) G1V15 manifest: fix BEFORE the run exactly which reference outputs and which tools
+---
+> """(G1V16, 2026-11-27: a COPY of tools/g1v15_manifest.py (unchanged there) with only the arm table = {vb2} (the VB2 reference smoke,
+> stageBB/cmds + PINS_BB_VB2) and the tool list = g1v16.sh, check_g1v16.py, g1v16_manifest.py + the reused, unchanged G1V15 tools
+> check_g1v15.py, refpin_gate.py, optimizer_order_check.py + child + its result (which covers VB2/text_adapter_lr None and 0.002).)
+> (2026-11-25, stage BB D-b; supervision 15:1x item 1) G1V15 manifest: fix BEFORE the run exactly which reference outputs and which tools
+15c18
+< DEV = "/home/yschoi/gdna_bb_dev/db_text_suffix_20261125"; TOOLS = f"{DEV}/tools"
+---
+> DEV = "/home/yschoi/gdna_bb_dev/db_text_suffix_20261125"; TOOLS = f"{DEV}/tools"; G16 = f"{BB}/g1v16"
+17,20c20,21
+< ARMS = {"cpd": {"tag": "td1_flickr_V6fK64apG0PSCPDSMK_s42", "log": f"{V8}/out/CPD_smoke/td1_flickr_V6fK64apG0PSCPDSMK_s42.log",
+<                 "cmd": f"{V8}/cmds/td1_flickr_V6fK64apG0PSCPDSMK_s42.cmd", "pins": f"{V8}/PINS_CPD.txt"},
+<         "fz": {"tag": "td1_flickr_V6fK64apG0PSFZSMK_s42", "log": f"{BB}/out/FZ_smoke/td1_flickr_V6fK64apG0PSFZSMK_s42.log",
+<                "cmd": f"{BB}/cmds/td1_flickr_V6fK64apG0PSFZSMK_s42.cmd", "pins": f"{BB}/PINS_BB_FZ.txt"}}
+---
+> ARMS = {"vb2": {"tag": "td1_flickr_V6fK64apG0PSVB2SMK_s42", "log": f"{BB}/out/VB2_smoke/td1_flickr_V6fK64apG0PSVB2SMK_s42.log",
+>                 "cmd": f"{BB}/cmds/td1_flickr_V6fK64apG0PSVB2SMK_s42.cmd", "pins": f"{BB}/PINS_BB_VB2.txt"}}
+22,23c23,25
+< TOOL_FILES = ("g1v15.sh", "check_g1v15.py", "refpin_gate.py", "g1v15_manifest.py", "optimizer_order_check.py", "optimizer_order_child.py",
+<               "optimizer_order_check_20261125.json")
+---
+> TOOL_FILES = tuple(f"{G16}/{f}" for f in ("g1v16.sh", "check_g1v16.py", "g1v16_manifest.py")) + tuple(
+>     f"{TOOLS}/{f}" for f in ("check_g1v15.py", "refpin_gate.py", "optimizer_order_check.py", "optimizer_order_child.py",
+>                              "optimizer_order_check_20261125.json"))
+67c69
+<         m["tools"][os.path.join(TOOLS, f)] = sha(os.path.join(TOOLS, f))
+---
+>         m["tools"][f] = sha(f)

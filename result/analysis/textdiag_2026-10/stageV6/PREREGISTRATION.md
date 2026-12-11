@@ -1437,3 +1437,17 @@ Missing / non-finite -> INCOMPLETE. Descriptive, n = 3, no test. Budget ~2 h.
   CURRENT codes exactly, a swapped-centre negative must change them, and CURRENT with DB = all opt_train must equal the existing BIOG
   offline_mideval value. No R1, DW-P, training or test in this addendum; R1 is decided by the supervision after the R0 summary
   (SUMMARY_RCP_R0.md). Failure ends this fixed candidate at this cost, not the EMA or teacher-membership family.
+
+## Addendum TERMINAL-COCO (written 2026-11-05 22:28 KST, before any terminal command; refit phase only)
+
+Basis: decision_vg_completed_refit_only_20261105 (7dd0e36b). The plan's step 5a called for this addendum; none existed before this entry. The binding content is terminal_evaluation_plan_20261102.txt r1 (sha256 66ca72cbb4db5e49aa13282ae96dd07ae9b4c1afc7f91ba73ef08b2018f192e2) and storage amendment r2 (88a8fa283a1ede81e7894cb9091f4ca8d2d95dc70682ac782c92e4f2276d425e), by digest, not restated here. Pins: TERMINAL_PINS_20261102 46278cfc, TERMINAL_PINS_r2 30fe1fa8, SOURCE_DIGESTS_amend21 d8bd3b71.
+
+Times: selection freeze resumed 2026-11-05 21:26 KST (decision_pcr_completed_selection_20261105). The plan's "planned start 11/5 morning" passed; this entry records the real start. Refit is released with a refit-only approval file holding one line and no official_access line.
+
+Scope released now: two pinned smokes (ON and OFF, seed 42, stop_after_epoch 1, so epochs 0 and 1, two rows; the name "1-epoch" is historical), then 6 full cells (T10W15RF and S2cK64G0OFFW15RF, seeds 42 / 43 / 44, e044) only if both smokes pass. Same pinned commands, recipe, cache, caption, projection, epoch and seed. No retry without a report.
+
+Not released: encode, the limit-64 check, score, R2, official images, codes or labels, stageT/out. The runner stops after refit. Official access stays a separate user decision and supervision line. No official result can select or change the recipe. Refit completion does not establish semantic decoding, composition or collision goals; validation semantic evidence does not carry over to refit weights, codebook or codes.
+
+Monitoring: stageT/route_r2/monitor_refit.sh watches only this job's processes. Pause (SIGSTOP, reversible, nothing deleted) at /home free <= 4100 MiB, own route footprint >= 16000 MiB, /data free <= 22 GiB, or 3 h. Expected footprint for refit alone about 13.1 GiB; expected time about 75 min.
+
+Completion is judged per cell, not by file count: rc 0 once, exact recipe, seed and e044, epochs 0-44 with 45 finite train rows, isolation line present, no extraction or final-eval line, no eval value, pins held, final files present (stageT/route_r2/SUMMARY_REFIT.md, metadata only, no official value).

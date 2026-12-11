@@ -1,0 +1,24 @@
+361,369c361,373
+<     L += ["## COCO only: two different metrics (never averaged, never pooled with other datasets)", "",
+<           "| method | caption-similarity s@10 | SR A-layer AP O | O-p | A | L |", "|---|---:|---:|---:|---:|---:|"]
+<     for nm, label in (("CURRENT", "CURRENT s42 (captions in training)"), ("CPD", "CPD s42")):
+<         r = o["ours_rows"][f"coco/{nm}_s42"]
+<         L.append(f"| {label} | {f4(r['s@10'])} | " + " | ".join(f4(r["A"][k]["ap"]) for k in NS.A_AXES) + " |")
+<     for m, name, pnl in METHODS:
+<         r = o["rows"].get(f"{m}:MSCOCO")
+<         L.append(f"| {name} [{pnl}] | " + ("not available | | | | |" if r is None else
+<                  f"{f4(r['s@10'])} | " + " | ".join(f4(r["A"][k]["ap"]) for k in NS.A_AXES) + " |"))
+---
+>     L += ["## COCO only: two different metrics (never averaged, never pooled with other datasets)", ""]
+>     for panel_tag, panel_title in (("U0-FD", "unsupervised feature-distance predecessors (U0-FD)"), ("S", "supervised predecessors (S, train labels)")):
+>         L += [f"### {panel_title}", "", "| method | caption-similarity s@10 | SR A-layer AP O | O-p | A | L |", "|---|---:|---:|---:|---:|---:|"]
+>         for nm, label in (("CURRENT", "CURRENT s42 (captions in training)"), ("CPD", "CPD s42")):
+>             r = o["ours_rows"][f"coco/{nm}_s42"]
+>             L.append(f"| {label} | {f4(r['s@10'])} | " + " | ".join(f4(r["A"][k]["ap"]) for k in NS.A_AXES) + " |")
+>         for m, name, pnl in METHODS:
+>             if pnl != panel_tag:
+>                 continue
+>             r = o["rows"].get(f"{m}:MSCOCO")
+>             L.append(f"| {name} [{pnl}] | " + ("not available | | | | |" if r is None else
+>                      f"{f4(r['s@10'])} | " + " | ".join(f4(r["A"][k]["ap"]) for k in NS.A_AXES) + " |"))
+>         L.append("")

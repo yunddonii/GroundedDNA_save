@@ -1,0 +1,18 @@
+TMUX_RUN_START=2026-12-06 02:08:30  SESSION=qr_cells_dn0_20261206
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageQR/run_qr.sh cells BU0DN0 0\ 1\ 2\ 3\ 4\ 5 
+[qr] /home free 29569 MiB (floor 27600)
+[qr] cells start 2026-12-06 02:08:44 KST; pins a68de85d1970d006619e386eb9ba55bee9e538909d3de82956ba0b0eb1776e43; runner aae50bb22a9fffca635fa285e975464bad0caaf087006397f279334fe8ba893a; GPUs 0 1 2 3 4 5
+[qr] td1_coco_V6c1fK64apG0PSLT10W15BU0DN0_N59_s42 rc=0 3338 s 2026-12-06 03:04:22
+[qr] td1_coco_V6c1fK64apG0PSLT10W15BU0DN0_N59_s43 rc=0 3377 s 2026-12-06 03:05:01
+[qr] td1_coco_V6c1fK64apG0PSLT10W15BU0DN0_N59_s44 rc=0 3447 s 2026-12-06 03:06:11
+[qr] td1_nus_V6fK64apG0PSBU0DN0_N59_s43 rc=0 3496 s 2026-12-06 03:07:00
+[qr] td1_nus_V6fK64apG0PSBU0DN0_N59_s42 rc=0 3618 s 2026-12-06 03:09:02
+[qr] td1_nus_V6fK64apG0PSBU0DN0_N59_s44 rc=0 3657 s 2026-12-06 03:09:41
+[qr] td1_flickr_V6fK64apG0PSBU0DN0_N59_s43 rc=0 1729 s 2026-12-06 03:35:49
+[qr] td1_flickr_V6fK64apG0PSBU0DN0_N59_s42 rc=0 1761 s 2026-12-06 03:38:23
+[qr] td1_flickr_V6fK64apG0PSBU0DN0_N59_s44 rc=0 1756 s 2026-12-06 03:38:57
+[qr] cells ok 2026-12-06 03:39:21 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageQR/out/cells_BU0DN0/CELLS_OK.json
+[qr] table written 2026-12-06 03:39:25 KST: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageQR/out/table_BU0DN0/TABLE_QR.md
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=5455
+TMUX_RUN_END=2026-12-06 03:39:25

@@ -1,0 +1,174 @@
+# pcr_entry.py vs stagePCT/pct_entry.py
+1c1
+< """PCT entry (2026-11-05; stagePCM/pcm_entry.py pattern). pct_entry.py --relation REL.npz --route /data/... -- train_siglip2.py <args...>
+---
+> """PCR entry (2026-11-05): stagePCT/pct_entry.py with path-only changes. Same pinned objective files, read from stagePCT; gamma files and run dirs in new locations. pcr_entry.py --relation REL.npz --route /data/... -- train_siglip2.py <args...>
+5c5
+< WT = "/home/yschoi/gdna_textdiag"; HERE = os.path.dirname(os.path.abspath(__file__)); OVL = os.path.join(HERE, "overlay"); CK = os.path.join(os.path.dirname(HERE), "stageCK")
+---
+> WT = "/home/yschoi/gdna_textdiag"; HERE = os.path.dirname(os.path.abspath(__file__)); PT = os.path.join(os.path.dirname(HERE), "stagePCT"); OVL = os.path.join(PT, "overlay"); CK = os.path.join(os.path.dirname(HERE), "stageCK")
+8,9c8,9
+< for p in (os.path.join(WT, "scripts"), WT, CK, PM, HERE, OVL):
+<     sys.path.insert(0, p)                                     # final order: OVL, HERE, PM, CK, WT, WT/scripts
+---
+> for p in (os.path.join(WT, "scripts"), WT, CK, PM, PT, OVL):
+>     sys.path.insert(0, p)                                     # final order: OVL, PT, PM, CK, WT, WT/scripts
+23c23
+< assert pct_core.__file__ == os.path.join(HERE, "pct_core.py") and pcm_core.__file__ == os.path.join(PM, "pcm_core.py") and loss_siglip2.__file__ == os.path.join(OVL, "loss_siglip2.py"), (pct_core.__file__, pcm_core.__file__, loss_siglip2.__file__)
+---
+> assert pct_core.__file__ == os.path.join(PT, "pct_core.py") and pcm_core.__file__ == os.path.join(PM, "pcm_core.py") and loss_siglip2.__file__ == os.path.join(OVL, "loss_siglip2.py"), (pct_core.__file__, pcm_core.__file__, loss_siglip2.__file__)
+# monitor_pcr.sh vs stagePCT/monitor_pct.sh
+2,4c2,4
+< # PCT resource monitor (copy of the PCS monitor; own alert 1800 / pause 2000 MiB on the /data route; /home thresholds unchanged). Metadata only, every 60 s: /home free MiB and this pilot's OWN footprint (the /data pct route + stagePCT).
+< # ALERT at free <= 4500 MiB or footprint >= 1800 MiB. PAUSE (SIGSTOP, reversible with SIGCONT, nothing deleted) of this pilot's own python processes (command line containing
+< # PCT0 tags or stagePCT/out/) at free <= 4100 MiB or footprint >= 2000 MiB. Exits when runs/pct_cells.status exists (unique to this pilot) or after 3 h.
+---
+> # PCR resource monitor (copy of the PCT monitor; own alert 2800 / pause 3200 MiB on the /data route; /home thresholds unchanged). Metadata only, every 60 s: /home free MiB and this pilot's OWN footprint (the /data pcr route + stagePCR).
+> # ALERT at free <= 4500 MiB or footprint >= 2800 MiB. PAUSE (SIGSTOP, reversible with SIGCONT, nothing deleted) of this pilot's own python processes (command line containing
+> # PCT0 s43 / s44 tags or stagePCR/out/) at free <= 4100 MiB or footprint >= 3200 MiB. Exits when runs/pcr_cells.status exists (unique to this pilot) or after 3 h.
+6,8c6,8
+< K=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCT; L=$K/out/monitor.log; A=$K/out/MONITOR_ALERT; P=$K/out/MONITOR_PAUSED
+< ST=/data/yschoi/gdna_p3exec_authority/runs/pct_cells.status; t0=$(date +%s)
+< own() { du -sbc /data/yschoi/gdna_fixedh_route/pct $K 2>/dev/null | tail -1 | cut -f1; }
+---
+> K=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stagePCR; L=$K/out/monitor.log; A=$K/out/MONITOR_ALERT; P=$K/out/MONITOR_PAUSED
+> ST=/data/yschoi/gdna_p3exec_authority/runs/pcr_cells.status; t0=$(date +%s)
+> own() { du -sbc /data/yschoi/gdna_fixedh_route/pcr $K 2>/dev/null | tail -1 | cut -f1; }
+12,14c12,14
+<   if [ "$fk" -le $((4100 * 1024)) ] || [ "$ob" -ge $((2000 * 1048576)) ]; then
+<     if [ ! -e $P ]; then pids=$(pgrep -f "python.*(PCT0|stagePCT/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now PAUSED pids=[$pids] free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" | tee -a $L > $P; fi
+<   elif [ "$fk" -le $((4500 * 1024)) ] || [ "$ob" -ge $((1800 * 1048576)) ]; then
+---
+>   if [ "$fk" -le $((4100 * 1024)) ] || [ "$ob" -ge $((3200 * 1048576)) ]; then
+>     if [ ! -e $P ]; then pids=$(pgrep -f "python.*(PCT0_N[0-9]+_s4[34]|stagePCR/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now PAUSED pids=[$pids] free_MiB=$((fk / 1024)) own_MiB=$((ob / 1048576))" | tee -a $L > $P; fi
+>   elif [ "$fk" -le $((4500 * 1024)) ] || [ "$ob" -ge $((2800 * 1048576)) ]; then
+17,18c17,18
+<   [ -s $ST ] && { echo "$now pct_cells finished; monitor exits" >> $L; exit 0; }
+<   [ $(( $(date +%s) - t0 )) -gt 10800 ] && { pids=$(pgrep -f "python.*(PCT0|stagePCT/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now MONITOR 3 h LIMIT: PAUSED pids=[$pids]; not left unattended; report" | tee -a $L > $P; exit 0; }
+---
+>   [ -s $ST ] && { echo "$now pcr_cells finished; monitor exits" >> $L; exit 0; }
+>   [ $(( $(date +%s) - t0 )) -gt 10800 ] && { pids=$(pgrep -f "python.*(PCT0_N[0-9]+_s4[34]|stagePCR/out/)" | tr '\n' ' '); [ -n "$pids" ] && kill -STOP $pids; echo "$now MONITOR 3 h LIMIT: PAUSED pids=[$pids]; not left unattended; report" | tee -a $L > $P; exit 0; }
+# run_pcr.sh vs stagePCT/run_pct.sh
+2,6c2,5
+< # PCT: CURRENT with only the text-DNA CE replaced (2026-11-05; decision_pcs_completed_textonly_20261105; PREREGISTRATION.md here). Generated from the PCS runner. Exits with the failing status.
+< #   run_pct.sh preflight "<3 gpus>"   pins, no earlier status / run dir, monitor alive, GPUs idle, /home >= 4120 MiB, /data >= 5000 MiB, start deadline 2026-11-06 12:30 KST
+< #   run_pct.sh smoke <gpu>            one two-epoch Flickr smoke under smoke_probe.py -> summarize_pct.py --check-smoke
+< #   run_pct.sh all "<3 gpus>"         refuses without out/smoke_ok.json -> 3 cells (seed 42) -> --check-cells -> 12 scorers -> summarize_pct.py
+< # Run dirs on /data/yschoi/gdna_fixedh_route/pct/result. Decoding AP always PYTHONHASHSEED=0. No test, terminal or pin access; nothing moved or deleted; one pass, no retry.
+---
+> # PCR: fixed-recipe PCT replication, seeds 43 and 44 (2026-11-05; decision_pct_completed_repeat_20261105; PREREGISTRATION.md here). Exits with the failing status.
+> #   run_pcr.sh preflight "<6 gpus>"   pins, references, no earlier status / run dir, monitor alive, GPUs idle, /home >= 4120 MiB, /data >= 5000 MiB, start deadline 2026-11-06 12:30 KST
+> #   run_pcr.sh all "<6 gpus>"         6 cells -> --check-cells -> 24 candidate scorers + 6 CURRENT hash-0 decoders -> summarize_pcr.py. The passed PCT smoke is reused; no new GPU smoke.
+> # Run dirs on /data/yschoi/gdna_fixedh_route/pcr/result. Decoding AP always PYTHONHASHSEED=0. Only admitted validation checkpoints. No test, terminal or pin access; nothing moved or deleted; one pass, no retry.
+9,10c8,9
+< PYB=/home/yschoi/.conda/envs/dna_hashing/bin; PY=$PYB/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stagePCT; K=$O; RR=/data/yschoi/gdna_fixedh_route/pct/result; mkdir -p $O/out
+< REPLY=/home/yschoi/GroundedDNA/docs/research_supervision_20261031/experiment_reply.txt; STATE=$TD/STATE.md; ST=/data/yschoi/gdna_p3exec_authority/runs/pct_cells.status
+---
+> PYB=/home/yschoi/.conda/envs/dna_hashing/bin; PY=$PYB/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stagePCR; K=$O; RR=/data/yschoi/gdna_fixedh_route/pcr/result; mkdir -p $O/out
+> REPLY=/home/yschoi/GroundedDNA/docs/research_supervision_20261031/experiment_reply.txt; STATE=$TD/STATE.md; ST=/data/yschoi/gdna_p3exec_authority/runs/pcr_cells.status
+12,13c11
+< TS=td1_flickr_V6fK64apG0PSPCT0SMK_s42
+< note() { local now; now=$(date '+%Y-%m-%d %H:%M KST'); printf '\n=== %s — [status only, no scientific claim] stagePCT: %s ===\n' "$now" "$1" >> $REPLY; printf '%s\n' "- $now: stagePCT: $1" >> $STATE; }
+---
+> note() { local now; now=$(date '+%Y-%m-%d %H:%M KST'); printf '\n=== %s — [status only, no scientific claim] stagePCR: %s ===\n' "$now" "$1" >> $REPLY; printf '%s\n' "- $now: stagePCR: $1" >> $STATE; }
+16c14,15
+< tag() { case $1 in coco) echo td1_coco_V6c1fK64apG0PSLT10W15$2_N44_s42;; nus) echo td1_nus_V6fK64apG0PS$2_N9_s42;; flickr25k) echo td1_flickr_V6fK64apG0PS$2_N9_s42;; esac; }
+---
+> tag() { case $1 in coco) echo td1_coco_V6c1fK64apG0PSLT10W15PCT0_N44_s$2;; nus) echo td1_nus_V6fK64apG0PSPCT0_N9_s$2;; flickr25k) echo td1_flickr_V6fK64apG0PSPCT0_N9_s$2;; esac; }
+> ptag() { case $1 in coco) echo td1_coco_V6c1fK64apG0PSLT10W15_N44_s$2;; nus) echo td1_nus_V6fK64apG0PS_N9_s$2;; flickr25k) echo td1_flickr_V6fK64apG0PS_N9_s$2;; esac; }
+19a19
+> curd() { local M; mapfile -t M < <(ls -d $R/*_$(ptag $1 $2)+bs+64+e+60+proj_lr+0.001 2>/dev/null); [ ${#M[@]} -eq 1 ] || { echo "parent $1 s$2: ${#M[@]} dirs" >&2; return 1; }; echo "${M[0]}/epoch_ckpt/$(ep $1)"; }
+23,24c23
+< # one training cell; an earlier run dir with this tag anywhere is refused; a probe prefix is used only by the smokes
+< cell() { local g=$1 t=$2 tmo=$3 pre=${4:-} CMD rc; CMD=$(cat $O/cmds/$t.cmd)
+---
+> cell() { local g=$1 t=$2 tmo=$3 CMD rc; CMD=$(cat $O/cmds/$t.cmd)
+26,27c25,26
+<   ( echo "GPU=$g"; echo "CMD=$CMD"; echo "PROBE=$pre"; cd /home/yschoi/gdna_textdiag; echo "HEAD=$(git rev-parse --short HEAD)"; date
+<     timeout --kill-after=60 "$tmo" env -u PYTHONPATH CUDA_VISIBLE_DEVICES="$g" GDNA_NUM_SEMANTIC_PARTS=5 $PYB/python $pre ${CMD#python }; rc=$?; echo "rc=$rc"; date; exit "$rc" ) > $O/out/$t.log 2>&1; rc=$?
+---
+>   ( echo "GPU=$g"; echo "CMD=$CMD"; cd /home/yschoi/gdna_textdiag; echo "HEAD=$(git rev-parse --short HEAD)"; date
+>     timeout --kill-after=60 "$tmo" env -u PYTHONPATH CUDA_VISIBLE_DEVICES="$g" GDNA_NUM_SEMANTIC_PARTS=5 $PYB/python ${CMD#python }; rc=$?; echo "rc=$rc"; date; exit "$rc" ) > $O/out/$t.log 2>&1; rc=$?
+29,30c28,29
+< # one decoder call with PYTHONHASHSEED=0 on this command only; an existing output is reused only if its log starts with the hash line, otherwise refused (never a silent stale reuse)
+< dec0() { local ds=$1 d=$2 o=$3 n r; n=$(grp $ds)_s42; cfg $ds; mkdir -p "$o"
+---
+> # one decoder call with PYTHONHASHSEED=0 on this command only; an existing output is reused only if its log starts with the hash line, otherwise refused
+> dec0() { local ds=$1 s=$2 d=$3 o=$4 n r; n=$(grp $ds)_s$s; cfg $ds; mkdir -p "$o"
+35,37c34,37
+< score() { local ds=$1 k=$2 arm=$3 n d o; n=$(grp $ds)_s42
+<   d=$(rdir $(tag $ds $arm)) || return 1; d=$d/epoch_ckpt/$(ep $ds); cfg $ds; o=$O/out/$arm/$k; mkdir -p $o
+<   if [ "$k" = decoding ]; then dec0 $ds "$d" "$o"; return $?; fi
+---
+> score() { local ds=$1 k=$2 s=$3 n d o; n=$(grp $ds)_s$s
+>   if [ "$k" = curdec ]; then d=$(curd $ds $s) || return 1; dec0 $ds $s "$d" $O/out/hs0/CURRENT/decoding; return $?; fi
+>   d=$(rdir $(tag $ds $s)) || return 1; d=$d/epoch_ckpt/$(ep $ds); cfg $ds; o=$O/out/PCR/$k; mkdir -p $o
+>   if [ "$k" = decoding ]; then dec0 $ds $s "$d" "$o"; return $?; fi
+44c44
+< export -f tag ep grp rdir cfg score dec0; export PY R RR C O ENVR TD
+---
+> export -f tag ptag ep grp rdir curd cfg score dec0; export PY R RR C O ENVR TD
+48c48
+<   read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
+---
+>   read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 6 ] || { echo "give 6 GPUs"; exit 2; }
+49a50,51
+>   [ -s $TD/stagePCT/out/smoke_ok.json ] || { echo "the PCT smoke record is missing"; exit 1; }
+>   [ -s $O/refs.json ] || { echo "reference manifest missing"; exit 1; }
+51,53c53,55
+<   [ "$(ls -d $RR/*PCT* 2>/dev/null | wc -l)" -eq 0 ] || { echo "a PCT run dir already exists"; exit 1; }
+<   [ ! -e $O/out/cells.txt ] && [ ! -e $O/out/smoke_ok.json ] || { echo "earlier stagePCT output exists"; exit 1; }
+<   pgrep -f "stagePCT/monitor_pct.sh" > /dev/null || { echo "monitor not running"; exit 1; }
+---
+>   [ "$(ls -d $RR/*PCT0* 2>/dev/null | wc -l)" -eq 0 ] || { echo "a PCR run dir already exists"; exit 1; }
+>   [ ! -e $O/out/cells.txt ] || { echo "earlier stagePCR output exists"; exit 1; }
+>   pgrep -f "stagePCR/monitor_pcr.sh" > /dev/null || { echo "monitor not running"; exit 1; }
+59,64d60
+< smoke)
+<   g=${2:-}; [ -n "$g" ] || { echo "give a GPU"; exit 2; }; gpufree $g || exit 1; floorm 4100 smoke || exit 1
+<   ( cd $K && sha256sum -c --quiet PINS.txt ) || { echo "pins broken"; exit 1; }
+<   P=$O/out/smoke_probe; mkdir -p $P
+<   cell $g $TS 1800 "$O/smoke_probe.py --expect aug0 --out $P/$TS.json --" || rc=1
+<   if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pct.py --check-smoke || rc=1; fi;;
+66,67c62
+<   read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 3 ] || { echo "give 3 GPUs"; exit 2; }
+<   [ -s $O/out/smoke_ok.json ] || { echo "no passed smoke: out/smoke_ok.json is missing"; exit 1; }
+---
+>   read -ra G <<< "${2:-}"; [ ${#G[@]} -eq 6 ] || { echo "give 6 GPUs"; exit 2; }
+70c65
+<   note "smoke passed; launching 3 cells on GPUs ${G[*]}"
+---
+>   note "launching 6 cells (seeds 43, 44) on GPUs ${G[*]}"
+72c67
+<   for arm in PCT0; do for ds in coco nus flickr25k; do tmo=3600; [ $ds = coco ] && tmo=10800; cell ${G[$i]} $(tag $ds $arm) $tmo & pids+=($!); i=$((i + 1)); done; done
+---
+>   for s in 43 44; do for ds in coco nus flickr25k; do tmo=3600; [ $ds = coco ] && tmo=10800; cell ${G[$i]} $(tag $ds $s) $tmo & pids+=($!); i=$((i + 1)); done; done
+74c69
+<   if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pct.py --check-cells || rc=1; fi
+---
+>   if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pcr.py --check-cells || rc=1; fi
+77,78c72,73
+<     J=$O/jobs_pct.txt; : > $J
+<     for arm in PCT0; do for ds in coco nus flickr25k; do for k in mideval decoding near collision; do echo "$ds $k $arm" >> $J; done; done; done
+---
+>     J=$O/jobs_pcr.txt; : > $J
+>     for s in 43 44; do for ds in coco nus flickr25k; do for k in mideval decoding near collision curdec; do echo "$ds $k $s" >> $J; done; done; done
+80,81c75,77
+<     for k in mideval decoding near collision; do n=0; for arm in PCT0; do for ds in coco nus flickr25k; do [ -s $O/out/$arm/$k/$(grp $ds)_s42.json ] && n=$((n + 1)); done; done; echo "scored $k: $n of 3"; [ $n -eq 3 ] || rc=1; done
+<     n=$(wc -l < $O/out/decoder_calls.txt); echo "decoder calls: $n (budget 3)"; [ "$n" -eq 3 ] || rc=1
+---
+>     for k in mideval decoding near collision; do n=0; for s in 43 44; do for ds in coco nus flickr25k; do [ -s $O/out/PCR/$k/$(grp $ds)_s$s.json ] && n=$((n + 1)); done; done; echo "scored $k: $n of 6"; [ $n -eq 6 ] || rc=1; done
+>     n=0; for s in 43 44; do for ds in coco nus flickr25k; do [ -s $O/out/hs0/CURRENT/decoding/$(grp $ds)_s$s.json ] && n=$((n + 1)); done; done; echo "CURRENT decoder hash 0: $n of 6"; [ $n -eq 6 ] || rc=1
+>     n=$(wc -l < $O/out/decoder_calls.txt); echo "decoder calls: $n (budget 12)"; [ "$n" -eq 12 ] || rc=1
+84,86c80,82
+<   if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pct.py || rc=1; fi
+<   note "runner finished rc=$rc; summary (if rc 0): stagePCT/SUMMARY_PCT.md; log /data/yschoi/gdna_p3exec_authority/runs/pct_cells.log";;
+< *) echo "usage: run_pct.sh preflight \"<3 gpus>\" | smoke <gpu> | all \"<3 gpus>\""; exit 2;;
+---
+>   if [ $rc -eq 0 ]; then env -u PYTHONPATH $PY $O/summarize_pcr.py || rc=1; fi
+>   note "runner finished rc=$rc; summary (if rc 0): stagePCR/SUMMARY_PCR.md; log /data/yschoi/gdna_p3exec_authority/runs/pcr_cells.log";;
+> *) echo "usage: run_pcr.sh preflight \"<6 gpus>\" | all \"<6 gpus>\""; exit 2;;
+88c84
+< echo "run_pct ${1:-} rc=$rc $(date '+%F %T')"; exit "$rc"
+---
+> echo "run_pcr ${1:-} rc=$rc $(date '+%F %T')"; exit "$rc"

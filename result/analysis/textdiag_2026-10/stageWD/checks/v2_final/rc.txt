@@ -1,0 +1,12 @@
+C0_lambda0 rc=0
+C1_overwrite_refused rc=0
+C2_fixtures rc=0
+C3_argsdiff rc=0
+M1_W_detached rc=1
+M2_val_row rc=1
+M3_plain_view1 rc=3
+M4_finite_checks_removed rc=1
+M5_allow_nan_true rc=1
+M6_args_diffs_ignored rc=1
+M6b_args_diffs_ignored_unit rc=1
+M7_rows_in_opt_ignored rc=1

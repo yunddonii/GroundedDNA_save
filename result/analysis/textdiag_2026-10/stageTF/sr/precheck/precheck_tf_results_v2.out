@@ -1,0 +1,17 @@
+# precheck_tf_results_v2.py rev2 (sha256 19c2a22df5510310) on tf_results.py v2 rev2 (sha256 cd9d595af8327155); run 2026-12-11 18:24:19 KST -> 2026-12-11 18:24:19 KST; rc=0
+# scratch: /tmp/claude-1003/s/188552557628/scratchpad/pc_tfresults_v2_rev2 ; reused v1 whole-path tree (no new scoring): /tmp/claude-1003/s/188552557628/scratchpad/pc_tfresults_1/out ; report preview: /tmp/claude-1003/s/188552557628/scratchpad/pc_tfresults_v2_rev2/report_v2_preview.md
+OK   A rule replay on stored TW evidence = window_rule_check_20261211 (3 datasets, P/L, variants)
+OK   C choice logic + NOT ESTABLISHED (7 cases)
+OK   C8 choose(): P tie -> L decides (BU0TFD); no 'ends' option (v1 tie-break kept)
+OK   C9 status: admissible / not admissible / NOT ESTABLISHED
+OK   C10 retained reason names each neighbour status
+OK   C11 decide(): main -> BU0TFD via L; 'P admission, P/L tie-break' -> BU0TFD via L; no 'P only' key
+OK   W0 v1 whole-path tree present (6 x score / contract / pairs)
+OK   W1 Flickr evidence through the whole path = stored TW evidence; rule = window_rule_check flickr (both neighbours)
+OK   W2 BU0 cross-check Flickr: 0 mismatches
+OK   W3 absent COCO / NUS -> NOT ESTABLISHED, retained; Flickr decision retained
+OK   W4 Flickr support context present, consistent across arms / seeds, = the score file coverage block
+OK   W5 report renders support / A-layer / E1 / claim form / status (8 strings)
+OK   W6 Flickr 'P admission, P/L tie-break' = choose(P admissibility) with the main tie-break
+v1 tree presence (0 = present): {(9, 42): 0, (9, 43): 0, (9, 44): 0, (59, 42): 0, (59, 43): 0, (59, 44): 0} problems (expected: coco / nus absent): 12
+ALL OK

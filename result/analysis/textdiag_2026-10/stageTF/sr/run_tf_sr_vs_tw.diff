@@ -1,0 +1,206 @@
+2,11c2,15
+< # TW SR scoring runner (PREREGISTRATION_TW.md section 3.3). One invocation = the one attempt. No training, CPU only. Derived from
+< # stageBI/run_bi.sh (diff kept in run_tw_sr_vs_bi.diff): the SAME extraction / compat / verify / paired-scoring / near / table / D-a
+< # command lines; the changes are (1) arms BU0 (stored_code_gate = the bridge to the stageBI stored BU0 codes) then BU0TW in each
+< # (dataset, endpoint) stream; a failed bridge stops that stream; (2) one family F3 = BU0TW vs BU0; (3) the manifest sha is not a literal:
+< # it is read from PINS_TWSR.json (manifest_sha256) after PINS_TWSR.txt, which pins that JSON, verifies (the manifest can only be built after
+< # the BU0TW cells exist); (4) preflight also needs stageTW/out/cells/CELLS_OK.json pass; (5) no verdict tool (descriptive readings).
+< #   preflight  PINS_TWSR.txt all match; manifest sha = PINS_TWSR.json record; out/ absent; CELLS_OK pass; STATIC identity of EVERY entry
+< #              (tw_sr_check static) -> any mismatch stops here with zero extractions (rc 5)
+< #   six streams in parallel (dataset x endpoint), each sequential: 6 entries (entry check -> extraction -> compat -> verify gate) -> F3:
+< #     3 paired scorings + 3 near records + table -> D-a for its 6 runs (collision_decomp.py and u2_usage.py)
+---
+> # TF SR scoring runner (PREREGISTRATION_TF.md sections 2.2 / 5). One invocation = the one attempt. No training, CPU only. Derived from
+> # stageTW/sr/run_tw_sr.sh (diff kept in run_tf_sr_vs_tw.diff): the SAME entry check / extraction / verify-gate / D-a command lines; the
+> # changes are (1) arms BU0 (stored_code_gate = the bridge to the stage-TW stored BU0 codes) then BU0TFS, BU0TFD in each (dataset,
+> # endpoint) stream; a failed bridge stops that stream; (2) SR contract v2.2: every scorer call (compat and scoring) goes through
+> # stageSR/sr_score_v22.py inside stageSR/v22_check/run_sandboxed.sh (official test / database files unreadable, network off), and each
+> # output's .contract.json sidecar is checked (tf_sr_check contract); (3) scoring = ONE call per (dataset, endpoint, seed) with the three
+> # codes and --baseline BU0_s<seed> (families FS / FD read from the same output); then the own-axis pair recount tf_pairs.py (also in the
+> # sandbox); no near record and no table (tf_results.py reads the outputs); (4) the manifest sha is read from PINS_TFSR.json
+> # (manifest_sha256) after PINS_TFSR.txt, which pins that JSON, verifies; (5) preflight also needs stageTF/out/cells/CELLS_OK.json pass and a
+> # sandbox probe (run_sandboxed.sh true -> rc 0); (6) caps SR 1 GiB, D-a 200 MiB, overall 2 GiB.
+> #   preflight  PINS_TFSR.txt all match; manifest sha = PINS_TFSR.json record; out/ absent; CELLS_OK pass; sandbox probe; STATIC identity of
+> #              EVERY entry (tf_sr_check static) -> any mismatch stops here with zero extractions (rc 5)
+> #   six streams in parallel (dataset x endpoint), each sequential: 9 entries (entry check -> extraction -> compat (v2.2, sandbox) ->
+> #     contract check -> verify gate) -> 3 scorings (v2.2, sandbox) each followed by its contract check and pair recount -> D-a for its 9 runs
+13,14c17
+< #     SR 2 GiB = out/codes + out/verify + out/score + out/near + TW_TABLE_* + table_*.log (rc 17); D-a 200 MiB = out/da (rc 18);
+< #     overall out/ 3 GiB (rc 19, in addition, never instead)
+---
+> #     SR 1 GiB = out/codes + out/verify + out/score + out/pairs (rc 17); D-a 200 MiB = out/da (rc 18); overall out/ 2 GiB (rc 19, in addition)
+16,17c19,21
+< # Exit: 0 ok; 2 setup; 3 pins; 4 output exists; 5 identity; 8 cells evidence missing; 12 post pins; 17 SR cap; 18 D-a cap; 19 overall cap;
+< # 20 a stream failed (its own log names the step: 10 extraction, 11 compat, 12 verify gate, 13 scoring, 14 table, 15 D-a, 21 near)
+---
+> # Exit: 0 ok; 2 setup; 3 pins; 4 output exists; 5 identity; 8 cells evidence missing; 9 sandbox probe failed; 12 post pins; 17 SR cap;
+> # 18 D-a cap; 19 overall cap; 20 a stream failed (its own log names the step: 10 extraction, 11 compat, 12 verify gate, 13 scoring,
+> # 15 D-a, 22 contract check, 23 pair recount)
+19,20c23
+< B=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr
+< T=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score
+---
+> B=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr
+21a25
+> SAND=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/v22_check/run_sandboxed.sh
+25,28c29,32
+< PINS=$B/PINS_TWSR.txt
+< PINSJ=$B/PINS_TWSR.json
+< MAN=$B/tw_sr_manifest.json
+< CELLS_OK=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/out/cells/CELLS_OK.json
+---
+> PINS=$B/PINS_TFSR.txt
+> PINSJ=$B/PINS_TFSR.json
+> MAN=$B/tf_sr_manifest.json
+> CELLS_OK=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/out/cells/CELLS_OK.json
+32c36
+< sha256sum -c --quiet "$PINS" || { echo "[twsr] pins broken"; exit 3; }
+---
+> sha256sum -c --quiet "$PINS" || { echo "[tfsr] pins broken"; exit 3; }
+34,39c38,44
+<   || { echo "[twsr] no manifest sha in PINS_TWSR.json"; exit 2; }
+< "$PY" -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["pass"] is True and d["arm"] == "BU0TW" and d["tw"] == "cells"' "$CELLS_OK" \
+<   || { echo "[twsr] no passing BU0TW CELLS_OK.json"; exit 8; }
+< [ "$(sha256sum "$MAN" | cut -d' ' -f1)" = "$MAN_SHA" ] || { echo "[twsr] manifest sha differs from the fixed value"; exit 2; }
+< [ ! -e "$OUT" ] || { echo "[twsr] $OUT exists; runs once"; exit 4; }
+< "$PY" -I "$B/tw_sr_check.py" static "$MAN" "$MAN_SHA" "$PINS" || { echo "[twsr] static identity refused; zero extractions"; exit 5; }
+---
+>   || { echo "[tfsr] no manifest sha in PINS_TFSR.json"; exit 2; }
+> "$PY" -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["pass"] is True and d["arms"] == ["BU0TFS", "BU0TFD"] and d["tf"] == "cells"' "$CELLS_OK" \
+>   || { echo "[tfsr] no passing BU0TFS / BU0TFD CELLS_OK.json"; exit 8; }
+> [ "$(sha256sum "$MAN" | cut -d' ' -f1)" = "$MAN_SHA" ] || { echo "[tfsr] manifest sha differs from the fixed value"; exit 2; }
+> [ ! -e "$OUT" ] || { echo "[tfsr] $OUT exists; runs once"; exit 4; }
+> timeout 120 "$SAND" true || { echo "[tfsr] sandbox probe failed"; exit 9; }
+> "$PY" -I "$B/tf_sr_check.py" static "$MAN" "$MAN_SHA" "$PINS" || { echo "[tfsr] static identity refused; zero extractions"; exit 5; }
+41c46
+< echo "[twsr] preflight ok; start $(date '+%F %T %Z')"
+---
+> echo "[tfsr] preflight ok; start $(date '+%F %T %Z')"
+43,46c48,51
+< family() {   # family <ds> <E3> <EP> <T2> <BASE> <FAM>: 3 paired scorings + near + table
+<   local ds=$1 E3=$2 EP=$3 T2=$4 BA=$5 FAM=$6 s rc sd nd
+<   sd="$OUT/score/$FAM/$ds/$E3"; nd="$OUT/near/$FAM/$ds/$E3"
+<   mkdir -p "$sd" "$nd" || return 2
+---
+> score3() {   # score3 <ds> <E3>: per seed one v2.2 scoring (3 codes, baseline BU0) -> contract check -> pair recount
+>   local ds=$1 E3=$2 s rc sd pd c3 o
+>   sd="$OUT/score/$ds/$E3"; pd="$OUT/pairs/$ds/$E3"
+>   mkdir -p "$sd" "$pd" || return 2
+48,56c53,66
+<     [ -s "$OUT/codes/$ds/$E3/${T2}_${ds}_s$s.npz" ] && [ -s "$OUT/codes/$ds/$E3/${BA}_${ds}_s$s.npz" ] || { echo "[twsr] $ds $FAM $E3 s$s codes missing"; return 13; }
+<     timeout --kill-after=60 2400 env -u PYTHONPATH OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 "$PY" -I "$S/sr_score.py" \
+<       --dataset "$ds" --codes "${T2}_s$s=$OUT/codes/$ds/$E3/${T2}_${ds}_s$s.npz" --codes "${BA}_s$s=$OUT/codes/$ds/$E3/${BA}_${ds}_s$s.npz" \
+<       --baseline "${BA}_s$s" --out "$sd/${ds}_${T2}_vs_${BA}_s$s.json" > "$sd/${ds}_${T2}_vs_${BA}_s$s.log" 2>&1
+<     rc=$?; [ "$rc" -eq 0 ] || { echo "[twsr] scoring stopped at $ds $FAM $E3 s$s (rc $rc)"; return 13; }
+<     timeout --kill-after=60 1200 env -u PYTHONPATH OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 "$PY" -I "$T/t2_near.py" --dataset "$ds" \
+<       --t2 "${T2}_s$s=$OUT/codes/$ds/$E3/${T2}_${ds}_s$s.npz" --base "${BA}_s$s=$OUT/codes/$ds/$E3/${BA}_${ds}_s$s.npz" \
+<       --score "$sd/${ds}_${T2}_vs_${BA}_s$s.json" --out "$nd/${ds}_${T2}_vs_${BA}_s${s}_near.json" > "$nd/${ds}_${T2}_vs_${BA}_s${s}_near.log" 2>&1
+<     rc=$?; [ "$rc" -eq 0 ] || { echo "[twsr] near record failed at $ds $FAM $E3 s$s (rc $rc)"; return 21; }
+---
+>     c3=()
+>     for arm in BU0TFS BU0TFD BU0; do
+>       [ -s "$OUT/codes/$ds/$E3/${arm}_${ds}_s$s.npz" ] || { echo "[tfsr] $ds $E3 s$s $arm code missing"; return 13; }
+>       c3+=("${arm}_s$s=$OUT/codes/$ds/$E3/${arm}_${ds}_s$s.npz")
+>     done
+>     o="$sd/${ds}_TF_vs_BU0_s$s.json"
+>     timeout --kill-after=60 2400 "$SAND" env -u PYTHONPATH OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 "$PY" -I -B "$S/sr_score_v22.py" \
+>       --dataset "$ds" --codes "${c3[0]}" --codes "${c3[1]}" --codes "${c3[2]}" --baseline "BU0_s$s" --out "$o" > "${o%.json}.log" 2>&1
+>     rc=$?; [ "$rc" -eq 0 ] || { echo "[tfsr] scoring stopped at $ds $E3 s$s (rc $rc)"; return 13; }
+>     "$PY" -I "$B/tf_sr_check.py" contract "$PINSJ" "$o" score "$ds" "BU0_s$s" "$OUT/verify/$ds/$E3/score_s${s}_contract.json" "${c3[@]}" >> "${o%.json}.log" 2>&1 \
+>       || { echo "[tfsr] contract check FAILED at $ds $E3 s$s scoring"; return 22; }
+>     timeout --kill-after=60 1800 "$SAND" env -u PYTHONPATH OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 "$PY" -I -B "$B/tf_pairs.py" --dataset "$ds" --score "$o" \
+>       --codes "${c3[0]}" --codes "${c3[1]}" --codes "${c3[2]}" --out "$pd/${ds}_pairs_s$s.json" > "$pd/${ds}_pairs_s$s.log" 2>&1
+>     rc=$?; [ "$rc" -eq 0 ] || { echo "[tfsr] pair recount failed at $ds $E3 s$s (rc $rc)"; return 23; }
+58,60c68
+<   "$PY" -I "$T/t2_table.py" --dataset "$ds" --epoch "$EP" --t2 "$T2" --base "$BA" --score_dir "$sd" --verify_dir "$OUT/verify/$ds/$E3" \
+<     --near_dir "$nd" --own_other --out "$OUT/TW_TABLE_${FAM}_${ds}_$E3.md" > "$OUT/table_${FAM}_${ds}_$E3.log" 2>&1 || { echo "[twsr] table $FAM $ds $E3 failed"; return 14; }
+<   echo "[twsr] $ds $FAM $E3 table done $(date '+%F %T')"
+---
+>   echo "[tfsr] $ds $E3 scoring + pairs done $(date '+%F %T')"
+64c72
+< stream() {   # stream <ds> <EP>: BU0 (bridge) first, then BU0TW; F3; then D-a for the 6 runs
+---
+> stream() {   # stream <ds> <EP>: BU0 (bridge) first, then BU0TFS, BU0TFD; scoring; then D-a for the 9 runs
+70,71c78,79
+<     "$PY" -I "$B/tw_sr_check.py" entry "$MAN" "$MAN_SHA" "$i" || { echo "[twsr] identity check failed before $name"; return 5; }
+<     echo "[twsr] $ds $E3 $name extract $(date '+%H:%M:%S')"
+---
+>     "$PY" -I "$B/tf_sr_check.py" entry "$MAN" "$MAN_SHA" "$i" || { echo "[tfsr] identity check failed before $name"; return 5; }
+>     echo "[tfsr] $ds $E3 $name extract $(date '+%H:%M:%S')"
+74c82
+<     rc=$?; [ "$rc" -eq 0 ] || { echo "[twsr] extraction failed rc=$rc ($name); log $stem.log"; return 10; }
+---
+>     rc=$?; [ "$rc" -eq 0 ] || { echo "[tfsr] extraction failed rc=$rc ($name); log $stem.log"; return 10; }
+76,79c84,89
+<     env OMP_NUM_THREADS="$thr" MKL_NUM_THREADS="$thr" timeout 1800 "$PY" "$S/sr_score.py" --dataset "$ds" \
+<       --codes "${arm}_s${seed}=$out" --compat "${XP[@]}" --out "${stem}_compat.json" >> "$stem.log" 2>&1
+<     rc=$?; [ "$rc" -eq 0 ] || { echo "[twsr] compat failed rc=$rc ($name)"; return 11; }
+<     "$PY" -I "$B/tw_sr_check.py" verify "$MAN" "$MAN_SHA" "$i" "$stem.json" "${stem}_compat.json" "$PINSJ" \
+---
+>     timeout --kill-after=60 1800 "$SAND" env -u PYTHONPATH OMP_NUM_THREADS="$thr" MKL_NUM_THREADS="$thr" "$PY" -I -B "$S/sr_score_v22.py" \
+>       --dataset "$ds" --codes "${arm}_s${seed}=$out" --compat "${XP[@]}" --out "${stem}_compat.json" >> "$stem.log" 2>&1
+>     rc=$?; [ "$rc" -eq 0 ] || { echo "[tfsr] compat failed rc=$rc ($name)"; return 11; }
+>     "$PY" -I "$B/tf_sr_check.py" contract "$PINSJ" "${stem}_compat.json" compat "$ds" - "$OUT/verify/$ds/$E3/${name}_compat_contract.json" \
+>       "${arm}_s${seed}=$out" >> "$stem.log" 2>&1 || { echo "[tfsr] contract check FAILED ($name compat)"; return 22; }
+>     "$PY" -I "$B/tf_sr_check.py" verify "$MAN" "$MAN_SHA" "$i" "$stem.json" "${stem}_compat.json" "$PINSJ" \
+81,83c91,93
+<     rc=$?; [ "$rc" -eq 0 ] || { echo "[twsr] verify gate FAILED ($name)"; return 12; }
+<     echo "[twsr] $ds $E3 $name gate pass $(date '+%H:%M:%S')"
+<   done < <("$PY" -I - "$MAN" "$ds" "$EP" <<'EOF'
+---
+>     rc=$?; [ "$rc" -eq 0 ] || { echo "[tfsr] verify gate FAILED ($name)"; return 12; }
+>     echo "[tfsr] $ds $E3 $name gate pass $(date '+%H:%M:%S')"
+>   done < <("$PY" -I - "$MAN" "$ds" "$EP" <<'PYEOF'
+91c101
+< EOF
+---
+> PYEOF
+93c103
+<   family "$ds" "$E3" "$EP" BU0TW BU0 F3 || return $?
+---
+>   score3 "$ds" "$E3" || return $?
+95c105
+<   for s in 42 43 44; do for arm in BU0 BU0TW; do
+---
+>   for s in 42 43 44; do for arm in BU0 BU0TFS BU0TFD; do
+99c109
+<       || { echo "[twsr] collision $ds $E3 $arm s$s failed"; return 15; }
+---
+>       || { echo "[tfsr] collision $ds $E3 $arm s$s failed"; return 15; }
+102c112
+<       > "$OUT/da/usage_${ds}_${E3}_${arm}_s$s.log" 2>&1 || { echo "[twsr] usage $ds $E3 $arm s$s failed"; return 15; }
+---
+>       > "$OUT/da/usage_${ds}_${E3}_${arm}_s$s.log" 2>&1 || { echo "[tfsr] usage $ds $E3 $arm s$s failed"; return 15; }
+104c114
+<   echo "[twsr] $ds $E3 D-a complete $(date '+%F %T')"
+---
+>   echo "[tfsr] $ds $E3 D-a complete $(date '+%F %T')"
+115,116c125,126
+< for p in "${pids[@]}"; do wait $p; r=$?; echo "[twsr] stream ${names[$i]} rc=$r"; [ $r -eq 0 ] || src=20; i=$((i+1)); done
+< cat "$OUT"/stream_*.log | grep '^\[bi\]' | tail -40
+---
+> for p in "${pids[@]}"; do wait $p; r=$?; echo "[tfsr] stream ${names[$i]} rc=$r"; [ $r -eq 0 ] || src=20; i=$((i+1)); done
+> cat "$OUT"/stream_*.log | grep '^\[tfsr\]' | tail -60
+118c128
+< echo "[twsr] post-run pins rc=$PRC"
+---
+> echo "[tfsr] post-run pins rc=$PRC"
+120,125c130,134
+< SRF=(); for f in "$OUT"/TW_TABLE_*.md "$OUT"/TW_TABLE_*.json "$OUT"/table_*.log; do [ -e "$f" ] && SRF+=(--file "$f"); done
+< "$PY" -I "$CAP" --cap 2147483648 --out "$OUT/caps/sr_extraction.json" --dir "$OUT/codes" --dir "$OUT/verify" --dir "$OUT/score" --dir "$OUT/near" "${SRF[@]}" \
+<   || { echo "[twsr] SR output over 2 GiB or missing (kept)"; exit 17; }
+< "$PY" -I "$CAP" --cap 209715200 --out "$OUT/caps/da.json" --dir "$OUT/da" || { echo "[twsr] D-a output over 200 MiB or missing (kept)"; exit 18; }
+< USED=$(du -sb "$OUT" | cut -f1); echo "[twsr] output bytes $USED"
+< [ "$USED" -le 3221225472 ] || { echo "[twsr] overall output over 3 GiB (kept)"; exit 19; }
+---
+> "$PY" -I "$CAP" --cap 1073741824 --out "$OUT/caps/sr.json" --dir "$OUT/codes" --dir "$OUT/verify" --dir "$OUT/score" --dir "$OUT/pairs" \
+>   || { echo "[tfsr] SR output over 1 GiB or missing (kept)"; exit 17; }
+> "$PY" -I "$CAP" --cap 209715200 --out "$OUT/caps/da.json" --dir "$OUT/da" || { echo "[tfsr] D-a output over 200 MiB or missing (kept)"; exit 18; }
+> USED=$(du -sb "$OUT" | cut -f1); echo "[tfsr] output bytes $USED"
+> [ "$USED" -le 2147483648 ] || { echo "[tfsr] overall output over 2 GiB (kept)"; exit 19; }
+127,128c136,137
+< [ $src -eq 0 ] || { echo "[twsr] at least one stream failed (its rows are NOT ESTABLISHED)"; exit 20; }
+< echo "[twsr] all done $(date '+%F %T %Z')"
+---
+> [ $src -eq 0 ] || { echo "[tfsr] at least one stream failed (its rows are NOT ESTABLISHED)"; exit 20; }
+> echo "[tfsr] all done $(date '+%F %T %Z')"

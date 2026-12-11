@@ -1,0 +1,10 @@
+{
+ "arm": "WK3",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "ce81bdb81f25e220b691198dc6ca83ec0247617f65eeef2c272a93b015617a71",
+  "compare.json": "9e2927825c36dcc07e0663e658d48d0612875081823fb1a8008bf66c0b234339"
+ },
+ "screen_state": "FAIL"
+}

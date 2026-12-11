@@ -1,0 +1,198 @@
+{
+ "axes_v6r3a": {
+  "field": "C_other_object",
+  "named_category_share": 0.468,
+  "named_category_precision": 0.9786,
+  "held_used_ridden_share": 0.156,
+  "person_share": 0.122,
+  "head_agreement_greedy_vs_sampled": 0.898,
+  "top": [
+   [
+    "person",
+    61
+   ],
+   [
+    "building",
+    18
+   ],
+   [
+    "table",
+    18
+   ],
+   [
+    "tree",
+    18
+   ],
+   [
+    "car",
+    15
+   ],
+   [
+    "sign",
+    10
+   ],
+   [
+    "laptop",
+    8
+   ],
+   [
+    "truck",
+    8
+   ],
+   [
+    "wall",
+    8
+   ],
+   [
+    "man",
+    8
+   ],
+   [
+    "racket",
+    7
+   ],
+   [
+    "bicycle",
+    7
+   ]
+  ]
+ },
+ "axes_v6r3b": {
+  "field": "C_used_object",
+  "named_category_share": 0.524,
+  "named_category_precision": 0.8244,
+  "held_used_ridden_share": 0.308,
+  "person_share": 0.128,
+  "head_agreement_greedy_vs_sampled": 0.898,
+  "top": [
+   [
+    "person",
+    64
+   ],
+   [
+    "pole",
+    20
+   ],
+   [
+    "racket",
+    14
+   ],
+   [
+    "skateboard",
+    14
+   ],
+   [
+    "umbrella",
+    13
+   ],
+   [
+    "laptop",
+    12
+   ],
+   [
+    "table",
+    9
+   ],
+   [
+    "frisbee",
+    9
+   ],
+   [
+    "phone",
+    9
+   ],
+   [
+    "kite",
+    9
+   ],
+   [
+    "grass",
+    9
+   ],
+   [
+    "sign",
+    8
+   ]
+  ]
+ },
+ "C1_vs_C2": {
+  "same_head_share": 0.27,
+  "n_differ": 365,
+  "differ_C2_held_used_ridden_share": 0.263,
+  "differ_C2_action_interaction_verb_share": 0.2082,
+  "examples": [
+   [
+    "images/train2014/COCO_train2014_000000010125.jpg",
+    "building",
+    "clock",
+    "hanging"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000012803.jpg",
+    "glass",
+    "table",
+    "served"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000014575.jpg",
+    "hand",
+    "blanket",
+    "lying"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000015274.jpg",
+    "plant",
+    "person",
+    "lying"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000015843.jpg",
+    "catcher",
+    "bat",
+    "swinging"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000020720.jpg",
+    "laptop",
+    "coffee",
+    "open"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000020727.jpg",
+    "jetway",
+    "bridge",
+    "parked"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000022806.jpg",
+    "car",
+    "person",
+    "parked"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000028304.jpg",
+    "person",
+    "dog",
+    "holding"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000028307.jpg",
+    "truck",
+    "sign",
+    "standing"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000039371.jpg",
+    "wall",
+    "seat",
+    "stacked"
+   ],
+   [
+    "images/train2014/COCO_train2014_000000041776.jpg",
+    "train",
+    "person",
+    "parked"
+   ]
+  ]
+ }
+}

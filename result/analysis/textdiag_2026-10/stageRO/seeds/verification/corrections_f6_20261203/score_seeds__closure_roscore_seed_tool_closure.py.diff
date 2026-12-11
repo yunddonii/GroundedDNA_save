@@ -1,0 +1,19 @@
+--- verification/submitted_c86b0cb2/closure/roscore_seed_tool_closure.py	2026-12-03 12:21:03.409562675 +0900
++++ closure/roscore_seed_tool_closure.py	2026-12-03 13:16:10.943494255 +0900
+@@ -1,5 +1,6 @@
+ """(2026-12-03, CPD + RO seed-expansion scoring; copy of stageRO/score/closure/roscore_tool_closure.py af08892e, diff
+-roscore_seed_tool_closure_vs_roscore_tool_closure.diff: the tool list is run_roscore_seeds.sh's.) Original header follows.
++roscore_seed_tool_closure_vs_roscore_tool_closure.diff: the tool list is run_roscore_seeds.sh's; f6 2026-12-03: + the shared completion
++check seeds/seed_completion.py, which the runner starts at entry.) Original header follows.
+ (2026-12-03, RO / TSOT scoring package; copy of stageT2CT/score/closure/t2score_tool_closure.py, diff in
+ roscore_tool_closure_vs_t2score_tool_closure.diff: the tool list is run_roscore.sh's, and a tool whose imports sit in a loader function
+ (ro_primary.mods, t2_near._mods, ro_table.tcsr) has that function called after the module import -- it only extends sys.path and
+@@ -25,7 +26,7 @@
+          ("stageRO/score_seeds/t2_near.py", True, "_mods"), ("stageRO/score_seeds/ro_primary.py", True, "mods"),
+          ("stageRO/score_seeds/ro_mech.py", True, ""), ("stageRO/score_seeds/ro_seed_table.py", True, "tcsr"),
+          ("stageRO/score_seeds/ro_seed_verdict.py", True, ""), ("stageRO/score_seeds/ro_seed_summary.py", True, ""),
+-         ("stageTCX/score/tcx_output_cap.py", True, "")]
++         ("stageTCX/score/tcx_output_cap.py", True, ""), ("stageRO/seeds/seed_completion.py", True, "")]
+ PROBE = r'''
+ import importlib.util, json, os, sys
+ p = sys.argv[1]

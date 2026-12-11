@@ -1,0 +1,263 @@
+--- orig/test_rot_table.py
++++ tests/test_curt_table.py
+@@ -1,135 +1,136 @@
+-"""(2026-12-03) rot_table: input contracts and row labels on synthetic records (no stored official value is read)."""
+-import json, os, sys
++"""(2026-12-03) curt_table tests on SYNTHETIC inputs (no official value): contracts refuse malformed inputs before anything is written; table B
++carries the value reproduction outcome and labels a NOT REPRODUCED seed 'refit repeat, not the 11-05 model'; table C shows the stored ROT
++reference rows only when the control passed; the reporting-contract phrases are present."""
++import copy, json, os, sys
+ import pytest
+-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
+-import rot_table as T  # noqa: E402
+-P = {"mscoco": 44, "nuswide": 9, "flickr25k": 9}
++HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
++import curt_table as TB  # noqa: E402
++import test_curt_verify as TV  # noqa: E402
++V = TB.V
++METHODS = TB.METHODS
+ 
+ 
+-def row(seed, v=.5, x=True, d=None):
+-    r = {"seed": seed, "status": "ok", "mAP_at_R": v + seed / 1e4, "db_U_over_N": .3, "db_pair_collision": .001, "code_len": 15}
+-    if x:
++def row(d, s, v, xcheck=True):
++    r = {"dir": d, "seed": s, "status": "ok", "mAP_at_R": v, "db_N": 9, "db_U_over_N": .2, "db_pair_collision": .001, "code_len": 15}
++    if xcheck:
+         r["crosscheck"] = {"ok": True}
+-    if d:
+-        r["dir"] = d
+     return r
+ 
+ 
+ def stored():
+-    return {"status": "complete", "floor": {"judged": True}, "R": 5000, "policy": "global_first (gf_batch_project_to_valid)", "canonical_rule": "basename",
+-            "ours_on": [row(s, .6) for s in (42, 43, 44)], "baselines": {m: [row(s, .4 + i / 100, False) for s in (42, 43, 44)] for i, m in enumerate(T.METHODS)}}
+-
+-
+-def cpdt(k):
+-    return {"R": 5000, "policy": "global_first (gf_batch_project_to_valid)", "canonical_rule": "basename", "ours_on": [row(s, .61) for s in (42, 43, 44)],
+-            "ours_off": [] if k == "mscoco" else [row(s, .6) for s in (42, 43, 44)], "baselines": {}}
+-
+-
+-def ro(k):
+-    on = [row(42, .62, d=f"/o/codes/{k}/RUN_s42+bs__e{P[k]:03d}"), row(42, .63, d=f"/o/codes/{k}/RUN_s42+bs__e059")]
+-    return {"R": 5000, "policy": "global_first (gf_batch_project_to_valid)", "canonical_rule": "basename", "ours_on": on,
+-            "ours_off": [] if k == "mscoco" else [row(s, .6) for s in (42, 43, 44)], "baselines": {}}
+-
+-
+-def sr(short):
+-    axes = T.A_AXES[short]; own = T.OWN[short]
+-    mods = ["RO_P", "RO_L", "CPD_s42_P", "CPD_s43_P", "CPD_s44_P"] + ([] if short == "coco" else ["CURRENT_s42_P", "CURRENT_s43_P", "CURRENT_s44_P"])
+-    st = {"coco": {"O": "valid", "O-p": "sensitivity", "A": "valid", "L": "valid"}, "nus": {"object": "valid", "scene": "valid", "ambiguous": "report only"},
+-          "flickr": {a: "not established (provisional)" for a in axes}}[short]
+-    m = {n: {"A": {**{a: {"ap": .3, "ap_n": 10, "ap_chance": .1, "p10": .2, "p100": .2} for a in axes},
+-                   "graded": {"ndcg10": .5, "ndcg100": .5, "ndcg1000": .5, "ndcg10_chance": .2}},
+-             "pairs": {p: {"precision": .5, "E1": .1, "U1": .01, "lift": 2.0, "counts": {}} for p in own}, "status": "scored"} for n in mods}
+-    return {"population": {"kind": "official", "n_query": 5, "n_gallery": 50}, "coverage_rows": {}, "axis_status": st, "models": m}
+-
+-
+-def cs():
+-    mods = ["RO_P", "RO_L", "CPD_s42_P", "CPD_s43_P", "CPD_s44_P"]
+-    return {"models": {n: {"s@10": .4, "s@10-s_rand": .2, "status": "scored"} for n in mods}, "established": True, "coverage": {"query_rows_0_captions": 0, "gallery_rows_0_captions": 0},
+-            "G3": {"pass": True}, "oracle": {"s@10": .7}}
+-
+-
+-def setup(tmp_path, monkeypatch, mut=None):
+-    for d in ("compare", "stored", "cpdt", "interp"):
+-        (tmp_path / d).mkdir()
+-    for k, s in (("mscoco", "coco"), ("nuswide", "nus"), ("flickr25k", "flickr")):
+-        recs = {"stored": stored(), "cpdt": cpdt(k), "ro": ro(k), "sr": sr(s)}
+-        if mut and mut[0] in recs and mut[1] == k:
+-            mut[2](recs[mut[0]])
+-        (tmp_path / "stored" / f"terminal_compare_{s}.json").write_text(json.dumps(recs["stored"]))
+-        (tmp_path / "cpdt" / f"compare_{k}.json").write_text(json.dumps(recs["cpdt"]))
+-        (tmp_path / "compare" / f"compare_{k}.json").write_text(json.dumps(recs["ro"]))
+-        (tmp_path / "interp" / f"sr_{s}.json").write_text(json.dumps(recs["sr"]))
+-    c = cs()
+-    if mut and mut[0] == "cs":
+-        mut[2](c)
+-    (tmp_path / "interp" / "cs_coco.json").write_text(json.dumps(c))
+-    monkeypatch.setattr(T, "OFF", str(tmp_path)); monkeypatch.setattr(T, "STORED_DIR", str(tmp_path / "stored")); monkeypatch.setattr(T, "CPDT_DIR", str(tmp_path / "cpdt"))
+-
+-
+-def test_table_pass_and_labels(tmp_path, monkeypatch):
+-    setup(tmp_path, monkeypatch); assert T.main() == 0
+-    b = json.load(open(tmp_path / "ROT_TABLE_B.json")); md = open(tmp_path / "ROT_TABLE_B.md").read(); mc = open(tmp_path / "ROT_TABLE_C.md").read()
+-    d = b["datasets"]["nuswide"]
+-    assert d["ro"]["P"]["endpoint"] == "e009" and d["ro"]["L"]["endpoint"] == "e059" and d["cpd"]["endpoint"] == "e009" and d["current"]["endpoint"] == "e009"
+-    assert abs(d["differences_seed42"]["RO_L - CPD_P (crosses endpoints; training-length difference)"] - (.63 - .61)) < 1e-12
+-    lim = " ".join(T.LIMITS_B)
+-    for txt in ("crosses endpoints", "training-length difference", "NOT an isolated RO effect", "not a fresh held-out confirmation", "Reported model",
+-                "One metric only", "intervention evidence"):
+-        assert txt in lim, txt                                     # the fixed limit statements themselves
+-    assert all(x in md for x in T.LIMITS_B) and all(x in mc for x in T.LIMITS_C)
+-    assert "not established" in " ".join(T.LIMITS_C) and "not semantic equivalence" in " ".join(T.LIMITS_C)
+-    for txt in ("SAME seed-42 refit", "never averaged", "+1 percentage point", "not +1 %", "seed-42-matched differences are shown separately"):
+-        assert txt in lim, txt                                     # (post-review 4) reporting contract, table B
+-    limc = " ".join(T.LIMITS_C)
+-    for txt in ("does not show direct natural-language decoding, role binding or causal faithfulness", "query + gallery rows combined",
+-                "reported separately", "does not establish >= 99 % query coverage", "one seed (42)", "not a fresh held-out confirmation"):
+-        assert txt in limc, txt                                    # (post-review 4) reporting contract, table C
+-    assert "pp)" in md and "Seed-42-matched differences" in md
+-    cc = json.load(open(tmp_path / "ROT_TABLE_C.json"))["datasets"]["mscoco"]["cs"]
+-    assert cc["query_excluded"] == 0 and cc["gallery_excluded_rate"] == 0.0 and "query 0 / 5 (0.0000%)" in mc
+-    assert "mAP_at_R" in json.dumps(b) and "raw_mAP" not in json.dumps(b) and "ndcg" not in json.dumps(b)
+-    assert "not established (provisional)" in mc and "CURRENT (official codes on /data: EIO)" in mc and "9 baselines (official codes unreadable: EIO)" in mc
+-    assert "s@10" in mc and "mAP_at_R" not in open(tmp_path / "ROT_TABLE_C.json").read()
+-
+-
+-RO_MUT = [lambda r: r["ours_on"].append(row(42, .6, d="/x__e044")), lambda r: r["ours_on"][0].__setitem__("seed", 43), lambda r: r["ours_on"].reverse(),
+-          lambda r: r["ours_on"][1]["crosscheck"].__setitem__("ok", False), lambda r: r["ours_on"][0].__setitem__("code_len", 14),
+-          lambda r: r.__setitem__("baselines", {"oh": []}), lambda r: r["ours_off"][0].__setitem__("mAP_at_R", r["ours_off"][0]["mAP_at_R"] + 2e-6),
+-          lambda r: r.__setitem__("R", 1000), lambda r: r["ours_on"][1].__setitem__("status", "UNESTABLISHED: x"), lambda r: r.__setitem__("ours_off", [])]
+-
+-
+-@pytest.mark.parametrize("i", range(len(RO_MUT)))
+-def test_ro_contract_negative(tmp_path, monkeypatch, i):
+-    setup(tmp_path, monkeypatch, ("ro", "nuswide", RO_MUT[i]))
+-    with pytest.raises((AssertionError, KeyError)):
+-        T.main()
+-    assert not (tmp_path / "ROT_TABLE_B.json").exists() and not (tmp_path / "ROT_TABLE_C.json").exists()
+-
+-
+-@pytest.mark.parametrize("mut", [("cpdt", "flickr25k", lambda r: r["ours_on"].pop()), ("cpdt", "mscoco", lambda r: r.__setitem__("ours_off", [row(s) for s in (42, 43, 44)])),
+-                                 ("stored", "nuswide", lambda r: r["baselines"].pop("oh")), ("stored", "mscoco", lambda r: r.__setitem__("status", "incomplete")),
+-                                 ("ro", "mscoco", lambda r: r.__setitem__("ours_off", [row(s, .6) for s in (42, 43, 44)])),
+-                                 ("sr", "nuswide", lambda r: r["population"].__setitem__("kind", "validation")),
+-                                 ("cs", None, lambda c: c["models"].pop("RO_L"))])
+-def test_other_contracts_negative(tmp_path, monkeypatch, mut):
+-    setup(tmp_path, monkeypatch, mut)
++    return {"R": 5000, "policy": "global_first (x)", "canonical_rule": "basename", "status": "complete", "floor": {"judged": True},
++            "ours_on": [row(f"/s/on_s{s}", s, .78) for s in (42, 43, 44)], "ours_off": [],
++            "baselines": {m: [row(f"/b/{m}{s}", s, .5 + i / 100, False) for s in (42, 43, 44)] for i, m in enumerate(METHODS)}}
++
++
++def cpdt():
++    return {"R": 5000, "policy": "global_first (x)", "canonical_rule": "basename", "ours_on": [row(f"/c/cpd_s{s}+bs__e044", s, .79) for s in (42, 43, 44)],
++            "ours_off": [], "baselines": {}}
++
++
++def rot():
++    return {"R": 5000, "policy": "global_first (x)", "canonical_rule": "basename", "ours_on": [row("/r/ro_s42+bs__e044", 42, .8), row("/r/ro_s42+bs__e059", 42, .81)],
++            "ours_off": [], "baselines": {}}
++
++
++def new():
++    return {"R": 5000, "policy": "global_first (x)", "canonical_rule": "basename", "ours_on": [row(f"/o/codes/mscoco/{TV.code_name(s)}", s, .78) for s in (42, 43, 44)],
++            "ours_off": [], "baselines": {}}
++
++
++def repro(not_s=None):
++    seeds = {}
++    for s in (42, 43, 44):
++        ok = s != not_s
++        rec = {"n_fields": 5, "n_equal": 5 if ok else 4, "missing_in_new": [], "differ": [] if ok else [{"field": "bio_mAP_at_R"}], "extra_in_new": [], "reproduced": ok}
++        seeds[str(s)] = {"status": "REPRODUCED" if ok else "NOT REPRODUCED", "label": V.LABEL_OK if ok else V.LABEL_NOT, "gf_record": rec,
++                         "compare_row": {"n_fields": 3, "n_equal": 3, "missing_in_new": [], "differ": [], "extra_in_new": [], "reproduced": True}}
++    return {"complete": True, "rule": V.RULE, "seeds": seeds}
++
++
++A = {"ap": .5, "ap_n": 10, "ap_chance": .1, "p10": .4, "p100": .3}
++
++
++def sr_model(v=.5):
++    return {"status": "scored", "A": {**{a: {**A, "ap": v} for a in TB.AXES}, "graded": {"ndcg10": .6, "ndcg100": .5, "ndcg1000": .4, "ndcg10_chance": .1}},
++            "pairs": {p: {"precision": .3, "E1": .2, "U1": .1, "lift": 2.0, "counts": {"S": 1}} for p in TB.OWN}}
++
++
++def cs_model(v=.4):
++    return {"status": "scored", "s@10": v, "s@10-s_rand": v - .1}
++
++
++def setup(tmp, monkeypatch, not_s=None, ref_pass=True, mutate=None):
++    off = tmp / "off"; monkeypatch.setattr(TB, "OFF", str(off))
++    files = {"STORED_CMP": stored(), "CPDT_COMPARE": cpdt(), "ROT_COMPARE": rot()}
++    rot_sr = {"population": {"kind": "official", "n_query": 5000, "n_gallery": 107218}, "models": {n: sr_model(.4) for n in TB.REF_ROWS}}
++    rot_cs = {"models": {n: cs_model(.3) for n in TB.REF_ROWS}}
++    ins = {"compare/compare_mscoco.json": new(), "repro/value_reproduction.json": repro(not_s),
++           "interp_ok.json": {"pass": True, "reference_control": {"pass": ref_pass, "sr_row": ref_pass}},
++           "interp/sr_coco.json": {"population": {"kind": "official", "n_query": 5000, "n_gallery": 107218}, "coverage_rows": {}, "axis_status": {"O": "valid"},
++                                   "models": {f"CURRENT_s{s}": sr_model() for s in (42, 43, 44)}},
++           "interp/cs_coco.json": {"population": {"kind": "official"}, "coverage": {"query_rows_0_captions": 0, "gallery_rows_0_captions": 0},
++                                   "G3": {"pass": True}, "established": True, "oracle": {"s@10": .9, "s@10-s_rand": .8}, "emb": {"sha256": "e"},
++                                   "models": {f"CURRENT_s{s}": cs_model() for s in (42, 43, 44)}}}
++    if mutate:
++        mutate(files, ins, rot_sr, rot_cs)
++    for k, v in files.items():
++        monkeypatch.setattr(TB, k, TV.write_json(str(tmp / f"{k}.json"), v))
++    monkeypatch.setattr(TB, "ROT_SR", TV.write_json(str(tmp / "rot_sr.json"), rot_sr)); monkeypatch.setattr(TB, "ROT_CS", TV.write_json(str(tmp / "rot_cs.json"), rot_cs))
++    for k, v in ins.items():
++        TV.write_json(str(off / k), v)
++    return off
++
++
++def test_tables_all_reproduced(tmp_path, monkeypatch):
++    off = setup(tmp_path, monkeypatch); assert TB.main() == 0
++    b = json.load(open(off / "CURT_TABLE_B.json")); md = open(off / "CURT_TABLE_B.md").read()
++    rr = md.split("## MS-COCO")[1].split("\n")[4]
++    assert b["value_reproduction"]["n_reproduced"] == 3 and "3 of 3 seeds reproduced" in md and rr.count("0.7800 [R]") == 3 and " [N] |" not in rr
++    c = json.load(open(off / "CURT_TABLE_C.json"))
++    assert c["reference_rows_shown"] is True and sorted(n for n in c["models"] if n.startswith("REF_")) == sorted("REF_" + n for n in TB.REF_ROWS)
++    assert c["models"]["CURRENT_s42"]["value_reproduction"] == "REPRODUCED"
++
++
++def test_tables_not_reproduced_seed_labelled(tmp_path, monkeypatch):
++    off = setup(tmp_path, monkeypatch, not_s=43); assert TB.main() == 0
++    md = open(off / "CURT_TABLE_B.md").read(); b = json.load(open(off / "CURT_TABLE_B.json"))
++    assert b["current_refit_repeat"]["label"]["43"] == V.LABEL_NOT and "| 43 | NOT REPRODUCED | refit repeat, not the 11-05 model |" in md
++    assert "0.7800 [N]" in md and b["value_reproduction"]["n_reproduced"] == 2
++    c = json.load(open(off / "CURT_TABLE_C.json")); cmd = open(off / "CURT_TABLE_C.md").read()
++    assert c["models"]["CURRENT_s43"]["label"] == V.LABEL_NOT and "CURRENT s43 refit repeat [N]" in cmd
++
++
++def test_table_c_withholds_reference_rows_when_control_fails(tmp_path, monkeypatch):
++    off = setup(tmp_path, monkeypatch, ref_pass=False); assert TB.main() == 0
++    c = json.load(open(off / "CURT_TABLE_C.json"))
++    assert c["reference_rows_shown"] is False and not any(n.startswith("REF_") for n in c["models"]) and "Reference rows withheld" in open(off / "CURT_TABLE_C.md").read()
++
++
++@pytest.mark.parametrize("mut", [
++    lambda f, i, rs, rc: i["compare/compare_mscoco.json"]["ours_on"].pop(),
++    lambda f, i, rs, rc: i["compare/compare_mscoco.json"].__setitem__("ours_off", [row("/x", 42, .1)]),
++    lambda f, i, rs, rc: i["compare/compare_mscoco.json"]["ours_on"][0].__setitem__("dir", "/o/other__e059"),
++    lambda f, i, rs, rc: i["compare/compare_mscoco.json"]["ours_on"][1]["crosscheck"].__setitem__("ok", False),
++    lambda f, i, rs, rc: i["repro/value_reproduction.json"]["seeds"]["42"].__setitem__("label", V.LABEL_OK) or i["repro/value_reproduction.json"]["seeds"]["42"].__setitem__("status", "NOT REPRODUCED"),
++    lambda f, i, rs, rc: i["repro/value_reproduction.json"].__setitem__("rule", {"precision": "1e-6"}),
++    lambda f, i, rs, rc: f["STORED_CMP"]["baselines"].pop("oh"),
++    lambda f, i, rs, rc: f["ROT_COMPARE"]["ours_on"].reverse(),
++    lambda f, i, rs, rc: i["interp_ok.json"].__setitem__("pass", False),
++    lambda f, i, rs, rc: rs["population"].__setitem__("n_gallery", 7),
++])
++def test_contracts_refuse_before_writing(tmp_path, monkeypatch, mut):
++    off = setup(tmp_path, monkeypatch, mutate=mut)
+     with pytest.raises((AssertionError, KeyError)):
+-        T.main()
+-    assert not (tmp_path / "ROT_TABLE_B.json").exists()
++        TB.main()
++    assert not any((off / f"CURT_TABLE_{x}.{e}").exists() for x in "BC" for e in ("json", "md"))
+ 
+ 
+-def test_unavailable_reference_row(tmp_path, monkeypatch):
+-    setup(tmp_path, monkeypatch, ("sr", "nuswide", lambda r: r["models"]["CURRENT_s44_P"].__setitem__("status", "unavailable") or r["models"]["CURRENT_s44_P"].__setitem__("reason", "PopulationError: order")))
+-    assert T.main() == 0
+-    c = json.load(open(tmp_path / "ROT_TABLE_C.json"))["datasets"]["nuswide"]["models"]["CURRENT_s44_P"]
+-    assert c["status"] == "unavailable" and "unavailable: PopulationError: order" in open(tmp_path / "ROT_TABLE_C.md").read()
+-
+-
+-def test_cs_exclusion_rates_reported_per_side(tmp_path, monkeypatch):
+-    setup(tmp_path, monkeypatch, ("cs", None, lambda c: c["coverage"].update({"query_rows_0_captions": 1, "gallery_rows_0_captions": 2})))
+-    assert T.main() == 0
+-    cc = json.load(open(tmp_path / "ROT_TABLE_C.json"))["datasets"]["mscoco"]["cs"]
+-    assert (cc["query_excluded"], cc["gallery_excluded"]) == (1, 2) and cc["query_excluded_rate"] == 1 / 5 and cc["gallery_excluded_rate"] == 2 / 50
+-    assert cc["combined_excluded_rate"] == 3 / 55
+-    mc = open(tmp_path / "ROT_TABLE_C.md").read()
+-    assert "query 1 / 5 (20.0000%)" in mc and "gallery 2 / 50 (4.0000%)" in mc and "combined 5.4545%" in mc
++def test_reporting_contract_phrases():
++    b, c = " ".join(TB.LIMITS_B), " ".join(TB.LIMITS_C)
++    for p in ("HISTORICAL COMPARISON only", "not a training target", "not an endpoint selector", "not a retry criterion", "do not prove identical codes or weights",
++              "refit repeat, not the 11-05 model", "+1 percentage point", "not a fresh held-out confirmation", "no statistical hypothesis test"):
++        assert p in b, p
++    for p in ("does not establish >= 99 % query coverage", "not semantic equivalence", "A higher U1 is not an improvement", "refit repeat, not the 11-05 model",
++              "control re-score"):
++        assert p in c, p

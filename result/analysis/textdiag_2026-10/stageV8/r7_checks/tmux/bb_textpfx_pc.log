@@ -1,0 +1,13 @@
+TMUX_RUN_START=2026-11-25 11:34:37  SESSION=bb_textpfx_pc
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/text_prefix/run_pc.sh 0 
+start 2026-11-25 11:34:42  GPU 0  out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/text_prefix/out/pc_20261125
+=== flickr25k 11:34:42
+=== flickr25k rc=0 11:34:53
+=== nuswide 11:34:53
+=== nuswide rc=0 11:35:07
+=== mscoco 11:35:07
+=== mscoco rc=0 11:35:20
+all three passed 2026-11-25 11:35:20
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=43
+TMUX_RUN_END=2026-11-25 11:35:20

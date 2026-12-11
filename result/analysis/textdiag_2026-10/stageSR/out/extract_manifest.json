@@ -1,0 +1,1098 @@
+{
+ "n_entries": 21,
+ "n_problems": 0,
+ "entries": [
+  {
+   "arm": "CPD",
+   "dataset": "coco",
+   "seed": 42,
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42",
+   "epoch_dir_name": "e044",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CPD_coco_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "checkpoint_sha256": "00b59de13a9bc148a94d2f04a6d2d7ebc8eb64866d74aaf82f9cc6408a32aca7",
+   "args_sha256": "3aa7d48799b94350683bb6d17a49f70a689d008e2376208c21dc8de76eba8f7f",
+   "runtime_sha256": "ab7624b55ae79bf789e207976bd8f7133513e01f7a55b657f53143793dc783be",
+   "config_sha256": "d332fae706c896af9770362c0b821dff09dbf855aa2144cd5e2d0f4db01b380b",
+   "canonical_dirs": [
+    "stageV8/out/CPD/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CPD/mideval/coco_T10W15_s42.json",
+    "eval_mAP_at_R": 0.6170924794051378,
+    "n_val": 1000,
+    "n_db": 9000,
+    "epoch": 44,
+    "R": 5000
+   },
+   "stored_record_sha256": "aaec388731f4b0b617c849a41b493f824a981742649458bc2cd099e964f7c65c",
+   "stored_mAP_at_R": 0.6170924794051378,
+   "stored_n_val": 1000,
+   "stored_n_db": 9000,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "CPD",
+   "dataset": "nus",
+   "seed": 42,
+   "tag": "td1_nus_V6fK64apG0PSCPD_N9_s42",
+   "epoch_dir_name": "e009",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CPD_nus_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "ba7081d9f37c285d70983d2461bc110bb7b2b3846a3763f3ac962113db38136d",
+   "args_sha256": "958938cdad313437f976eba2eb57809d2640f0370d46bd68a6a2485193192ab4",
+   "runtime_sha256": "3e0f7d120bb08ee1bed540c12af776677a8dcfe6e3c1a5fb0b1bef81c7a2d052",
+   "config_sha256": "0d6a1e36c4fe9b676598cce82785af38a11c66199569d1984316ef51463fceee",
+   "canonical_dirs": [
+    "stageV8/out/CPD/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CPD/mideval/nus_base_s42.json",
+    "eval_mAP_at_R": 0.7011678143560872,
+    "n_val": 1050,
+    "n_db": 9450,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "66815095c6c3bba8ed43c0d786188125bbb31b6489557f87e8e305466c531209",
+   "stored_mAP_at_R": 0.7011678143560872,
+   "stored_n_val": 1050,
+   "stored_n_db": 9450,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "CPD",
+   "dataset": "flickr",
+   "seed": 42,
+   "tag": "td1_flickr_V6fK64apG0PSCPD_N9_s42",
+   "epoch_dir_name": "e009",
+   "timeout_s": 3600,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CPD_flickr_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "d409cd8bb07abe516d4311323bcc5ae5607a289f8ad47b3873ba8fa39e870281",
+   "args_sha256": "14125dc07dcf99d35d0bf136ff230a2bb8c5eb697fae84fbd5cd8f5013a35d15",
+   "runtime_sha256": "0a99e7a6ce481058cf7a93644ba2cc3f9446eb512bb8196fe8d3ed078612a2e6",
+   "config_sha256": "d1947c25e24a872d964135045e3134ce222eb0de8276b9d7aba7929775c3f3ec",
+   "canonical_dirs": [
+    "stageV8/out/CPD/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out/CPD/mideval/flickr25k_base_s42.json",
+    "eval_mAP_at_R": 0.7482097352210001,
+    "n_val": 500,
+    "n_db": 4500,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "c54e53e403e9b4f669cb571d69cf3298ea0e6d1e862a79c4f27c8f07d1fd714b",
+   "stored_mAP_at_R": 0.7482097352210001,
+   "stored_n_val": 500,
+   "stored_n_db": 4500,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "coco",
+   "seed": 42,
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15_N44_s42",
+   "epoch_dir_name": "e044",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_coco_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "checkpoint_sha256": "27c73d2c5e83774c4bee81a807563f64dd2cb24c2aacdd7838cf688f5f8a71d1",
+   "args_sha256": "d60a83edb25490844637c74b37fc73879003da7946c49422b30686e5b64b8d98",
+   "runtime_sha256": "34e54758e69ad4336d7f0caa948ccf291a3f6427d3087ae628891618372d6a58",
+   "config_sha256": "872fd613cfff2bc7ddd3d877cde53dcf99659f60329b0ba97da535a8c92a3035",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageDGH/out/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.609207336483075
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGR/out/G/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.6138154442921281
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGR/out/GR/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.5728153201133036
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval_lam/mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42__e044_BIOG.json",
+     "eval_mAP_at_R": 0.6260096562198882
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.639373394292802
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.6235766297585212
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R0/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.6260096562198882
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R1/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.6249379183828705
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R2/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.6178747475674083
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R3/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.6232373720220229
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R4/mideval/coco_T10W15_s42.json",
+     "eval_mAP_at_R": 0.6205410280552278
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/coco_T10W15_s42.json",
+    "eval_mAP_at_R": 0.6260096562198882,
+    "n_val": 1000,
+    "n_db": 9000,
+    "epoch": 44,
+    "R": 5000
+   },
+   "stored_record_sha256": "79d3bd29051d36fa479971c3bc81d9f00a6759cfb42108145ff648a67a1f0fe5",
+   "stored_mAP_at_R": 0.6260096562198882,
+   "stored_n_val": 1000,
+   "stored_n_db": 9000,
+   "n_other_records_same_value": 2
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "coco",
+   "seed": 43,
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15_N44_s43",
+   "epoch_dir_name": "e044",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_coco_s43.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "checkpoint_sha256": "0a125197d6a870ba50370b678a1b96fbd781be48d97148598c980f253873f234",
+   "args_sha256": "3f0fd77c363c695816fda315d8e9949a9c4fcdad268dc06c02cd57ac143043ea",
+   "runtime_sha256": "aaf749f1eb233c22505c40a234701b47fb777e34f25566e46cc7c7ffd908d463",
+   "config_sha256": "51e73aae7ddb69f90fd7f6d7206f9f441191f5f1799d5c9eb1faa46933c47d3c",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval_lam/mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s43__e044_BIOG.json",
+     "eval_mAP_at_R": 0.6100105472561351
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/coco_T10W15_s43.json",
+     "eval_mAP_at_R": 0.6274184023402747
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/coco_T10W15_s43.json",
+     "eval_mAP_at_R": 0.6099487294705285
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R0/mideval/coco_T10W15_s43.json",
+     "eval_mAP_at_R": 0.6100105472561351
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R4/mideval/coco_T10W15_s43.json",
+     "eval_mAP_at_R": 0.6074634150066345
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/coco_T10W15_s43.json",
+    "eval_mAP_at_R": 0.6100105472561351,
+    "n_val": 1000,
+    "n_db": 9000,
+    "epoch": 44,
+    "R": 5000
+   },
+   "stored_record_sha256": "12322cba394828fb805beb9f840e2ac6f67435a924baedc586e519ac6dbf10c2",
+   "stored_mAP_at_R": 0.6100105472561351,
+   "stored_n_val": 1000,
+   "stored_n_db": 9000,
+   "n_other_records_same_value": 2
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "coco",
+   "seed": 44,
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15_N44_s44",
+   "epoch_dir_name": "e044",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_coco_s44.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s44+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "checkpoint_sha256": "7f2183b4f656998547ab04951ec79f53b13313fe91439df3d0c15a099af937c4",
+   "args_sha256": "843314fa9fbb77f98cd45de8ec1fab0b41485c5a1ec278d82140f91c0f43dcd6",
+   "runtime_sha256": "df012e2cb6483b6a7fd3ae99eae4787c7998aa98b4dad4ad1fbe767bd4683a9f",
+   "config_sha256": "a21076208d9d13d8c2fa8dd5c91f839a217f3d27569456449096cb7fe80ba8fb",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval_lam/mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s44__e044_BIOG.json",
+     "eval_mAP_at_R": 0.6074412122792673
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/coco_T10W15_s44.json",
+     "eval_mAP_at_R": 0.6194748135469911
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/coco_T10W15_s44.json",
+     "eval_mAP_at_R": 0.6051573716437278
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R0/mideval/coco_T10W15_s44.json",
+     "eval_mAP_at_R": 0.6074412122792673
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R4/mideval/coco_T10W15_s44.json",
+     "eval_mAP_at_R": 0.6041199206865328
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/coco_T10W15_s44.json",
+    "eval_mAP_at_R": 0.6074412122792673,
+    "n_val": 1000,
+    "n_db": 9000,
+    "epoch": 44,
+    "R": 5000
+   },
+   "stored_record_sha256": "c5bc131d61176de153fd3e7a7f7bcf38dc430caef02d003442dfcb22705105a4",
+   "stored_mAP_at_R": 0.6074412122792673,
+   "stored_n_val": 1000,
+   "stored_n_db": 9000,
+   "n_other_records_same_value": 2
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "nus",
+   "seed": 42,
+   "tag": "td1_nus_V6fK64apG0PS_N9_s42",
+   "epoch_dir_name": "e009",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_nus_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "13704ca9d82576643e2b77ac079df9c0cd642a1650436430209a83183a02b144",
+   "args_sha256": "74a1f4b4c47ed9203a3dc7b23f7342ebae8c5455088684138e46721e6c35ccc3",
+   "runtime_sha256": "d46b6bf8639c174224637d50d1ba436d85337b800e50f11d9c4bc263e1236ca6",
+   "config_sha256": "9985b8493a373d7f979e60e9b64b14cff1da10a751d98bb6427c21deb60e94b4",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageDGH/out/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.7132157152616528
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGR/out/G/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.696877972314594
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGR/out/GR/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6603736401595821
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/current/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6928502035916433
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.7052913253614627
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq0/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.7019935793712923
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval/nus_base_s42_BIOG.json",
+     "eval_mAP_at_R": 0.6928502035916433
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/control/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6928502035916433
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6941776699381806
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6924515054085307
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R0/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6928502035916433
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R1/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6891818044294069
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R2/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6819531503555974
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R3/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6864844146980871
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R4/mideval/nus_base_s42.json",
+     "eval_mAP_at_R": 0.6903605676102289
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/nus_base_s42.json",
+    "eval_mAP_at_R": 0.6928502035916433,
+    "n_val": 1050,
+    "n_db": 9450,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "897a1f4efd9421bb5041a1454bff211c8e93a7abf1ff5432c6060b5092720142",
+   "stored_mAP_at_R": 0.6928502035916433,
+   "stored_n_val": 1050,
+   "stored_n_db": 9450,
+   "n_other_records_same_value": 4
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "nus",
+   "seed": 43,
+   "tag": "td1_nus_V6fK64apG0PS_N9_s43",
+   "epoch_dir_name": "e009",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_nus_s43.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "02751c85580be991af5df2fdb5e40faae847d1bdd7c8875a17ee27bb3f9eda8f",
+   "args_sha256": "dbe13b34f5026373077c6690bad9549abb5ef73d442c9d70319e921f10cd80d7",
+   "runtime_sha256": "fdc64255854e2093d251dc04d8a69a86a6b7b9413009fba42243acf5d35c438f",
+   "config_sha256": "cf1cde11106c279adc689285d7a57ee0286908cdf114ba38c355ce519adda17b",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq/mideval/nus_base_s43.json",
+     "eval_mAP_at_R": 0.7073160521315391
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq0/mideval/nus_base_s43.json",
+     "eval_mAP_at_R": 0.7047768183574323
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval/nus_base_s43_BIOG.json",
+     "eval_mAP_at_R": 0.6936729386388362
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/nus_base_s43.json",
+     "eval_mAP_at_R": 0.7078615979360335
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/nus_base_s43.json",
+     "eval_mAP_at_R": 0.6924933825718622
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R0/mideval/nus_base_s43.json",
+     "eval_mAP_at_R": 0.6936729386388362
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R4/mideval/nus_base_s43.json",
+     "eval_mAP_at_R": 0.6914800901459964
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/nus_base_s43.json",
+    "eval_mAP_at_R": 0.6936729386388362,
+    "n_val": 1050,
+    "n_db": 9450,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "b8e5c81653f5c530f321eda1df527c2be56b2201299cf8daeedc8aaa617dfd27",
+   "stored_mAP_at_R": 0.6936729386388362,
+   "stored_n_val": 1050,
+   "stored_n_db": 9450,
+   "n_other_records_same_value": 2
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "nus",
+   "seed": 44,
+   "tag": "td1_nus_V6fK64apG0PS_N9_s44",
+   "epoch_dir_name": "e009",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_nus_s44.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "c4db7e8768f9599e71e4534481fb1bc28667c677e00db6e6157e7eb66db783b9",
+   "args_sha256": "5f50555e273c01389753029e8869f1f3004f945f9676222914f8f0773724faf4",
+   "runtime_sha256": "8c3681455eb2c8edaf84d19601768b4f5a170097d59e86f0c473138097afe8af",
+   "config_sha256": "5ff26bf0c4dd43ba80090a3a358d17d9d4c6ac5965b5c966dd8929df50158ad4",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq/mideval/nus_base_s44.json",
+     "eval_mAP_at_R": 0.712726367815731
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq0/mideval/nus_base_s44.json",
+     "eval_mAP_at_R": 0.7034143436718774
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval/nus_base_s44_BIOG.json",
+     "eval_mAP_at_R": 0.6923750363291606
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/nus_base_s44.json",
+     "eval_mAP_at_R": 0.7046935382238626
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/nus_base_s44.json",
+     "eval_mAP_at_R": 0.6909509903414505
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R0/mideval/nus_base_s44.json",
+     "eval_mAP_at_R": 0.6923750363291606
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R4/mideval/nus_base_s44.json",
+     "eval_mAP_at_R": 0.6897691101339262
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/nus_base_s44.json",
+    "eval_mAP_at_R": 0.6923750363291606,
+    "n_val": 1050,
+    "n_db": 9450,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "2ebb5e08d1db1d2ae60640f9a6396276a2999610ddf629912694d03989a20ba3",
+   "stored_mAP_at_R": 0.6923750363291606,
+   "stored_n_val": 1050,
+   "stored_n_db": 9450,
+   "n_other_records_same_value": 2
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "flickr",
+   "seed": 42,
+   "tag": "td1_flickr_V6fK64apG0PS_N9_s42",
+   "epoch_dir_name": "e009",
+   "timeout_s": 3600,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_flickr_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "e911ce8587b75855e7bd6217c90bf6f5b1380c7deb2fccbc7a56ae51a4630ac0",
+   "args_sha256": "f0305414fc4b3034ba9e9c113abbad90bca4f62c3f60b124e8ade283d57bf740",
+   "runtime_sha256": "75af990b8419046781e1f68da1152c0172a3145fd18604ad1aea8137a6c5931c",
+   "config_sha256": "83badd117ff45e0a1df04ab5be8ea0925ebe927dc422129db2156429d928edb4",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageDGH/out/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7522737955461791
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageDGH/smoke/mideval_zeroH_flickr25k_s42.json",
+     "eval_mAP_at_R": 0.7424796972008032
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGR/out/G/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7398208408733297
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGR/out/GR/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7128712505324365
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGR/smoke/mideval_init_GR_flickr.json",
+     "eval_mAP_at_R": 0.7424796972008032
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/current/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7424796972008032
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7628082568768645
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq0/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7605870930405357
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval/flickr25k_base_s42_BIOG.json",
+     "eval_mAP_at_R": 0.7424796972008032
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/control/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7424796972008032
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7632834051202003
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7409657516680286
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R0/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7424796972008032
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R1/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7408959601570521
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R2/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7386030091533458
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R3/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.740670452921719
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/out/R4/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7417238721027132
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/smoke/mideval_R0_flickr.json",
+     "eval_mAP_at_R": 0.7424796972008032
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/smoke/mideval_R1_flickr.json",
+     "eval_mAP_at_R": 0.7408959601570521
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/smoke/mideval_R2_flickr.json",
+     "eval_mAP_at_R": 0.7386030091533458
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4_smoke/CURRENT/mideval/flickr25k_base_s42.json",
+     "eval_mAP_at_R": 0.7424796972008032
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/flickr25k_base_s42.json",
+    "eval_mAP_at_R": 0.7424796972008032,
+    "n_val": 500,
+    "n_db": 4500,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "3cc77a9122c782f7ec9e86bd8a38c405ca5bdbe2efa42a4a9b435c97e46d3036",
+   "stored_mAP_at_R": 0.7424796972008032,
+   "stored_n_val": 500,
+   "stored_n_db": 4500,
+   "n_other_records_same_value": 8
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "flickr",
+   "seed": 43,
+   "tag": "td1_flickr_V6fK64apG0PS_N9_s43",
+   "epoch_dir_name": "e009",
+   "timeout_s": 3600,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_flickr_s43.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "ba87e5b71010d65c8103b2eeada22606372e63da67ab06d94c62f6486c3c027b",
+   "args_sha256": "9ca8fffcc4c0aed0f7ee2ec53719745f7480aabb03e4e140891f977c439e2adc",
+   "runtime_sha256": "f431390727c08662c1c505423b4855a6d6223111f45a35b1158c0387607fca10",
+   "config_sha256": "f6cc9d98129635396ce4969e27c91b0e8674822bbd3ed23d81f12057ae0fe960",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq/mideval/flickr25k_base_s43.json",
+     "eval_mAP_at_R": 0.7481030034948113
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq0/mideval/flickr25k_base_s43.json",
+     "eval_mAP_at_R": 0.7500270301281049
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval/flickr25k_base_s43_BIOG.json",
+     "eval_mAP_at_R": 0.7398880174670185
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/flickr25k_base_s43.json",
+     "eval_mAP_at_R": 0.7488614905061513
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/PARK8/mideval/flickr25k_base_s43.json",
+     "eval_mAP_at_R": 0.7388019348463405
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/flickr25k_base_s43.json",
+     "eval_mAP_at_R": 0.7396758278852382
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R0/mideval/flickr25k_base_s43.json",
+     "eval_mAP_at_R": 0.7398880174670185
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R4/mideval/flickr25k_base_s43.json",
+     "eval_mAP_at_R": 0.7388019348463405
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/flickr25k_base_s43.json",
+    "eval_mAP_at_R": 0.7398880174670185,
+    "n_val": 500,
+    "n_db": 4500,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "c43d5ecd61fcb6a635cd0a10532e4bb9f30f6d52e67f10adeed481b4dcfb879c",
+   "stored_mAP_at_R": 0.7398880174670185,
+   "stored_n_val": 500,
+   "stored_n_db": 4500,
+   "n_other_records_same_value": 2
+  },
+  {
+   "arm": "CURRENT",
+   "dataset": "flickr",
+   "seed": 44,
+   "tag": "td1_flickr_V6fK64apG0PS_N9_s44",
+   "epoch_dir_name": "e009",
+   "timeout_s": 3600,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/CURRENT_flickr_s44.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "73e2ca5607449d9aaa220ba6f59d1d015014f36f9f46bdb0f4645a56e2defc35",
+   "args_sha256": "01e1d65dab1ada3cbff543bfb0a0f5d1ac0c39271dbdba020cf015c8627c2f84",
+   "runtime_sha256": "3a3e18dc072ebb7e5a759ced05f75b0a6a5e4ae99bb6910ca4a9fa49a3a2dd8d",
+   "config_sha256": "727a3874b2ddd203ef36b4eeda330f03a3e601a03f4b3a6cff8a26f65ff85758",
+   "canonical_dirs": [
+    "stageV7/out_v4/CURRENT/mideval"
+   ],
+   "other_records": [
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq/mideval/flickr25k_base_s44.json",
+     "eval_mAP_at_R": 0.7456691336791421
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/g6c/out/hq0/mideval/flickr25k_base_s44.json",
+     "eval_mAP_at_R": 0.7442166072244343
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/postbio/mideval/flickr25k_base_s44_BIOG.json",
+     "eval_mAP_at_R": 0.7323017169362674
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/rcd/out/mideval/flickr25k_base_s44.json",
+     "eval_mAP_at_R": 0.7446293328986696
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/k16/out/R4K16/mideval/flickr25k_base_s44.json",
+     "eval_mAP_at_R": 0.7316895861147664
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R0/mideval/flickr25k_base_s44.json",
+     "eval_mAP_at_R": 0.7323017169362674
+    },
+    {
+     "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRK/r4repeat/out/R4/mideval/flickr25k_base_s44.json",
+     "eval_mAP_at_R": 0.7325741755854265
+    }
+   ],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV7/out_v4/CURRENT/mideval/flickr25k_base_s44.json",
+    "eval_mAP_at_R": 0.7323017169362674,
+    "n_val": 500,
+    "n_db": 4500,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "055c776bee8823ffcf1d8a941dfc317fc4c326929ca7bf4623404d289c18daf6",
+   "stored_mAP_at_R": 0.7323017169362674,
+   "stored_n_val": 500,
+   "stored_n_db": 4500,
+   "n_other_records_same_value": 2
+  },
+  {
+   "arm": "OFF",
+   "dataset": "coco",
+   "seed": 42,
+   "tag": "td1_coco_S2cK64G0OFFW15_N44_s42",
+   "epoch_dir_name": "e044",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_coco_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "checkpoint_sha256": "6babc9e99ceff2bfdf5915c5173d794d539e082a5dd24cfa391cc154ab0a5b37",
+   "args_sha256": "6be8e4506fa285f81df24c6a54e31c902d90119e839b89b2c3dd45b99535b35a",
+   "runtime_sha256": "dbe45768882dd187a9e6ba011c0a14cd079d67f7aa782ac99acfecd7662a23e6",
+   "config_sha256": "4ea963b5102695040541d5e2622fc95c447f7fe7c5f76cfd8a1f772d09247ff4",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/ctlw/out/mideval/coco_OFFW15_s42.json",
+    "eval_mAP_at_R": 0.5187420445886309,
+    "n_val": 1000,
+    "n_db": 9000,
+    "epoch": 44,
+    "R": 5000
+   },
+   "stored_record_sha256": "a8520e125c719f49aa80f0225de14b2877cd5a4d108523ab106504df1ad240ee",
+   "stored_mAP_at_R": 0.5187420445886309,
+   "stored_n_val": 1000,
+   "stored_n_db": 9000,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "OFF",
+   "dataset": "coco",
+   "seed": 43,
+   "tag": "td1_coco_S2cK64G0OFFW15_N44_s43",
+   "epoch_dir_name": "e044",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_coco_s43.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s43+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "checkpoint_sha256": "de2483b604ff1dfa26ae97640bb133aa378ecda4f5989ae95ac880af16877628",
+   "args_sha256": "b080b521cec11810b22c1cd4be9aaf823c975d4d2cc85b8655e81bba965fa474",
+   "runtime_sha256": "502375cf1e8cf2822db450ea966ed5ed8e7a1869ee8ef51c0aa8d6e74a909727",
+   "config_sha256": "95ee59b572c1d5df89a129ddb26c0f300d792135d15b350067378677aeb5fec6",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/ctlw/out/mideval/coco_OFFW15_s43.json",
+    "eval_mAP_at_R": 0.5196351379113091,
+    "n_val": 1000,
+    "n_db": 9000,
+    "epoch": 44,
+    "R": 5000
+   },
+   "stored_record_sha256": "e7c78d6234a45b2fe59e9b06fbd62bce3b6ee270d0a232201c8addfe11b7e021",
+   "stored_mAP_at_R": 0.5196351379113091,
+   "stored_n_val": 1000,
+   "stored_n_db": 9000,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "OFF",
+   "dataset": "coco",
+   "seed": 44,
+   "tag": "td1_coco_S2cK64G0OFFW15_N44_s44",
+   "epoch_dir_name": "e044",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_coco_s44.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s44+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261101+mscoco_setting1_td1_coco_S2cK64G0OFFW15_N44_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+   "checkpoint_sha256": "cbc60a8e3e437b823369db0e0f1a9aae0006e3d17e381677211a2b10cd9c686e",
+   "args_sha256": "343884e39c81b0f228b31e6d6ee34f1b314e637f0ba55223637c99393683c0b0",
+   "runtime_sha256": "3d2f1aee9c50ae54a09a45fc8621d6b09cf23973ba2593828a07cc9b190db9c3",
+   "config_sha256": "61cc3a0c91752865390bae0374f9f62d5f194728fff33c298f0de8af1a587bf7",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/ctlw/out/mideval/coco_OFFW15_s44.json",
+    "eval_mAP_at_R": 0.5157156434348805,
+    "n_val": 1000,
+    "n_db": 9000,
+    "epoch": 44,
+    "R": 5000
+   },
+   "stored_record_sha256": "096c25753221e011ab8783abe305303da0f57b2f87edb055bbfe148a0d1a6e7e",
+   "stored_mAP_at_R": 0.5157156434348805,
+   "stored_n_val": 1000,
+   "stored_n_db": 9000,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "OFF",
+   "dataset": "nus",
+   "seed": 42,
+   "tag": "td1_nus_S2cK64G0OFF_N9_s42",
+   "epoch_dir_name": "e009",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_nus_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "39e983a17ab4af32565d8977c9eb17adac31d8d0b22a4e060f617051e83a5011",
+   "args_sha256": "39f091bad9170f9f58d602cb4127146eea824b640b2c3951c3aa19f3b181cbe8",
+   "runtime_sha256": "6d6a72d43bc720dd0c8876d99f3afb54cde8f04c92eb743d7c36e9c146c61ba4",
+   "config_sha256": "d3602867b42e0bdb9349449776e6c1972aae8ae73c4e7291ed57534039df6ecc",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVG/out/mideval/nus_base_OFF_s42.json",
+    "eval_mAP_at_R": 0.6490082906951583,
+    "n_val": 1050,
+    "n_db": 9450,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "b5e49a667f665ddb922c97e8960c01fa1fffd2013d9cf925d1c40dadeb6a474f",
+   "stored_mAP_at_R": 0.6490082906951583,
+   "stored_n_val": 1050,
+   "stored_n_db": 9450,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "OFF",
+   "dataset": "nus",
+   "seed": 43,
+   "tag": "td1_nus_S2cK64G0OFF_N9_s43",
+   "epoch_dir_name": "e009",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_nus_s43.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s43+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "3402d9ac1501c2721ce45ca81702e33d414c8d19e6d8bfaff8a96fcd123b46b7",
+   "args_sha256": "855ceb9d3ab59dec4cc5a84a380b4d5d451e94fd9be7af01f0184c07b8b0d71b",
+   "runtime_sha256": "36c482e270d0210a286d3971db85e0bc3f0f65912ff33c1c15f94e9418a3947d",
+   "config_sha256": "0445f1bc1d9db38c9810c7ce8531be8157304b516a1955af2e8eb1837e89ee80",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVG/out/mideval/nus_base_OFF_s43.json",
+    "eval_mAP_at_R": 0.6524100134949068,
+    "n_val": 1050,
+    "n_db": 9450,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "9bc65424f26961ea5a89ce79473b938818bc580b8cc88f8e04ce25f10894d4b2",
+   "stored_mAP_at_R": 0.6524100134949068,
+   "stored_n_val": 1050,
+   "stored_n_db": 9450,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "OFF",
+   "dataset": "nus",
+   "seed": 44,
+   "tag": "td1_nus_S2cK64G0OFF_N9_s44",
+   "epoch_dir_name": "e009",
+   "timeout_s": 7200,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_nus_s44.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s44+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261016+nuswide_setting1_td1_nus_S2cK64G0OFF_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "27d65b73c75e6274fb5fb9217c9f1f22c5e8ef9c6b3dcdfedfb64293954fe6ee",
+   "args_sha256": "9af4291b81ba38e4fdb833f59ed0e1d02d6a5e3f9673afd4fb85c456b9114f33",
+   "runtime_sha256": "2006f88e69005e9a4f14cff7818c68db5b6f15abf5b424d626b131933da6668e",
+   "config_sha256": "ad5fa6d6ac7f4ae1d18dcd614f2d5d6e10886daab3ef078c60378b659f731c5d",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVG/out/mideval/nus_base_OFF_s44.json",
+    "eval_mAP_at_R": 0.6441642444161143,
+    "n_val": 1050,
+    "n_db": 9450,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "7ec00385812532dd0e47603788bd3893716f0202c22f9f9e3d2b62448c4b92d4",
+   "stored_mAP_at_R": 0.6441642444161143,
+   "stored_n_val": 1050,
+   "stored_n_db": 9450,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "OFF",
+   "dataset": "flickr",
+   "seed": 42,
+   "tag": "td1_flickr_S2condK64G0OFF_N9_s42",
+   "epoch_dir_name": "e009",
+   "timeout_s": 3600,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_flickr_s42.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s42+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "01220436b0ca9bb97fb1d8fa85ed9097f0452e4143d88426aba618e9ece04fed",
+   "args_sha256": "341ef98a4c99e1c747e758f18eccc931069c510aed63eeab4296c5241c0b8105",
+   "runtime_sha256": "03f88f9d5300de7d930dcc793ed607e9e6efa208edcf1be7bee74bb22ce9b826",
+   "config_sha256": "602ceb586c9da20572bf8a114b5fe8a33c6b367b1b7bcb4c92b69755b0f5695b",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVG/out/mideval/flickr25k_base_OFF_s42.json",
+    "eval_mAP_at_R": 0.6993856592414505,
+    "n_val": 500,
+    "n_db": 4500,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "d2562fb735e9c5f243f23b06b09301d6159371e69438c909b911e78b74a14fbb",
+   "stored_mAP_at_R": 0.6993856592414505,
+   "stored_n_val": 500,
+   "stored_n_db": 4500,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "OFF",
+   "dataset": "flickr",
+   "seed": 43,
+   "tag": "td1_flickr_S2condK64G0OFF_N9_s43",
+   "epoch_dir_name": "e009",
+   "timeout_s": 3600,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_flickr_s43.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s43+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "8d41def7903170c740247266e49b21ce8fe33389ce4b92079f7491d765969405",
+   "args_sha256": "3bad0db6532db263afd8f41e3ba57c94b1154e158ddb428edf831102b2925b80",
+   "runtime_sha256": "c8af39f6f6454ab337fa190091f7c90cbb1ccef712594ee00c49cfc2772147e1",
+   "config_sha256": "5abda061bb8f322c3debd2229376ea0869dff2575e30edc02b189486b0563c22",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVG/out/mideval/flickr25k_base_OFF_s43.json",
+    "eval_mAP_at_R": 0.7051480872673471,
+    "n_val": 500,
+    "n_db": 4500,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "3396d551ea52f62d21e4046c1a14f69be088a14fcaf984da6738c33e38956633",
+   "stored_mAP_at_R": 0.7051480872673471,
+   "stored_n_val": 500,
+   "stored_n_db": 4500,
+   "n_other_records_same_value": 0
+  },
+  {
+   "arm": "OFF",
+   "dataset": "flickr",
+   "seed": 44,
+   "tag": "td1_flickr_S2condK64G0OFF_N9_s44",
+   "epoch_dir_name": "e009",
+   "timeout_s": 3600,
+   "threads": 8,
+   "out_npz": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes/OFF_flickr_s44.npz",
+   "run_dir": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s44+bs+64+e+60+proj_lr+0.001",
+   "epoch_dir": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "checkpoint": "/home/yschoi/GroundedDNA/result/261020+flickr25k_setting1_td1_flickr_S2condK64G0OFF_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+   "checkpoint_sha256": "21ce56a738598678c3f52dd64ad3c664ff5a029e9646c23a991abde57f63aa76",
+   "args_sha256": "6a73448fab1c715ed86376eabf6a36117fb90bb4ab88d1f50f14a9fa28ab685f",
+   "runtime_sha256": "0c6c03a0e8b40ddaddaf62855455e25cd7a01e19a5ccfcf4170d8218dd537448",
+   "config_sha256": "153c7d53376d8324df9ae7528ca132cf7f7c69cdb9be7356e7a18939e98d79e0",
+   "canonical_dirs": [
+    "stageRA/ctlw/out/mideval",
+    "stageVG/out/mideval"
+   ],
+   "other_records": [],
+   "stored_record": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageVG/out/mideval/flickr25k_base_OFF_s44.json",
+    "eval_mAP_at_R": 0.6934301132064253,
+    "n_val": 500,
+    "n_db": 4500,
+    "epoch": 9,
+    "R": 5000
+   },
+   "stored_record_sha256": "6a168c115b333b814c1aec290d2c84242fd57304faafc3d63f125afcec6b3f66",
+   "stored_mAP_at_R": 0.6934301132064253,
+   "stored_n_val": 500,
+   "stored_n_db": 4500,
+   "n_other_records_same_value": 0
+  }
+ ],
+ "tool_sha256": {
+  "stageSR/sr_codes.py": "7916f03ef27177995d3ea1a7581ff8cabcc1973efbce75d69cd45b9918445f50",
+  "stageSR/sr_score.py": "9742a53082ad9965103a8841279955237516dfa1cca4041ba0ea7ab2c8818aa6",
+  "stageSR/sr_metrics.py": "f2016dcc875e6211a7f90ea481b2b90f25a8c01936589f6cebf1ec3946ae5ec6",
+  "stageSR/sr_axes.py": "044f330c31d92698a36a3cc3603442e4aeba052ac3c024cc9c7378a02fd97380",
+  "stageSR/sr_data.py": "a85ff08971ce19db9f1ba874ca09dc6703e911d6e7d21d84eea1ea1256422282",
+  "stageSR/sr_text.py": "1d4b7f72883ed5eb3aeefa62f232dffbda5d40673a1ae75ea5ebd11639f0dfd3",
+  "stageSR/v4_check.py": "a612245d7bf736c276b1bb56b7a725cbef3162440445cab0f544f3df52ace920",
+  "stageRA/postbio_score.py": "8ab862b1f69d7fde5b02b45d2ebe179d5d4cc338d0f1d9efc1f39ac5e0612feb",
+  "stageRA/slot_aware_projection.py": "a490b42fdae96bdc01636a17ed42927daf7578802fa52715a192a81d4b1e6e16"
+ },
+ "built_by_sha256": "6d5417146bdbf9f76331b9aff2d328fb5704fca0991f4e69d6a3cd67127db407",
+ "pins": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/PINS_SR.json",
+  "sha256": "bd41f4044fa50bb33e7c2cd18f9b6702dd1a78ee68995693952c046ab9b11129"
+ }
+}

@@ -1,0 +1,95 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/ro_check.py	2026-12-03 08:58:17.300773677 +0900
++++ ro_seed_check.py	2026-12-03 12:18:04.445909019 +0900
+@@ -1,4 +1,10 @@
+-"""RO / TSOT scoring checks (no model code). Copy of stageT2CT/score/t2sr_check.py with four changes (diff: ro_check_vs_t2sr_check.diff):
++"""RO seed-expansion scoring checks (no model code). Copy of stageRO/score/ro_check.py (a8e53d4c; diff ro_seed_check_vs_ro_check.diff) with
++three changes: (1) schema ro_seed_manifest/1; (2) static: an arm's own base is looked up by (dataset, SEED, epoch, base), so an arm can
++never be paired with another seed's base; (3) a new command `template MANIFEST_TEMPLATE` for the pre-training template
++(ro_seed_manifest_template/1): every base entry passes entry_check (bytes = manifest = runtime sidecar, flags, stored T2CT reference
++files unchanged, outputs absent) and every pending arm entry names an earlier base entry of the same dataset / seed / endpoint with the
++rule's flags and diff rule; no PIN is needed for it. Original header follows.
++RO / TSOT scoring checks (no model code). Copy of stageT2CT/score/t2sr_check.py with four changes (diff: ro_check_vs_t2sr_check.diff):
+ (1) schema ro_manifest/1;
+ (2) one stored-code reference kind, base_repro_gate (the existing-base reproduction control): its stored code, sidecar, compat record
+     and T2CT verify record are identity-checked and pinned, and verify GATES arrays bitwise equal to the stored code and the new legacy
+@@ -29,7 +35,8 @@
+ import numpy as np
+ 
+ TOL = 1e-9
+-SCHEMA = "ro_manifest/1"
++SCHEMA = "ro_seed_manifest/1"
++TEMPLATE_SCHEMA = "ro_seed_manifest_template/1"
+ STORED = ("base_repro_gate",)
+ NEW_KEYS = ("free_router_readout", "free_router_readout_rank", "routing_sparse_ot_teacher_only")
+ RUN_ID_KEYS = ("tag", "date", "save_log_path", "save_result_path", "save_model_state_path")
+@@ -204,13 +211,13 @@
+             for path_k in ("code", "sidecar", "compat", "t2ct_verify"):
+                 if pins.get(ref.get(path_k)) != ref.get(f"{path_k}_sha256"):
+                     bad.append(f"stored reference {path_k}: PIN sha differs from the manifest")
+-            bases[(e.get("dataset"), e.get("epoch"), e.get("arm"))] = e.get("name")
++            bases[(e.get("dataset"), e.get("seed"), e.get("epoch"), e.get("arm"))] = e.get("name")
+         elif ref.get("kind") == "new_run":
+             d = e.get("args_diff") or {}
+             if pins.get(d.get("base_args")) != d.get("base_args_sha256"):
+                 bad.append("own base args: PIN sha differs from the manifest")
+-            if bases.get((e.get("dataset"), e.get("epoch"), e.get("base"))) != ref.get("own_base"):
+-                bad.append("own base is not an earlier base entry of the same dataset / endpoint")
++            if bases.get((e.get("dataset"), e.get("seed"), e.get("epoch"), e.get("base"))) != ref.get("own_base"):
++                bad.append("own base is not an earlier base entry of the same dataset / seed / endpoint")
+         out[e["name"]] = bad
+     names = [e["name"] for e in m["entries"]]
+     if len(set(names)) != len(names):
+@@ -221,6 +228,39 @@
+     return out
+ 
+ 
++def template_check(m):
++    """Pre-training template: base entries fully checked (entry_check), pending arm entries well-formed. Returns {name: [problems]}."""
++    out, bases = {}, {}
++    if m.get("schema") != TEMPLATE_SCHEMA:
++        return {"_manifest": [f"schema {m.get('schema')!r} is not {TEMPLATE_SCHEMA}"]}
++    for e in m["entries"]:
++        bad = []
++        if e.get("arm_type") != "BASE" or (e.get("reference") or {}).get("kind") not in STORED:
++            bad.append("a template entry must be a base reproduction control")
++        try:
++            bad += entry_check(e)
++        except (OSError, ValueError, KeyError, ROCheckError) as ex:
++            bad.append(f"entry check error: {type(ex).__name__}: {ex}")
++        bases[(e.get("dataset"), e.get("seed"), e.get("epoch"), e.get("arm"))] = e.get("name")
++        out[e["name"]] = bad
++    for p in m.get("pending_arm_entries") or []:
++        bad = []
++        if bases.get((p.get("dataset"), p.get("seed"), p.get("epoch"), p.get("base"))) != p.get("own_base"):
++            bad.append("own base is not a base entry of the same dataset / seed / endpoint")
++        added, allowed, required = diff_rule(p)
++        r = p.get("args_diff_rule") or {}
++        if r.get("added") != added or set(r.get("allowed_changed") or []) != allowed or set(r.get("required_changed") or []) != required:
++            bad.append("args diff rule differs from the checker's rule")
++        fx = p.get("flags_expected") or {}
++        if fx.get("free_router_readout") != "per_slot_lowrank" or fx.get("free_router_readout_rank") != "192" \
++                or fx.get("routing_sparse_ot_teacher_only") != "False" or fx.get("routing_plan_detach_pool") != "True":
++            bad.append("pending arm flags are not the CPD + RO flags")
++        out["pending:" + p["name"]] = bad
++    if len(out) != 24:
++        out.setdefault("_manifest", []).append(f"{len(out)} records, expected 12 base + 12 pending")
++    return out
++
++
+ def npz_arrays(path):
+     with open(path, "rb") as f:
+         raw = f.read()
+@@ -287,6 +327,13 @@
+                 return 1
+             print(f"[ro-check] static: all {len(res)} entries ok")
+             return 0
++        if cmd == "template":
++            res = template_check(json.load(open(argv[1])))
++            bad = {k: v for k, v in res.items() if v}
++            for k, v in res.items():
++                print(f"[ro-check] template {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
++            print(f"[ro-check] template: {len(res) - len(bad)} of {len(res)} ok", file=sys.stderr if bad else sys.stdout)
++            return 1 if bad else 0
+         if cmd == "entry":
+             man, msha, i = argv[1], argv[2], int(argv[3])
+             e = load_manifest(man, msha)["entries"][i]

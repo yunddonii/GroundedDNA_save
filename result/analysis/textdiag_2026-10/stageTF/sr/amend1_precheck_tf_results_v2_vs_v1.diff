@@ -1,0 +1,102 @@
+1c1,10
+< """Precheck of tf_results.py (PREREGISTRATION_TF.md section 6). Outputs only under the scratch directory argv[1]. No training, no extraction.
+---
+> """Precheck v2 of tf_results.py v2 (PREREGISTRATION_TF.md section 6 + AMEND1). Outputs only under the scratch directory argv[1]. No training,
+> no extraction, no new scoring: the whole-path tree is the one written by precheck v1 (argv[2] = <v1 scratch>/out; v1 record
+> precheck_tf_results.out, rc 0 for all 6 chains); W1 re-checks that tree against the stored TW evidence exactly, so a changed tree fails.
+> rev2 (parent decision TF_package_supervision_20261211: relabel, no new tie-break) adds: C8 the relabelled sensitivity 'P admission, P/L
+> tie-break' breaks a P tie with L exactly like the main choice; C9 status() three
+> states; C10 the 'retained' reason names each neighbour's status; W4 support context present, consistent across arms / seeds and equal to the
+> score file's coverage block; W5 the Markdown report renders the support / judged-exclusion table, the A-layer AP column, E1 in the response
+> curve, the claim form and the neighbour status; W6 the Flickr sensitivity under its new label = choose(P admissibility) with the main tie-break; C11 decide() wiring (rule stubbed
+> to pass): main and 'P admission, P/L tie-break' both BU0TFD via L. rev1 (genuine P-only tie-break) kept in precheck/v1_preserved/.
+> v1 text follows.
+77,86c86,112
+< 
+< # ---- W (whole path, Flickr)
+< O = os.path.join(SCR, "out")
+< env = dict(os.environ, OMP_NUM_THREADS="8", MKL_NUM_THREADS="8")
+< env.pop("PYTHONPATH", None)
+< pins = os.path.join(SCR, "pins.json")
+< SRf = ["sr_score_v22.py", "sr_axes_v22.py", "sr_contract_v22.py", "sr_score.py", "sr_axes.py", "sr_data.py", "sr_metrics.py"]
+< json.dump({"sources": {os.path.join(TD, "stageSR", f): hashlib.sha256(open(os.path.join(TD, "stageSR", f), "rb").read()).hexdigest() for f in SRf}},
+<           open(pins, "x"))
+< procs, wrc = [], {}
+---
+> both = {"BU0TFS": True, "BU0TFD": True}
+> tieP = {"P": syn(0.01, 0.01), "L": syn(0.01, 0.03)}
+> res["C8 choose(): P tie -> L decides (BU0TFD); no 'ends' option (v1 tie-break kept)"] = (
+>     M.choose(both, tieP)[0] == "BU0TFD" and "ends" not in M.choose.__code__.co_varnames)
+> rp = {"P": r0, "L": r0}
+> rf = copy.deepcopy(r0); rf["R1"] = False; rf["pass"] = False
+> res["C9 status: admissible / not admissible / NOT ESTABLISHED"] = (
+>     M.status(rp) == ("admissible" if M.admissible(rp) else "not admissible") and M.status({"P": rf, "L": r0}) == "not admissible"
+>     and M.status({"P": r1, "L": r0}) == "NOT ESTABLISHED" and M.status({"P": r0, "L": r1}, ends=("P",)) != "NOT ESTABLISHED")
+> why = M.choose({"BU0TFS": False, "BU0TFD": False}, {"P": evP, "L": evL}, st={"BU0TFS": "not admissible", "BU0TFD": "NOT ESTABLISHED"})[1]
+> res["C10 retained reason names each neighbour status"] = ("BU0TFS: not admissible" in why and "BU0TFD: NOT ESTABLISHED" in why
+>                                                          and "optimum" not in why)
+> # C11 decide() wiring: both neighbours admissible (rule stubbed to pass), P tie, L differs -> main BU0TFD (via L), 'P only' BU0TFS
+> _rule = M.rule
+> M.rule = lambda E, nb: {"R1": True, "R2": True, "R3": True, "R4": True, "R5": True, "not_established": [], "pass": True, "failing": []}
+> try:
+>     dsyn = M.decide({ds: {"P": syn(0.01, 0.01), "L": syn(0.01, 0.03)} for ds in M.DS})
+> finally:
+>     M.rule = _rule
+> res["C11 decide(): main -> BU0TFD via L; 'P admission, P/L tie-break' -> BU0TFD via L; no 'P only' key"] = all(
+>     dsyn[ds]["choice"] == "BU0TFD" and dsyn[ds]["sensitivity"]["P admission, P/L tie-break"]["choice"] == "BU0TFD"
+>     and "P only" not in dsyn[ds]["sensitivity"]
+>     and dsyn[ds]["status"] == {"BU0TFS": "admissible", "BU0TFD": "admissible"} for ds in M.DS)
+> 
+> # ---- W (whole path, Flickr): reuse the v1 tree (no new scoring)
+> O = sys.argv[2]
+> wrc = {}
+90,104c116,120
+<         cd = os.path.join(TD, "stageTW/sr/out/codes/flickr", e3)
+<         c3 = [f"BU0TFS_s{s}={cd}/BU0TW_flickr_s{s}.npz", f"BU0TFD_s{s}={cd}/BU0TW_flickr_s{s}.npz", f"BU0_s{s}={cd}/BU0_flickr_s{s}.npz"]
+<         for d in ("score", "pairs", "verify"):
+<             os.makedirs(os.path.join(O, d, "flickr", e3), exist_ok=True)
+<         o = os.path.join(O, "score", "flickr", e3, f"flickr_TF_vs_BU0_s{s}.json")
+<         cmd = (f"timeout 2400 {SAND} {PY} -I -B {TD}/stageSR/sr_score_v22.py --dataset flickr " + " ".join(f"--codes {x}" for x in c3)
+<                + f" --baseline BU0_s{s} --out {o} > {o[:-5]}.log 2>&1 && "
+<                + f"{PY} -I {SRD}/tf_sr_check.py contract {pins} {o} score flickr BU0_s{s} {O}/verify/flickr/{e3}/score_s{s}_contract.json "
+<                + " ".join(c3) + f" >> {o[:-5]}.log 2>&1 && "
+<                + f"timeout 1800 {SAND} {PY} -I -B {SRD}/tf_pairs.py --dataset flickr --score {o} " + " ".join(f"--codes {x}" for x in c3)
+<                + f" --out {O}/pairs/flickr/{e3}/flickr_pairs_s{s}.json > {O}/pairs/flickr/{e3}/flickr_pairs_s{s}.log 2>&1")
+<         procs.append(((ep, s), subprocess.Popen(["bash", "-c", cmd], env=env)))
+< for k, p in procs:
+<     wrc[k] = p.wait(timeout=5400)
+< res["W0 6 whole-path chains (score -> contract -> pairs) rc 0"] = all(v == 0 for v in wrc.values())
+---
+>         need = [os.path.join(O, "score", "flickr", e3, f"flickr_TF_vs_BU0_s{s}.json"),
+>                 os.path.join(O, "verify", "flickr", e3, f"score_s{s}_contract.json"),
+>                 os.path.join(O, "pairs", "flickr", e3, f"flickr_pairs_s{s}.json")]
+>         wrc[(ep, s)] = 0 if all(os.path.isfile(x) for x in need) else 1
+> res["W0 v1 whole-path tree present (6 x score / contract / pairs)"] = all(v == 0 for v in wrc.values())
+129a146,168
+> # ---- W4 support context (Flickr)
+> sc0 = json.load(open(os.path.join(O, "score", "flickr", "e009", "flickr_TF_vs_BU0_s42.json")))
+> cov = sc0["models"]["BU0_s42"]["coverage"]
+> w4 = True
+> for end in ("P", "L"):
+>     for axis, a in ev["flickr"][end]["axes"].items():
+>         sp = a.get("support") or {}
+>         w4 &= a.get("support_consistent") is True and sp.get("valid_queries") == a["n_query"] and sp.get("share_pairs") is not None
+>         if end == "P":
+>             w4 &= all(sp.get(q) == cov[axis][q] for q in ("coverage", "judged_exclusion_rate_mean", "queries_without_judged_gallery"))
+> res["W4 Flickr support context present, consistent across arms / seeds, = the score file coverage block"] = w4
+> # ---- W5 / W6 report rendering and P-only sensitivity
+> out = {"windows": {"BU0": fake["window_bu0"], **fake["window_arm"]}, "evidence": ev, "decision": dec,
+>        "response_curve_tw": M.tw_curve(), "bu0_cross_check": M.bu0_cross_check(ev)}
+> text = M.md(out)
+> open(os.path.join(SCR, "report_v2_preview.md"), "x").write(text)
+> need = ["judged-exclusion rate", "A-layer AP BU0 / S / D", "precision / E1 / U1", "Claim form: among the predeclared nearby windows",
+>         "Neighbour status: BU0TFS NOT ESTABLISHED; BU0TFD NOT ESTABLISHED", "Neighbour status: BU0TFS not admissible; BU0TFD not admissible",
+>         "'P admission, P/L tie-break' = admissibility from P alone", "not an optimized or certified optimum"]
+> res["W5 report renders support / A-layer / E1 / claim form / status (" + str(len(need)) + " strings)"] = all(x in text for x in need)
+> a3 = {nb: M.admissible(dec["flickr"]["rule"][nb], ends=("P",)) for nb in M.NBS}
+> res["W6 Flickr 'P admission, P/L tie-break' = choose(P admissibility) with the main tie-break"] = (
+>     dec["flickr"]["sensitivity"]["P admission, P/L tie-break"]["choice"] == M.choose(a3, ev["flickr"])[0])
+132c171
+< print("whole-path rc:", wrc, "problems (expected: coco / nus absent):", len(problems))
+---
+> print("v1 tree presence (0 = present):", wrc, "problems (expected: coco / nus absent):", len(problems))

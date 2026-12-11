@@ -1,0 +1,14 @@
+1c1,3
+< """(v2, 2026-11-27, supervision 78e8d221 X2: + config.pt, the full cache read set, n_opt_rows)
+---
+> """(v3, 2026-11-27, supervision fa18c088 W2b: + the train list dataset_dir/<dataset>/<setting>/train.txt that WD.build_trainset reads,
+>  as train_list + sha and in the read set; v2 kept in v2_preserved/)
+> (v2, 2026-11-27, supervision 78e8d221 X2: + config.pt, the full cache read set, n_opt_rows)
+67c69,71
+<     for k in ("runtime", "args", "config", "whiten_npz", "text_part", "text_prefix_l10", "text_prefix_mask", "text_prefix_eos", "opt_rows"):
+---
+>     e["train_list"] = os.path.join(args_val(d, "dataset_dir"), args_val(d, "dataset"), args_val(d, "setting"), "train.txt")   # (v3 W2b)
+>     for k in ("runtime", "args", "config", "whiten_npz", "text_part", "text_prefix_l10", "text_prefix_mask", "text_prefix_eos", "opt_rows",
+>               "train_list"):
+74a79
+>     files.append(e["train_list"])                                     # (v3 W2b) read in file order by load_dataset

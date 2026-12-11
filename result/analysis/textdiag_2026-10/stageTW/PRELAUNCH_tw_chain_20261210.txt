@@ -1,0 +1,52 @@
+PRELAUNCH stage TW chain (one attempt) -- recorded 2026-12-10 20:01:14 KST
+permission key: TW_chain_once_after_probe_mass_and_fixed_cache_pins_20261210
+release review: ab5c5c9a504ce315d2ed7e42035d98af896428f24cecc9b84f4a01a22e121a41  /home/yschoi/GroundedDNA/result/research_supervision_20261113/TW_package_conditional_release_review_20261210.json
+command: GDNA_TMUX_STATE_DIR=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/tmux /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/../stageT2CT/tmux_local_run.sh tw_chain_20261210 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/chain_tw.sh "0" "0 1 2 3 4 5" "0 1 2"
+-- final PIN (pre-correction list preserved, not deleted)
+ec239b79181ce9aca085200fbba82b4d1ba879d5896df5bdc97c868cce9c5e5b  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/PINS_TW.txt
+039b0b1ae9630eaed92f03d149b3e403fde3091a42456ec51804f1a32fa720f9  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/PINS_TW_v1_039b0b1a.txt
+PINS_TW paths: 740; verify:
+  sha256sum --check rc 0
+-- stage files (final)
+d7b2600c9133c4d47ed26e78692724b6ef15ce8c3bef158367893d3b7b3f3056  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/PREREGISTRATION_TW.md
+deaf90c96e32bfc93e340fd56d9828d2d89eae6d5d6b94bee79259b7a65d8928  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/chain_tw.sh
+e51053fd2dab8cfe8e79997121bb6f28f6bd554ad30599a331e16c3d8559bf98  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/run_tw.sh
+10e3ecf9df76d76abb9e5646a36eba4cf8946dfd219c2e752afe5086f90577db  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/gen_tw.py
+3c586acefdfe548eca20774975715484295f6c61a548d667607d4bbe8cc15a99  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/check_tw.py
+620f16dd65755f81a2a45f05b19f2a26f684b1aa7ab284f67563a62b89d01bce  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/table_tw.py
+d52c2da3213b83e1a3ec12a7b81eb08242214eba51506623daaa7b7768f8764f  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/make_pins_tw.sh
+c46a8bbccfe9677916c9ec01e24156dd20cfc06bb11bc672234dab2e4697277b  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/probe/run_probe_tw.sh
+76c7d98cb7a511eb6f71d5128cb68b7b3f8ffcc4006825b669d2471e31209929  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/probe/conf_alloc.py
+d6494be50c916f5d94a068b8586801dcf38b6109077c7fcf3973e5521c17fd19  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/probe/check_conf_alloc.py
+6b9dc50371356988d4034b8523b75adb88fd58b4a9fff46c2d2dbf2ceb978219  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/probe/probe_table.py
+5513bfc2155b11c608dbe5178d7a87286180d65bcc6809c36a1ed5e6a7544c26  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/probe/check_probe_table.py
+6161f5ffbe4981cd3b2ec01e930520e4824310fa0ee03ea1afcd60d47734463c  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/make_tw_sr_pins.py
+6f06bfeb38918b9578842ba12795a206943e3fdfb49d703049b29546737e0cbf  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/tw_sr_check.py
+0da6b9cda30bb8e9f96c76ff39cd6f1ad05840b8479aced772aff96f9e8350f6  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/tw_sr_manifest.py
+fc558b0766639d3105b59b6cb0d15b0725846ce553f7e5ef25622876a310dcfb  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/tw_sr_results.py
+02034a55e178d9be2346b59ef69b39385af05fdc3f89c7fbd936691f3f80dd24  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/run_tw_sr.sh
+435083fbffb309862d610eaadb2581b846356c6fc87436b423896304418b81a6  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/run_tw_sr_vs_bi.diff
+972f3da879904b49a4931ea6abb326d0baf4c336139853de374651885a82b7ca  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/tw_sr_check_vs_bi.diff
+ada5d8749bb274a441c874216f4ac3ea588ffe9ffb3c3d9ae34f201fd95fa2b0  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/../stageT2CT/tmux_local_run.sh
+-- core TR sources (= PINS_TR = first PINS_TW)
+0b4e952e89f79189ddbb305d783f1b1f7db215c0f552ded2da844e5fa542138e  /home/yschoi/gdna_textdiag/config.py
+98c510401924ecd3922a428bc948c8107387ca8210e504845658bfd6466ac0bb  /home/yschoi/gdna_textdiag/model_siglip2.py
+94cfcf233ac9f52176720139384a0d80dad460fc9d2f874665afe7b1a6146bb6  /home/yschoi/gdna_textdiag/models/semantic_router.py
+39b208302337f98ebfcc4e3f9102323cd0446ba5a1cbaead708a0ed18fd3aa38  /home/yschoi/gdna_textdiag/train_siglip2.py
+-- pre-correction copies: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/v1_preserved_039b0b1a/
+dc42cda749c2311ac5948b6d5cedb2de948f95a13ab7d00e45c35413ebd4d805  chain_tw.sh
+19a62357a2b4d24fbad43379863da262965a7c36c01845930b4ba2558124cbeb  conf_alloc.py
+0cb8d38cc602079f3d235273c3daddbbc0b5477e1365d497974780557e8146ff  make_tw_sr_pins.py
+8ef88ecc27a86d7fe63ea107e4bf00203dbc112052cd28646d2cc6a14a94b57a  PREREGISTRATION_TW.md
+fbb4888646624390fe17c86ea9a4747da8db724c277a85dbc94f9bcf7bb89229  probe_table.py
+-- focused checks on final bytes: check_conf_alloc 30/30 rc 0; check_probe_table 11/11 rc 0; fixed-cache scratch check 12/12 rc 0; PIN identity vs first list PASS (740 = 740 paths; only the 7 corrected stage files differ; 566/566 PINS_TR paths unchanged)
+-- outputs absent: stageTW/out, probe/out_final, sr/tw_sr_manifest.json, sr/PINS_TWSR.*, sr/TW_SR_RESULTS_20261210*, result/*BU0TW*; no tw_chain tmux session
+-- GPUs
+0, 11 MiB, 0 %
+1, 11 MiB, 0 %
+2, 11 MiB, 0 %
+3, 11 MiB, 0 %
+4, 11 MiB, 0 %
+5, 11 MiB, 0 %
+compute apps: 0
+-- disk /home avail: 41614M (floor 27600M)

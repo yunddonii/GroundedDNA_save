@@ -1,0 +1,5 @@
+alpha 0.3 COCO: top-p only mean k 1.62 rev 1.67%; A only mean k 2.13 rev 0.00%; min mean k 1.62 rev 1.76%; max mean k 2.13 rev 0.00%; top-p then A mean k 1.62 rev 1.70%
+alpha 0.3 NUS: top-p only mean k 1.30 rev 2.76%; A only mean k 2.13 rev 0.00%; min mean k 1.30 rev 2.78%; max mean k 2.13 rev 0.00%; top-p then A mean k 1.30 rev 2.77%
+alpha 1.0 COCO: top-p only mean k 2.36 rev 1.11%; A only mean k 3.01 rev 0.00%; min mean k 2.36 rev 1.15%; max mean k 3.01 rev 0.00%; top-p then A mean k 2.36 rev 1.13%
+alpha 1.0 NUS: top-p only mean k 1.77 rev 2.41%; A only mean k 3.01 rev 0.00%; min mean k 1.77 rev 2.45%; max mean k 3.01 rev 0.00%; top-p then A mean k 1.77 rev 2.39%
+rows H [1.1825 1.1964] top-p [3 2] A [3 3] min [3 2] max [3 3] seq [2 2]

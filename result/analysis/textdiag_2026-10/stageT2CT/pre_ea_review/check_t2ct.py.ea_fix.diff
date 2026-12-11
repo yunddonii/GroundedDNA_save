@@ -1,0 +1,20 @@
+--- pre_ea_review/check_t2ct.py.pre_ea_c57a6074.txt	2026-11-29 15:06:00.191479205 +0900
++++ check_t2ct.py	2026-11-29 15:53:01.245493506 +0900
+@@ -166,10 +166,14 @@
+     ch = [float(v) for p, c in must_finite if "_changed_" in c for v in vals(p, c) if finite(v)]
+     ok["every observed w1 in [.5, 1] (AMEND1 F1)"] = bool(w1) and all(0.5 - 1e-6 <= v <= 1.0 + 1e-6 for v in w1)
+     ok["every observed changed in [0, 1]"] = bool(ch) and all(-1e-9 <= v <= 1.0 + 1e-9 for v in ch)
+-    img_ch = [float(v) for p in ("train", "val") for c in cols if c.startswith("codon_mix_img_changed_") for v in vals(p, c) if finite(v)]
+-    ok["at least one img changed > 0 (mix-active evidence)"] = any(v > 0 for v in img_ch)
++    # (supervision ea G1-TRAIN-POSITIVE) AMEND1 F1: the mix-active evidence is a positive img changed in the TRAINING log rows only;
++    # the validation values are kept as a separate diagnostic and never satisfy this item.
++    tr_ch = [float(v) for c in cols if c.startswith("codon_mix_img_changed_") for v in vals("train", c) if finite(v)]
++    va_ch = [float(v) for c in cols if c.startswith("codon_mix_img_changed_") for v in vals("val", c) if finite(v)]
++    ok["at least one TRAIN img changed > 0 (mix-active evidence; val not counted)"] = any(v > 0 for v in tr_ch)
+     info["val_txt_values"] = {c: vals("val", c) for c in cols if c.startswith("codon_mix_txt_")}
+-    info["max_img_changed"] = max(img_ch) if img_ch else None
++    info["max_train_img_changed"] = max(tr_ch) if tr_ch else None
++    info["max_val_img_changed (diagnostic only)"] = max(va_ch) if va_ch else None
+     return ok, info
+ 
+ 

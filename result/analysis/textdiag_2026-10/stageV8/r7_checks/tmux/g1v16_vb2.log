@@ -1,0 +1,31 @@
+TMUX_RUN_START=2026-11-27 18:39:45  SESSION=g1v16_vb2
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/g1v16/g1v16.sh 
+manifest OK
+[ref-pin] 144 lines: {'changed by the D-b apply (= POST_APPLY)': 5, 'changed, not imported by the trainer (named)': 1, 'same': 138}; refused []; named but unchanged []
+[G1V16] command: 1 replaced token (td1_flickr_V6fK64apG0PSVB2SMK_s42 -> td1_flickr_V6fK64apG0PSG1V16VB2SMK_s42), 140 tokens
+[vb2] cell rc=0
+PASS A log.csv: same header, >= 2 epoch rows, every cell equal
+PASS A log.csv: real schema, exactly epochs 0 and 1, full rows, finite train_* / val_* (both runs)
+PASS A config: both tags are single strings
+PASS A config: new keys = the 3 declared parser keys (vb2)
+PASS A config: the new keys at their defaults (value and type)
+PASS A config: 'date' = each run directory's own date prefix
+PASS A config: every shared key equal (run-location keys up to tag and date)
+PASS A checkpoint: same keys, every tensor equal
+PASS A checkpoint: no clip_text_suffix.* key
+PASS A checkpoint: clip_vision_suffix.* count = 32 (vb2)
+PASS A criterion state: present in both, same keys, every tensor equal
+PASS A model and criterion floating tensors finite (both runs; no sentinel declared)
+PASS A runtime sidecar: same epoch and effective epsilon
+PASS A runtime sidecar: epoch 1 and a finite positive epsilon (both runs)
+PASS A training log: no [clip-text-suffix] / text-prefix loader line
+PASS A training log: the [clip-suffix] lines are the same list
+PASS A training log: the [optimizer] lines are the same list
+PASS B args.txt: keys = reference + exactly the 3 D-b keys at their defaults; shared keys equal except run-location keys (each its own run)
+[vb2] G1V16 check rc=0
+manifest OK
+manifest OK
+G1V16 vb2 passed
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=124
+TMUX_RUN_END=2026-11-27 18:41:49

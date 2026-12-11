@@ -1,0 +1,10 @@
+{
+ "arm": "HPSD",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "b6b612b107c96a0ab74d8b796a9dc44a6e7f1a9f781256bd68dd41f4c0d3beff",
+  "compare.json": "fe76675d951f0704aa9001dd33619a09b0a7038229f74a1b749478359e14dc3b"
+ },
+ "screen_state": "FAIL"
+}

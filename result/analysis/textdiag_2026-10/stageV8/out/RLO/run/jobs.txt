@@ -1,0 +1,15 @@
+coco mideval RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+coco decoding RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+coco near RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+coco collision RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+coco usage RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+nus mideval RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+nus decoding RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+nus near RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+nus collision RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+nus usage RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+flickr25k mideval RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+flickr25k decoding RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+flickr25k near RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+flickr25k collision RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO
+flickr25k usage RLO /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out RLO

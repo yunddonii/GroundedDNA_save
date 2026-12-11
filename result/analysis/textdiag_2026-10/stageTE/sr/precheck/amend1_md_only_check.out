@@ -1,0 +1,11 @@
+pre  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/sr/v1_preserved/te_results_pre_amend1_0120d8d5.py sha256 0120d8d5c96af1bc
+new  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/sr/te_results.py sha256 1525dce27ea8c0a3
+OK  R1 real pair: only the A2 sentence of md() changed; problems []
+OK  R2 the real pair is not byte-identical (the edit is present)
+OK  R3 both files parse; 47 top-level statements each
+OK  K1 control: min -> max in choose() is reported
+OK  K2 control: another md() string changed is reported
+OK  K3 control: a second md() string (an empty line) changed is reported
+OK  K4 control: a signature change outside md() is reported
+[amend1-md-only] 7/7 hold
+rc=0

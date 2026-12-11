@@ -1,0 +1,10 @@
+OK   C1 18 real BU0 entries pass entry_check
+OK   C2 shifted window refused (only that item)
+OK   C3 full_range: TW arm ok; key absent refused for an arm, allowed for BU0
+OK   K1 real v2.2 output passes
+OK   K2 wrong dataset
+OK   K3 wrong pinned entry hash
+OK   K4 input path swapped
+OK   K5 wrong baseline
+OK   K6 mode compat on a score output
+ALL OK

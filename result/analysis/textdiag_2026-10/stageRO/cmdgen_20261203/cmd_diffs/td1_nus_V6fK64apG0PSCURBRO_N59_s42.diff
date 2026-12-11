@@ -1,0 +1,13 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/cmds/td1_nus_V6fK64apG0PSCURB_N59_s42.cmd
++++ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/cmdgen_20261203/cmds/td1_nus_V6fK64apG0PSCURBRO_N59_s42.cmd
+@@ -7,3 +7,3 @@
+ --tag
+-td1_nus_V6fK64apG0PSCURB_N59_s42
++td1_nus_V6fK64apG0PSCURBRO_N59_s42
+ --axis_center
+@@ -136 +136,5 @@
+ 5
++--free_router_readout
++per_slot_lowrank
++--free_router_readout_rank
++192

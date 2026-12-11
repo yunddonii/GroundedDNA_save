@@ -1,0 +1,94 @@
+TMUX_RUN_START=2026-12-03 09:37:50  SESSION=roscore_20261203
+TMUX_RUN_CMD=timeout --kill-after=120 10800 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/run_roscore.sh 
+[ro-check] static CURB_coco_s42_e044: ok
+[ro-check] static CURBRO_coco_s42_e044: ok
+[ro-check] static CURBTSOT_coco_s42_e044: ok
+[ro-check] static CURB_coco_s42_e059: ok
+[ro-check] static CURBRO_coco_s42_e059: ok
+[ro-check] static CURBTSOT_coco_s42_e059: ok
+[ro-check] static CPDXB_coco_s42_e044: ok
+[ro-check] static CPDXBRO_coco_s42_e044: ok
+[ro-check] static CPDXBTSOT_coco_s42_e044: ok
+[ro-check] static CPDXB_coco_s42_e059: ok
+[ro-check] static CPDXBRO_coco_s42_e059: ok
+[ro-check] static CPDXBTSOT_coco_s42_e059: ok
+[ro-check] static CURB_nus_s42_e009: ok
+[ro-check] static CURBRO_nus_s42_e009: ok
+[ro-check] static CURBTSOT_nus_s42_e009: ok
+[ro-check] static CURB_nus_s42_e059: ok
+[ro-check] static CURBRO_nus_s42_e059: ok
+[ro-check] static CURBTSOT_nus_s42_e059: ok
+[ro-check] static CPDXB_nus_s42_e009: ok
+[ro-check] static CPDXBRO_nus_s42_e009: ok
+[ro-check] static CPDXBTSOT_nus_s42_e009: ok
+[ro-check] static CPDXB_nus_s42_e059: ok
+[ro-check] static CPDXBRO_nus_s42_e059: ok
+[ro-check] static CPDXBTSOT_nus_s42_e059: ok
+[ro-check] static CURB_flickr_s42_e009: ok
+[ro-check] static CURBRO_flickr_s42_e009: ok
+[ro-check] static CURBTSOT_flickr_s42_e009: ok
+[ro-check] static CURB_flickr_s42_e059: ok
+[ro-check] static CURBRO_flickr_s42_e059: ok
+[ro-check] static CURBTSOT_flickr_s42_e059: ok
+[ro-check] static CPDXB_flickr_s42_e009: ok
+[ro-check] static CPDXBRO_flickr_s42_e009: ok
+[ro-check] static CPDXBTSOT_flickr_s42_e009: ok
+[ro-check] static CPDXB_flickr_s42_e059: ok
+[ro-check] static CPDXBRO_flickr_s42_e059: ok
+[ro-check] static CPDXBTSOT_flickr_s42_e059: ok
+[ro-check] static: all 36 entries ok
+[roscore] preflight ok; start 2026-12-03 09:38:00 KST
+[roscore] stream coco_CURB rc=0
+[roscore] stream coco_CPDXB rc=0
+[roscore] stream nus_CURB rc=0
+[roscore] stream nus_CPDXB rc=0
+[roscore] stream flickr_CURB rc=0
+[roscore] stream flickr_CPDXB rc=0
+[roscore] nus CPDXB CPDXBRO_nus_s42_e059 extract 09:45:53
+[roscore] nus CPDXB CPDXBRO_nus_s42_e059 gate pass 09:48:02
+[roscore] nus CPDXB CPDXBTSOT_nus_s42_e059 extract 09:48:02
+[roscore] nus CPDXB CPDXBTSOT_nus_s42_e059 gate pass 09:49:47
+[roscore] nus CPDXB e009 CPDXBRO scored 09:51:00
+[roscore] nus CPDXB e009 CPDXBTSOT scored 09:52:01
+[roscore] nus CPDXB e059 CPDXBRO scored 09:53:00
+[roscore] nus CPDXB e059 CPDXBTSOT scored 09:54:02
+[roscore] nus CPDXB CPDXB_nus_s42_e009 mechanism done 09:54:24
+[roscore] nus CPDXB CPDXB_nus_s42_e059 mechanism done 09:54:48
+[roscore] nus CPDXB CPDXBRO_nus_s42_e009 mechanism done 09:55:14
+[roscore] nus CPDXB CPDXBTSOT_nus_s42_e009 mechanism done 09:55:47
+[roscore] nus CPDXB CPDXBRO_nus_s42_e059 mechanism done 09:56:11
+[roscore] nus CPDXB CPDXBTSOT_nus_s42_e059 mechanism done 09:56:46
+[roscore] nus CPDXB e009 table done 2026-12-03 09:56:47
+[roscore] nus CPDXB e059 table done 2026-12-03 09:56:47
+[roscore] nus CURB CURB_nus_s42_e009 extract 09:38:00
+[roscore] nus CURB CURB_nus_s42_e009 gate pass 09:39:46
+[roscore] nus CURB CURB_nus_s42_e059 extract 09:39:46
+[roscore] nus CURB CURB_nus_s42_e059 gate pass 09:41:46
+[roscore] nus CURB CURBRO_nus_s42_e009 extract 09:41:46
+[roscore] nus CURB CURBRO_nus_s42_e009 gate pass 09:44:00
+[roscore] nus CURB CURBTSOT_nus_s42_e009 extract 09:44:01
+[roscore] nus CURB CURBTSOT_nus_s42_e009 gate pass 09:45:50
+[roscore] nus CURB CURBRO_nus_s42_e059 extract 09:45:50
+[roscore] nus CURB CURBRO_nus_s42_e059 gate pass 09:48:00
+[roscore] nus CURB CURBTSOT_nus_s42_e059 extract 09:48:01
+[roscore] nus CURB CURBTSOT_nus_s42_e059 gate pass 09:49:38
+[roscore] nus CURB e009 CURBRO scored 09:50:49
+[roscore] nus CURB e009 CURBTSOT scored 09:51:55
+[roscore] nus CURB e059 CURBRO scored 09:52:58
+[roscore] nus CURB e059 CURBTSOT scored 09:54:03
+[roscore] nus CURB CURB_nus_s42_e009 mechanism done 09:54:27
+[roscore] nus CURB CURB_nus_s42_e059 mechanism done 09:54:51
+[roscore] nus CURB CURBRO_nus_s42_e009 mechanism done 09:55:19
+[roscore] nus CURB CURBTSOT_nus_s42_e009 mechanism done 09:55:53
+[roscore] nus CURB CURBRO_nus_s42_e059 mechanism done 09:56:15
+[roscore] nus CURB CURBTSOT_nus_s42_e059 mechanism done 09:56:48
+[roscore] nus CURB e009 table done 2026-12-03 09:56:48
+[roscore] nus CURB e059 table done 2026-12-03 09:56:48
+[roscore] post-run pins rc=0
+[tcx-cap] 384 files, total 139280338 bytes, cap 1073741824, missing 0 -> ok
+[tcx-cap] 108 files, total 4334307 bytes, cap 314572800, missing 0 -> ok
+[roscore] output bytes 144037710
+[roscore] all done 2026-12-03 10:02:25 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=1475
+TMUX_RUN_END=2026-12-03 10:02:25

@@ -1,0 +1,147 @@
+# NF 패키지 (2026-11-29 05:15 KST) — NUS-WIDE·Flickr25k baseline 검증 code 추출 + DNA 비교표, CPU 1회 실행 요청
+
+**지시.** 사용자 지시 "NUS, Flickr baseline 검증 code 추출 → DNA 비교표 완성"(2026-11-29)이다. 감독 groundeddna-05의 구속 요건 8항(`v14_NF_DNA_owner_reported_authorization_20261129.json` 74762f61)을 모두 반영했다. SRB-DNA 검토 3건(source / results_reporting / identity_scope)에서 지적된 보완도 반영했다.
+
+**상태.** 실제 추출·채점은 하지 않았다. 학습도 없다. 실행 허가는 아직 없다. 1회 실행을 요청한다.
+
+**비교 규칙.** baseline은 4-base DNA로 바꿔 nucleotide Hamming으로 비교한다.
+- `pack`: bit 두 개를 base 하나로 묶는다(2·b0 + b1).
+- `packbio`: pack 뒤에 dp_base_hamming_v1 투영(GC .40–.60 = 15 nt 중 6–9, run ≤ 3)을 적용한다.
+- `bits`(native 30-bit bit Hamming)는 대조 열로만 표시한다.
+- 우리 쪽은 저장된 final BIOG(global-first)다. 제약은 맞췄지만, 최소 편집 해의 동점 규칙은 다르다.
+
+## 1. 범위
+
+| 항목 | 내용 |
+|---|---|
+| 모집단 | 고정 SR 모집단이다. train split에서 잘라 낸 validation query와 opt_train gallery다. NUS 1050 / 9450, Flickr 500 / 4500, COCO control 1000 / 9000. 공식 test는 선택·대조·gate 어디에도 쓰지 않는다 |
+| baseline 행 | 9개 방법의 P0s1(opt_train만으로 학습한) seed 42, 30-bit checkpoint다. E*와 last-saved final 행이 있다. P0refit은 이름만 읽어 E* 교차 확인에 쓰고, 열지 않는다 |
+| 우리 행 | CURRENT s42와 CPD s42(SR attempt-2 code), TC s42 e009(TCX code). **CURRENT와 CPD는 별개의 base다. 합치거나 평균하지 않는다.** TC는 그대로 보인다 |
+| 특징 | 대체 특징(SR cache의 visual_global)을 쓴다. 원래 학습 cache(/data)의 특징 배열은 읽을 수 없다(아래 §5) |
+| 표 | `out_20261129/NF_DNA_TABLE.md`. 전체 code label mAP@R은 legacy / tie-aware 두 지표로, A층 축별 AP(object / scene / ambiguous)와 함께 낸다. 투영 통계와 개별 순위도 넣는다. Flickr 축은 provisional이라 보고만 한다 |
+
+## 2. 고정 manifest와 입력 identity (요건 1)
+
+`manifest/NF_MANIFEST_s42.json` **9203455b056c640d4d10894ad92099a1e2aee0562c56ba45c158c6cc3df7433a**.
+- 기록에서 만든 것이다. checkpoint 바이트를 hash하고, config는 torch.load로 읽기만 했다. forward는 없다.
+- 모든 checkpoint, code, template, cache index 파일(특징, meta, image_ids, opt_train_rows, train_all_rows, train.txt)의 sha256을 고정했다.
+
+| dataset | listed | E* 행 | final 행 | same_as_estar (추출·채점 안 함) | NA |
+|---|---|---|---|---|---|
+| NUS | 15 | 9 | cibhash 59, cimon 149, hhch 79, mls3rduh 149, oh 199, sdc 99 | bihalf 99, greedyhash 59 | crovca (epoch_004 하나) |
+| Flickr | 14 | 9 | cibhash 59, cimon 149, hhch 79, oh 199, sdc 99 | bihalf 99, greedyhash 59, mls3rduh 149 | crovca |
+
+- E*는 NUS가 bihalf 99, cibhash 4, cimon 144, crovca 4, greedyhash 59, hhch 74, mls3rduh 144, oh 139, sdc 54다. Flickr는 bihalf 99, cibhash 4, cimon 69, crovca 4, greedyhash 59, hhch 54, mls3rduh 149, oh 189, sdc 59다.
+  - E*는 두 기록(provenance.json `estar`와 P0refit 디렉터리 이름 `_e<E*>`)이 모두 일치한다. 같은 D6 선택에서 나온 기록이라 독립 증명은 아니다.
+- 행 규칙은 COCO SRB manifest와 같다. listed 행은 한 번만 추출·채점한다. same_as_estar와 NA 행은 만들지 않는다(G9가 강제한다).
+- 모든 checkpoint config가 method / bit 30 / seed 42 / val .1 / val seed 42 / dataset(NUSWIDE, Flickr25k)과 일치한다.
+- Bi-half NUS는 D6 검증 선택 matrix에 있어서 포함했다. author-fixed 공식 matrix에는 이 cell이 없다.
+
+## 3. 실행 순서와 gate
+
+runner `run_nf.sh`(1fb0599d)는 CPU 전용이다(CUDA_VISIBLE_DEVICES="", 8 thread, ulimit -v 32 GiB).
+
+1. **실행 전 거부.** 다음 경우 아무 작업도 하지 않고 끝낸다.
+   - manifest sha placeholder가 남아 있거나(2)
+   - 출력 폴더가 이미 있거나(2)
+   - manifest sha가 다르거나(2)
+   - 빈 디스크가 2 GiB 미만이거나(2)
+   - PIN verify가 실패하면(3)
+2. **COCO control을 먼저 돈다(fail-closed, override 없음, 요건 3).**
+   - SRB extract14의 CIBHash E*와 final을 새 extractor로 다시 추출한다. q_z, g_z, bits, rows, cache rows, labels, paths가 extract14와 **bitwise로 같아야** 한다.
+   - CURRENT / CPD / TC COCO와 함께 새 scorer로 다시 채점한다. 그 값이 SRB_DNA_s42.json(307994c6)의 모든 AP, nDCG, label mAP@R(legacy, tie), unique, 투영 통계와 **정확히 같아야** 한다(bits·pack·packbio 모두). bits A층 AP는 SRB_s42.json(fc74f379)과 정확히 같아야 한다.
+   - 하나라도 다르면 exit 4로 멈추고 NUS·Flickr 단계는 시작하지 않는다.
+3. **NUS·Flickr 추출.** listed 29행을 추출한다. 각 행에서 입력 sha를 확인하고, train split 행 경계를 확인하고, **state digest가 실행 전후로 같은지** 확인한다(요건 2).
+4. **NUS·Flickr 채점**(gate G1–G9, 요건 4):
+   - G1: 우리 legacy mAP@R이 저장값(V4 / TCX verify)과 같다(≤ 1e-9).
+   - G2: 모든 입력 sha가 예상값과 같고, sidecar의 checkpoint / feature / template sha와 state digest가 맞다.
+   - G3: 전체 입력에 대해 `check_same_population`을 통과한다.
+   - G4: **query와 gallery label이 모든 입력에서** annotation과 같다.
+   - G5: packbio 결과가 100 % 유효하다.
+   - G6: 최소 한 baseline에서 pack ≠ bits다.
+   - G7: 모든 legacy mAP@R이 독립 구현과 같다(DNA는 evaluation_siglip2, bits는 base_model).
+   - G8: 모집단 크기가 맞다.
+   - G9: 채점한 baseline 행이 listed 행과 정확히 같다.
+5. **표 작성.** 표는 두 AP 정의와 투영 정책 차이를 명시하고, base를 따로 적는다(요건 7). control 기록이 통과하지 않으면 표를 만들지 않는다(4).
+6. **실행 후.** PIN을 다시 verify한다(3). 출력 상한 512 MiB를 넘으면 exit 17로 끝나고 출력은 보존한다.
+
+**실패 정책(요건 6).**
+- 첫 실패에서 멈추고, 그 단계의 status로 끝낸다. 재시도는 없다.
+- 출력은 지우지 않는다. 출력 폴더를 다시 쓰지 않는다(이미 있으면 거부).
+- 단계별 timeout은 추출 900 s, 채점 3,600 s, 표 300 s다(kill-after 60).
+- 실패하면 원인과 수정안을 먼저 보고하고, 재실행은 별도로 확인받는다.
+
+**PIN·import trace(요건 5).** `PINS_NF.txt`는 **119500e76373b91b242292b7a0870b12cf63b7f223d9068748ea1d4aa9d544f9**(160줄)이다. 실행 전후로 `sha256sum -c` 한다.
+- source: dna_nf 도구 전부, srb_common / srb_extract / srb_score, sr_data / sr_score / sr_metrics / sr_axes / sr_text, worktree `dna_utils/*.py`(bio_constraints d523a9a2 포함), evaluation_siglip2, main tree `baseline/**/*.py`. 실제 import 집합보다 넓게 잡았다.
+- data: checkpoint 31개(control 2 포함), 특징·meta·image_ids·rows·train.txt(3 데이터셋), template와 우리 code 및 sidecar, extract14 control 파일, SRB / SRB-DNA JSON.
+- annotation: lexicon 2개, COCO captions_train2014 / captions_val2014, instances_val2014(범주 이름).
+- **제외:** setting1 test.txt와 database.txt. pin된 sr_axes.build_axes가 train / official 분리 assert를 위해 이 ID 목록을 열 뿐이다. NF 도구는 열지 않고, SRB path guard도 이를 거부한다.
+- extractor와 scorer는 각 프로세스의 import trace(로드된 모든 모듈 파일의 sha)를 출력에 기록한다.
+
+## 4. 파일과 검증
+
+| 파일 | sha256 앞 8자리 |
+|---|---|
+| nf_common.py | e0668260 |
+| nf_manifest.py | c80be05d |
+| nf_extract.py | 08e6539b |
+| nf_score.py | e76b9909 |
+| nf_table.py | a46ca68d |
+| nf_static_check.py | 66932621 |
+| run_nf.sh | 1fb0599d |
+| make_nf_pins.py | a06c69bc |
+| run_nf_mutants.py | 06ad5463 |
+| tests/test_nf.py, test_runner.py, conftest.py | 23ef6d80, 11809788, 3c94e208 |
+| manifest/NF_MANIFEST_s42.json | 9203455b |
+| PINS_NF.txt | 119500e7 |
+| static/static_check_20261129.json | 9be8a573 |
+
+- **테스트: 56 passed.**
+  - 합성 world 기반: G1–G9와 GC의 양성·음성, extractor plumbing(fake model, real 입력의 sha만 사용), state digest 변경 거부.
+  - runner는 사본에 NF_DRY=1로 시험했다: 거부 6종, control fail-closed 2종, 출력 상한, dry 전 경로 35단계 순서(control 3단계가 먼저).
+- **변형: observe 39/39 검출(baseline 통과)** → marker 선언(`mutants_nf_markers.json` a3cda800) → final **39/39 검출, 선언 marker 39/39 확인, baseline 통과** (`mutants_nf_final.json` afbed4d1).
+  - 변형은 각 조건 전체를 끈다(gate G1–G9 / GC, guard, sha 확인, state digest, runner의 거부·control·상한 등).
+  - 모두 scratchpad 사본에서 돌렸고, 실제 폴더는 바꾸지 않았다.
+  - 구 코드 battery(25/25)는 기록만 했다.
+- **정적 검사: 실제 manifest로 86개 check 모두 pass.** 확인 항목:
+  - checkpoint 31개의 bytes sha
+  - 특징 / meta / image ids / rows / train.txt / template / 우리 code / sidecar의 sha
+  - population 매핑과 split membership
+  - 우리 code 3개의 같은 집단과 양쪽 label
+  - 행 규칙
+  - control 입력과 기대값 JSON의 sha
+  - 금지 경로 없음, 출력 폴더 없음
+
+## 5. 관측과 한계
+- **/data 원래 학습 cache(읽기 전용 probe, timeout).**
+  - NUS `meta.json`은 EIO로 읽히지 않는다.
+  - Flickr `meta.json`과 COCO `meta.json`은 읽힌다.
+  - Flickr `visual_global.f16.npy`와 `image_ids.json`은 EIO다.
+  - 그래서 원래 특징으로는 실행할 수 없고, 대체 특징을 쓴다. 이 패키지는 /data에 쓰지 않는다.
+- **baseline 쪽 양성 대조.** NUS·Flickr의 D6 선택값 기록(eval_val_*.json, log.csv, p0_selection_only.json)은 /data에 있어 EIO로 읽히지 않는다. 그래서 COCO처럼 선택값을 재현하는 대조는 할 수 없다.
+  - 대신 둘을 둔다: COCO control(같은 도구 경로를 감사된 결과와 bitwise / 정확값으로 대조)과 G7(독립 구현 대조).
+  - 대체 특징 때문에 NUS·Flickr의 원래 선택값과 같을 것이라는 보장은 없다. 그렇게 보고한다.
+- seed 42 하나, 구간 없음, 사후 탐색 점추정이다. 15 / 14행은 9개 방법의 checkpoint다. 전체 code 검색은 slot 의미 분리의 증거가 아니다. TCX 판정과 scientific_goal_met=false는 그대로다.
+
+## 6. 예상 시간(측정 아님)
+근거는 COCO SRB extract14(14 추출 약 80 s), SRB score 81 s, SRB-DNA 재채점 412 s(48 code)다.
+
+| 단계 | 예상 |
+|---|---|
+| control: 추출 2 + 채점(code 9 + 독립 구현) | 약 3분 |
+| NUS 추출 15 / Flickr 추출 14 | 약 2–3분 / 약 2분 |
+| NUS 채점 48 code + 독립 구현 | 약 11분 |
+| Flickr 채점 45 code + 독립 구현 | 약 3분 |
+| **합계** | **약 20–25분** |
+
+출력 예상은 약 60–80 MB다. 상한은 512 MiB, 빈 디스크는 119 GB다.
+
+## 7. 실행 명령(1회, 확인 대기)
+```
+GDNA_TMUX_STATE_DIR=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux \
+  /data/yschoi/gdna_p3exec_authority/bin/tmux_run.sh nf_dna_20261129 \
+  bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/run_nf.sh
+```
+- 출력은 `dna_nf/out_20261129/`다.
+- 실행 직전에 확인할 것: PIN verify, manifest sha, 출력 폴더 없음, 다른 채점·학습 프로세스 없음.
+- 끝나면 보고할 것: rc, 단계별 rc와 시간, control 결과, G1–G9, 표, 실행 후 PIN, 출력 크기. MODI에 기록한다.

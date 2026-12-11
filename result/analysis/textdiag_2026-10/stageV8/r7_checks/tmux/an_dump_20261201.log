@@ -1,0 +1,11 @@
+TMUX_RUN_START=2026-12-01 21:15:03  SESSION=an_dump_20261201
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAN/run_an.sh 0 coco_42 nus_42 coco_43 nus_43 coco_44 nus_44 
+0|coco|42|21:16:08
+0|nus|42|21:17:02
+0|coco|43|21:18:01
+0|nus|43|21:19:12
+0|coco|44|21:20:11
+0|nus|44|21:21:10
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=367
+TMUX_RUN_END=2026-12-01 21:21:10

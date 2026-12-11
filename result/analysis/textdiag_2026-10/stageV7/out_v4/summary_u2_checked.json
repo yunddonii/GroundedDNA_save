@@ -1,0 +1,23 @@
+{
+ "version": "v4",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "verdict": {
+  "U2T": {
+   "a_datasets": 3,
+   "state": "FAIL",
+   "pass": false
+  },
+  "U2TP": {
+   "a_datasets": null,
+   "state": "NOT RUN",
+   "pass": false
+  }
+ },
+ "candidate": null,
+ "state_without_usage_floor_reported": "FAIL",
+ "validated": {
+  "SUMMARY_U2.md": "283e8161e41a884ec50ce3d7ba77a37e326f2c399065f51bd23ed0131a9d45b2",
+  "summary_u2.json": "aa31c3f398e97412b5f33c9a9b04c661562f1cdb562abb52b5abf88185abf929"
+ }
+}

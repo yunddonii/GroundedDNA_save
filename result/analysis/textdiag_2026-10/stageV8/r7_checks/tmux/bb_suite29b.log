@@ -1,0 +1,7 @@
+TMUX_RUN_START=2026-11-25 06:09:37  SESSION=bb_suite29b
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/run_suite29b.sh 
+suite rc=1 100 failed, 2007 passed, 55 skipped, 7 warnings, 1 error, 40 subtests passed in 648.69s (0:10:48) new_vs_known=64 new_vs_suite28=63 source_unchanged_rc=0
+run_suite29b rc=0 (finished; new failures listed for attribution)
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=651
+TMUX_RUN_END=2026-11-25 06:20:28

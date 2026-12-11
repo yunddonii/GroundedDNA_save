@@ -1,0 +1,93 @@
+1c1,6
+< """TCRTSR checks (no model code). Copy of stageSR/tcsr/tcsr_check.py (0a769601) with three changes, see tcrtsr_check_vs_tcsr.diff:
+---
+> """VB2D0 SR checks (2026-11-27; a copy of stageSR/tcrtsr/tcrtsr_check.py 91668fb7 with: the vb2d0_sr_manifest/1 schema; three
+> datasets (run folders +mscoco / +nuswide / +flickr25k; n_query / n_gallery from each entry: COCO 1000 / 9000, NUS 1050 / 9450, Flickr
+> 500 / 4500); a reference kind "mideval_gate" for the FZ / VB2 / VB2D0 suffix-path entries: the D-a mideval file of the same epoch
+> checkpoint is pinned and unchanged, and the GATE requires legacy mAP@R (extraction) == its eval_mAP_at_R within 1e-9 (besides == compat).
+> Diff: vb2d0_sr_check_vs_tcrtsr.diff.)
+> TCRTSR checks (no model code). Copy of stageSR/tcsr/tcsr_check.py (0a769601) with three changes, see tcrtsr_check_vs_tcsr.diff:
+27c32
+< SCHEMA = "tcrtsr_manifest/1"
+---
+> SCHEMA = "vb2d0_sr_manifest/1"
+30c35
+< class TCRTSRError(RuntimeError):
+---
+> class VB2D0SRError(RuntimeError):
+45c50
+<         if "+mscoco_setting1_" in x:
+---
+>         if any(f"+{d}_setting1_" in x for d in ("mscoco", "nuswide", "flickr25k")):
+52c57
+<         raise TCRTSRError("manifest sha256 differs from the fixed value")
+---
+>         raise VB2D0SRError("manifest sha256 differs from the fixed value")
+55c60
+<         raise TCRTSRError("manifest schema / entries invalid")
+---
+>         raise VB2D0SRError("manifest schema / entries invalid")
+62c67
+<         raise TCRTSRError(f"{e.get('name')}: invalid epoch {ep!r}")
+---
+>         raise VB2D0SRError(f"{e.get('name')}: invalid epoch {ep!r}")
+85c90,93
+<     elif ref.get("kind") != "new_run":
+---
+>     elif ref.get("kind") == "mideval_gate":
+>         if sha(ref["mideval"]) != ref["mideval_sha256"]:
+>             bad.append("mideval reference changed")
+>     else:
+99c107
+<                 raise TCRTSRError(f"two different PIN hashes for {p}")
+---
+>                 raise VB2D0SRError(f"two different PIN hashes for {p}")
+112c120
+<         except (OSError, ValueError, KeyError, TCRTSRError) as ex:
+---
+>         except (OSError, ValueError, KeyError, VB2D0SRError) as ex:
+128a137,138
+>         if ref.get("kind") == "mideval_gate" and pins.get(ref.get("mideval")) != ref.get("mideval_sha256"):
+>             bad.append("mideval reference: PIN sha differs from the manifest")
+164,165c174,175
+<         "n_query_1000": side.get("n_query") == N_Q,
+<         "n_gallery_9000": side.get("n_gallery") == N_G,
+---
+>         "n_query_as_entry": side.get("n_query") == e["n_query"],
+>         "n_gallery_as_entry": side.get("n_gallery") == e["n_gallery"],
+178a189,191
+>     elif ref.get("kind") == "mideval_gate":
+>         gate["legacy_equal_mideval"] = v_leg is not None and abs(v_leg - ref["eval_mAP_at_R"]) <= TOL
+>         report["mideval"] = {"path": ref["mideval"], "eval_mAP_at_R": ref["eval_mAP_at_R"]}
+180c193
+<         report["historical"] = "new run (no stored reference)"
+---
+>         gate["known_reference_kind"] = False
+195c208
+<                 print(f"[tcrtsr-check] static {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
+---
+>                 print(f"[vb2d0-sr-check] static {k}: {'ok' if not v else 'REFUSED ' + str(v)}")
+197c210
+<                 print(f"[tcrtsr-check] static: {len(bad)} of {len(res)} entries refused; nothing may run", file=sys.stderr)
+---
+>                 print(f"[vb2d0-sr-check] static: {len(bad)} of {len(res)} entries refused; nothing may run", file=sys.stderr)
+199c212
+<             print(f"[tcrtsr-check] static: all {len(res)} entries ok")
+---
+>             print(f"[vb2d0-sr-check] static: all {len(res)} entries ok")
+206c219
+<                 print(f"[tcrtsr-check] {e['name']}: refused: {bad}", file=sys.stderr)
+---
+>                 print(f"[vb2d0-sr-check] {e['name']}: refused: {bad}", file=sys.stderr)
+208c221
+<             print(f"[tcrtsr-check] {e['name']}: identity ok")
+---
+>             print(f"[vb2d0-sr-check] {e['name']}: identity ok")
+222,224c235,237
+<         raise TCRTSRError(f"unknown command {cmd!r}")
+<     except (TCRTSRError, OSError, ValueError, KeyError, IndexError) as ex:
+<         print(f"[tcrtsr-check] refused: {type(ex).__name__}: {ex}", file=sys.stderr)
+---
+>         raise VB2D0SRError(f"unknown command {cmd!r}")
+>     except (VB2D0SRError, OSError, ValueError, KeyError, IndexError) as ex:
+>         print(f"[vb2d0-sr-check] refused: {type(ex).__name__}: {ex}", file=sys.stderr)

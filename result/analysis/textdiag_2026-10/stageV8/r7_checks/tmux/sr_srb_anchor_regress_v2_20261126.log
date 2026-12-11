@@ -1,0 +1,15 @@
+TMUX_RUN_START=2026-11-26 00:52:47  SESSION=sr_srb_anchor_regress_v2_20261126
+TMUX_RUN_CMD=bash -c bash\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/run_srb.sh\ anchor\ \&\&\ bash\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/run_srb.sh\ regress 
+[srb] anchor preflight ok; start 2026-11-26 00:52:48 KST
+[srb] extract_oh_final start 00:52:48 timeout 600s
+[srb] extract_oh_final rc=0 6s
+[srb] anchor_compare start 00:52:54 timeout 300s
+[srb] anchor_compare rc=0 1s
+[srb] anchor done; end 2026-11-26 00:52:55 KST
+[srb] regress preflight ok; start 2026-11-26 00:52:56 KST
+[srb] regress_current_s42 start 00:52:56 timeout 900s
+[srb] regress_current_s42 rc=0 14s
+[srb] regress done; end 2026-11-26 00:53:10 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=23
+TMUX_RUN_END=2026-11-26 00:53:10

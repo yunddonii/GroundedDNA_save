@@ -1,0 +1,21 @@
+TMUX_RUN_START=2026-11-25 02:57:41  SESSION=wdP_production
+TMUX_RUN_CMD=env CUDA_VISIBLE_DEVICES= GDNA_NUM_SEMANTIC_PARTS=5 OMP_NUM_THREADS=8 PYTHONHASHSEED=0 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/run_production.py --pins /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/PINS_WD.json --out_dir /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125 --timeout_s 900 
+pre-flight OK: 14 checkpoints x 8 batches, timeout 900 s each, out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageWD/out/prod_W_20261125
+[1/14] CPD_nus_e004 ok (29.5 s)
+[2/14] CPD_nus_e009 ok (30.5 s)
+[3/14] CPD_flickr25k_e004 ok (30.4 s)
+[4/14] CPD_flickr25k_e009 ok (30.3 s)
+[5/14] CPD_coco_e004 ok (31.9 s)
+[6/14] CPD_coco_e019 ok (23.7 s)
+[7/14] CPD_coco_e044 ok (23.8 s)
+[8/14] CURRENT_nus_e004 ok (25.4 s)
+[9/14] CURRENT_nus_e009 ok (26.5 s)
+[10/14] CURRENT_flickr25k_e004 ok (25.9 s)
+[11/14] CURRENT_flickr25k_e009 ok (27.1 s)
+[12/14] CURRENT_coco_e004 ok (26.2 s)
+[13/14] CURRENT_coco_e019 ok (27.5 s)
+[14/14] CURRENT_coco_e044 ok (28.9 s)
+launcher complete: CPD_nus_e004=ok, CPD_nus_e009=ok, CPD_flickr25k_e004=ok, CPD_flickr25k_e009=ok, CPD_coco_e004=ok, CPD_coco_e019=ok, CPD_coco_e044=ok, CURRENT_nus_e004=ok, CURRENT_nus_e009=ok, CURRENT_flickr25k_e004=ok, CURRENT_flickr25k_e009=ok, CURRENT_coco_e004=ok, CURRENT_coco_e019=ok, CURRENT_coco_e044=ok
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=390
+TMUX_RUN_END=2026-11-25 03:04:11

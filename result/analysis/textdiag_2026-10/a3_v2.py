@@ -138,6 +138,32 @@ class Reader:
         return out
 
 
+
+def direct_cache_arrays(cache, extra_rows):
+    """(2026-11-25, stage BB smoke near failure) The cache's visual arrays are read directly ONLY for extra (non-training) rows;
+    validation rows come from the dataset, which also serves a layer-10 prefix cache. No extra rows -> nothing is opened. Extra rows
+    from a prefix cache are refused (its rows are the train split only and its token file is the layer-10 prefix, not final tokens)."""
+    if not extra_rows:
+        return None, None
+    meta = os.path.join(cache, "meta.json")
+    if os.path.isfile(meta) and json.load(open(meta)).get("visual_input") == "clip_prefix_l10":
+        raise SystemExit("extra rows cannot be read from a layer-10 prefix cache (train-split rows only; no final tokens)")
+    return (np.load(os.path.join(cache, "visual_tokens.f16.npy"), mmap_mode="r"),
+            np.load(os.path.join(cache, "visual_global.f16.npy"), mmap_mode="r"))
+
+
+def batch_inputs(k0, k1, n_val, tr, idx, cache_rows, vt_np, vg_np):
+    """Rows k0..k1-1: validation rows (k < n_val) from the dataset, extra rows from the cache arrays (unchanged code moved out of main)."""
+    vts, vgs = [], []
+    for k in range(k0, k1):
+        if k < n_val:
+            s = tr[idx[k]]; vts.append(s["cached_visual_tokens_raw"]); vgs.append(s["cached_visual_global"])
+        else:   # same fp16 -> fp32 conversion as _SigLIP2FeatureCache.get
+            r = cache_rows[k]
+            vts.append(torch.from_numpy(np.asarray(vt_np[r], dtype=np.float32))); vgs.append(torch.from_numpy(np.asarray(vg_np[r], dtype=np.float32)))
+    return torch.stack(vts), torch.stack(vgs)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--result_dir", required=True); ap.add_argument("--out", required=True)
@@ -226,17 +252,9 @@ def main():
 
     # ---- deployment forward
     idx_cb, bases = [], []
-    vt_np = np.load(os.path.join(cache, "visual_tokens.f16.npy"), mmap_mode="r")
-    vg_np = np.load(os.path.join(cache, "visual_global.f16.npy"), mmap_mode="r")
+    vt_np, vg_np = direct_cache_arrays(cache, extra_rows)     # (2026-11-25) None, None unless extra rows exist
     def _batch(k0, k1):
-        vts, vgs = [], []
-        for k in range(k0, k1):
-            if k < n_val:
-                s = tr[idx[k]]; vts.append(s["cached_visual_tokens_raw"]); vgs.append(s["cached_visual_global"])
-            else:   # same fp16 -> fp32 conversion as _SigLIP2FeatureCache.get
-                r = cache_rows[k]
-                vts.append(torch.from_numpy(np.asarray(vt_np[r], dtype=np.float32))); vgs.append(torch.from_numpy(np.asarray(vg_np[r], dtype=np.float32)))
-        return torch.stack(vts), torch.stack(vgs)
+        return batch_inputs(k0, k1, n_val, tr, idx, cache_rows, vt_np, vg_np)
     with torch.no_grad():
         for s0 in range(0, len(ids), 50):
             vt, vg = _batch(s0, min(s0 + 50, len(ids)))

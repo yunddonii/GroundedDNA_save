@@ -1,0 +1,138 @@
+{
+ "what": "re-read of the STORED smoke logs with the corrected checker (audit_R7_implementation items 2 and 3). No training, no forward, no scorer was re-run; smoke_ok.json files are untouched.",
+ "checker_sha256": "4b2d670a4ec28190f19f85528a7c0c8f8ef506060f7649399a918b7ef8d09753",
+ "arms": {
+  "HPL": {
+   "run_dir": "/home/yschoi/GroundedDNA/result/261123+flickr25k_setting1_td1_flickr_V6fK64apG0PSHPLSMK_s42+bs+64+e+60+proj_lr+0.001",
+   "log_sha256": "9ed3dc27d476c3416bee5ebba5ab4982dd40b6c5566e9cc3dd7b02f991ad6d10",
+   "live_checks": {
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_moved_mass present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_moved_mass present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 val_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSHPLSMK_s42 train_loss_cibhash_ntxent at epoch 0 differs from CURRENT (the change is live)": true
+   },
+   "all_pass": true,
+   "epochs": [
+    {
+     "epoch": 0,
+     "train_share_sum_stored": 0.9955555525885688,
+     "train_share_sum_per_processed_row": 0.9999999970197677,
+     "val_share_sum": 1.000000000655651,
+     "val_fallback_per_axis": [
+      0.01,
+      0.048000000074505805,
+      0.054000000178813935,
+      0.01
+     ],
+     "train_fallback_per_axis_per_processed_row": [
+      0.011607142857142858,
+      0.049107142857142856,
+      0.044642857142857144,
+      0.021205357142857144
+     ],
+     "val_moved_mass": 0.7307124800682068
+    },
+    {
+     "epoch": 1,
+     "train_share_sum_stored": 0.9955555532243516,
+     "train_share_sum_per_processed_row": 0.999999997658389,
+     "val_share_sum": 1.0000000030994414,
+     "val_fallback_per_axis": [
+      0.002,
+      0.026,
+      0.016,
+      0.014
+     ],
+     "train_fallback_per_axis_per_processed_row": [
+      0.008482142857142856,
+      0.05066964285714286,
+      0.05044642857142857,
+      0.022098214285714287
+     ],
+     "val_moved_mass": 0.7331027793884277
+    }
+   ]
+  },
+  "SDC": {
+   "run_dir": "/home/yschoi/GroundedDNA/result/261123+flickr25k_setting1_td1_flickr_V6fK64apG0PSSDCSMK_s42+bs+64+e+60+proj_lr+0.001",
+   "log_sha256": "1f37cfccfd97b12dc68dcbe762e5b6b6deaca7f0d40dc9ceb3660108b5198629",
+   "live_checks": {
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 train_loss_slot_recon present, finite and > 0 on every epoch": true,
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 train_slot_recon_l0 present, finite and > 0 on every epoch": true,
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 train_slot_recon_shuffled present, finite and > 0 on every epoch": true,
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 val_loss_slot_recon present, finite and > 0 on every epoch": true,
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 val_slot_recon_l0 present, finite and > 0 on every epoch": true,
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 val_slot_recon_shuffled present, finite and > 0 on every epoch": true,
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 train_slot_recon_active present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 val_slot_recon_active present, finite and in [0, 1] on every epoch": true,
+    "td1_flickr_V6fK64apG0PSSDCSMK_s42 train_loss_cibhash_ntxent at epoch 0 differs from CURRENT (the change is live)": true
+   },
+   "all_pass": true,
+   "epochs": [
+    {
+     "epoch": 0,
+     "train_stored (divided by N 4500)": {
+      "train_loss_slot_recon": 0.990834578620063,
+      "train_slot_recon_l0": 0.9976638793945313,
+      "train_slot_recon_shuffled": 1.0104273749457466,
+      "train_slot_recon_active": 0.9955555555555555
+     },
+     "train_per_processed_row (stored x 4500 / 4480)": {
+      "train_loss_slot_recon": 0.9952579472746168,
+      "train_slot_recon_l0": 1.002117735998971,
+      "train_slot_recon_shuffled": 1.0149382114410403,
+      "train_slot_recon_active": 1.0
+     },
+     "val (no drop_last: stored = per processed row)": {
+      "val_loss_slot_recon": 0.9926642980575562,
+      "val_slot_recon_l0": 0.9999876608848571,
+      "val_slot_recon_shuffled": 1.0350738534927368,
+      "val_slot_recon_active": 1.0
+     },
+     "val_Lrec_over_L0": 0.9926765468077668,
+     "val_Lshuf_minus_Lrec": 0.04240955543518066
+    },
+    {
+     "epoch": 1,
+     "train_stored (divided by N 4500)": {
+      "train_loss_slot_recon": 0.9662622867160373,
+      "train_slot_recon_l0": 0.9954744042290582,
+      "train_slot_recon_shuffled": 1.0249744483100043,
+      "train_slot_recon_active": 0.9955555555555555
+     },
+     "train_per_processed_row (stored x 4500 / 4480)": {
+      "train_loss_slot_recon": 0.9705759576388768,
+      "train_slot_recon_l0": 0.9999184863907951,
+      "train_slot_recon_shuffled": 1.0295502270971026,
+      "train_slot_recon_active": 1.0
+     },
+     "val (no drop_last: stored = per processed row)": {
+      "val_loss_slot_recon": 0.9673027448654175,
+      "val_slot_recon_l0": 0.999838360786438,
+      "val_slot_recon_shuffled": 1.0342753810882568,
+      "val_slot_recon_active": 1.0
+     },
+     "val_Lrec_over_L0": 0.9674591241974061,
+     "val_Lshuf_minus_Lrec": 0.06697263622283933
+    }
+   ]
+  }
+ }
+}

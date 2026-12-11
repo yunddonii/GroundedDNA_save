@@ -1,0 +1,34 @@
+TMUX_RUN_START=2026-11-27 02:48:35  SESSION=tcrt_smoke_20261126
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/tcrt/run_tcrt.sh smoke 0 
+[tcrt] smoke td1_coco_V6c1fK64apG0PSTC26SMK_s42 on GPU 0 start 2026-11-27 02:48:39 KST
+[tcrt] td1_coco_V6c1fK64apG0PSTC26SMK_s42 rc=0 2026-11-27 02:53:24
+[tcrt] harness 2026-11-27 02:53:24
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 runner rc 0
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 cell log names the round-7 route
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 cell log has no Traceback
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 no 10-22 reference key missing
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 every shared key equal to the 10-22 base line except path / date / tag / stop / cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 args use_gumbel_softmax = False
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 args hash_target_mode = siglip_cos
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 args num_semantic_parts = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 args num_codebooks = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 args random_seed = 42
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 args epoch_checkpoint_every = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 args stop_after_epoch = 4
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 args cibhash_dynamic_tau_space = centered
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 tag line names the tag
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 log.csv epochs 0..4 in order
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 every train_* value finite
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 eval_mAP_at_R finite at epoch 4
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26SMK_s42 root and e004 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] smoke wall time recorded (10 .. 3,600 s)
+[PASS] tau_evidence.json pass (centered dynamic temperature live in the real first training step)
+keys new since 10-22: ['anchor_ss_source', 'caption_relation_exclude', 'caption_relation_npz', 'caption_relation_stage', 'cibhash_slot_negatives', 'cibhash_visual_token_stage', 'clip_suffix_lr', 'clip_text_suffix', 'clip_text_suffix_lr', 'clip_vision_suffix', 'codon_bihalf', 'ema_writer', 'lambda_caption_relation', 'lambda_ground_distill', 'lambda_slot_recon', 'null_to_global', 'plan_distill_keep', 'plan_distill_select', 'routing_dustbin_kappa', 'routing_plan_detach_pool', 'routing_pool_mode', 'routing_space', 'routing_sparse_ot_gamma_per_eps', 'text_code_kl_target', 'text_code_kl_target_tau', 'text_hash_ntxent_view', 'text_hash_relation_alpha', 'train_clip_text_blocks', 'train_clip_vision_blocks', 'u2_local_codebook_npz', 'u2_q_seed', 'u2_sphere_local']
+guard per cell (s): 7800
+[tcrt] smoke ok 2026-11-27 02:53:44 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=309
+TMUX_RUN_END=2026-11-27 02:53:44

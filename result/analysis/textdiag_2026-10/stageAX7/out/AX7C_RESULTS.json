@@ -1,0 +1,1545 @@
+{
+ "provenance": {
+  "prereg_sha256": "008090347fb270882459804f0703ee31e29e9a61098c466986c09560fefd5399",
+  "scorer_sha256": "e78cc941e480c4f75af734a7d7a76744dc83043698946bfd074ca666cd37d1de",
+  "rows_file_sha256": "3caad7bf3de8cd0cb7522cad871dcf53d874d043bdb62c740b964f4c0f1744f8",
+  "prompt_v7c_sha256": "cdf57b76611895b55fc848035db5fb305238bd1076ca46fbf4eddc2bb3627e1c",
+  "helpers_sha256": {
+   "stageV6/pilot_v6_eval.py": "55b43cfd900efb9b",
+   "stagePD/diag6/pilot_slot2_eval.py": "fac38294fd5dbca9",
+   "stageS2/validate_pilot.py": "40547c8f99e32e05",
+   "stageS2/pilot_diagnostics.py": "b827dbaa5d2d4bb1",
+   "stageS2/a3_v2_s2.py": "bf2150ac78430848",
+   "a3_v2.py": "4cc79e60dd3ee00f",
+   "stageAX7/ax7_analyse.py": "aa419c986d1998de",
+   "stageAX/ax_lex.py": "a7c8c561ebf80781",
+   "stageAX/ax_fieldstats.py": "293124cc3e31bff0",
+   "stageAX7/ax7b_analyse.py": "776ab71e889c0987"
+  },
+  "inputs": {
+   "old500": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot_v7c/mscoco_axes_v7c_pilot.shard0of1.jsonl",
+    "98b6e5a6f15083ea"
+   ],
+   "fresh": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot_v7c/mscoco_axes_v7c_pilot_fresh500.shard0of1.jsonl",
+    "38ed7d98b75636ac"
+   ],
+   "fresh_samp": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot_v7c/mscoco_axes_v7c_pilot_fresh500_samp1.shard0of1.jsonl",
+    "f4d4d505c0d31d31"
+   ],
+   "fresh_rows": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/fresh500_coco_rows.json",
+    "3caad7bf3de8cd0c"
+   ]
+  },
+  "dry_run": false
+ },
+ "old500_rows": {
+  "n_rows": 500,
+  "all_opt_train": true,
+  "equals_generator_draw(seed 20261202)": true
+ },
+ "fresh500_rows": {
+  "n_rows": 500,
+  "disjoint_from_old500": true,
+  "rule_reproduces_rows_file": true
+ },
+ "fresh500_verdict": {
+  "G1": "pass",
+  "G2": "pass",
+  "G3": "pass",
+  "G4(i) provisional": "pass",
+  "G5 provisional": "not evaluable",
+  "G6": "pass",
+  "all_pass": false
+ },
+ "fresh500_gates": {
+  "G1": {
+   "rows_any_problem": 0.0,
+   "fields": {
+    "main": {
+     "median_words": 2.0,
+     "range": [
+      1,
+      6
+     ],
+     "in_range": true,
+     "share_outside_range": 0.0
+    },
+    "partner": {
+     "median_words": 3.0,
+     "range": [
+      2,
+      6
+     ],
+     "in_range": true,
+     "share_outside_range": 0.0
+    },
+    "activity": {
+     "median_words": 1.0,
+     "range": [
+      1,
+      4
+     ],
+     "in_range": true,
+     "share_outside_range": 0.002
+    },
+    "setting": {
+     "median_words": 2.0,
+     "range": [
+      2,
+      6
+     ],
+     "in_range": true,
+     "share_outside_range": 0.026
+    }
+   },
+   "pass": true
+  },
+  "G2": {
+   "main": {
+    "top_phrase": "man",
+    "top_phrase_share": 0.128,
+    "distinct_elements": 192,
+    "top_elements": [
+     [
+      "man",
+      78
+     ],
+     [
+      "woman",
+      48
+     ],
+     [
+      "person",
+      44
+     ],
+     [
+      "child",
+      22
+     ],
+     [
+      "group",
+      22
+     ],
+     [
+      "train",
+      19
+     ],
+     [
+      "cat",
+      15
+     ],
+     [
+      "people",
+      15
+     ]
+    ],
+    "pass": true
+   },
+   "partner": {
+    "top_phrase": "no other object clearly visible",
+    "top_phrase_share": 0.24,
+    "distinct_elements": 178,
+    "top_elements": [
+     [
+      "racket",
+      22
+     ],
+     [
+      "skateboard",
+      14
+     ],
+     [
+      "child",
+      9
+     ],
+     [
+      "umbrella",
+      9
+     ],
+     [
+      "dog",
+      9
+     ],
+     [
+      "horse",
+      7
+     ],
+     [
+      "bat",
+      7
+     ],
+     [
+      "laptop",
+      6
+     ]
+    ],
+    "pass": true
+   },
+   "activity": {
+    "top_phrase": "standing",
+    "top_phrase_share": 0.25,
+    "distinct_elements": 112,
+    "top_elements": [
+     [
+      "parked",
+      32
+     ],
+     [
+      "resting",
+      16
+     ],
+     [
+      "holding",
+      12
+     ],
+     [
+      "open",
+      10
+     ],
+     [
+      "riding",
+      10
+     ],
+     [
+      "looking",
+      10
+     ],
+     [
+      "walking",
+      9
+     ],
+     [
+      "throwing",
+      9
+     ]
+    ],
+    "pass": true
+   },
+   "setting": {
+    "top_phrase": "grass field",
+    "top_phrase_share": 0.08,
+    "distinct_elements": 171,
+    "top_elements": [
+     [
+      "field",
+      60
+     ],
+     [
+      "grass",
+      56
+     ],
+     [
+      "floor",
+      50
+     ],
+     [
+      "table",
+      42
+     ],
+     [
+      "ground",
+      41
+     ],
+     [
+      "street",
+      32
+     ],
+     [
+      "city",
+      31
+     ],
+     [
+      "road",
+      23
+     ]
+    ],
+    "pass": true
+   }
+  },
+  "G3": {
+   "main~partner": {
+    "noun_shared_share": 0.052,
+    "top_shared": [
+     [
+      "horse",
+      4
+     ],
+     [
+      "sign",
+      2
+     ],
+     [
+      "woman",
+      2
+     ],
+     [
+      "truck",
+      2
+     ],
+     [
+      "car",
+      2
+     ]
+    ],
+    "examples": [
+     [
+      "person on a horse",
+      "on a horse"
+     ],
+     [
+      "stop sign",
+      "with street signs"
+     ],
+     [
+      "boat",
+      "beside another boat"
+     ]
+    ],
+    "pass": true
+   },
+   "main~activity": {
+    "noun_shared_share": 0.004,
+    "top_shared": [
+     [
+      "open",
+      1
+     ],
+     [
+      "upside-down",
+      1
+     ]
+    ],
+    "examples": [
+     [
+      "toilet with open lid",
+      "open"
+     ],
+     [
+      "upside-down truck",
+      "upside-down"
+     ]
+    ],
+    "pass": true
+   },
+   "main~setting": {
+    "noun_shared_share": 0.018,
+    "top_shared": [
+     [
+      "train",
+      5
+     ],
+     [
+      "kitchen",
+      1
+     ],
+     [
+      "leave",
+      1
+     ],
+     [
+      "plate",
+      1
+     ],
+     [
+      "bathroom",
+      1
+     ]
+    ],
+    "examples": [
+     [
+      "train",
+      "train station platform"
+     ],
+     [
+      "yellow train",
+      "train station platform"
+     ],
+     [
+      "kitchen counter",
+      "kitchen with white cabinets"
+     ]
+    ],
+    "pass": true
+   },
+   "partner~activity": {
+    "noun_shared_share": 0.006,
+    "top_shared": [
+     [
+      "phone",
+      1
+     ],
+     [
+      "people",
+      1
+     ],
+     [
+      "cake",
+      1
+     ]
+    ],
+    "examples": [
+     [
+      "with a phone",
+      "looking at phone"
+     ],
+     [
+      "with two people",
+      "carrying people"
+     ],
+     [
+      "with a birthday cake",
+      "eating cake"
+     ]
+    ],
+    "pass": true
+   },
+   "partner~setting": {
+    "noun_shared_share": 0.034,
+    "top_shared": [
+     [
+      "platform",
+      3
+     ],
+     [
+      "bed",
+      2
+     ],
+     [
+      "table",
+      2
+     ],
+     [
+      "blanket",
+      1
+     ],
+     [
+      "deck",
+      1
+     ]
+    ],
+    "examples": [
+     [
+      "under a blanket",
+      "knitted blanket surface"
+     ],
+     [
+      "on bed",
+      "bed with patterned sheets"
+     ],
+     [
+      "on wooden deck",
+      "wooden deck"
+     ]
+    ],
+    "pass": true
+   },
+   "activity~setting": {
+    "noun_shared_share": 0.012,
+    "top_shared": [
+     [
+      "ramp",
+      1
+     ],
+     [
+      "plate",
+      1
+     ],
+     [
+      "hedge",
+      1
+     ],
+     [
+      "table",
+      1
+     ],
+     [
+      "tenni",
+      1
+     ]
+    ],
+    "examples": [
+     [
+      "skateboarding on ramp",
+      "concrete skate park ramp"
+     ],
+     [
+      "served on a plate",
+      "black plastic plate on a white surface"
+     ],
+     [
+      "jumping over hedge",
+      "grass field with hedge"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  "G6": {
+   "pose_only_share": 0.444,
+   "pass": true
+  },
+  "partner_states": {
+   "noun": 0.76,
+   "unknown": 0.24
+  },
+  "partner_link_words": [
+   [
+    "with",
+    237
+   ],
+   [
+    "no",
+    120
+   ],
+   [
+    "on",
+    82
+   ],
+   [
+    "beside",
+    47
+   ],
+   [
+    "under",
+    13
+   ],
+   [
+    "hanging",
+    1
+   ]
+  ],
+  "G1_sampled_run_rows_any_problem(info)": 0.0,
+  "G4": {
+   "i_noun_stability_jaccard": 0.8737,
+   "i_denominator_rows_both_noun": 380,
+   "i_provisional_bar": 0.846,
+   "ii_unknown_state_agreement_all_rows": 0.982,
+   "ii_n": 500,
+   "unknown_share_greedy": 0.24,
+   "unknown_share_sampled": 0.222,
+   "pass_i": true
+  },
+  "G5": {
+   "rows_with_partner_noun": 380,
+   "qualifying_elements": 1,
+   "qualifying": [
+    "racket"
+   ],
+   "cap_15_applied": false,
+   "provisional_bar": 0.795,
+   "mean_auc": null,
+   "verdict": "not evaluable"
+  }
+ },
+ "fresh500_readings": {
+  "unknown_shares": {
+   "main": {
+    "exact": 0.0,
+    "deviation": 0.0,
+    "empty": 0.0
+   },
+   "partner": {
+    "exact": 0.24,
+    "deviation": 0.0,
+    "empty": 0.0
+   },
+   "activity": {
+    "exact": 0.0,
+    "deviation": 0.0,
+    "empty": 0.0
+   },
+   "setting": {
+    "exact": 0.0,
+    "deviation": 0.0,
+    "empty": 0.0
+   }
+  },
+  "top10_genericness": {
+   "main_entity": 0.398,
+   "partner": 0.382,
+   "activity_state": 0.6,
+   "setting": 0.404
+  },
+  "human_captions": {
+   "n_images": 500,
+   "human_consensus_second_exists": 0.73,
+   "mention_proxy(not an error rate)": {
+    "main": {
+     "new": {
+      "words": 847,
+      "in_ge1_human": 0.809,
+      "in_ge2_human": 0.612,
+      "rows_excluded_unknown_or_empty": 0
+     }
+    },
+    "partner": {
+     "new": {
+      "words": 517,
+      "in_ge1_human": 0.687,
+      "in_ge2_human": 0.489,
+      "rows_excluded_unknown_or_empty": 120
+     }
+    },
+    "activity": {
+     "new": {
+      "words": 546,
+      "in_ge1_human": 0.59,
+      "in_ge2_human": 0.401,
+      "rows_excluded_unknown_or_empty": 0
+     }
+    },
+    "setting": {
+     "new": {
+      "words": 1071,
+      "in_ge1_human": 0.378,
+      "in_ge2_human": 0.21,
+      "rows_excluded_unknown_or_empty": 0
+     }
+    }
+   },
+   "main_vs_human": {
+    "new": {
+     "has_object_class": {
+      "share": 0.964,
+      "n": 500
+     },
+     "class==human_consensus_first": {
+      "share": 0.871,
+      "n": 480
+     },
+     "class_named_by_ge2_humans": {
+      "share": 0.967,
+      "n": 482
+     }
+    }
+   },
+   "partner_class_detection_and_agreement": {
+    "new": {
+     "has_object_class": {
+      "share": 0.614,
+      "n": 500
+     },
+     "class==human_consensus_second(when both exist)": {
+      "share": 0.49,
+      "n": 263
+     },
+     "class_named_by_ge1_human": {
+      "share": 0.866,
+      "n": 307
+     },
+     "class_named_by_ge2_humans": {
+      "share": 0.736,
+      "n": 307
+     },
+     "supplementary_same_class_as_main": {
+      "share": 0.114,
+      "n": 298
+     }
+    }
+   },
+   "main_appearance": {
+    "new": {
+     "colour": 0.246,
+     "material": 0.028,
+     "size": 0.002,
+     "clothing_or_hair": 0.038,
+     "any_appearance": 0.28,
+     "supplementary_age_gender_word": 0.306,
+     "n": 500
+    }
+   },
+   "setting_with_object_noun(noun count)": {
+    "new": {
+     "with_object_noun": 0.238,
+     "excl_structure_plant": 0.212,
+     "n": 500
+    }
+   },
+   "posture_human_reading(separate from G6)": {
+    "new": {
+     "posture_only": 0.482,
+     "first_verb_posture": 0.482,
+     "no_verb_by_rule": 0.056,
+     "n": 500
+    }
+   }
+  },
+  "similarity(whitening sensitivity: text_whiten_v6c1f_perSlot_optTrain.npz)": {
+   "v7c": {
+    "raw": {
+     "within_image_cross_axis": 0.7492,
+     "cross_image_cross_axis": 0.7287,
+     "cross_image_same_axis": 0.764,
+     "image_excess": 0.0205,
+     "axis_id": 0.875
+    },
+    "whitened": {
+     "within_image_cross_axis": 0.0446,
+     "cross_image_cross_axis": 0.0015,
+     "cross_image_same_axis": 0.0918,
+     "image_excess": 0.0431,
+     "axis_id": 0.63
+    }
+   }
+  }
+ },
+ "old500_paired_readings(exploratory)": {
+  "v7c_gate_statistics(descriptive, not the verdict)": {
+   "G1": {
+    "rows_any_problem": 0.0,
+    "fields": {
+     "main": {
+      "median_words": 2.0,
+      "range": [
+       1,
+       6
+      ],
+      "in_range": true,
+      "share_outside_range": 0.0
+     },
+     "partner": {
+      "median_words": 3.0,
+      "range": [
+       2,
+       6
+      ],
+      "in_range": true,
+      "share_outside_range": 0.0
+     },
+     "activity": {
+      "median_words": 1.0,
+      "range": [
+       1,
+       4
+      ],
+      "in_range": true,
+      "share_outside_range": 0.002
+     },
+     "setting": {
+      "median_words": 2.0,
+      "range": [
+       2,
+       6
+      ],
+      "in_range": true,
+      "share_outside_range": 0.024
+     }
+    },
+    "pass": true
+   },
+   "G2": {
+    "main": {
+     "top_phrase": "man",
+     "top_phrase_share": 0.112,
+     "distinct_elements": 172,
+     "top_elements": [
+      [
+       "man",
+       75
+      ],
+      [
+       "person",
+       44
+      ],
+      [
+       "woman",
+       43
+      ],
+      [
+       "group",
+       26
+      ],
+      [
+       "child",
+       20
+      ],
+      [
+       "people",
+       19
+      ],
+      [
+       "bus",
+       14
+      ],
+      [
+       "airplane",
+       14
+      ]
+     ],
+     "pass": true
+    },
+    "partner": {
+     "top_phrase": "no other object clearly visible",
+     "top_phrase_share": 0.238,
+     "distinct_elements": 161,
+     "top_elements": [
+      [
+       "skateboard",
+       14
+      ],
+      [
+       "racket",
+       11
+      ],
+      [
+       "umbrella",
+       10
+      ],
+      [
+       "bat",
+       10
+      ],
+      [
+       "tree",
+       9
+      ],
+      [
+       "ball",
+       8
+      ],
+      [
+       "laptop",
+       7
+      ],
+      [
+       "surfboard",
+       7
+      ]
+     ],
+     "pass": true
+    },
+    "activity": {
+     "top_phrase": "standing",
+     "top_phrase_share": 0.284,
+     "distinct_elements": 104,
+     "top_elements": [
+      [
+       "parked",
+       43
+      ],
+      [
+       "walking",
+       15
+      ],
+      [
+       "jumping",
+       13
+      ],
+      [
+       "served",
+       12
+      ],
+      [
+       "sliced",
+       11
+      ],
+      [
+       "riding",
+       11
+      ],
+      [
+       "eating",
+       11
+      ],
+      [
+       "resting",
+       9
+      ]
+     ],
+     "pass": true
+    },
+    "setting": {
+     "top_phrase": "grass field",
+     "top_phrase_share": 0.106,
+     "distinct_elements": 155,
+     "top_elements": [
+      [
+       "field",
+       75
+      ],
+      [
+       "grass",
+       67
+      ],
+      [
+       "floor",
+       51
+      ],
+      [
+       "table",
+       46
+      ],
+      [
+       "ground",
+       40
+      ],
+      [
+       "street",
+       36
+      ],
+      [
+       "city",
+       32
+      ],
+      [
+       "water",
+       26
+      ]
+     ],
+     "pass": true
+    }
+   },
+   "G3": {
+    "main~partner": {
+     "noun_shared_share": 0.036,
+     "top_shared": [
+      [
+       "giraffe",
+       2
+      ],
+      [
+       "sign",
+       2
+      ],
+      [
+       "motorcycle",
+       2
+      ],
+      [
+       "cow",
+       1
+      ],
+      [
+       "vase",
+       1
+      ]
+     ],
+     "examples": [
+      [
+       "black cow",
+       "with another black cow"
+      ],
+      [
+       "giraffe",
+       "with two other giraffes"
+      ],
+      [
+       "black vase",
+       "beside white vase"
+      ]
+     ],
+     "pass": true
+    },
+    "main~activity": {
+     "noun_shared_share": 0.004,
+     "top_shared": [
+      [
+       "light",
+       1
+      ],
+      [
+       "plate",
+       1
+      ]
+     ],
+     "examples": [
+      [
+       "traffic light",
+       "showing red light"
+      ],
+      [
+       "sandwich on plate",
+       "served on plate"
+      ]
+     ],
+     "pass": true
+    },
+    "main~setting": {
+     "noun_shared_share": 0.018,
+     "top_shared": [
+      [
+       "train",
+       3
+      ],
+      [
+       "plate",
+       1
+      ],
+      [
+       "kitchen",
+       1
+      ],
+      [
+       "station",
+       1
+      ],
+      [
+       "beach",
+       1
+      ]
+     ],
+     "examples": [
+      [
+       "train",
+       "train station platform"
+      ],
+      [
+       "train",
+       "train station platform"
+      ],
+      [
+       "red train",
+       "train station platform"
+      ]
+     ],
+     "pass": true
+    },
+    "partner~activity": {
+     "noun_shared_share": 0.01,
+     "top_shared": [
+      [
+       "tie",
+       2
+      ],
+      [
+       "phone",
+       2
+      ],
+      [
+       "laptop",
+       1
+      ]
+     ],
+     "examples": [
+      [
+       "with a tie",
+       "adjusting tie"
+      ],
+      [
+       "with a pink tie",
+       "adjusting tie"
+      ],
+      [
+       "with a phone",
+       "talking on phone"
+      ]
+     ],
+     "pass": true
+    },
+    "partner~setting": {
+     "noun_shared_share": 0.042,
+     "top_shared": [
+      [
+       "table",
+       2
+      ],
+      [
+       "bench",
+       2
+      ],
+      [
+       "floor",
+       2
+      ],
+      [
+       "plant",
+       1
+      ],
+      [
+       "tree",
+       1
+      ]
+     ],
+     "examples": [
+      [
+       "under a plant",
+       "soil with plants"
+      ],
+      [
+       "on a wooden table",
+       "wooden table"
+      ],
+      [
+       "with trees in background",
+       "outdoor area with trees"
+      ]
+     ],
+     "pass": true
+    },
+    "activity~setting": {
+     "noun_shared_share": 0.01,
+     "top_shared": [
+      [
+       "water",
+       3
+      ],
+      [
+       "tray",
+       1
+      ],
+      [
+       "track",
+       1
+      ]
+     ],
+     "examples": [
+      [
+       "moving through water",
+       "blue ocean water"
+      ],
+      [
+       "sitting on a tray",
+       "blue tray"
+      ],
+      [
+       "water skiing",
+       "blue water surface"
+      ]
+     ],
+     "pass": true
+    }
+   },
+   "G6": {
+    "pose_only_share": 0.428,
+    "pass": true
+   },
+   "partner_states": {
+    "noun": 0.76,
+    "unknown": 0.238,
+    "no_noun": 0.002
+   },
+   "partner_link_words": [
+    [
+     "with",
+     240
+    ],
+    [
+     "no",
+     119
+    ],
+    [
+     "on",
+     77
+    ],
+    [
+     "beside",
+     53
+    ],
+    [
+     "under",
+     11
+    ]
+   ]
+  },
+  "unknown_shares": {
+   "v7c": {
+    "main": {
+     "exact": 0.0,
+     "deviation": 0.0,
+     "empty": 0.0
+    },
+    "partner": {
+     "exact": 0.238,
+     "deviation": 0.0,
+     "empty": 0.0
+    },
+    "activity": {
+     "exact": 0.0,
+     "deviation": 0.0,
+     "empty": 0.0
+    },
+    "setting": {
+     "exact": 0.0,
+     "deviation": 0.0,
+     "empty": 0.0
+    }
+   },
+   "v7b": {
+    "main": {
+     "exact": 0.0,
+     "deviation": 0.0,
+     "empty": 0.0
+    },
+    "partner": {
+     "exact": 0.138,
+     "deviation": 0.0,
+     "empty": 0.0
+    },
+    "activity": {
+     "exact": 0.0,
+     "deviation": 0.0,
+     "empty": 0.0
+    },
+    "setting": {
+     "exact": 0.0,
+     "deviation": 0.0,
+     "empty": 0.0
+    }
+   }
+  },
+  "top10_genericness": {
+   "v7c": {
+    "main_entity": 0.396,
+    "partner": 0.368,
+    "activity_state": 0.628,
+    "setting": 0.37
+   },
+   "v7b": {
+    "main_entity": 0.298,
+    "partner": 0.256,
+    "activity_state": 0.596,
+    "setting": 0.298
+   },
+   "v6": {
+    "primary_object": 0.124,
+    "other_object": 0.316,
+    "action": 0.564,
+    "scene_type": 0.242
+   }
+  },
+  "human_captions": {
+   "v7c_vs_v6": {
+    "n_images": 500,
+    "human_consensus_second_exists": 0.692,
+    "mention_proxy(not an error rate)": {
+     "main": {
+      "new": {
+       "words": 853,
+       "in_ge1_human": 0.771,
+       "in_ge2_human": 0.617,
+       "rows_excluded_unknown_or_empty": 0
+      },
+      "v6": {
+       "words": 1246,
+       "in_ge1_human": 0.556,
+       "in_ge2_human": 0.419,
+       "rows_excluded_unknown_or_empty": 0
+      }
+     },
+     "partner": {
+      "new": {
+       "words": 508,
+       "in_ge1_human": 0.699,
+       "in_ge2_human": 0.516,
+       "rows_excluded_unknown_or_empty": 119
+      },
+      "v6": {
+       "words": 605,
+       "in_ge1_human": 0.666,
+       "in_ge2_human": 0.448,
+       "rows_excluded_unknown_or_empty": 0
+      }
+     },
+     "activity": {
+      "new": {
+       "words": 550,
+       "in_ge1_human": 0.609,
+       "in_ge2_human": 0.418,
+       "rows_excluded_unknown_or_empty": 0
+      },
+      "v6": {
+       "words": 546,
+       "in_ge1_human": 0.632,
+       "in_ge2_human": 0.44,
+       "rows_excluded_unknown_or_empty": 0
+      }
+     },
+     "setting": {
+      "new": {
+       "words": 1088,
+       "in_ge1_human": 0.419,
+       "in_ge2_human": 0.188,
+       "rows_excluded_unknown_or_empty": 0
+      },
+      "v6": {
+       "words": 1320,
+       "in_ge1_human": 0.345,
+       "in_ge2_human": 0.16,
+       "rows_excluded_unknown_or_empty": 0
+      }
+     }
+    },
+    "main_vs_human": {
+     "new": {
+      "has_object_class": {
+       "share": 0.964,
+       "n": 500
+      },
+      "class==human_consensus_first": {
+       "share": 0.902,
+       "n": 479
+      },
+      "class_named_by_ge2_humans": {
+       "share": 0.963,
+       "n": 482
+      }
+     },
+     "v6": {
+      "has_object_class": {
+       "share": 0.962,
+       "n": 500
+      },
+      "class==human_consensus_first": {
+       "share": 0.887,
+       "n": 477
+      },
+      "class_named_by_ge2_humans": {
+       "share": 0.958,
+       "n": 481
+      }
+     }
+    },
+    "partner_class_detection_and_agreement": {
+     "new": {
+      "has_object_class": {
+       "share": 0.626,
+       "n": 500
+      },
+      "class==human_consensus_second(when both exist)": {
+       "share": 0.605,
+       "n": 258
+      },
+      "class_named_by_ge1_human": {
+       "share": 0.872,
+       "n": 313
+      },
+      "class_named_by_ge2_humans": {
+       "share": 0.764,
+       "n": 313
+      },
+      "supplementary_same_class_as_main": {
+       "share": 0.105,
+       "n": 304
+      }
+     },
+     "v6": {
+      "has_object_class": {
+       "share": 0.792,
+       "n": 500
+      },
+      "class==human_consensus_second(when both exist)": {
+       "share": 0.433,
+       "n": 305
+      },
+      "class_named_by_ge1_human": {
+       "share": 0.841,
+       "n": 396
+      },
+      "class_named_by_ge2_humans": {
+       "share": 0.732,
+       "n": 396
+      },
+      "supplementary_same_class_as_main": {
+       "share": 0.238,
+       "n": 382
+      }
+     }
+    },
+    "main_appearance": {
+     "new": {
+      "colour": 0.26,
+      "material": 0.028,
+      "size": 0.014,
+      "clothing_or_hair": 0.04,
+      "any_appearance": 0.308,
+      "supplementary_age_gender_word": 0.28,
+      "n": 500
+     },
+     "v6": {
+      "colour": 0.576,
+      "material": 0.042,
+      "size": 0.022,
+      "clothing_or_hair": 0.348,
+      "any_appearance": 0.69,
+      "supplementary_age_gender_word": 0.378,
+      "n": 500
+     }
+    },
+    "setting_with_object_noun(noun count)": {
+     "new": {
+      "with_object_noun": 0.242,
+      "excl_structure_plant": 0.216,
+      "n": 500
+     },
+     "v6": {
+      "with_object_noun": 0.166,
+      "excl_structure_plant": 0.142,
+      "n": 500
+     }
+    },
+    "posture_human_reading(separate from G6)": {
+     "new": {
+      "posture_only": 0.452,
+      "first_verb_posture": 0.452,
+      "no_verb_by_rule": 0.03,
+      "n": 500
+     },
+     "v6": {
+      "posture_only": 0.336,
+      "first_verb_posture": 0.336,
+      "no_verb_by_rule": 0.042,
+      "n": 500
+     }
+    }
+   },
+   "v7b": {
+    "n_images": 500,
+    "human_consensus_second_exists": 0.692,
+    "mention_proxy(not an error rate)": {
+     "main": {
+      "new": {
+       "words": 1051,
+       "in_ge1_human": 0.676,
+       "in_ge2_human": 0.518,
+       "rows_excluded_unknown_or_empty": 0
+      }
+     },
+     "partner": {
+      "new": {
+       "words": 657,
+       "in_ge1_human": 0.647,
+       "in_ge2_human": 0.461,
+       "rows_excluded_unknown_or_empty": 69
+      }
+     },
+     "activity": {
+      "new": {
+       "words": 574,
+       "in_ge1_human": 0.622,
+       "in_ge2_human": 0.423,
+       "rows_excluded_unknown_or_empty": 0
+      }
+     },
+     "setting": {
+      "new": {
+       "words": 1193,
+       "in_ge1_human": 0.379,
+       "in_ge2_human": 0.174,
+       "rows_excluded_unknown_or_empty": 0
+      }
+     }
+    },
+    "main_vs_human": {
+     "new": {
+      "has_object_class": {
+       "share": 0.968,
+       "n": 500
+      },
+      "class==human_consensus_first": {
+       "share": 0.877,
+       "n": 479
+      },
+      "class_named_by_ge2_humans": {
+       "share": 0.959,
+       "n": 484
+      }
+     }
+    },
+    "partner_class_detection_and_agreement": {
+     "new": {
+      "has_object_class": {
+       "share": 0.634,
+       "n": 500
+      },
+      "class==human_consensus_second(when both exist)": {
+       "share": 0.593,
+       "n": 268
+      },
+      "class_named_by_ge1_human": {
+       "share": 0.89,
+       "n": 317
+      },
+      "class_named_by_ge2_humans": {
+       "share": 0.763,
+       "n": 317
+      },
+      "supplementary_same_class_as_main": {
+       "share": 0.094,
+       "n": 310
+      }
+     }
+    },
+    "main_appearance": {
+     "new": {
+      "colour": 0.51,
+      "material": 0.038,
+      "size": 0.008,
+      "clothing_or_hair": 0.122,
+      "any_appearance": 0.56,
+      "supplementary_age_gender_word": 0.306,
+      "n": 500
+     }
+    },
+    "setting_with_object_noun(noun count)": {
+     "new": {
+      "with_object_noun": 0.202,
+      "excl_structure_plant": 0.178,
+      "n": 500
+     }
+    },
+    "posture_human_reading(separate from G6)": {
+     "new": {
+      "posture_only": 0.416,
+      "first_verb_posture": 0.416,
+      "no_verb_by_rule": 0.032,
+      "n": 500
+     }
+    }
+   }
+  },
+  "similarity": {
+   "v6": {
+    "raw": {
+     "within_image_cross_axis": 0.7027,
+     "cross_image_cross_axis": 0.6811,
+     "cross_image_same_axis": 0.7207,
+     "image_excess": 0.0216,
+     "axis_id": 0.872
+    },
+    "whitened": {
+     "within_image_cross_axis": 0.0538,
+     "cross_image_cross_axis": 0.0004,
+     "cross_image_same_axis": 0.0036,
+     "image_excess": 0.0534,
+     "axis_id": 0.309
+    }
+   },
+   "v7b": {
+    "raw": {
+     "within_image_cross_axis": 0.732,
+     "cross_image_cross_axis": 0.7066,
+     "cross_image_same_axis": 0.7415,
+     "image_excess": 0.0254,
+     "axis_id": 0.925
+    },
+    "whitened": {
+     "within_image_cross_axis": 0.0517,
+     "cross_image_cross_axis": -0.0002,
+     "cross_image_same_axis": 0.0671,
+     "image_excess": 0.0518,
+     "axis_id": 0.621
+    }
+   },
+   "v7c": {
+    "raw": {
+     "within_image_cross_axis": 0.75,
+     "cross_image_cross_axis": 0.7297,
+     "cross_image_same_axis": 0.7643,
+     "image_excess": 0.0203,
+     "axis_id": 0.915
+    },
+    "whitened": {
+     "within_image_cross_axis": 0.045,
+     "cross_image_cross_axis": 0.0012,
+     "cross_image_same_axis": 0.0914,
+     "image_excess": 0.0438,
+     "axis_id": 0.642
+    }
+   }
+  }
+ }
+}

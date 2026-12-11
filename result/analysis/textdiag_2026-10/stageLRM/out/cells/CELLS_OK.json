@@ -1,0 +1,200 @@
+{
+ "lrm": "cells",
+ "pass": true,
+ "pins_sha256": "cfdc801b2d052caf13dcca9b5b42e29756148b954796e943d9fd28151861f4ed",
+ "pins_at_start_copy_sha256": "cfdc801b2d052caf13dcca9b5b42e29756148b954796e943d9fd28151861f4ed",
+ "runner_sha256": "8605498f3c355b94604a36ac5db502990cfa146ed56c7ab3a9a16a32ca3a21ad",
+ "check_sha256": "37091c84434717081f0a7767ca1a54075706ccb76e5316e3c314edb03dd97042",
+ "timings": [
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s42",
+   "gpu": "3",
+   "uuid": "GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+   "start": "2026-12-04 23:19:50",
+   "end": "2026-12-05 00:17:29",
+   "seconds": "3459",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s43",
+   "gpu": "1",
+   "uuid": "GPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+   "start": "2026-12-04 23:19:50",
+   "end": "2026-12-05 00:18:55",
+   "seconds": "3545",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s44",
+   "gpu": "5",
+   "uuid": "GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99",
+   "start": "2026-12-04 23:19:50",
+   "end": "2026-12-05 00:19:43",
+   "seconds": "3593",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s44",
+   "gpu": "2",
+   "uuid": "GPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+   "start": "2026-12-04 23:19:50",
+   "end": "2026-12-05 00:20:01",
+   "seconds": "3611",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s43",
+   "gpu": "4",
+   "uuid": "GPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+   "start": "2026-12-04 23:19:50",
+   "end": "2026-12-05 00:20:02",
+   "seconds": "3612",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-04 23:19:50",
+   "end": "2026-12-05 00:22:29",
+   "seconds": "3759",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSQU0_N59_s42",
+   "gpu": "3",
+   "uuid": "GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+   "start": "2026-12-05 00:17:29",
+   "end": "2026-12-05 01:19:16",
+   "seconds": "3707",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0_N59_s44",
+   "gpu": "2",
+   "uuid": "GPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+   "start": "2026-12-05 00:20:01",
+   "end": "2026-12-05 01:20:22",
+   "seconds": "3621",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSQU0_N59_s44",
+   "gpu": "5",
+   "uuid": "GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99",
+   "start": "2026-12-05 00:19:43",
+   "end": "2026-12-05 01:20:36",
+   "seconds": "3653",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0_N59_s43",
+   "gpu": "1",
+   "uuid": "GPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+   "start": "2026-12-05 00:18:55",
+   "end": "2026-12-05 01:21:23",
+   "seconds": "3748",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSQU0_N59_s43",
+   "gpu": "4",
+   "uuid": "GPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+   "start": "2026-12-05 00:20:02",
+   "end": "2026-12-05 01:21:55",
+   "seconds": "3713",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_nus_V6fK64apG0PSBU0_N59_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-05 00:22:29",
+   "end": "2026-12-05 01:23:55",
+   "seconds": "3686",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSQU0_N59_s42",
+   "gpu": "3",
+   "uuid": "GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+   "start": "2026-12-05 01:19:16",
+   "end": "2026-12-05 01:49:04",
+   "seconds": "1788",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0_N59_s44",
+   "gpu": "2",
+   "uuid": "GPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+   "start": "2026-12-05 01:20:22",
+   "end": "2026-12-05 01:49:38",
+   "seconds": "1756",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSQU0_N59_s44",
+   "gpu": "5",
+   "uuid": "GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99",
+   "start": "2026-12-05 01:20:36",
+   "end": "2026-12-05 01:51:08",
+   "seconds": "1832",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0_N59_s43",
+   "gpu": "1",
+   "uuid": "GPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+   "start": "2026-12-05 01:21:23",
+   "end": "2026-12-05 01:52:06",
+   "seconds": "1843",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSQU0_N59_s43",
+   "gpu": "4",
+   "uuid": "GPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+   "start": "2026-12-05 01:21:55",
+   "end": "2026-12-05 01:52:22",
+   "seconds": "1827",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0_N59_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-05 01:23:55",
+   "end": "2026-12-05 01:53:44",
+   "seconds": "1789",
+   "rc": "0"
+  }
+ ],
+ "gpu_map": [
+  "0\tGPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+  "1\tGPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+  "2\tGPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+  "3\tGPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+  "4\tGPU-09e3ce04-0bce-569f-5cc8-e58957758b82",
+  "5\tGPU-bf4ed000-d77c-f059-2bb2-31ee39703e99"
+ ],
+ "sizes": [
+  "815120779\t/home/yschoi/GroundedDNA/result/261204+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815120006\t/home/yschoi/GroundedDNA/result/261205+nuswide_setting1_td1_nus_V6fK64apG0PSBU0_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815120255\t/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815120311\t/home/yschoi/GroundedDNA/result/261204+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815119994\t/home/yschoi/GroundedDNA/result/261205+nuswide_setting1_td1_nus_V6fK64apG0PSBU0_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815120332\t/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815120253\t/home/yschoi/GroundedDNA/result/261204+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815119965\t/home/yschoi/GroundedDNA/result/261205+nuswide_setting1_td1_nus_V6fK64apG0PSBU0_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815120249\t/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815140691\t/home/yschoi/GroundedDNA/result/261204+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815140431\t/home/yschoi/GroundedDNA/result/261205+nuswide_setting1_td1_nus_V6fK64apG0PSQU0_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815140573\t/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSQU0_N59_s42+bs+64+e+60+proj_lr+0.001",
+  "815140704\t/home/yschoi/GroundedDNA/result/261204+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815140427\t/home/yschoi/GroundedDNA/result/261205+nuswide_setting1_td1_nus_V6fK64apG0PSQU0_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815140621\t/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSQU0_N59_s43+bs+64+e+60+proj_lr+0.001",
+  "815140778\t/home/yschoi/GroundedDNA/result/261204+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815140431\t/home/yschoi/GroundedDNA/result/261205+nuswide_setting1_td1_nus_V6fK64apG0PSQU0_N59_s44+bs+64+e+60+proj_lr+0.001",
+  "815140656\t/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSQU0_N59_s44+bs+64+e+60+proj_lr+0.001"
+ ]
+}

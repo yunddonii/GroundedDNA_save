@@ -1,0 +1,38 @@
+TMUX_RUN_START=2026-12-06 01:52:48  SESSION=si_full_20261206
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSI/run_si.sh 
+start 2026-12-06 01:52:48
+plan flickr e004 rc=0
+plan nus e004 rc=0
+plan coco e004 rc=0
+codes coco s44 P e044 gpu2 rc=0
+codes coco s43 P e044 gpu1 rc=0
+plan flickr e009 rc=0
+plan nus e009 rc=0
+plan coco e044 rc=0
+codes coco s42 P e044 gpu0 rc=0
+codes nus s42 L e059 gpu3 rc=0
+codes nus s44 L e059 gpu5 rc=0
+codes nus s43 L e059 gpu4 rc=0
+plan nus e059 rc=0
+plan coco e059 rc=0
+plan flickr e059 rc=0
+codes flickr s44 P e009 gpu5 rc=0
+codes coco s43 L e059 gpu1 rc=0
+codes flickr s42 P e009 gpu3 rc=0
+codes flickr s43 P e009 gpu4 rc=0
+codes coco s42 L e059 gpu0 rc=0
+codes coco s44 L e059 gpu2 rc=0
+codes flickr s44 L e059 gpu5 rc=0
+codes flickr s42 L e059 gpu3 rc=0
+codes flickr s43 L e059 gpu4 rc=0
+codes nus s43 P e009 gpu1 rc=0
+codes nus s42 P e009 gpu0 rc=0
+codes nus s44 P e009 gpu2 rc=0
+streams done 2026-12-06 02:00:34
+streams fail=0
+NOT ESTABLISHED fails 10
+si_check rc=1
+end 2026-12-06 02:00:38
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=470
+TMUX_RUN_END=2026-12-06 02:00:38

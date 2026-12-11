@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-11-27 20:03:52  SESSION=vb2d0_d3_20261127
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/vb2d0_score/d3/run_vb2d0_d3.sh 
+[vb2d0-d3] preflight ok; start 2026-11-27 20:03:58 KST
+{"vb2_rows": 3, "pass": true, "exact": true, "complete": true, "weight_decay_by_arm": [["FZ", "0.06"], ["VB2", "0.06"], ["VB2D0", "0.0"]]}
+[vb2d0-d3] rc=0 12s end 2026-11-27 20:04:10 KST
+[vb2d0-d3] post-run pins rc=0
+[vb2d0-d3] output bytes 266000
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=24
+TMUX_RUN_END=2026-11-27 20:04:16

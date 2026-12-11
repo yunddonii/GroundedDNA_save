@@ -1,0 +1,10 @@
+builder 39e6f28a95c0e492f6cc7cdf69ce130e272a58d49f3c7757888bd8a1cc342a81 test 966bcdeaf170125d8f469abe7a6c4be8620aa399e48fc60c70a5393e96a586a2
+baseline rc=0 :: 11 passed in 1.82s
+content verify removed                        rc=1 detected=True :: 1 failed, 10 passed in 1.80s
+exclusive link replaced by an overwrite       rc=0 detected=False :: 11 passed in 1.81s
+CUR-B PIN verify removed                      rc=1 detected=True :: 1 failed, 10 passed in 1.78s
+manifest arm not checked                      rc=1 detected=True :: 1 failed, 10 passed in 2.05s
+CUR-B evidence listed for CPDT2 too           rc=1 detected=True :: 2 failed, 9 passed in 1.73s
+gate-1 PIN verify removed                     rc=1 detected=True :: 1 failed, 10 passed in 1.96s
+arm usage check removed                       rc=1 detected=True :: 3 failed, 8 passed in 1.96s
+DETECTED 6/7

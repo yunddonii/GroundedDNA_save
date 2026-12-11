@@ -1,0 +1,10 @@
+# mutation battery on scratch copies of tf_results.py v2 (a4e2156bb1388828) + precheck v2 (with C11); per-mutant output files written 2026-12-11 18:20:06 -> 2026-12-11 18:20:07 KST (file mtimes); runner + per-mutant outputs: /tmp/claude-1003/s/188552557628/scratchpad/mut_tfr_v2/
+m1_decide_Ponly_no_ends: C11 | NOT OK
+m2_choose_ignores_ends: C8 C11 | NOT OK
+m3_status_NE_as_not_admissible: C9 W5 | NOT OK
+m4_support_dropped: W4 | NOT OK
+m5_curve_without_E1: W5 | NOT OK
+m6_no_claim_form: W5 | NOT OK
+m7_reason_without_status: C10 | NOT OK
+m8_no_A_layer_column: W5 | NOT OK
+8/8 detected as test failures (rc 1, NOT OK, expected check ids failed, no Traceback)

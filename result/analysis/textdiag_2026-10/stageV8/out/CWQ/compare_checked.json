@@ -1,0 +1,10 @@
+{
+ "arm": "CWQ",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "078e9e96709e2a90e3465cfb26c2e6f65e59e648ff32ebd8a96acbae6765435e",
+  "compare.json": "8da3dacda7aac515993dbee1e48bf75d7a3a2e3b86122454b72c451bab5ad2c0"
+ },
+ "screen_state": "FAIL"
+}

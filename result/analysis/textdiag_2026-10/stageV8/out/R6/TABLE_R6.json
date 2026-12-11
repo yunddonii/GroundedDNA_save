@@ -1,0 +1,922 @@
+{
+ "cells": {
+  "coco_T10W15": [
+   {
+    "CURRENT": {
+     "E1": 0.20355780189286954,
+     "prec": 0.2486983896355491,
+     "U1": 0.02589089938016227,
+     "dec": 0.5558,
+     "cov": 1.0
+    },
+    "NUL": {
+     "E1": 0.21133739656112185,
+     "prec": 0.2225759315311554,
+     "U1": 0.03107951072250422,
+     "dec": 0.5586,
+     "cov": 1.0
+    },
+    "NULG": {
+     "E1": 0.16733561270501957,
+     "prec": 0.21339652448657187,
+     "U1": 0.025970178524114422,
+     "dec": 0.55705,
+     "cov": 0.998
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.21461030609620166,
+     "prec": 0.11756693283231565,
+     "U1": 0.03851081406289396,
+     "dec": 0.65797,
+     "cov": 0.999
+    },
+    "NUL": {
+     "E1": 0.15956443453656863,
+     "prec": 0.0748351294836738,
+     "U1": 0.04716124443205415,
+     "dec": 0.65172,
+     "cov": 0.999
+    },
+    "NULG": {
+     "E1": 0.17388322044070995,
+     "prec": 0.11145919208573785,
+     "U1": 0.03314016771995564,
+     "dec": 0.60691,
+     "cov": 1.0
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.26655733568815443,
+     "prec": 0.058844825665589844,
+     "U1": 0.06874869042848163,
+     "dec": 0.57969,
+     "cov": 1.0
+    },
+    "NUL": {
+     "E1": 0.272107985366469,
+     "prec": 0.05895053293249522,
+     "U1": 0.07004656480319302,
+     "dec": 0.56617,
+     "cov": 0.999
+    },
+    "NULG": {
+     "E1": 0.30023968714519994,
+     "prec": 0.044336810730253355,
+     "U1": 0.10435886429889356,
+     "dec": 0.56835,
+     "cov": 0.998
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.1873225344114227,
+     "prec": 0.383980044345898,
+     "U1": 0.024027017151653656,
+     "dec": 0.5839,
+     "cov": 0.999
+    },
+    "NUL": {
+     "E1": 0.19684145055301658,
+     "prec": 0.3899603557269902,
+     "U1": 0.02461942268567265,
+     "dec": 0.58742,
+     "cov": 0.996
+    },
+    "NULG": {
+     "E1": 0.16639173585007708,
+     "prec": 0.3747031240484745,
+     "U1": 0.022200073077762957,
+     "dec": 0.59267,
+     "cov": 0.996
+    }
+   }
+  ],
+  "nus_base": [
+   {
+    "CURRENT": {
+     "E1": 0.20056212164889017,
+     "prec": 0.16236872812135356,
+     "U1": 0.026743087907400404,
+     "dec": 0.42514,
+     "cov": 1.0
+    },
+    "NUL": {
+     "E1": 0.2416402421447103,
+     "prec": 0.2001313119255103,
+     "U1": 0.024962326464238547,
+     "dec": 0.42578,
+     "cov": 1.0
+    },
+    "NULG": {
+     "E1": 0.19724704525799944,
+     "prec": 0.17366751269035532,
+     "U1": 0.024258217860143167,
+     "dec": 0.44098,
+     "cov": 0.9981
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.16994528565975314,
+     "prec": 0.472076912201329,
+     "U1": 0.03163501964480498,
+     "dec": 0.74754,
+     "cov": 1.0
+    },
+    "NUL": {
+     "E1": 0.17302455783178522,
+     "prec": 0.4256824442774856,
+     "U1": 0.03885753015556991,
+     "dec": 0.73423,
+     "cov": 1.0
+    },
+    "NULG": {
+     "E1": 0.1761928998600331,
+     "prec": 0.4654766707005513,
+     "U1": 0.03367892657820327,
+     "dec": 0.73333,
+     "cov": 0.999
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.3869380451800492,
+     "prec": 0.19432379811292497,
+     "U1": 0.04004749568221071,
+     "dec": 0.64279,
+     "cov": 0.9962
+    },
+    "NUL": {
+     "E1": 0.3658391113099232,
+     "prec": 0.1819226634041449,
+     "U1": 0.04106738729081055,
+     "dec": 0.63753,
+     "cov": 0.999
+    },
+    "NULG": {
+     "E1": 0.3439200775367181,
+     "prec": 0.14504008803647225,
+     "U1": 0.0506074682865821,
+     "dec": 0.6324,
+     "cov": 0.9962
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.19709579792806425,
+     "prec": 0.31655449616750797,
+     "U1": 0.028319334728997735,
+     "dec": 0.51336,
+     "cov": 0.999
+    },
+    "NUL": {
+     "E1": 0.18434990105924806,
+     "prec": 0.36915098187751294,
+     "U1": 0.020965952114896363,
+     "dec": 0.53991,
+     "cov": 0.9952
+    },
+    "NULG": {
+     "E1": 0.14553020602956582,
+     "prec": 0.2963379947854942,
+     "U1": 0.022997476571623342,
+     "dec": 0.51725,
+     "cov": 1.0
+    }
+   }
+  ],
+  "flickr25k_base": [
+   {
+    "CURRENT": {
+     "E1": 0.18327507864383083,
+     "prec": 0.17013027043688453,
+     "U1": 0.02634387005737004,
+     "dec": 0.40848,
+     "cov": 1.0
+    },
+    "NUL": {
+     "E1": 0.17329605033205173,
+     "prec": 0.16956514304280168,
+     "U1": 0.025009527340893407,
+     "dec": 0.42004,
+     "cov": 1.0
+    },
+    "NULG": {
+     "E1": 0.13107305138063613,
+     "prec": 0.14982021574111068,
+     "U1": 0.02191803396883272,
+     "dec": 0.40137,
+     "cov": 1.0
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.15770445829743382,
+     "prec": 0.2005356209407738,
+     "U1": 0.061296097936720834,
+     "dec": 0.68006,
+     "cov": 1.0
+    },
+    "NUL": {
+     "E1": 0.1928268545267177,
+     "prec": 0.24453331428979505,
+     "U1": 0.058079927704797515,
+     "dec": 0.70694,
+     "cov": 1.0
+    },
+    "NULG": {
+     "E1": 0.15291222498155752,
+     "prec": 0.2453334778916174,
+     "U1": 0.045858700432244937,
+     "dec": 0.72491,
+     "cov": 0.996
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.1982137975029618,
+     "prec": 0.07472172598598323,
+     "U1": 0.0410964756792828,
+     "dec": 0.53457,
+     "cov": 0.998
+    },
+    "NUL": {
+     "E1": 0.19119657340745466,
+     "prec": 0.08502532928064843,
+     "U1": 0.034449750544357026,
+     "dec": 0.55552,
+     "cov": 0.994
+    },
+    "NULG": {
+     "E1": 0.2201767975940946,
+     "prec": 0.07304905211598352,
+     "U1": 0.04677986308804164,
+     "dec": 0.55767,
+     "cov": 0.998
+    }
+   },
+   {
+    "CURRENT": {
+     "E1": 0.09961685823754789,
+     "prec": 0.1468304390794861,
+     "U1": 0.025238582496293356,
+     "dec": 0.54278,
+     "cov": 0.994
+    },
+    "NUL": {
+     "E1": 0.14243295019157087,
+     "prec": 0.14788110836244298,
+     "U1": 0.03578580825693821,
+     "dec": 0.53066,
+     "cov": 1.0
+    },
+    "NULG": {
+     "E1": 0.1296096743295019,
+     "prec": 0.15282209108620154,
+     "U1": 0.03132843986885794,
+     "dec": 0.51753,
+     "cov": 0.992
+    }
+   }
+  ]
+ },
+ "datasets": {
+  "coco_T10W15": {
+   "CURRENT": {
+    "mAP": 0.6260096562198882,
+    "U_over_N": 0.46366666666666667,
+    "nolabel": 9.935713608143154e-05,
+    "S4": 0.5936,
+    "K_RAW_BIOG_share": [
+     4594,
+     4233,
+     4173,
+     0.07478765278640978
+    ]
+   },
+   "NUL": {
+    "mAP": 0.5820646637853187,
+    "U_over_N": 0.47888888888888886,
+    "nolabel": 7.984395860782473e-05,
+    "S4": 0.5261,
+    "K_RAW_BIOG_share": [
+     4748,
+     4403,
+     4310,
+     0.07356076759061833
+    ]
+   },
+   "NULG": {
+    "mAP": 0.6184900516715227,
+    "U_over_N": 0.45111111111111113,
+    "nolabel": 9.497429348482064e-05,
+    "S4": 0.4471,
+    "K_RAW_BIOG_share": [
+     4496,
+     4194,
+     4060,
+     0.061133603238866394
+    ]
+   }
+  },
+  "nus_base": {
+   "CURRENT": {
+    "mAP": 0.6928502035916433,
+    "U_over_N": 0.5483597883597884,
+    "nolabel": 0.00019930989582507894,
+    "S4": 0.7002,
+    "K_RAW_BIOG_share": [
+     5871,
+     5347,
+     5182,
+     0.12277413308341144
+    ]
+   },
+   "NUL": {
+    "mAP": 0.687863209764648,
+    "U_over_N": 0.5401058201058201,
+    "nolabel": 0.00019867595849739104,
+    "S4": 0.7371,
+    "K_RAW_BIOG_share": [
+     5786,
+     5194,
+     5104,
+     0.13621721122871605
+    ]
+   },
+   "NULG": {
+    "mAP": 0.6907465674385969,
+    "U_over_N": 0.5318518518518518,
+    "nolabel": 0.00018058761341402933,
+    "S4": 0.6737,
+    "K_RAW_BIOG_share": [
+     5670,
+     5152,
+     5026,
+     0.11708860759493671
+    ]
+   }
+  },
+  "flickr25k_base": {
+   "CURRENT": {
+    "mAP": 0.7424796972008032,
+    "U_over_N": 0.5364444444444444,
+    "nolabel": 0.00015029680388894056,
+    "S4": 0.447,
+    "K_RAW_BIOG_share": [
+     2850,
+     2509,
+     2414,
+     0.16347075743048897
+    ]
+   },
+   "NUL": {
+    "mAP": 0.7380830283907197,
+    "U_over_N": 0.5966666666666667,
+    "nolabel": 0.00013177885957024588,
+    "S4": 0.5723,
+    "K_RAW_BIOG_share": [
+     3030,
+     2730,
+     2685,
+     0.1652892561983471
+    ]
+   },
+   "NULG": {
+    "mAP": 0.7305121248676097,
+    "U_over_N": 0.578,
+    "nolabel": 0.00012467313675028165,
+    "S4": 0.4497,
+    "K_RAW_BIOG_share": [
+     2999,
+     2699,
+     2601,
+     0.1579778830963665
+    ]
+   }
+  }
+ },
+ "null": {
+  "coco_T10W15": {
+   "CURRENT": {
+    "n_rows": 1000,
+    "null_share": {
+     "mean": 0.0,
+     "median": 0.0,
+     "q10": 0.0,
+     "q90": 0.0,
+     "max": 0.0,
+     "frac_images_gt_0.01": 0.0,
+     "frac_images_zero": 1.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.2469442428436125,
+     0.258046258386931,
+     0.23331432783604442,
+     0.2616951709334124
+    ],
+    "local_share_renormalised_per_axis": [
+     0.2469442428436125,
+     0.258046258386931,
+     0.23331432783604442,
+     0.2616951709334124
+    ],
+    "mechanism": "inactive in this setting (deployment mean null < .01)",
+    "result_dir": "/home/yschoi/GroundedDNA/result/261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+    "mode": "baseline (CURRENT, local4 total)",
+    "kappa": null,
+    "routing_modes": [
+     "free_router"
+    ]
+   },
+   "NUL": {
+    "n_rows": 1000,
+    "null_share": {
+     "mean": 0.08583904817356841,
+     "median": 0.08477200557891627,
+     "q10": 0.054830445688703766,
+     "q90": 0.11771529842572961,
+     "max": 0.16017821818628578,
+     "frac_images_gt_0.01": 1.0,
+     "frac_images_zero": 0.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.22635569088932214,
+     0.23630605919313585,
+     0.21183730083971195,
+     0.23966190090426143
+    ],
+    "local_share_renormalised_per_axis": [
+     0.2476969907986185,
+     0.2585202103231296,
+     0.231715090650758,
+     0.2620677082274934
+    ],
+    "mechanism": "active",
+    "result_dir": "/data/yschoi/gdna_fixedh_route/steps/result/261119+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15NUL_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+    "mode": "arm (local4 + null total)",
+    "kappa": 1.0,
+    "routing_modes": [
+     "free_router"
+    ]
+   },
+   "NULG": {
+    "n_rows": 1000,
+    "null_share": {
+     "mean": 0.0809505180978624,
+     "median": 0.07891565545435922,
+     "q10": 0.050513927586143044,
+     "q90": 0.11394557468303539,
+     "max": 0.18858235790283706,
+     "frac_images_gt_0.01": 1.0,
+     "frac_images_zero": 0.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.23223949178128706,
+     0.238599126489259,
+     0.20740814781932293,
+     0.2408027158122684
+    ],
+    "local_share_renormalised_per_axis": [
+     0.2527605490664178,
+     0.2596470238648274,
+     0.22561348412140705,
+     0.26197894294734736
+    ],
+    "mechanism": "active",
+    "null_global_weight_mean": 0.08095051758363843,
+    "result_dir": "/data/yschoi/gdna_fixedh_route/steps/result/261119+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15NULG_N44_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044",
+    "mode": "arm (local4 + null total)",
+    "kappa": 1.0,
+    "routing_modes": [
+     "free_router"
+    ]
+   }
+  },
+  "nus_base": {
+   "CURRENT": {
+    "n_rows": 1050,
+    "null_share": {
+     "mean": 0.0,
+     "median": 0.0,
+     "q10": 0.0,
+     "q90": 0.0,
+     "max": 0.0,
+     "frac_images_gt_0.01": 0.0,
+     "frac_images_zero": 1.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.2693655959501617,
+     0.22338664904853778,
+     0.22578779792623027,
+     0.28145995707507065
+    ],
+    "local_share_renormalised_per_axis": [
+     0.2693655959501617,
+     0.22338664904853778,
+     0.22578779792623027,
+     0.28145995707507065
+    ],
+    "mechanism": "inactive in this setting (deployment mean null < .01)",
+    "result_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+    "mode": "baseline (CURRENT, local4 total)",
+    "kappa": null,
+    "routing_modes": [
+     "free_router"
+    ]
+   },
+   "NUL": {
+    "n_rows": 1050,
+    "null_share": {
+     "mean": 0.08144909324040785,
+     "median": 0.08036469739101487,
+     "q10": 0.05281082737886606,
+     "q90": 0.11318449109574724,
+     "max": 0.16504321251662715,
+     "frac_images_gt_0.01": 1.0,
+     "frac_images_zero": 0.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.2437791873704562,
+     0.21253182855911654,
+     0.21464984994882497,
+     0.2475900408811949
+    ],
+    "local_share_renormalised_per_axis": [
+     0.2655794788747838,
+     0.23115287422733422,
+     0.2337342145981326,
+     0.26953343229974897
+    ],
+    "mechanism": "active",
+    "result_dir": "/data/yschoi/gdna_fixedh_route/steps/result/261119+nuswide_setting1_td1_nus_V6fK64apG0PSNUL_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+    "mode": "arm (local4 + null total)",
+    "kappa": 1.0,
+    "routing_modes": [
+     "free_router"
+    ]
+   },
+   "NULG": {
+    "n_rows": 1050,
+    "null_share": {
+     "mean": 0.07786487880063828,
+     "median": 0.07563053865939606,
+     "q10": 0.04830019727085753,
+     "q90": 0.11177355384917691,
+     "max": 0.1678991585559291,
+     "frac_images_gt_0.01": 1.0,
+     "frac_images_zero": 0.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.24617958978789986,
+     0.21201160394055538,
+     0.21086484724555643,
+     0.2530790802253502
+    ],
+    "local_share_renormalised_per_axis": [
+     0.2670435496835998,
+     0.22970250563540515,
+     0.22879756416031402,
+     0.2744563805206808
+    ],
+    "mechanism": "active",
+    "null_global_weight_mean": 0.07786487851646684,
+    "result_dir": "/data/yschoi/gdna_fixedh_route/steps/result/261119+nuswide_setting1_td1_nus_V6fK64apG0PSNULG_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+    "mode": "arm (local4 + null total)",
+    "kappa": 1.0,
+    "routing_modes": [
+     "free_router"
+    ]
+   }
+  },
+  "flickr25k_base": {
+   "CURRENT": {
+    "n_rows": 500,
+    "null_share": {
+     "mean": 0.0,
+     "median": 0.0,
+     "q10": 0.0,
+     "q90": 0.0,
+     "max": 0.0,
+     "frac_images_gt_0.01": 0.0,
+     "frac_images_zero": 1.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.25807246947121854,
+     0.234813050966731,
+     0.2595763456165775,
+     0.24753813394547314
+    ],
+    "local_share_renormalised_per_axis": [
+     0.25807246947121854,
+     0.234813050966731,
+     0.2595763456165775,
+     0.24753813394547314
+    ],
+    "mechanism": "inactive in this setting (deployment mean null < .01)",
+    "result_dir": "/home/yschoi/GroundedDNA/result/261022+flickr25k_setting1_td1_flickr_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+    "mode": "baseline (CURRENT, local4 total)",
+    "kappa": null,
+    "routing_modes": [
+     "free_router"
+    ]
+   },
+   "NUL": {
+    "n_rows": 500,
+    "null_share": {
+     "mean": 0.07892400066239226,
+     "median": 0.07940428079205156,
+     "q10": 0.0545247342775315,
+     "q90": 0.10332477363212669,
+     "max": 0.13680557755670705,
+     "frac_images_gt_0.01": 1.0,
+     "frac_images_zero": 0.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.24525588392262407,
+     0.2144046513126088,
+     0.2221746570690352,
+     0.23924080703333997
+    ],
+    "local_share_renormalised_per_axis": [
+     0.2662841492652787,
+     0.2327378997823217,
+     0.2412171160412001,
+     0.25976083491119967
+    ],
+    "mechanism": "active",
+    "result_dir": "/data/yschoi/gdna_fixedh_route/steps/result/261119+flickr25k_setting1_td1_flickr_V6fK64apG0PSNUL_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+    "mode": "arm (local4 + null total)",
+    "kappa": 1.0,
+    "routing_modes": [
+     "free_router"
+    ]
+   },
+   "NULG": {
+    "n_rows": 500,
+    "null_share": {
+     "mean": 0.0843354767677069,
+     "median": 0.08366733596740897,
+     "q10": 0.05616594482586823,
+     "q90": 0.1129268081926347,
+     "max": 0.1538082428624467,
+     "frac_images_gt_0.01": 1.0,
+     "frac_images_zero": 0.0
+    },
+    "near_empty_local_rate": 0.0,
+    "near_empty_local_rate_per_axis": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "local_share_of_total_per_axis": [
+     0.24099101030360176,
+     0.21339207838680033,
+     0.2327090852310401,
+     0.22857234931085066
+    ],
+    "local_share_renormalised_per_axis": [
+     0.2632340159388524,
+     0.23301610972409714,
+     0.25406699588263604,
+     0.24968287845441428
+    ],
+    "mechanism": "active",
+    "null_global_weight_mean": 0.08433547677844763,
+    "result_dir": "/data/yschoi/gdna_fixedh_route/steps/result/261119+flickr25k_setting1_td1_flickr_V6fK64apG0PSNULG_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+    "mode": "arm (local4 + null total)",
+    "kappa": 1.0,
+    "routing_modes": [
+     "free_router"
+    ]
+   }
+  }
+ },
+ "guard": {
+  "NUL": {
+   "coco_T10W15": [
+    "action (share -0.002, dec -0.014, cov -0.001)"
+   ],
+   "nus_base": [
+    "scene (share -0.012, dec +0.027, cov -0.004)"
+   ],
+   "flickr25k_base": [
+    "action (share -0.018, dec +0.021, cov -0.004)"
+   ]
+  },
+  "NULG": {
+   "coco_T10W15": [
+    "action (share -0.008, dec -0.011, cov -0.002)"
+   ],
+   "nus_base": [
+    "primary (share -0.002, dec +0.016, cov -0.002)"
+   ],
+   "flickr25k_base": [
+    "slot 2 (share -0.002, dec +0.045, cov -0.004)"
+   ]
+  }
+ },
+ "rule": {
+  "NUL": {
+   "coco_T10W15": {
+    "vs_CURRENT": {
+     "prec_up": 2,
+     "E1_not_down": 3,
+     "dec_ok": true,
+     "nolabel_ok": true,
+     "mAP_ok": false,
+     "mech_ok": true,
+     "mean_dec": [
+      0.59434,
+      0.5909774999999999
+     ]
+    },
+    "vs_NUL": null,
+    "all": false,
+    "guard_hit": true
+   },
+   "nus_base": {
+    "vs_CURRENT": {
+     "prec_up": 2,
+     "E1_not_down": 2,
+     "dec_ok": true,
+     "nolabel_ok": true,
+     "mAP_ok": false,
+     "mech_ok": true,
+     "mean_dec": [
+      0.5822075,
+      0.5843625
+     ]
+    },
+    "vs_NUL": null,
+    "all": false,
+    "guard_hit": true
+   },
+   "flickr25k_base": {
+    "vs_CURRENT": {
+     "prec_up": 3,
+     "E1_not_down": 2,
+     "dec_ok": true,
+     "nolabel_ok": true,
+     "mAP_ok": false,
+     "mech_ok": true,
+     "mean_dec": [
+      0.5414725,
+      0.5532900000000001
+     ]
+    },
+    "vs_NUL": null,
+    "all": false,
+    "guard_hit": true
+   },
+   "datasets_meeting": 0
+  },
+  "NULG": {
+   "coco_T10W15": {
+    "vs_CURRENT": {
+     "prec_up": 0,
+     "E1_not_down": 1,
+     "dec_ok": false,
+     "nolabel_ok": true,
+     "mAP_ok": false,
+     "mech_ok": true,
+     "mean_dec": [
+      0.59434,
+      0.581245
+     ]
+    },
+    "vs_NUL": {
+     "prec_up": 1,
+     "E1_not_down": 2,
+     "dec_ok": true,
+     "nolabel_ok": false,
+     "mAP_ok": true,
+     "mech_ok": true,
+     "mean_dec": [
+      0.5909774999999999,
+      0.581245
+     ]
+    },
+    "all": false,
+    "guard_hit": true
+   },
+   "nus_base": {
+    "vs_CURRENT": {
+     "prec_up": 1,
+     "E1_not_down": 1,
+     "dec_ok": true,
+     "nolabel_ok": true,
+     "mAP_ok": false,
+     "mech_ok": true,
+     "mean_dec": [
+      0.5822075,
+      0.5809899999999999
+     ]
+    },
+    "vs_NUL": {
+     "prec_up": 1,
+     "E1_not_down": 1,
+     "dec_ok": true,
+     "nolabel_ok": true,
+     "mAP_ok": true,
+     "mech_ok": true,
+     "mean_dec": [
+      0.5843625,
+      0.5809899999999999
+     ]
+    },
+    "all": false,
+    "guard_hit": true
+   },
+   "flickr25k_base": {
+    "vs_CURRENT": {
+     "prec_up": 2,
+     "E1_not_down": 2,
+     "dec_ok": true,
+     "nolabel_ok": true,
+     "mAP_ok": false,
+     "mech_ok": true,
+     "mean_dec": [
+      0.5414725,
+      0.55037
+     ]
+    },
+    "vs_NUL": {
+     "prec_up": 2,
+     "E1_not_down": 1,
+     "dec_ok": true,
+     "nolabel_ok": true,
+     "mAP_ok": false,
+     "mech_ok": true,
+     "mean_dec": [
+      0.5532900000000001,
+      0.55037
+     ]
+    },
+    "all": false,
+    "guard_hit": true
+   },
+   "datasets_meeting": 0
+  }
+ }
+}

@@ -1,0 +1,28 @@
+TMUX_RUN_START=2026-11-30 01:05:53  SESSION=t2ct_t2_mutants_run2_20261129
+TMUX_RUN_CMD=timeout --kill-after=60 14400 /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2_mutants.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/t2mut_run2 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/mutants_t2_run2.json 
+CPDT2 reads the CURT2 manifest                          rc=1 detected=True :: 1 failed, 1 passed, 130 deselected in 20.67s
+unknown arm accepted as CURT2                           rc=1 detected=True :: 1 failed, 3 passed, 130 deselected in 42.03s
+one output dir for both arms                            rc=1 detected=True :: 1 failed, 130 deselected in 13.76s
+argument count not checked                              rc=1 detected=True :: 1 failed, 7 passed, 130 deselected in 54.13s
+CUR-B evidence block skipped                            rc=1 detected=True :: 1 failed, 2 passed, 130 deselected in 48.46s
+CURB_OK bytes check removed                             rc=1 detected=True :: 1 failed, 26 passed, 130 deselected in 141.50s (0:02:21)
+CUR-B gate bytes check removed                          rc=1 detected=True :: 1 failed, 30 passed, 130 deselected in 159.63s (0:02:39)
+CUR-B status check removed                              rc=1 detected=True :: 1 failed, 32 passed, 130 deselected in 165.08s (0:02:45)
+CURB_OK content condition off                           rc=1 detected=True :: 1 failed, 27 passed, 130 deselected in 144.97s (0:02:24)
+CUR-B gate content condition off                        rc=1 detected=True :: 1 failed, 31 passed, 130 deselected in 163.71s (0:02:43)
+T2 preflight rc ignored                                 rc=1 detected=True :: 1 failed, 34 passed, 130 deselected in 182.64s (0:03:02)
+path check: tag condition off                           rc=1 detected=True :: 1 failed, 37 passed, 130 deselected in 202.97s (0:03:22)
+path check: /data condition off                         rc=1 detected=True :: 1 failed, 56 passed, 130 deselected in 329.13s (0:05:29)
+T2 gate rc ignored                                      rc=1 detected=True :: 1 failed, 43 passed, 130 deselected in 254.37s (0:04:14)
+out-exists check removed                                rc=1 detected=True :: 1 failed, 8 passed, 130 deselected in 55.28s
+construction check removed                              rc=1 detected=True :: 1 failed, 48 passed, 130 deselected in 133.14s (0:02:13)
+gate-1 status check removed                             rc=1 detected=True :: 1 failed, 23 passed, 130 deselected in 126.73s (0:02:06)
+applied-tree check removed                              rc=1 detected=True :: 1 failed, 25 passed, 130 deselected in 132.31s (0:02:12)
+run-dir absence check removed                           rc=1 detected=True :: 1 failed, 9 passed, 130 deselected in 51.99s
+df status ignored                                       rc=1 detected=True :: 1 failed, 19 passed, 130 deselected in 111.68s (0:01:51)
+GPU idle check removed                                  rc=1 detected=True :: 1 failed, 12 passed, 130 deselected in 68.64s (0:01:08)
+GPU query without timeout                               rc=1 detected=True :: 1 failed, 39 passed, 130 deselected in 210.52s (0:03:30)
+Terminated
+TMUX_RUN_RC=143
+TMUX_RUN_SECONDS=3251
+TMUX_RUN_END=2026-11-30 02:00:04

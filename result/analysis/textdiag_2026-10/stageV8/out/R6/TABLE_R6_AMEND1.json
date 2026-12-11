@@ -1,0 +1,44 @@
+{
+ "NUL": {
+  "coco_T10W15": {
+   "base_conditions_met": false,
+   "guard_hit": true,
+   "eligible_for_expansion": false
+  },
+  "nus_base": {
+   "base_conditions_met": false,
+   "guard_hit": true,
+   "eligible_for_expansion": false
+  },
+  "flickr25k_base": {
+   "base_conditions_met": false,
+   "guard_hit": true,
+   "eligible_for_expansion": false
+  },
+  "counts": {
+   "base_conditions_met": 0,
+   "eligible_for_expansion": 0
+  }
+ },
+ "NULG": {
+  "coco_T10W15": {
+   "base_conditions_met": false,
+   "guard_hit": true,
+   "eligible_for_expansion": false
+  },
+  "nus_base": {
+   "base_conditions_met": false,
+   "guard_hit": true,
+   "eligible_for_expansion": false
+  },
+  "flickr25k_base": {
+   "base_conditions_met": false,
+   "guard_hit": true,
+   "eligible_for_expansion": false
+  },
+  "counts": {
+   "base_conditions_met": 0,
+   "eligible_for_expansion": 0
+  }
+ }
+}

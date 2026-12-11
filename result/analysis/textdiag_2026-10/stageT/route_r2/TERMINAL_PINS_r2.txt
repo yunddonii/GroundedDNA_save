@@ -1,0 +1,6 @@
+# Terminal r2 pins (2026-11-05 10:42:02 KST); not active until review
+88a8fa283a1ede81e7894cb9091f4ca8d2d95dc70682ac782c92e4f2276d425e  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT/route_r2/AMENDMENT_TERMINAL_STORAGE_20261105.md
+53f5a45002b484b7e555345bdba385050406ed2d07ca983b6917e2629efeb894  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT/route_r2/run_terminal_coco_r2.sh
+65c5d01e67c3b05fa2d5bcb5d69e9ab257c4060fdcac6f7bc66d30527ce31d88  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT/route_r2/entry_route.py
+ec6b3378d07e44ab8bea26b9adb533c35a1181dafce78eb8451b120c152faec9  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT/route_r2/queue_route.sh
+6298d39c2b5fbfabb602037f767389344a27e780ba5c26110ef32edf3b365d1f  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT/route_r2/r1_to_r2.diff

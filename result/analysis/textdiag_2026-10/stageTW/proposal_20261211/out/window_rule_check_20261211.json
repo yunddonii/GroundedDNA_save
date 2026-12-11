@@ -1,0 +1,118 @@
+{
+ "evidence": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/proposal_20261211/out/topp_window_evidence_20261211.json",
+  "sha256": "9b829899023b7ab9482a9d08316be43777fac44547aa0b28bf6b4e80d38d8ac4"
+ },
+ "this_sha256": "810a3999129f54410b5b1ca15534ec3920215812e43d3fd428f29d0c07ee7c5c",
+ "datasets": {
+  "coco": {
+   "P": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": true,
+    "R5": true,
+    "pass": false,
+    "failing": [
+     "O: own AP \u25bc 2/3",
+     "O: prec\u2193&U1\u2191 2/3"
+    ]
+   },
+   "L": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": true,
+    "R5": true,
+    "pass": false,
+    "failing": [
+     "O: own AP \u25bc 2/3",
+     "L: prec\u2193&U1\u2191 3/3"
+    ]
+   },
+   "recommend": "current",
+   "recommended_window": [
+    "0.6",
+    "0.95"
+   ],
+   "sensitivity": {
+    "drop R3": "current",
+    "drop R5": "current",
+    "drop R3 and R5": "current",
+    "P only": "current"
+   }
+  },
+  "nus": {
+   "P": {
+    "R1": true,
+    "R2": true,
+    "R3": false,
+    "R4": true,
+    "R5": false,
+    "pass": false,
+    "failing": [
+     "object: prec\u2193&U1\u2191 2/3",
+     "scene: prec\u2193&U1\u2191 2/3"
+    ]
+   },
+   "L": {
+    "R1": true,
+    "R2": true,
+    "R3": false,
+    "R4": true,
+    "R5": true,
+    "pass": false,
+    "failing": [
+     "scene: prec\u2193&U1\u2191 2/3"
+    ]
+   },
+   "recommend": "current",
+   "recommended_window": [
+    "0.4",
+    "0.8"
+   ],
+   "sensitivity": {
+    "drop R3": "current",
+    "drop R5": "current",
+    "drop R3 and R5": "TW",
+    "P only": "current"
+   }
+  },
+  "flickr": {
+   "P": {
+    "R1": true,
+    "R2": true,
+    "R3": false,
+    "R4": true,
+    "R5": true,
+    "pass": false,
+    "failing": [
+     "scene: prec\u2193&U1\u2191 3/3"
+    ]
+   },
+   "L": {
+    "R1": false,
+    "R2": true,
+    "R3": false,
+    "R4": true,
+    "R5": true,
+    "pass": false,
+    "failing": [
+     "scene: own\u2212other>0 2/3",
+     "scene: prec\u2193&U1\u2191 3/3"
+    ]
+   },
+   "recommend": "current",
+   "recommended_window": [
+    "0.6",
+    "0.95"
+   ],
+   "sensitivity": {
+    "drop R3": "current",
+    "drop R5": "current",
+    "drop R3 and R5": "current",
+    "P only": "current"
+   }
+  }
+ }
+}

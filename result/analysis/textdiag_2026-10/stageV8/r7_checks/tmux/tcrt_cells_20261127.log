@@ -1,0 +1,204 @@
+TMUX_RUN_START=2026-11-27 03:25:40  SESSION=tcrt_cells_20261127
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/tcrt/run_tcrt.sh cells 0\ 1\ 2\ 3\ 4\ 5 
+[PASS] G1 smoke tmux status rc=0
+[PASS] G1 tmux log has '[tcrt] smoke ok' and TMUX_RUN_RC=0
+[PASS] G2 smoke_ok.json every check True
+[PASS] G2 guard_s int in [7200, 43200]
+[PASS] G2 tau_evidence.json pass
+[PASS] G3 smoke cell log CMD= line equals the current smoke command file
+[PASS] G4 v1 PIN list has its recorded sha
+[PASS] G4 every v1 entry outside the launcher set unchanged in the current PIN list
+[PASS] G3 every command file pinned identically in v1 and now
+[PASS] G4 current PIN list verifies against the files now
+[PASS] G5 smoke run dir root and e004 still equal their sidecars
+[tcrt] cells start 2026-11-27 03:25:46 KST; guard 7800 s; GPUs 0 1 2 3 4 5
+[tcrt] td1_coco_V6c1fK64apG0PSB26_N44_s42 rc=0 2026-11-27 04:08:20
+[tcrt] td1_coco_V6c1fK64apG0PSTC26_N44_s44 rc=0 2026-11-27 04:10:15
+[tcrt] td1_coco_V6c1fK64apG0PSTC26_N44_s42 rc=0 2026-11-27 04:10:31
+[tcrt] td1_coco_V6c1fK64apG0PSTC26_N44_s43 rc=0 2026-11-27 04:10:44
+[tcrt] td1_coco_V6c1fK64apG0PSB26_N44_s43 rc=0 2026-11-27 04:10:49
+[tcrt] td1_coco_V6c1fK64apG0PSB26_N44_s44 rc=0 2026-11-27 04:10:55
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 runner rc 0
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 cell log names the round-7 route
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 cell log has no Traceback
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 no 10-22 reference key missing
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 every shared key equal to the 10-22 base line except path / date / tag / stop / cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 args use_gumbel_softmax = False
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 args hash_target_mode = siglip_cos
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 args num_semantic_parts = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 args num_codebooks = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 args random_seed = 42
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 args epoch_checkpoint_every = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 args stop_after_epoch = 44
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 args cibhash_dynamic_tau_space = raw
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 tag line names the tag
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 log.csv epochs 0..44 in order
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 every train_* value finite
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 eval_mAP_at_R finite at epoch 44
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e009: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e014: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e019: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e024: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e029: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e034: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e039: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 checkpoint e044: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s42 root and e044 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 runner rc 0
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 cell log names the round-7 route
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 cell log has no Traceback
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 no 10-22 reference key missing
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 every shared key equal to the 10-22 base line except path / date / tag / stop / cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 args use_gumbel_softmax = False
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 args hash_target_mode = siglip_cos
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 args num_semantic_parts = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 args num_codebooks = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 args random_seed = 42
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 args epoch_checkpoint_every = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 args stop_after_epoch = 44
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 args cibhash_dynamic_tau_space = centered
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 tag line names the tag
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 log.csv epochs 0..44 in order
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 every train_* value finite
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 eval_mAP_at_R finite at epoch 44
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e009: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e014: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e019: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e024: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e029: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e034: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e039: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 checkpoint e044: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s42 root and e044 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] s42 B26 and TC26 carry the same args keys
+[PASS] s42 B26 vs TC26 args differ only in path / date / tag keys + cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 runner rc 0
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 cell log names the round-7 route
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 cell log has no Traceback
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 no 10-22 reference key missing
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 every shared key equal to the 10-22 base line except path / date / tag / stop / cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 args use_gumbel_softmax = False
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 args hash_target_mode = siglip_cos
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 args num_semantic_parts = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 args num_codebooks = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 args random_seed = 43
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 args epoch_checkpoint_every = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 args stop_after_epoch = 44
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 args cibhash_dynamic_tau_space = raw
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 tag line names the tag
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 log.csv epochs 0..44 in order
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 every train_* value finite
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 eval_mAP_at_R finite at epoch 44
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e009: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e014: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e019: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e024: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e029: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e034: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e039: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 checkpoint e044: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s43 root and e044 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 runner rc 0
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 cell log names the round-7 route
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 cell log has no Traceback
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 no 10-22 reference key missing
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 every shared key equal to the 10-22 base line except path / date / tag / stop / cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 args use_gumbel_softmax = False
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 args hash_target_mode = siglip_cos
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 args num_semantic_parts = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 args num_codebooks = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 args random_seed = 43
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 args epoch_checkpoint_every = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 args stop_after_epoch = 44
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 args cibhash_dynamic_tau_space = centered
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 tag line names the tag
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 log.csv epochs 0..44 in order
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 every train_* value finite
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 eval_mAP_at_R finite at epoch 44
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e009: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e014: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e019: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e024: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e029: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e034: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e039: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 checkpoint e044: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s43 root and e044 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] s43 B26 and TC26 carry the same args keys
+[PASS] s43 B26 vs TC26 args differ only in path / date / tag keys + cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 runner rc 0
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 cell log names the round-7 route
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 cell log has no Traceback
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 no 10-22 reference key missing
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 every shared key equal to the 10-22 base line except path / date / tag / stop / cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 args use_gumbel_softmax = False
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 args hash_target_mode = siglip_cos
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 args num_semantic_parts = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 args num_codebooks = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 args random_seed = 44
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 args epoch_checkpoint_every = 5
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 args stop_after_epoch = 44
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 args cibhash_dynamic_tau_space = raw
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 tag line names the tag
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 log.csv epochs 0..44 in order
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 every train_* value finite
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 eval_mAP_at_R finite at epoch 44
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e009: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e014: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e019: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e024: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e029: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e034: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e039: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 checkpoint e044: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSB26_N44_s44 root and e044 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 runner rc 0
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 exactly one run dir under /home/yschoi/GroundedDNA/result, none in the worktree result/
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 cell log names the round-7 route
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 cell log has no Traceback
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 no 10-22 reference key missing
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 every shared key equal to the 10-22 base line except path / date / tag / stop / cibhash_dynamic_tau_space
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 args use_gumbel_softmax = False
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 args hash_target_mode = siglip_cos
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 args num_semantic_parts = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 args num_codebooks = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 args random_seed = 44
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 args epoch_checkpoint_every = 5
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 args stop_after_epoch = 44
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 args cibhash_dynamic_tau_space = centered
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 tag line names the tag
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 log.csv epochs 0..44 in order
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 every train_* value finite
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 eval_mAP_at_R finite at epoch 44
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint root: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e004: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e009: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e014: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e019: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e024: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e029: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e034: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e039: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 checkpoint e044: file bytes = runtime record sha, epoch right
+[PASS] td1_coco_V6c1fK64apG0PSTC26_N44_s44 root and e044 hold the same keys and bit-identical tensors (compact_save.check_equal)
+[PASS] s44 B26 and TC26 carry the same args keys
+[PASS] s44 B26 vs TC26 args differ only in path / date / tag keys + cibhash_dynamic_tau_space
+[tcrt] cells ok 2026-11-27 04:11:06 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=2726
+TMUX_RUN_END=2026-11-27 04:11:06

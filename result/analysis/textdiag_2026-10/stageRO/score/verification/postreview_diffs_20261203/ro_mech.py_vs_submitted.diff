@@ -1,0 +1,125 @@
+--- verification/submitted_8e1c039f/ro_mech.py	2026-12-03 08:58:17.300773677 +0900
++++ ro_mech.py	2026-12-03 09:32:59.854544593 +0900
+@@ -26,13 +26,16 @@
+                sum over the 4 local slots (argmax unchanged; the loss's KL uses the same row normalisation). Valid rows = the loss's
+                rows: target row mass > 0 and the image has a caption. Coverage = #valid rows / #patches with premask teacher mass > 0,
+                reported per image and pooled. Ties inside a row resolve to the lowest slot index (torch.argmax).
+-  kl_post      the loss's per-patch KL(target_n || student_n) mean over the valid rows (descriptive)
++  kl_post      per-image macro KL: the loss's row-normalised per-patch KL(target_n || student_n), averaged over the valid patches
++               WITHIN each image, then over images (descriptive). It is NOT the pooled-valid-patch training-loss scalar.
+   patch share  per slot: column mass of the deployed plan (eval) and of the postmask target, divided by the row total
+ Gates (exit 3 after writing the record if any fails): G1 model state digest unchanged; G2 the class forward of model.free_router is
+ model_siglip2.FreeAnchorRouter.forward with no instance-level override, the hook fired once per forward, and the deployed
+ free_anchor_tokens equal the hooked output exactly; G3 routing_mode = 'free_router' (deployed) / 'text' (teacher) for every batch;
+ G4 the built readout / TSOT flag equal the manifest expectation (--expect_readout, --expect_tsot); G5 free_plan_agree recomputed from
+-the two premask tensors equals the model's value (|diff| <= 1e-6).
++the two premask tensors equals the model's value on supported images (|diff| <= 1e-6); G6 every anchor / plan tensor finite, every
++plan mass >= 0, and every reported / recomputed agreement and KL finite on supported images (corrupt numbers fail the record and the
++stream; legitimate sparse zero rows are NA with counts, no coverage threshold).
+ A lower anchor cosine or a higher agreement is not success by itself (descriptive readout, not an endpoint).
+ Usage: ro_mech.py --ckpt_dir RUN/epoch_ckpt/eXXX --expect_readout shared|per_slot_lowrank --expect_tsot 0|1 --out OUT.json"""
+ import sys
+@@ -114,6 +117,34 @@
+     return torch.where(tot > 0, c / tot.clamp_min(1e-30), torch.full_like(c, float("nan")))
+ 
+ 
++def tensor_problems(anchors, plans):
++    """(audit_RO_TSOT_score_package_20261203) validated BEFORE any comparison, mask, argmax or mean: every anchor tensor finite; every
++    plan tensor finite with non-negative mass ('sane' = finite and >= 0; no threshold on the amount). Returns the problems ([] = valid).
++    A legitimate sparse zero row (all-zero mass) is valid here; it is reported later as zero coverage / NA with its count."""
++    bad = []
++    for n, t in anchors.items():
++        if not bool(torch.isfinite(t).all()):
++            bad.append(f"{n}: non-finite values")
++    for n, t in plans.items():
++        if not bool(torch.isfinite(t).all()):
++            bad.append(f"{n}: non-finite mass")
++        elif bool((t < 0).any()):
++            bad.append(f"{n}: negative mass")
++    return bad
++
++
++def agreement_problems(reported, ag_pre, n_pre, ag_post, n_post, kl):
++    """On SUPPORTED images (n > 0 valid patches) the reported free_plan_agree, the recomputed agreements and the KL must be finite; an image
++    without a supported patch keeps NaN (= NA) and is counted, never failed."""
++    bad = []
++    sp, sq = n_pre > 0, n_post > 0
++    for n, v, m in (("free_plan_agree (reported)", reported, sp), ("agree_pre (recomputed)", ag_pre, sp), ("agree_post", ag_post, sq),
++                    ("kl_post", kl, sq)):
++        if not bool(torch.isfinite(v.double()[m]).all()):
++            bad.append(f"{n}: non-finite on a supported image")
++    return bad
++
++
+ def nanmean(x):
+     x = np.asarray(x, dtype=np.float64)
+     return float(np.nanmean(x)) if np.isfinite(x).any() else None
+@@ -166,6 +197,7 @@
+                            "n_premask_rows", "kl_post", "has_text", "share_dep", "share_post", "ct_slot")}
+     gates.update({"G2_hook_once_and_equal": True, "G3_routing_modes": True})
+     max_dep_train_diff, max_agree_diff, n_batches = 0.0, 0.0, 0
++    numeric = []
+     t0 = time.time()
+     for bi, batch in enumerate(dl):
+         if a.max_batches and bi >= a.max_batches:
+@@ -196,25 +228,45 @@
+         tgt = o["routing_matrix_with_null"] if o.get("routing_matrix_with_null") is not None else o["local_routing_matrix"]
+         tgt = tgt.float()
+         stu = o["free_plan_premask"].float()
++        dep_plan = oe["local_routing_matrix"].float()
+         assert pre.shape == tgt.shape == stu.shape and pre.shape[-1] == 4, (pre.shape, tgt.shape, stu.shape)
++        probs = tensor_problems({"deployed student anchors": S_dep, "teacher-forward student anchors": S_tr, "teacher anchors": T},
++                                {"routing_matrix_premask": pre, "postmask target": tgt, "free_plan_premask": stu, "deployed plan": dep_plan})
++        if probs:
++            numeric += [f"batch {bi}: {x}" for x in probs]
++            break
++        fpa = o["free_plan_agree"].double()
+         max_dep_train_diff = max(max_dep_train_diff, float((S_dep.float() - S_tr).abs().max()))
+         has_pre = pre.sum(-1) > 0
+         ag_pre, n_pre = top_slot_agreement(pre, stu, has_pre)
+-        max_agree_diff = max(max_agree_diff, float(np.nanmax(np.abs(ag_pre.numpy() - o["free_plan_agree"].double().numpy())))
+-                             if bool(torch.isfinite(ag_pre).any()) else 0.0)
+         valid = (tgt.sum(-1) > 0) & ht.unsqueeze(-1)
+         ag_post, n_post = top_slot_agreement(tgt, stu, valid)
++        kl_b = loss_kl_rows(tgt, stu, valid)
++        probs = agreement_problems(fpa, ag_pre, n_pre, ag_post, n_post, kl_b)
++        if probs:
++            numeric += [f"batch {bi}: {x}" for x in probs]
++            break
++        if bool((n_pre > 0).any()):
++            max_agree_diff = max(max_agree_diff, float((ag_pre - fpa)[n_pre > 0].abs().max()))
+         cs = F.cosine_similarity(S_tr.double(), T.double(), dim=-1)
+         for k, v in (("pc_dep", pair_cos_rows(S_dep)), ("pc_T", pair_cos_rows(T)), ("pc_stu_train", pair_cos_rows(S_tr)), ("ct", cs.mean(-1)),
+-                     ("ct_slot", cs), ("agree_pre", o["free_plan_agree"].double()), ("agree_pre_recomputed", ag_pre), ("agree_post", ag_post),
+-                     ("n_valid_post", n_post), ("n_premask_rows", n_pre), ("kl_post", loss_kl_rows(tgt, stu, valid)), ("has_text", ht),
+-                     ("share_dep", col_share(oe["local_routing_matrix"].float())), ("share_post", col_share(tgt))):
++                     ("ct_slot", cs), ("agree_pre", fpa), ("agree_pre_recomputed", ag_pre), ("agree_post", ag_post),
++                     ("n_valid_post", n_post), ("n_premask_rows", n_pre), ("kl_post", kl_b), ("has_text", ht),
++                     ("share_dep", col_share(dep_plan)), ("share_post", col_share(tgt))):
+             acc[k].append(v.detach().cpu().numpy())
+         n_batches += 1
+         print(f"batch {bi}/{len(dl)} {time.time() - t0:.0f}s", flush=True)
+     hk.remove()
+-    R = {k: np.concatenate(v) for k, v in acc.items()}
+     gates["G1_state_unchanged"] = digest(model) == d0
++    gates["G6_numeric_valid"] = not numeric
++    if numeric:                                   # corrupt numbers: no summary, no npz; the record names the problems; exit 3
++        rec = {"schema": "ro_mech/1", "ckpt": ck, "ckpt_sha256": sha(ck), "gates": gates, "gates_ok": False, "summary": None,
++               "numeric_problems": numeric[:50], "n_batches_completed": n_batches, "seconds": round(time.time() - t0, 1)}
++        with open(a.out, "x") as f:
++            json.dump(rec, f, indent=1, allow_nan=False, default=float)
++        print(json.dumps({"gates_ok": False, "numeric_problems": numeric[:5]}))
++        return 3
++    R = {k: np.concatenate(v) for k, v in acc.items()}
+     gates["G5_free_plan_agree_recomputed"] = max_agree_diff <= TOL_AGREE
+     ok = all(v is True for v in gates.values())
+     h = R["has_text"].astype(bool)
+@@ -239,6 +291,8 @@
+            "labels": {"agree_pre": "vs routing_matrix_premask = pre-sparse entropic teacher plan",
+                       "agree_post": "vs the postmask target the plan-distillation loss uses (row-normalised over 4 slots; valid rows = target "
+                                     "mass > 0 and caption present); TSOT: the quadratic sparse UOT plan",
++                      "kl_post": "per-image macro KL (valid patches averaged within each image, then images); NOT the pooled-valid-patch "
++                                 "training-loss scalar",
+                       "reading": "descriptive only; a lower anchor cosine or a higher agreement is not success by itself"}}
+     np.savez_compressed(a.out[:-5] + ".npz", **R)
+     with open(a.out, "x") as f:

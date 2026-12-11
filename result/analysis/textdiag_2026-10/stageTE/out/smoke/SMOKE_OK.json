@@ -1,0 +1,64 @@
+{
+ "tf": "smoke",
+ "arms": [
+  "BU0TEAD",
+  "BU0TEAU",
+  "BU0TEBD",
+  "BU0TEBU"
+ ],
+ "pass": true,
+ "pins_sha256": "2a07044f2c0f20e4d2a64ff9a7a963573b12295e07d4e3d084aab04f742ba642",
+ "pins_at_start_copy_sha256": "2a07044f2c0f20e4d2a64ff9a7a963573b12295e07d4e3d084aab04f742ba642",
+ "runner_sha256": "014d99de34dd37d6a7a011277d7b66b58af810b314316e8fc5c28e99a8a34440",
+ "check_sha256": "e2ff75082b67686a6e61af537b71ae9a84ade71cb03523957f5a605fcdad739a",
+ "timings": [
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TEAU_smoke1_s42",
+   "gpu": "1",
+   "uuid": "GPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+   "start": "2026-12-12 00:52:27",
+   "end": "2026-12-12 00:53:32",
+   "seconds": "65",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TEAD_smoke1_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-12 00:52:27",
+   "end": "2026-12-12 00:53:32",
+   "seconds": "65",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TEBU_smoke1_s42",
+   "gpu": "3",
+   "uuid": "GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed",
+   "start": "2026-12-12 00:52:27",
+   "end": "2026-12-12 00:53:35",
+   "seconds": "68",
+   "rc": "0"
+  },
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TEBD_smoke1_s42",
+   "gpu": "2",
+   "uuid": "GPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+   "start": "2026-12-12 00:52:27",
+   "end": "2026-12-12 00:53:35",
+   "seconds": "68",
+   "rc": "0"
+  }
+ ],
+ "gpu_map": [
+  "0\tGPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+  "1\tGPU-47b162a4-5db7-e986-03ea-181752d39fd5",
+  "2\tGPU-65da79f2-d9fe-007d-c5dd-7f3599156777",
+  "3\tGPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed"
+ ],
+ "sizes": [
+  "58262308\t/home/yschoi/GroundedDNA/result/261212+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TEAD_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+  "58262276\t/home/yschoi/GroundedDNA/result/261212+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TEAU_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+  "58262294\t/home/yschoi/GroundedDNA/result/261212+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TEBD_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+  "58262289\t/home/yschoi/GroundedDNA/result/261212+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TEBU_smoke1_s42+bs+64+e+60+proj_lr+0.001"
+ ]
+}

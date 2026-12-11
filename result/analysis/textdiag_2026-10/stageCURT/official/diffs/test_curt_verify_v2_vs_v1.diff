@@ -1,0 +1,214 @@
+--- v1_preserved/v1_test_curt_verify.py	2026-12-03 16:00:38.266170768 +0900
++++ tests/test_curt_verify.py	2026-12-03 17:15:49.462088320 +0900
+@@ -284,13 +284,25 @@
+     return a
+ 
+ 
+-def sidecar(ckpt, ep, tag, s):
++def sidecar(ckpt, ep, extra):
+     return {"checkpoint_sha256": sha(ckpt), "checkpoint_epoch_zero_based": ep, "sinkhorn_schedule_horizon": 45, "sinkhorn_epsilon_init": 1.0,
+-            "sinkhorn_epsilon_final": 0.1, "effective_sinkhorn_epsilon": 0.1, "extra": {"tag": tag, "random_seed": s, "dataset": "MSCOCO"}}
++            "sinkhorn_epsilon_final": 0.1, "effective_sinkhorn_epsilon": 0.1, "extra": extra}
+ 
+ 
+-def mk_tree(tmp, monkeypatch, mutate=()):
+-    """fake result roots, refit cells, CPD comparison args, stored / ROT / CPDT records, FAKE population lists and sources (synthetic)."""
++# (v2, 2026-12-03) the two REAL sidecar extra shapes, copied from the refit runs' files (train_siglip2.py 1616-1626 vs 2860-2890).
++# v1 used one invented shape {tag, random_seed, dataset} for BOTH sidecars; the real epoch-checkpoint extra has no run identity.
++def extra_epoch():
++    return {"checkpoint_role": "epoch_checkpoint_slim", "excluded": "tensors sharing storage with backbone.* (frozen CLIP)"}
++
++
++def extra_final(tag, s):
++    return {"dataset": "MSCOCO", "num_codons_per_codebook": 3, "num_semantic_parts": 5, "random_seed": s, "tag": tag}
++
++
++def mk_tree(tmp, monkeypatch, mutate=(), mod=None):
++    """fake result roots, refit cells, CPD comparison args, stored / ROT / CPDT records, FAKE population lists and sources (synthetic).
++    mod: the verifier module whose constants are patched (default V; the v1 copy for the v1-vs-v2 sidecar test)."""
++    V_ = mod or V
+     R, WR, TD, T = tmp / "R", tmp / "WR", tmp / "TD", tmp / "TD/stageCURT/official"
+     for d in (R, WR, T):
+         d.mkdir(parents=True, exist_ok=True)
+@@ -322,7 +334,7 @@
+          "ROT_EMB": str(ro / "out/official/interp/emb_coco_official.npz"), "ROT_EMB_JSON": str(ro / "out/official/interp/emb_coco_official.npz.json"),
+          "OFF": str(T / "out/official")}
+     for k, v in P.items():
+-        monkeypatch.setattr(V, k, v)
++        monkeypatch.setattr(V_, k, v)
+     for p in (P["STORED_GF"], P["STORED_CMP"], P["CPDT_COMPARE"], P["ROT_COMPARE"]):
+         open(p, "w").write("{}")
+     pin_lines = "".join(f"{sha(p)}  {p}\n" for p in core)
+@@ -339,13 +351,22 @@
+         if ("args", s) in mutate:
+             a["lambda_wasserstein"] = "0.2"
+         write_args(e / "args.txt", a); shutil.copy(e / "args.txt", d / "args.txt")
+-        sc = sidecar(e / "model_state_dict.pth", 44, tag, s)
++        sc = sidecar(e / "model_state_dict.pth", 44, extra_epoch())
+         if ("sidecar_epoch", s) in mutate:
+             sc["checkpoint_epoch_zero_based"] = 43
+-        if ("sidecar_tag", s) in mutate:
+-            sc["extra"]["tag"] = "other"
++        if ("sidecar_role", s) in mutate:                       # endpoint extra names another role
++            sc["extra"]["checkpoint_role"] = "final_weights"
++        if ("sidecar_v1_shape", s) in mutate:                   # the v1 fixture's invented endpoint extra (identity, no role)
++            sc["extra"] = {"tag": tag, "random_seed": s, "dataset": "MSCOCO"}
+         (e / "model_state_dict.pth.runtime.json").write_text(json.dumps(sc))
+-        (d / "model_state_dict.pth.runtime.json").write_text(json.dumps(sidecar(d / "model_state_dict.pth", 44, tag, s)))
++        fx = extra_final(tag, s)
++        if ("sidecar_tag", s) in mutate:
++            fx["tag"] = f"{V.STEM}_s{s}x"
++        if ("sidecar_seed", s) in mutate:
++            fx["random_seed"] = 99
++        if ("sidecar_dataset", s) in mutate:
++            fx["dataset"] = "NUSWIDE"
++        (d / "model_state_dict.pth.runtime.json").write_text(json.dumps(sidecar(d / "model_state_dict.pth", 44, fx)))
+         ri = {"seed": s if ("ri_seed", s) not in mutate else 99, "dataset": "MSCOCO", "selection_mode": "refit", "stop_after_epoch": 44, "val_split_ratio": 0.0, "digest": "d"}
+         (d / "run_identity.json").write_text(json.dumps(ri)); (d / "log.csv").write_text("epoch\n0\n"); (d / "config.pt").write_bytes(b"cfg")
+         if ("dup", s) in mutate:
+@@ -391,7 +412,8 @@
+ 
+ 
+ @pytest.mark.parametrize("mut", ["no_cells_ok", "cells_mode", ("cell_fail", 43), ("no_dir", 44), ("dup", 42), ("dup_wr", 43), ("final", 42),
+-                                 ("sidecar_epoch", 43), ("sidecar_tag", 44), ("ri_seed", 42), ("args", 43), "rot_pin", "rot_pop"])
++                                 ("sidecar_epoch", 43), ("sidecar_tag", 44), ("sidecar_seed", 42), ("sidecar_dataset", 43),
++                                 ("sidecar_role", 44), ("sidecar_v1_shape", 42), ("ri_seed", 42), ("args", 43), "rot_pin", "rot_pop"])
+ def test_build_refuses(tmp_path, monkeypatch, mut):
+     mk_tree(tmp_path, monkeypatch, (mut,))
+     with pytest.raises((AssertionError, FileNotFoundError, KeyError)):
+@@ -399,6 +421,43 @@
+     assert not (tmp_path / "man.json").exists()
+ 
+ 
++@pytest.mark.parametrize("mut,where", [(("sidecar_tag", 44), "final sidecar identity"), (("sidecar_seed", 42), "final sidecar identity"),
++                                       (("sidecar_dataset", 43), "final sidecar identity"), (("sidecar_role", 44), "endpoint sidecar role"),
++                                       (("sidecar_v1_shape", 42), "endpoint sidecar role"), (("final", 42), "final weights differ")])
++def test_build_refuses_at_the_named_check(tmp_path, monkeypatch, mut, where):
++    """(v2) each sidecar / final-weights negative is refused by ITS check (not by an unrelated earlier one)."""
++    mk_tree(tmp_path, monkeypatch, (mut,))
++    with pytest.raises(AssertionError) as ei:
++        V.build(str(tmp_path / "man.json"))
++    assert where in str(ei.value), ei.value
++    assert not (tmp_path / "man.json").exists()
++
++
++def _load_v1():
++    import importlib.util
++    spec = importlib.util.spec_from_file_location("curt_verify_v1_preserved", os.path.join(PKG, "v1_preserved", "curt_verify_v1.py"))
++    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
++
++
++def test_v1_identity_line_fails_on_the_real_shape_and_v2_passes(tmp_path, monkeypatch):
++    """(v2, supervision condition 3) on the two REAL sidecar shapes the preserved v1 builder fails AT ITS IDENTITY LINE (it read the tag
++    from the endpoint extra, which carries only checkpoint_role / excluded); the v2 builder passes the same tree."""
++    V1 = _load_v1()
++    assert hashlib.sha256(open(V1.__file__, "rb").read()).hexdigest().startswith("0c06f969"), "v1 preserved copy changed"
++    mk_tree(tmp_path / "a", monkeypatch, mod=V1)
++    with pytest.raises(AssertionError) as ei:
++        V1.build(str(tmp_path / "a" / "man.json"))
++    assert ei.traceback[-1].statement.lines[0].strip().startswith('assert sc.get("tag") == tag'), ei.traceback[-1].statement
++    ep, sc = ei.value.args[0]
++    assert ep.endswith("epoch_ckpt/e044") and sc == extra_epoch(), ei.value
++    assert not (tmp_path / "a" / "man.json").exists()
++    P, out = build(tmp_path / "b", monkeypatch)
++    m = V.load(str(out), sha(out))
++    assert V.static(m, sha(out))
++    for t in m["targets"]:
++        assert t["sidecar_extra"] == {"endpoint": extra_epoch(), "final": extra_final(t["tag"], t["seed"])}
++
++
+ def test_build_refuses_source_modified_after_launch(tmp_path, monkeypatch):
+     P = mk_tree(tmp_path, monkeypatch); later = time.time() + 60
+     os.utime(P["SOURCE_CORE"][1], (later, later))
+@@ -432,6 +491,91 @@
+     (tmp_path / "R" / f"261205+mscoco_setting1_{V.STEM}_s44{V.SUF}").mkdir(); assert not V.static(m, "s")       # a second run dir appeared
+ 
+ 
++def test_static_rechecks_sidecar_identity(tmp_path, monkeypatch):
++    """(v2) static_training re-applies sidecar_identity against the record kept in the manifest."""
++    P, out = build(tmp_path, monkeypatch); m = V.load(str(out), sha(out))
++    m2 = copy.deepcopy(m); m2["targets"][1]["sidecar_extra"]["final"]["random_seed"] = 99; assert not V.static(m2, "s")
++    m3 = copy.deepcopy(m); m3["targets"][2]["sidecar_extra"]["endpoint"]["checkpoint_role"] = "x"; assert not V.static(m3, "s")
++    m4 = copy.deepcopy(m); m4["targets"][0].pop("sidecar_extra"); assert not V.static(m4, "s")
++
++
++# ================================================================== (v2) training-only preflight replay, one interpreter per run
++# (sys.addaudithook cannot be removed, so each preflight runs in its own subprocess; CURT_VERIFY_DIR is inherited for mutant runs)
++PREFLIGHT_DRIVER = r'''
++import json, os, pathlib, sys
++sys.path.insert(0, sys.argv[1]); import test_curt_verify as TT
++V = TT.V
++class MP:
++    @staticmethod
++    def setattr(obj, k, v):
++        setattr(obj, k, v)
++tmp = pathlib.Path(sys.argv[2]); mode = sys.argv[3]; out = str(tmp / "preflight.json")
++mut = tuple(tuple(x) if isinstance(x, list) else x for x in json.loads(sys.argv[4]))
++P = TT.mk_tree(tmp, MP(), mut)
++if mode == "leak":                                   # a training-only binding that would hash an official list
++    V.CURT_RECORDS = V.CURT_RECORDS + [P["POP_LISTS"][0]]
++probe = {"POP0": P["POP_LISTS"][0], "POP1": P["POP_LISTS"][1], "INTERP0": P["INTERP_FILES"][0], "STORED_GF": P["STORED_GF"],
++         "CPDT_COMPARE": P["CPDT_COMPARE"], "ROT_MANIFEST": P["ROT_MANIFEST"], "ROT_SR": P["ROT_SR"], "ROT_EMB": P["ROT_EMB"],
++         "OFF_NEW": os.path.join(P["OFF"], "x.json")}           # no /data probe: /data is never opened, even to test a refusal
++try:
++    ok = V.preflight(out)
++except BaseException as ex:
++    print("EXC", type(ex).__name__, str(ex)[:300]); sys.exit(3)
++res = {}
++for k, p in probe.items():
++    try:
++        open(p, "rb").close(); res[k] = "opened"
++    except PermissionError:
++        res[k] = "refused"
++    except OSError as ex:
++        res[k] = type(ex).__name__
++keys = ("POP_LISTS", "INTERP_FILES", "STORED_GF", "STORED_CMP", "CPDT_COMPARE", "ROT_MANIFEST", "ROT_COMPARE", "ROT_INTERP_OK", "ROT_SR",
++        "ROT_CS", "ROT_EMB", "ROT_EMB_JSON", "ROT_OFF", "CPDT_OFF", "OFF")
++print("RESULT " + json.dumps({"ok": ok, "probes": res, "P": {k: P[k] for k in keys}}))
++sys.exit(0 if ok else 1)
++'''
++
++
++def run_preflight(tmp_path, mode="ok", mutate=()):
++    drv = tmp_path / "driver.py"; drv.write_text(PREFLIGHT_DRIVER); tree = tmp_path / "tree"; tree.mkdir()
++    p = subprocess.run([sys.executable, "-B", "-I", str(drv), HERE, str(tree), mode, json.dumps([list(x) if isinstance(x, tuple) else x for x in mutate])],
++                       capture_output=True, text=True, timeout=180, env={**os.environ})
++    res = [json.loads(ln[7:]) for ln in p.stdout.splitlines() if ln.startswith("RESULT ")]
++    return p.returncode, p.stdout + p.stderr, (res[0] if res else None), tree / "preflight.json"
++
++
++def test_preflight_replay_ok_refuses_official_paths(tmp_path):
++    rc, log, res, rec_p = run_preflight(tmp_path)
++    assert rc == 0 and res and res["ok"], log
++    assert set(res["probes"].values()) == {"refused"}, res["probes"]          # the hook is live after the replay
++    rec = json.load(open(rec_p)); P = res["P"]
++    assert rec["verdict"] == "TRAINING PREFLIGHT OK" and rec["bad"] == [] and "not an official manifest" in rec["kind"]
++    forb = set(P["POP_LISTS"] + P["INTERP_FILES"]) | {P[k] for k in ("STORED_GF", "STORED_CMP", "CPDT_COMPARE", "ROT_MANIFEST", "ROT_COMPARE",
++                                                                    "ROT_INTERP_OK", "ROT_SR", "ROT_CS", "ROT_EMB", "ROT_EMB_JSON")}
++    pre = tuple(os.path.abspath(P[k]) + "/" for k in ("ROT_OFF", "CPDT_OFF", "OFF")) + ("/data/",)
++    for q in rec["opened_paths"]:
++        assert q not in forb and not q.startswith(pre) and os.path.basename(q) not in ("test.txt", "database.txt"), q
++    assert not (set(rec["files"]) & forb) and not any(f.startswith(pre) for f in rec["files"])
++    assert [t["seed"] for t in rec["targets"]] == list(SEEDS) and not os.path.exists(P["OFF"])
++    for t in rec["targets"]:
++        assert t["sidecar_extra"] == {"endpoint": extra_epoch(), "final": extra_final(t["tag"], t["seed"])}
++    assert rec["deferred_official_dependent"] and rec["ran"]
++
++
++def test_preflight_hook_refuses_an_official_read_inside_the_replay(tmp_path):
++    """positive control: a binding that would hash an official list is refused by the hook DURING the replay; no record is written."""
++    rc, log, res, rec_p = run_preflight(tmp_path, mode="leak")
++    assert rc == 3 and "EXC PermissionError" in log and "official" in log, log
++    assert not rec_p.exists()
++
++
++@pytest.mark.parametrize("mut", [("sidecar_role", 43), ("sidecar_tag", 42), ("sidecar_v1_shape", 44), ("final", 43), ("args", 42)])
++def test_preflight_replay_refuses(tmp_path, mut):
++    rc, log, res, rec_p = run_preflight(tmp_path, mutate=(mut,))
++    assert rc == 3 and "EXC AssertionError" in log, log
++    assert not rec_p.exists()
++
++
+ def test_static_endpoint_resolving_other_list(tmp_path, monkeypatch):
+     P, out = build(tmp_path, monkeypatch); m = V.load(str(out), sha(out))
+     p = m["targets"][0]["endpoint"] + "/args.txt"; a = V.args_txt(p); a["dataset_dir"] = "/elsewhere"; write_args(p, a)

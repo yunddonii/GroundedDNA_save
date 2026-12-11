@@ -1,0 +1,12 @@
+{
+ "version": "v4",
+ "checks": {
+  "CURRENT readings parse (mideval, collision, near, gstrat, decoding)": true,
+  "CURRENT Flickr s42 = recorded mAP .7425, U/N .536, pair 1.96e-3, no-label 1.50e-4": true,
+  "CURRENT decoding = stored hash-0 file (1e-9)": true,
+  "U2ST (rigid + sphere) readings parse: mideval, collision, near, gstrat, decoding": true,
+  "U2ST values finite, 4 axes each": true,
+  "U2ST usage file: rigid + sphere on, 1000 rows, 4 local slots": true,
+  "U2ST usage on the smoke checkpoint = the v3 gate value 7 / 12 / 6 / 14": true
+ }
+}

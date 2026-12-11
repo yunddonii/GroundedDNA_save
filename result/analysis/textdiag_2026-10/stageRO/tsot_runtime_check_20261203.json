@@ -1,0 +1,861 @@
+{
+ "started": "2026-12-03T03:12:08+09:00",
+ "finished": "2026-12-03T03:12:17+09:00",
+ "script": [
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/tsot_runtime_check.py",
+  "47eed71ee5e4df967e724c0a06fc73564d7b70bff903594e96a3c47dc1b6b23b"
+ ],
+ "device": "cuda:0",
+ "gpu": "NVIDIA RTX A6000",
+ "shared_sources_sha": {
+  "model_siglip2.py": "ff5c96138c479e69dac25ea14761f562ab6d4405c1ab0c386c4da5e03fe4198f",
+  "config.py": "9d1600ba7b54aa6cb97883eb65f9187cbdf0c2b6215b966d9e4fb1f0ef76b3c4",
+  "train_siglip2.py": "b712251934f3f971569d1820e925613f36b906867cc3443826779358b23f968c",
+  "loss_siglip2.py": "edb8498ff90a7f4d497ee8a0b5004067c4cd238b2cd46b0eba5d929c81ffc5fa",
+  "models/semantic_router.py": "728ac11ea40ec1ef09e0c28ba654820f1b195d26d8e1bc9f89b1762553279bde",
+  "models/sparse_ot.py": "6fa00dcc68f27834bf93638cbeb94cfbe6b81f2fbc8e14b49fed403db77b1d25"
+ },
+ "batch": {
+  "n_train": 5000,
+  "n_opt": 4500,
+  "n_val": 500,
+  "strategy": "random (multi-label split)",
+  "rows_first5": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "batch_size": 64,
+  "aug_cache": true,
+  "has_text_frac": 1.0,
+  "keys": [
+   "cached_text_part_raw",
+   "cached_visual_global",
+   "cached_visual_global_aug0",
+   "cached_visual_global_aug1",
+   "cached_visual_tokens_aug0",
+   "cached_visual_tokens_aug1",
+   "cached_visual_tokens_raw",
+   "has_text",
+   "idx",
+   "label"
+  ]
+ },
+ "runs": [
+  {
+   "run": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURBTSOTSMK_N1_s42+bs+64+e+60+proj_lr+0.001",
+   "provenance": {
+    "checkpoint": [
+     "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURBTSOTSMK_N1_s42+bs+64+e+60+proj_lr+0.001/model_state_dict.pth",
+     "32fa0a917e025c09fb7f11430905dd055fb93d9f0ab00922d448bbaad4281187"
+    ],
+    "config_pt": [
+     "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURBTSOTSMK_N1_s42+bs+64+e+60+proj_lr+0.001/config.pt",
+     "1ff577e20dd9a500ac5527baa95822fbe1407309b8c5a482eb7ee2f72d564e7d"
+    ],
+    "strict_load": {
+     "unexpected": [],
+     "n_missing": 1194,
+     "missing_not_backbone": [],
+     "n_saved": 61,
+     "saved_not_equal_after_load": [],
+     "pass": true
+    },
+    "criterion_state": {
+     "strict": true,
+     "lazily_sized_buffers_resized": [
+      [
+       "ema_text_anchor",
+       [
+        4,
+        768
+       ]
+      ]
+     ]
+    }
+   },
+   "inference_epoch": 1,
+   "inference_epoch_source": "checkpoint_metadata",
+   "effective_sinkhorn_epsilon": 0.9728616793536587,
+   "config": {
+    "routing_sparse_ot_gamma_per_eps": 400.0,
+    "routing_sparse_ot_teacher_only": true,
+    "routing_adaptive_topp": true,
+    "no_routing_adaptive_topp": false,
+    "routing_adaptive_topp_min": 0.6,
+    "routing_adaptive_topp_max": 0.95,
+    "plan_distill_target": "postmask",
+    "free_router": "anchors",
+    "free_router_readout": "shared",
+    "routing_plan_detach_pool": false,
+    "sinkhorn_epsilon_init": 1.0,
+    "sinkhorn_epsilon_final": 0.1,
+    "sinkhorn_schedule_horizon": 10,
+    "stop_after_epoch": 1,
+    "tag": [
+     "td1_flickr_V6fK64apG0PSCURBTSOTSMK_N1_s42"
+    ]
+   },
+   "calls": [
+    {
+     "forward": "train_view1_caption",
+     "call": 0,
+     "site_line": 6348,
+     "site": "r_out = self.router(**_tkw)",
+     "sparse_ot_gamma": 389.1446717414635,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {},
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 0.008470185101032257,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.03053252398967743,
+     "slots_per_patch_mean": 3.9661192893981934,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      194.625,
+      193.28125,
+      195.15625,
+      194.296875
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": 8.326672684688674e-17,
+     "wall_s_call": 0.6119242869317532,
+     "wall_s_sparse_solve": 0.450750645250082,
+     "wall_s_entropic_and_rest": 0.16117364168167114,
+     "kind": "teacher (caption-routed main)"
+    },
+    {
+     "forward": "train_view1_caption",
+     "call": 1,
+     "site_line": 6360,
+     "site": "free_plan_premask = self.router(**_kw)[\"routing_matrix_premask\"]                 # [B, N, L]",
+     "sparse_ot_gamma": null,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {
+      "adaptive_topp_min": 0.6,
+      "adaptive_topp_max": 0.95,
+      "adaptive_topp_use_entropy": false
+     },
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 0.0001992984616663307,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.0007971938466653228,
+     "slots_per_patch_mean": 3.9992027282714844,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      196.0,
+      196.0,
+      196.0,
+      195.84375
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": null,
+     "wall_s_call": 0.012354714795947075,
+     "wall_s_sparse_solve": 0.0,
+     "wall_s_entropic_and_rest": 0.012354714795947075,
+     "kind": "student (aux)"
+    },
+    {
+     "forward": "train_view2_caption",
+     "call": 2,
+     "site_line": 6348,
+     "site": "r_out = self.router(**_tkw)",
+     "sparse_ot_gamma": 389.1446717414635,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {},
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 0.0075932713225483894,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.02718431130051613,
+     "slots_per_patch_mean": 3.9696269035339355,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      194.703125,
+      193.671875,
+      195.265625,
+      194.40625
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": 8.326672684688674e-17,
+     "wall_s_call": 0.2945649605244398,
+     "wall_s_sparse_solve": 0.2841503992676735,
+     "wall_s_entropic_and_rest": 0.01041456125676632,
+     "kind": "teacher (caption-routed main)"
+    },
+    {
+     "forward": "train_view2_caption",
+     "call": 3,
+     "site_line": 6360,
+     "site": "free_plan_premask = self.router(**_kw)[\"routing_matrix_premask\"]                 # [B, N, L]",
+     "sparse_ot_gamma": null,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {
+      "adaptive_topp_min": 0.6,
+      "adaptive_topp_max": 0.95,
+      "adaptive_topp_use_entropy": false
+     },
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 0.0001594387722434476,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.0006377550889737904,
+     "slots_per_patch_mean": 3.9993622303009033,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      196.0,
+      195.890625,
+      196.0,
+      195.984375
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": null,
+     "wall_s_call": 0.012674778699874878,
+     "wall_s_sparse_solve": 0.0,
+     "wall_s_entropic_and_rest": 0.012674778699874878,
+     "kind": "student (aux)"
+    },
+    {
+     "forward": "eval_nocaption",
+     "call": 4,
+     "site_line": 6350,
+     "site": "r_out = self.router(**router_kwargs)",
+     "sparse_ot_gamma": null,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {
+      "adaptive_topp_min": 0.6,
+      "adaptive_topp_max": 0.95,
+      "adaptive_topp_use_entropy": false
+     },
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 0.00025908800307661295,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.0010363520123064518,
+     "slots_per_patch_mean": 3.9989635944366455,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      196.0,
+      195.96875,
+      195.828125,
+      196.0
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": null,
+     "wall_s_call": 0.0098817627876997,
+     "wall_s_sparse_solve": 0.0,
+     "wall_s_entropic_and_rest": 0.0098817627876997,
+     "kind": "main (base kwargs)"
+    }
+   ],
+   "links": {
+    "routing_mode_view1": "text",
+    "routing_mode_view2": "text",
+    "n_calls_view1": 2,
+    "n_teacher_calls_with_gamma_view1": 1,
+    "local_routing_matrix_is_teacher_plan": true,
+    "routing_matrix_premask_is_teacher_premask": true,
+    "free_plan_premask_is_student_premask": true,
+    "plan_distill_target_arg": "postmask",
+    "criterion_loss_plan_distill": 0.040592778474092484,
+    "criterion_error": null,
+    "criterion_all_finite": true,
+    "hand_kl_target_postmask": 0.040592778474092484,
+    "hand_kl_target_premask": 0.004476939793676138,
+    "valid_row_coverage_postmask_target": 1.0,
+    "criterion_equals_postmask_hand": true,
+    "criterion_differs_from_premask_hand": true,
+    "routing_mode_eval": "free_router"
+   },
+   "expectations": [
+    {
+     "call": 0,
+     "check": "gamma == 400 x eps",
+     "pass": true
+    },
+    {
+     "call": 0,
+     "check": "no top-p kwargs",
+     "pass": true
+    },
+    {
+     "call": 0,
+     "check": "exact zeros",
+     "pass": true
+    },
+    {
+     "call": 0,
+     "check": "no mass on masked rows/parts",
+     "pass": true
+    },
+    {
+     "call": 1,
+     "check": "no gamma",
+     "pass": true
+    },
+    {
+     "call": 1,
+     "check": "top-p kwargs = config",
+     "pass": true
+    },
+    {
+     "call": 2,
+     "check": "gamma == 400 x eps",
+     "pass": true
+    },
+    {
+     "call": 2,
+     "check": "no top-p kwargs",
+     "pass": true
+    },
+    {
+     "call": 2,
+     "check": "exact zeros",
+     "pass": true
+    },
+    {
+     "call": 2,
+     "check": "no mass on masked rows/parts",
+     "pass": true
+    },
+    {
+     "call": 3,
+     "check": "no gamma",
+     "pass": true
+    },
+    {
+     "call": 3,
+     "check": "top-p kwargs = config",
+     "pass": true
+    },
+    {
+     "call": 4,
+     "check": "no gamma",
+     "pass": true
+    },
+    {
+     "call": 4,
+     "check": "top-p kwargs = config",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "local_routing_matrix_is_teacher_plan",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "routing_matrix_premask_is_teacher_premask",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "free_plan_premask_is_student_premask",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "criterion_equals_postmask_hand",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "criterion_differs_from_premask_hand",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "routing modes text / text / free_router",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "config TSOT + top-p + postmask",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "run": "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXBTSOTSMK_N1_s42+bs+64+e+60+proj_lr+0.001",
+   "provenance": {
+    "checkpoint": [
+     "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXBTSOTSMK_N1_s42+bs+64+e+60+proj_lr+0.001/model_state_dict.pth",
+     "037cd62f3c7457b97f5d7039f6e98674a49e278949173cc83591f38b27f9d306"
+    ],
+    "config_pt": [
+     "/home/yschoi/GroundedDNA/result/261203+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDXBTSOTSMK_N1_s42+bs+64+e+60+proj_lr+0.001/config.pt",
+     "767919d569248619cfc2effbdcce33077f3a79a4e9f74257a3cc3211f7e1c37b"
+    ],
+    "strict_load": {
+     "unexpected": [],
+     "n_missing": 1194,
+     "missing_not_backbone": [],
+     "n_saved": 61,
+     "saved_not_equal_after_load": [],
+     "pass": true
+    },
+    "criterion_state": {
+     "strict": true,
+     "lazily_sized_buffers_resized": [
+      [
+       "ema_text_anchor",
+       [
+        4,
+        768
+       ]
+      ]
+     ]
+    }
+   },
+   "inference_epoch": 1,
+   "inference_epoch_source": "checkpoint_metadata",
+   "effective_sinkhorn_epsilon": 0.9728616793536587,
+   "config": {
+    "routing_sparse_ot_gamma_per_eps": 400.0,
+    "routing_sparse_ot_teacher_only": true,
+    "routing_adaptive_topp": true,
+    "no_routing_adaptive_topp": false,
+    "routing_adaptive_topp_min": 0.6,
+    "routing_adaptive_topp_max": 0.95,
+    "plan_distill_target": "postmask",
+    "free_router": "anchors",
+    "free_router_readout": "shared",
+    "routing_plan_detach_pool": true,
+    "sinkhorn_epsilon_init": 1.0,
+    "sinkhorn_epsilon_final": 0.1,
+    "sinkhorn_schedule_horizon": 10,
+    "stop_after_epoch": 1,
+    "tag": [
+     "td1_flickr_V6fK64apG0PSCPDXBTSOTSMK_N1_s42"
+    ]
+   },
+   "calls": [
+    {
+     "forward": "train_view1_caption",
+     "call": 0,
+     "site_line": 6348,
+     "site": "r_out = self.router(**_tkw)",
+     "sparse_ot_gamma": 389.1446717414635,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {},
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 0.005161830224096775,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.01953125,
+     "slots_per_patch_mean": 3.9793527126312256,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      195.859375,
+      195.15625,
+      195.421875,
+      193.515625
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": 8.326672684688674e-17,
+     "wall_s_call": 0.32514103315770626,
+     "wall_s_sparse_solve": 0.31568550504744053,
+     "wall_s_entropic_and_rest": 0.009455528110265732,
+     "kind": "teacher (caption-routed main)"
+    },
+    {
+     "forward": "train_view1_caption",
+     "call": 1,
+     "site_line": 6360,
+     "site": "free_plan_premask = self.router(**_kw)[\"routing_matrix_premask\"]                 # [B, N, L]",
+     "sparse_ot_gamma": null,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {
+      "adaptive_topp_min": 0.6,
+      "adaptive_topp_max": 0.95,
+      "adaptive_topp_use_entropy": false
+     },
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 9.964923083316535e-05,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.0003985969233326614,
+     "slots_per_patch_mean": 3.999601364135742,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      195.984375,
+      195.9375,
+      196.0,
+      196.0
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": null,
+     "wall_s_call": 0.00996265560388565,
+     "wall_s_sparse_solve": 0.0,
+     "wall_s_entropic_and_rest": 0.00996265560388565,
+     "kind": "student (aux)"
+    },
+    {
+     "forward": "train_view2_caption",
+     "call": 2,
+     "site_line": 6348,
+     "site": "r_out = self.router(**_tkw)",
+     "sparse_ot_gamma": 389.1446717414635,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {},
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 0.0047433036379516125,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.018096299842000008,
+     "slots_per_patch_mean": 3.9810266494750977,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      195.984375,
+      195.125,
+      195.46875,
+      193.703125
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": 8.326672684688674e-17,
+     "wall_s_call": 0.2824974004179239,
+     "wall_s_sparse_solve": 0.27357308007776737,
+     "wall_s_entropic_and_rest": 0.008924320340156555,
+     "kind": "teacher (caption-routed main)"
+    },
+    {
+     "forward": "train_view2_caption",
+     "call": 3,
+     "site_line": 6360,
+     "site": "free_plan_premask = self.router(**_kw)[\"routing_matrix_premask\"]                 # [B, N, L]",
+     "sparse_ot_gamma": null,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {
+      "adaptive_topp_min": 0.6,
+      "adaptive_topp_max": 0.95,
+      "adaptive_topp_use_entropy": false
+     },
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 3.98596930608619e-05,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.0001594387722434476,
+     "slots_per_patch_mean": 3.999840497970581,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      195.984375,
+      196.0,
+      196.0,
+      195.984375
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": null,
+     "wall_s_call": 0.009788313880562782,
+     "wall_s_sparse_solve": 0.0,
+     "wall_s_entropic_and_rest": 0.009788313880562782,
+     "kind": "student (aux)"
+    },
+    {
+     "forward": "eval_nocaption",
+     "call": 4,
+     "site_line": 6350,
+     "site": "r_out = self.router(**router_kwargs)",
+     "sparse_ot_gamma": null,
+     "gamma_expected_400xeps": 389.1446717414635,
+     "epsilon_now": 0.9728616793536587,
+     "epsilon_override": 0.9728616793536587,
+     "topp_kwargs": {
+      "adaptive_topp_min": 0.6,
+      "adaptive_topp_max": 0.95,
+      "adaptive_topp_use_entropy": false
+     },
+     "part_mask": null,
+     "visual_mask": null,
+     "cost_bias": false,
+     "dustbin": false,
+     "uot_lambda": [
+      1.0,
+      1.0
+     ],
+     "plan_shape": [
+      64,
+      196,
+      4
+     ],
+     "plan_exact_zero_frac": 0.0,
+     "premask_exact_zero_frac": 0.0,
+     "rows_with_a_zero_frac": 0.0,
+     "slots_per_patch_mean": 4.0,
+     "one_slot_patch_frac": 0.0,
+     "patches_per_slot_mean": [
+      196.0,
+      196.0,
+      196.0,
+      196.0
+     ],
+     "mass_on_invalid_rows": 0.0,
+     "mass_on_masked_parts": null,
+     "sparse_col_residual_max": null,
+     "wall_s_call": 0.009150829166173935,
+     "wall_s_sparse_solve": 0.0,
+     "wall_s_entropic_and_rest": 0.009150829166173935,
+     "kind": "main (base kwargs)"
+    }
+   ],
+   "links": {
+    "routing_mode_view1": "text",
+    "routing_mode_view2": "text",
+    "n_calls_view1": 2,
+    "n_teacher_calls_with_gamma_view1": 1,
+    "local_routing_matrix_is_teacher_plan": true,
+    "routing_matrix_premask_is_teacher_premask": true,
+    "free_plan_premask_is_student_premask": true,
+    "plan_distill_target_arg": "postmask",
+    "criterion_loss_plan_distill": 0.029513323679566383,
+    "criterion_error": null,
+    "criterion_all_finite": true,
+    "hand_kl_target_postmask": 0.029513323679566383,
+    "hand_kl_target_premask": 0.00344700925052166,
+    "valid_row_coverage_postmask_target": 1.0,
+    "criterion_equals_postmask_hand": true,
+    "criterion_differs_from_premask_hand": true,
+    "routing_mode_eval": "free_router"
+   },
+   "expectations": [
+    {
+     "call": 0,
+     "check": "gamma == 400 x eps",
+     "pass": true
+    },
+    {
+     "call": 0,
+     "check": "no top-p kwargs",
+     "pass": true
+    },
+    {
+     "call": 0,
+     "check": "exact zeros",
+     "pass": true
+    },
+    {
+     "call": 0,
+     "check": "no mass on masked rows/parts",
+     "pass": true
+    },
+    {
+     "call": 1,
+     "check": "no gamma",
+     "pass": true
+    },
+    {
+     "call": 1,
+     "check": "top-p kwargs = config",
+     "pass": true
+    },
+    {
+     "call": 2,
+     "check": "gamma == 400 x eps",
+     "pass": true
+    },
+    {
+     "call": 2,
+     "check": "no top-p kwargs",
+     "pass": true
+    },
+    {
+     "call": 2,
+     "check": "exact zeros",
+     "pass": true
+    },
+    {
+     "call": 2,
+     "check": "no mass on masked rows/parts",
+     "pass": true
+    },
+    {
+     "call": 3,
+     "check": "no gamma",
+     "pass": true
+    },
+    {
+     "call": 3,
+     "check": "top-p kwargs = config",
+     "pass": true
+    },
+    {
+     "call": 4,
+     "check": "no gamma",
+     "pass": true
+    },
+    {
+     "call": 4,
+     "check": "top-p kwargs = config",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "local_routing_matrix_is_teacher_plan",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "routing_matrix_premask_is_teacher_premask",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "free_plan_premask_is_student_premask",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "criterion_equals_postmask_hand",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "criterion_differs_from_premask_hand",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "routing modes text / text / free_router",
+     "pass": true
+    },
+    {
+     "call": null,
+     "check": "config TSOT + top-p + postmask",
+     "pass": true
+    }
+   ],
+   "pass": true
+  }
+ ],
+ "pass": true
+}

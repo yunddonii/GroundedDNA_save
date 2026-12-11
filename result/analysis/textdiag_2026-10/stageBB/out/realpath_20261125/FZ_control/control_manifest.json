@@ -1,0 +1,93 @@
+{
+ "source_ckpt": "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSFZSMK_s42+bs+64+e+60+proj_lr+0.001/model_state_dict.pth",
+ "source_ckpt_sha256": "b19adc5e8e9ead93e32300c633a16b319529e76bcbfd6a8f131c64024fbd6059",
+ "source_args_sha256": "76328667c59af977774d72d5ef3e5da6ce0a4a56870cf173181aefdcd40a45ef",
+ "control_ckpt_sha256": "14d7aa9aa4ff755d08875e8599424614dcd428782eebfb209192d9843a50f1b8",
+ "source_runtime_sidecar_sha256": "a91e8484aac095891458d3240fb017c31c67df3bf8fd54a5877d9091531f5683",
+ "control_runtime_sidecar_sha256": "9b21c7e386ed80480350b195c3250241dfb37244ee15c3b8c1c24337d914c317",
+ "source_resolution": {
+  "epoch": 1,
+  "source": "checkpoint_metadata",
+  "effective_sinkhorn_epsilon": 0.9728616793536587,
+  "sinkhorn_schedule_horizon": 10,
+  "checkpoint_sha256": "b19adc5e8e9ead93e32300c633a16b319529e76bcbfd6a8f131c64024fbd6059"
+ },
+ "control_resolution": {
+  "epoch": 1,
+  "source": "checkpoint_metadata",
+  "effective_sinkhorn_epsilon": 0.9728616793536587,
+  "sinkhorn_schedule_horizon": 10,
+  "checkpoint_sha256": "14d7aa9aa4ff755d08875e8599424614dcd428782eebfb209192d9843a50f1b8"
+ },
+ "note": "evaluation-only derivative: same non-suffix trained state as the source; not a byte-identical checkpoint",
+ "removed_keys": [
+  "clip_vision_suffix.0.layer_norm1.bias",
+  "clip_vision_suffix.0.layer_norm1.weight",
+  "clip_vision_suffix.0.layer_norm2.bias",
+  "clip_vision_suffix.0.layer_norm2.weight",
+  "clip_vision_suffix.0.mlp.fc1.bias",
+  "clip_vision_suffix.0.mlp.fc1.weight",
+  "clip_vision_suffix.0.mlp.fc2.bias",
+  "clip_vision_suffix.0.mlp.fc2.weight",
+  "clip_vision_suffix.0.self_attn.k_proj.bias",
+  "clip_vision_suffix.0.self_attn.k_proj.weight",
+  "clip_vision_suffix.0.self_attn.out_proj.bias",
+  "clip_vision_suffix.0.self_attn.out_proj.weight",
+  "clip_vision_suffix.0.self_attn.q_proj.bias",
+  "clip_vision_suffix.0.self_attn.q_proj.weight",
+  "clip_vision_suffix.0.self_attn.v_proj.bias",
+  "clip_vision_suffix.0.self_attn.v_proj.weight",
+  "clip_vision_suffix.1.layer_norm1.bias",
+  "clip_vision_suffix.1.layer_norm1.weight",
+  "clip_vision_suffix.1.layer_norm2.bias",
+  "clip_vision_suffix.1.layer_norm2.weight",
+  "clip_vision_suffix.1.mlp.fc1.bias",
+  "clip_vision_suffix.1.mlp.fc1.weight",
+  "clip_vision_suffix.1.mlp.fc2.bias",
+  "clip_vision_suffix.1.mlp.fc2.weight",
+  "clip_vision_suffix.1.self_attn.k_proj.bias",
+  "clip_vision_suffix.1.self_attn.k_proj.weight",
+  "clip_vision_suffix.1.self_attn.out_proj.bias",
+  "clip_vision_suffix.1.self_attn.out_proj.weight",
+  "clip_vision_suffix.1.self_attn.q_proj.bias",
+  "clip_vision_suffix.1.self_attn.q_proj.weight",
+  "clip_vision_suffix.1.self_attn.v_proj.bias",
+  "clip_vision_suffix.1.self_attn.v_proj.weight"
+ ],
+ "kept_keys": 61,
+ "args_changed": [
+  {
+   "key": "qwen_text_cache_path",
+   "from": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f_pfx10/captions_axes_v6r1.jsonl",
+   "to": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl"
+  },
+  {
+   "key": "siglip2_feature_cache_dir",
+   "from": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f_pfx10",
+   "to": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f"
+  },
+  {
+   "key": "eval_cache_dir",
+   "from": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f_pfx10",
+   "to": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f"
+  },
+  {
+   "key": "clip_vision_suffix",
+   "from": "True",
+   "to": "False"
+  },
+  {
+   "key": "text_whiten_npz",
+   "from": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f_pfx10/text_whiten_v6f_perSlot_optTrain.npz",
+   "to": "/home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f/text_whiten_v6f_perSlot_optTrain.npz"
+  }
+ ],
+ "verified_identity": {
+  "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+  "weight_sha256": "ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0",
+  "config_sha256": "eaf1c9089a8553c913d27ea66407f8bfc2be9989c80c9f331ddb3d63d4c5e8ad",
+  "identity_sha256": "f00adab251f7a66c070a26abd951682314edd6d6b1a351a2b9d885e606d28fab"
+ },
+ "builder": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/fz_oldcache_control.py",
+ "builder_sha256": "e3ecd49933627d3a711e33e02d97d35471645942744d5aa6f6bf2b638c4b4516"
+}

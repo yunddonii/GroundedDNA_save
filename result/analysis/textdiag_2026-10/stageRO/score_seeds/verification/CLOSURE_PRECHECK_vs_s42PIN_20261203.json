@@ -1,0 +1,848 @@
+{
+ "pins": [
+  "stageRO/score/PINS_ROSCORE.txt",
+  "db3d981dc9e455d4c60a2541951453a74ef6d3a5b681b5f7583561618d160bf5"
+ ],
+ "tools": [
+  {
+   "tool": "stageRO/score_seeds/ro_seed_check.py",
+   "isolated": true,
+   "loader": "",
+   "rc": 0,
+   "tool_sha256": "218171f2815ee5552c369a1a2be39be5158162d8ac699013415c824d26367e6b",
+   "n_project_files": 1,
+   "files": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_check.py"
+   ],
+   "unpinned_or_changed": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_check.py"
+   ],
+   "ok": false
+  },
+  {
+   "tool": "stageSR/sr_score.py",
+   "isolated": false,
+   "loader": "",
+   "rc": 0,
+   "tool_sha256": "9742a53082ad9965103a8841279955237516dfa1cca4041ba0ea7ab2c8818aa6",
+   "n_project_files": 5,
+   "files": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_axes.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_data.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_metrics.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_score.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_text.py"
+   ],
+   "unpinned_or_changed": [],
+   "ok": true
+  },
+  {
+   "tool": "stageSR/sr_score.py",
+   "isolated": true,
+   "loader": "",
+   "rc": 0,
+   "tool_sha256": "9742a53082ad9965103a8841279955237516dfa1cca4041ba0ea7ab2c8818aa6",
+   "n_project_files": 5,
+   "files": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_axes.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_data.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_metrics.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_score.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_text.py"
+   ],
+   "unpinned_or_changed": [],
+   "ok": true
+  },
+  {
+   "tool": "stageRO/score_seeds/t2_near.py",
+   "isolated": true,
+   "loader": "_mods",
+   "rc": 0,
+   "tool_sha256": "3b356dc63cf7da7b62a5da30af677d28ca3b8bad0ed7a94c201939034ee131a3",
+   "n_project_files": 7,
+   "files": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/t2_near.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_axes.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_data.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_metrics.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_score.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_text.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/t2c_score.py"
+   ],
+   "unpinned_or_changed": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/t2_near.py"
+   ],
+   "ok": false
+  },
+  {
+   "tool": "stageRO/score_seeds/ro_primary.py",
+   "isolated": true,
+   "loader": "mods",
+   "rc": 0,
+   "tool_sha256": "e66a9af428aa9d20891e8aa20b8849f4cc5ea125065964bae4db9354ba46c966",
+   "n_project_files": 18,
+   "files": [
+    "/home/yschoi/gdna_textdiag/dna_utils/__init__.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/bio_constraints.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/csv_logger.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/dna_code_utils.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/text_description_processor.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/training_utils.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/visualization.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/vlm_qwen25_descriptions.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCOL/col_ties.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCS/cs_score.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNUS/nus_diag.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/slot_aware_projection.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_primary.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_axes.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_data.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_metrics.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_score.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_text.py"
+   ],
+   "unpinned_or_changed": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_primary.py"
+   ],
+   "ok": false
+  },
+  {
+   "tool": "stageRO/score_seeds/ro_mech.py",
+   "isolated": true,
+   "loader": "",
+   "rc": 0,
+   "tool_sha256": "5ca58bcc9c263635fb122c88d6556b96eb33d939a7fb17d100ea7cfa42f0fe71",
+   "n_project_files": 25,
+   "files": [
+    "/home/yschoi/GroundedDNA/val_split.py",
+    "/home/yschoi/gdna_textdiag/config.py",
+    "/home/yschoi/gdna_textdiag/dataloaders.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/__init__.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/bio_constraints.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/csv_logger.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/dna_code_utils.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/runtime_state.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/text_description_processor.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/training_utils.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/visualization.py",
+    "/home/yschoi/gdna_textdiag/dna_utils/vlm_qwen25_descriptions.py",
+    "/home/yschoi/gdna_textdiag/loss_siglip2.py",
+    "/home/yschoi/gdna_textdiag/model_siglip2.py",
+    "/home/yschoi/gdna_textdiag/models/__init__.py",
+    "/home/yschoi/gdna_textdiag/models/adapters.py",
+    "/home/yschoi/gdna_textdiag/models/pretrained_backbone.py",
+    "/home/yschoi/gdna_textdiag/models/pretrained_backbone_clip.py",
+    "/home/yschoi/gdna_textdiag/models/semantic_router.py",
+    "/home/yschoi/gdna_textdiag/models/sparse_ot.py",
+    "/home/yschoi/gdna_textdiag/models/text_encoder.py",
+    "/home/yschoi/gdna_textdiag/models/visual_encoder.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_mech.py",
+    "/home/yschoi/gdna_textdiag/scripts/slot_role_probe.py",
+    "/home/yschoi/gdna_textdiag/train_siglip2.py"
+   ],
+   "unpinned_or_changed": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_mech.py"
+   ],
+   "ok": false
+  },
+  {
+   "tool": "stageRO/score_seeds/ro_seed_table.py",
+   "isolated": true,
+   "loader": "tcsr",
+   "rc": 0,
+   "tool_sha256": "ce2323b9b3941d9db3e6cf2db8acd7dc817f5adbdcd4c0d60d1b2b7de6d2d19f",
+   "n_project_files": 2,
+   "files": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_table.py",
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/tcsr/tcsr_table.py"
+   ],
+   "unpinned_or_changed": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_table.py"
+   ],
+   "ok": false
+  },
+  {
+   "tool": "stageRO/score_seeds/ro_seed_verdict.py",
+   "isolated": true,
+   "loader": "",
+   "rc": 0,
+   "tool_sha256": "846d03e873c36be47ba6b70a6ff55cfab63eb71ce86645c2d19844d803a0c663",
+   "n_project_files": 1,
+   "files": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_verdict.py"
+   ],
+   "unpinned_or_changed": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_verdict.py"
+   ],
+   "ok": false
+  },
+  {
+   "tool": "stageRO/score_seeds/ro_seed_summary.py",
+   "isolated": true,
+   "loader": "",
+   "rc": 0,
+   "tool_sha256": "739a309b1f646755b349b032e8fd36ab6f36315bae1e6757204e40a19b077e7c",
+   "n_project_files": 1,
+   "files": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_summary.py"
+   ],
+   "unpinned_or_changed": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_summary.py"
+   ],
+   "ok": false
+  },
+  {
+   "tool": "stageTCX/score/tcx_output_cap.py",
+   "isolated": true,
+   "loader": "",
+   "rc": 0,
+   "tool_sha256": "4f1cc8b6fa046755cb25be61c5a37ac63a8c5dd40cf2358174b55b898d342558",
+   "n_project_files": 1,
+   "files": [
+    "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/tcx_output_cap.py"
+   ],
+   "unpinned_or_changed": [],
+   "ok": true
+  }
+ ],
+ "pass": false,
+ "inner_imports": {
+  "/home/yschoi/GroundedDNA/val_split.py": [
+   [
+    "cache_rows_for_dataset",
+    "dataloaders",
+    81
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/config.py": [
+   [
+    "build_parser",
+    "sys",
+    2820
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/dataloaders.py": [
+   [
+    "__init__",
+    "dna_utils.cache_provenance",
+    78
+   ],
+   [
+    "_attention_mask_from_enc",
+    "torch",
+    700
+   ],
+   [
+    "_build_part_token_tensors",
+    "dna_utils",
+    752
+   ],
+   [
+    "_build_part_token_tensors_cifar10",
+    "dna_utils",
+    826
+   ],
+   [
+    "_cifar10_image_id",
+    "hashlib",
+    807
+   ],
+   [
+    "accimage_loader",
+    "accimage",
+    932
+   ],
+   [
+    "default_loader",
+    "torchvision",
+    1044
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/dna_utils/bio_constraints.py": [
+   [
+    "batch_project_to_valid",
+    "tqdm",
+    448
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/dna_utils/runtime_state.py": [
+   [
+    "swap_best_into_final",
+    "shutil",
+    367
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/dna_utils/text_description_processor.py": [
+   [
+    "build_clip_text_tokenizer",
+    "transformers",
+    126
+   ],
+   [
+    "build_siglip2_text_tokenizer",
+    "transformers",
+    108
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/dna_utils/visualization.py": [
+   [
+    "_cifar10_image_id",
+    "hashlib",
+    86
+   ],
+   [
+    "_load_qwen_text_lookup",
+    ".text_description_processor",
+    63
+   ],
+   [
+    "visualize_codebook_tsne",
+    "matplotlib.pyplot",
+    380
+   ],
+   [
+    "visualize_codebook_tsne",
+    "sklearn.manifold",
+    381
+   ],
+   [
+    "visualize_routing",
+    "PIL",
+    230
+   ],
+   [
+    "visualize_routing",
+    "matplotlib.pyplot",
+    198
+   ],
+   [
+    "visualize_routing",
+    "os",
+    241
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/dna_utils/vlm_qwen25_descriptions.py": [
+   [
+    "build_qwen25_vl_generator",
+    "transformers",
+    1282
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/loss_siglip2.py": [
+   [
+    "__init__",
+    "dna_utils.caption_relation",
+    240
+   ],
+   [
+    "forward",
+    "numpy",
+    4327
+   ],
+   [
+    "forward",
+    "scipy.stats",
+    4326
+   ],
+   [
+    "refresh_clusters",
+    "numpy",
+    2531
+   ],
+   [
+    "refresh_clusters",
+    "sklearn.cluster",
+    2533
+   ],
+   [
+    "refresh_clusters",
+    "time",
+    2532
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/model_siglip2.py": [
+   [
+    "__init__",
+    "dna_utils.anchor_memory",
+    2915
+   ],
+   [
+    "__init__",
+    "dna_utils.cache_provenance",
+    2826
+   ],
+   [
+    "__init__",
+    "dna_utils.clip_suffix_identity",
+    3646
+   ],
+   [
+    "__init__",
+    "dna_utils.clip_suffix_identity",
+    3721
+   ],
+   [
+    "__init__",
+    "hashlib",
+    3319
+   ],
+   [
+    "__init__",
+    "io",
+    3319
+   ],
+   [
+    "__init__",
+    "json",
+    2370
+   ],
+   [
+    "__init__",
+    "json",
+    3436
+   ],
+   [
+    "__init__",
+    "models.cluster_attention_router",
+    3111
+   ],
+   [
+    "__init__",
+    "models.mec_head",
+    3437
+   ],
+   [
+    "__init__",
+    "models.text_cross_attention_router",
+    3125
+   ],
+   [
+    "__init__",
+    "numpy",
+    2828
+   ],
+   [
+    "__init__",
+    "numpy",
+    3320
+   ],
+   [
+    "__init__",
+    "numpy",
+    3356
+   ],
+   [
+    "__init__",
+    "transformers.models.clip.modeling_clip",
+    3645
+   ],
+   [
+    "__init__",
+    "transformers.models.clip.modeling_clip",
+    3720
+   ],
+   [
+    "_clip_text_suffix_features",
+    "transformers.masking_utils",
+    4880
+   ],
+   [
+    "_image_conditioned_anchor_raw",
+    "dna_utils.anchor_memory",
+    3865
+   ],
+   [
+    "bihalf_codeword_assign",
+    "numpy",
+    1412
+   ],
+   [
+    "bihalf_codeword_assign",
+    "ot",
+    1413
+   ],
+   [
+    "enable_rigid_local",
+    "torch.nn.utils.parametrizations",
+    616
+   ],
+   [
+    "initialize_from_text_anchors",
+    "numpy",
+    707
+   ],
+   [
+    "initialize_from_text_anchors",
+    "sklearn.cluster",
+    741
+   ],
+   [
+    "initialize_from_text_anchors",
+    "time",
+    706
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/models/pretrained_backbone.py": [
+   [
+    "__init__",
+    "transformers",
+    39
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/models/pretrained_backbone_clip.py": [
+   [
+    "__init__",
+    "transformers",
+    157
+   ],
+   [
+    "_load_fgclip",
+    "transformers.dynamic_module_utils",
+    235
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_primary.py": [
+   [
+    "mods",
+    "col_ties",
+    56
+   ],
+   [
+    "mods",
+    "cs_score",
+    57
+   ],
+   [
+    "mods",
+    "nus_diag",
+    58
+   ],
+   [
+    "mods",
+    "sr_data",
+    54
+   ],
+   [
+    "mods",
+    "sr_metrics",
+    53
+   ],
+   [
+    "mods",
+    "sr_score",
+    55
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/ro_seed_table.py": [
+   [
+    "tcsr",
+    "tcsr_table",
+    63
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds/t2_near.py": [
+   [
+    "_mods",
+    "sr_axes",
+    35
+   ],
+   [
+    "_mods",
+    "sr_data",
+    36
+   ],
+   [
+    "_mods",
+    "sr_metrics",
+    37
+   ],
+   [
+    "_mods",
+    "sr_score",
+    38
+   ],
+   [
+    "_mods",
+    "t2c_score",
+    39
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/t2c_score.py": [
+   [
+    "main",
+    "maq_score",
+    197
+   ],
+   [
+    "main",
+    "slot_aware_projection",
+    200
+   ],
+   [
+    "main",
+    "sr_axes",
+    192
+   ],
+   [
+    "main",
+    "sr_codes",
+    196
+   ],
+   [
+    "main",
+    "sr_data",
+    193
+   ],
+   [
+    "main",
+    "sr_metrics",
+    194
+   ],
+   [
+    "main",
+    "sr_score",
+    195
+   ],
+   [
+    "main",
+    "t2c_rules",
+    198
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/scripts/slot_role_probe.py": [
+   [
+    "distinctive_vocab",
+    "collections",
+    67
+   ],
+   [
+    "distinctive_vocab",
+    "sklearn.feature_extraction.text",
+    66
+   ],
+   [
+    "main",
+    "dataloaders",
+    111
+   ],
+   [
+    "main",
+    "dna_utils.runtime_state",
+    112
+   ],
+   [
+    "main",
+    "heldout_codon_decoding",
+    109
+   ],
+   [
+    "main",
+    "model_siglip2",
+    110
+   ],
+   [
+    "parse_args_txt",
+    "importlib.util",
+    57
+   ],
+   [
+    "parse_args_txt",
+    "regen_viz_routing",
+    45
+   ]
+  ],
+  "/home/yschoi/gdna_textdiag/train_siglip2.py": [
+   [
+    "_assert_phase3_runtime_rows",
+    "scripts.seal_phase3_inputs",
+    189
+   ],
+   [
+    "_canonical_phase3_tokenizer_json",
+    "json",
+    86
+   ],
+   [
+    "_collect_split_data",
+    "collections",
+    308
+   ],
+   [
+    "_mid_train_eval",
+    "evaluation_siglip2",
+    619
+   ],
+   [
+    "_mid_train_eval",
+    "extraction_siglip2",
+    618
+   ],
+   [
+    "_phase3_input_authority_from_args",
+    "json",
+    168
+   ],
+   [
+    "_phase3_input_authority_from_args",
+    "scripts.seal_phase3_inputs",
+    114
+   ],
+   [
+    "_resolve_save_path",
+    "atexit",
+    289
+   ],
+   [
+    "_resolve_save_path",
+    "dna_utils.run_identity",
+    251
+   ],
+   [
+    "_save_epoch_checkpoint",
+    "dna_utils.runtime_state",
+    1607
+   ],
+   [
+    "_save_epoch_checkpoint",
+    "shutil",
+    1606
+   ],
+   [
+    "main",
+    "dna_utils",
+    3124
+   ],
+   [
+    "main",
+    "dna_utils.arch_exp",
+    1969
+   ],
+   [
+    "main",
+    "dna_utils.arch_exp",
+    2624
+   ],
+   [
+    "main",
+    "dna_utils.run_identity",
+    2799
+   ],
+   [
+    "main",
+    "dna_utils.run_identity",
+    2846
+   ],
+   [
+    "main",
+    "dna_utils.runtime_state",
+    2808
+   ],
+   [
+    "main",
+    "dna_utils.runtime_state",
+    2857
+   ],
+   [
+    "main",
+    "dna_utils.runtime_state",
+    2914
+   ],
+   [
+    "main",
+    "evaluation_siglip2",
+    2714
+   ],
+   [
+    "main",
+    "evaluation_siglip2",
+    2960
+   ],
+   [
+    "main",
+    "evaluation_siglip2",
+    3024
+   ],
+   [
+    "main",
+    "extraction_siglip2",
+    2959
+   ],
+   [
+    "main",
+    "numpy",
+    3065
+   ],
+   [
+    "main",
+    "p0_protocol",
+    1791
+   ],
+   [
+    "main",
+    "p0_protocol",
+    2943
+   ],
+   [
+    "main",
+    "p0_protocol",
+    2968
+   ],
+   [
+    "main",
+    "p0_protocol",
+    3099
+   ],
+   [
+    "main",
+    "shutil",
+    2904
+   ],
+   [
+    "main",
+    "subprocess",
+    3058
+   ],
+   [
+    "main",
+    "subprocess",
+    3069
+   ],
+   [
+    "main",
+    "subprocess",
+    3082
+   ],
+   [
+    "main",
+    "sys",
+    3058
+   ],
+   [
+    "main",
+    "sys",
+    3069
+   ],
+   [
+    "main",
+    "sys",
+    3082
+   ],
+   [
+    "main",
+    "torch.utils.data",
+    1859
+   ],
+   [
+    "main",
+    "torchvision",
+    1778
+   ],
+   [
+    "main",
+    "val_split",
+    1860
+   ]
+  ]
+ },
+ "n_project_files_union": 43
+}

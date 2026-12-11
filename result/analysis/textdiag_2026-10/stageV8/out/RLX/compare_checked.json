@@ -1,0 +1,10 @@
+{
+ "arm": "RLX",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "05355cd241ff0ef386f76e7d7ce37b36cf2a41d2a7b9c1cf69dfadb60ecb0916",
+  "compare.json": "18816ab1d74e9d7d6277d1c5acf5dab50157d9e2ea64e310226c8d870f2c5b28"
+ },
+ "screen_state": "FAIL"
+}

@@ -1,0 +1,10 @@
+{
+ "arm": "CPD",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "d8eb0eb6bb855434ea264c7bc5d45786c4437613308da3a7af46b9d1d3ecb0ec",
+  "compare.json": "645242f4923a3151b22dc27d0bc1158032358529b5095d31327bed87bcf05543"
+ },
+ "screen_state": "FAIL"
+}

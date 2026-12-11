@@ -1,0 +1,59 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/ro_table.py	2026-12-03 09:33:34.147412145 +0900
++++ ro_seed_table.py	2026-12-03 12:18:26.951853350 +0900
+@@ -1,4 +1,6 @@
+-"""RO / TSOT table for ONE base, dataset and endpoint (stageRO/DESIGN_RO_TSOT.md Endpoints + Amendment 1 items 3-5). Reads only the
++"""(RO seed expansion; copy of stageRO/score/ro_table.py 40c54ed4, diff ro_seed_table_vs_ro_table.diff: arm RO only, the seed is a
++required argument (43 / 44) used in every record name, and the table records its seed. Everything else unchanged.)
++RO / TSOT table for ONE base, dataset and endpoint (stageRO/DESIGN_RO_TSOT.md Endpoints + Amendment 1 items 3-5). Reads only the
+ records the runner wrote; recomputes no score. Both arms of the base (RO, TSOT) are read SEPARATELY against the same own base; arms and
+ bases are never pooled.
+ Inputs per arm: the paired sr_score.py JSON (--baseline = the own base), the t2_near.py record, the ro_primary.py record, the ro_check
+@@ -32,8 +34,8 @@
+ from fractions import Fraction
+ 
+ TD = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10"
+-SEED = 42
+-ARM_TYPES = ("RO", "TSOT")
++SEED = None            # set from --seed (43 / 44) in main(); every record name carries it
++ARM_TYPES = ("RO",)
+ OWN = {"coco": ("slot1/O", "slot3/A", "slot4/L"), "nus": ("slot1/object", "slot4/scene"), "flickr": ("slot1/object", "slot4/scene")}
+ A_AXES = {"coco": ("O", "A", "L"), "nus": ("object", "scene"), "flickr": ("object", "scene")}
+ A_REPORT_ONLY = {"coco": ("O-p", "A1", "L1"), "nus": ("ambiguous",), "flickr": ("ambiguous",)}
+@@ -177,7 +179,7 @@
+ 
+ 
+ def render(ds, ep, base, T):
+-    L = [f"# RO / TSOT table — {base} family, {ds}, e{ep:03d} (seed 42; validation)", "",
++    L = [f"# RO table — {base} family, {ds}, e{ep:03d} (seed {SEED}; validation)", "",
+          "Own-base comparisons only (arm - own base). NA = undefined / unsupported = not met. "
+          + ("Flickr SR axes are PROVISIONAL: R2 (BINDING) treats them as not evaluable, so Flickr is not evaluable for the semantic "
+             "verdict (not evidence of worsening); R1 evaluates them as descriptive sensitivity only." if ds in PROVISIONAL_SR else ""), ""]
+@@ -210,7 +212,7 @@
+ 
+ def build(ds, ep, base, score_dir, near_dir, primary_dir, verify_dir, mech_dir):
+     E3 = f"e{ep:03d}"
+-    T = {"schema": "ro_table/1", "dataset": ds, "epoch": ep, "base": base, "arms": {}, "descriptive_rows": {}, "inputs": {}}
++    T = {"schema": "ro_table/1", "dataset": ds, "epoch": ep, "base": base, "seed": SEED, "arms": {}, "descriptive_rows": {}, "inputs": {}}
+     ver_base = json.load(open(os.path.join(verify_dir, f"{base}_{ds}_s{SEED}_{E3}_verify.json")))
+     mech = {}
+     for nm in [base] + [base + at for at in ARM_TYPES]:
+@@ -240,7 +242,10 @@
+     for k in ("dataset", "base", "score_dir", "near_dir", "primary_dir", "verify_dir", "mech_dir", "out"):
+         ap.add_argument(f"--{k}", required=True)
+     ap.add_argument("--epoch", required=True, type=int)
++    ap.add_argument("--seed", required=True, type=int, choices=(43, 44))
+     a = ap.parse_args(argv)
++    global SEED
++    SEED = a.seed
+     jp = os.path.splitext(a.out)[0] + ".json"
+     if os.path.exists(a.out) or os.path.exists(jp):
+         print("[ro-table] output exists; refusing", file=sys.stderr)
+@@ -255,7 +260,7 @@
+         json.dump(T, f, indent=1, allow_nan=False)
+     with open(a.out, "x") as f:
+         f.write(md)
+-    print(f"[ro-table] {a.base} {a.dataset} e{a.epoch:03d} -> {a.out}")
++    print(f"[ro-table] {a.base} s{a.seed} {a.dataset} e{a.epoch:03d} -> {a.out}")
+     return 0
+ 
+ 

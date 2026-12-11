@@ -1,0 +1,41 @@
+{
+ "attempt": "near_rescore_attempt2_20261125",
+ "arm": "VB2",
+ "original_smoke_dir": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/out/VB2_smoke",
+ "original_smoke_files_sha256": {
+  "job_rc.txt": "45f410b57a5b1184af86decf089d8ef304c6ab9ee8ce7cf363fff45f9d15e1e7",
+  "decoder_calls.txt": "1d51d744899e795c992e582a0d0ab845641ead2aa645023c36240d5a1202c938",
+  "jobs.txt": "802d944160a8cf60e9e8daece94b64e7be14277d464057f6cc6133a1ebb28056",
+  "cells.txt": "9833e3986cc46be00d33cd8edc170309d7bc6e70b18c7e5f67360a556a7ce16f",
+  "times.txt": "2774c1ce6a3d2db288d275623e1a15283fd7c5b64e7f4ab47ef4b168cc38d8ee",
+  "td1_flickr_V6fK64apG0PSVB2SMK_s42.log": "e24e559e48fbe82b33dbaa05cfde9fcaaedd0022904b0c5c7848c0c3aa102d1c",
+  "scoring.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "VB2/usage/flickr25k_base_s42.log": "6d2632318933168507297a7f58f81340193ed831f405a028864e5e3fc1ed5bd4",
+  "VB2/usage/flickr25k_base_s42.json": "3993f2e5e9e8057a8e07637f102b2501945c3102744887de11da161ccc8be78f",
+  "VB2/mideval/flickr25k_base_s42.log": "aeb5bb3a914c001d57c576ad3edb2e59760b80ba21b781b8d40a0bda604cbf8c",
+  "VB2/mideval/flickr25k_base_s42.json": "a4237ae18554d13a42708264cf51541235bad60e556dd10ea3ff938e86530c24",
+  "VB2/decoding/flickr25k_base_s42.log": "9d1131eb6f8a4c40271975adbf404358c09e44427bc4315048975a78fea84261",
+  "VB2/decoding/flickr25k_base_s42.json": "dcc36dc31deca76e260e57b10aef1209d83fec8d54eb8b1513d9f03291cf5566",
+  "VB2/near/flickr25k_base_s42.log": "cc10083d3dbcaa5f83bd3d34db68020cf28be186434499e0eff6ae7cfb31f533",
+  "VB2/collision/flickr25k_base_s42.log": "ad0a76df95e8b1db15c280a9484af4e296ff890c99a9538654fb64e5b9903883",
+  "VB2/collision/flickr25k_base_s42.json": "669c71100d8dc6626a11b13ac228f74f913c80fc5141b04f94f61dea765a315e"
+ },
+ "original_status": "run_bb smoke rc 1 (near rc 1; check-smoke not run) -- unchanged",
+ "run_dir": "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSVB2SMK_s42+bs+64+e+60+proj_lr+0.001",
+ "checkpoint_sha256": "7d3b8d5925c6c0fb42e8b64da5514da32322977995601720e0610222bea0d179",
+ "args_sha256": "691735989d9a80fca4ee78ddcb0d540866850d36d342983fd3ad48decaa34a5f",
+ "runtime_sidecar_sha256": "5efaf6bb7ebebb8075119cbfe8d247caf2321d09df0a7ac3a9405dfaaa719daf",
+ "copies_verified": "COPIED_FROM_ORIGINAL_SHA256.txt",
+ "fixed_a3_v2_sha256": "4cc79e60dd3ee00f1f81b9fba6ef7b453a5a7d9efeb674a6a67e333fb0ac783f",
+ "recovery_pins": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/PINS_BB_NEARFIX_20261125.txt",
+ "recovery_pins_sha256": "22e913a1095ecc4fbd58b04a4ea42c9091479d53e3d37878821f3be777415b12",
+ "near_rc": 0,
+ "near_seconds": 36,
+ "near_outputs_sha256": {
+  "VB2/near/flickr25k_base_s42.log": "e538158f51cbd972b9f39dd4f4f3c6080037fc215b44192c896ce98eca8f1477",
+  "VB2/near/flickr25k_base_s42.json": "117181956609cd8209d89a9eefe545d0c81a38206f5e7bc66801079ff5c8af73",
+  "VB2/near/gstrat/flickr25k_base_s42.json": "d1c9f713f5081d5e6a283d72e97d54d5e5a68dbf710823586ffe88c1af768d38"
+ },
+ "check_smoke_rc": 0,
+ "check_smoke_output": "smoke_ok.json in this directory if check_smoke_rc == 0 (written by the unchanged check_bb.py)"
+}

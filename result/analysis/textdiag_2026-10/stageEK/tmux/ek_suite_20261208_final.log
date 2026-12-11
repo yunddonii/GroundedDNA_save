@@ -1,0 +1,6 @@
+TMUX_RUN_START=2026-12-08 18:07:57  SESSION=ek_suite_20261208_final
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageEK/suite_20261208_final/run_suite.sh 
+pytest rc=1
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=680
+TMUX_RUN_END=2026-12-08 18:19:17

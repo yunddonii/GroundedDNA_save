@@ -1,0 +1,66 @@
+{
+ "steps": [
+  {
+   "step": "control",
+   "rc": 0,
+   "seconds": 6,
+   "expect": "rc0",
+   "met": true,
+   "failed_checks": null
+  },
+  {
+   "step": "equiv",
+   "rc": 0,
+   "seconds": 29,
+   "expect": "pass",
+   "met": true,
+   "failed_checks": []
+  },
+  {
+   "step": "neg_cpd",
+   "rc": 1,
+   "seconds": 5,
+   "expect": "identity_refused",
+   "met": true,
+   "failed_checks": [
+    "identity: control_manifest.json present",
+    "identity stage passed (no forward run)"
+   ]
+  },
+  {
+   "step": "neg_vb2",
+   "rc": 1,
+   "seconds": 6,
+   "expect": "identity_refused",
+   "met": true,
+   "failed_checks": [
+    "identity: manifest source = this FZ checkpoint (path, sha, args sha, runtime sidecar sha)",
+    "identity: control keeps a byte copy of the FZ sidecar",
+    "identity: control checkpoint / sidecar = manifest, sidecar names its own file and the FZ source",
+    "identity: args differ only in clip_vision_suffix True->False and the four cache paths pfx10->donor",
+    "identity: control = FZ minus exactly the suffix tensors; every other tensor equal",
+    "identity: FZ suffix tensors equal the verified pretrained blocks 10-11",
+    "identity stage passed (no forward run)"
+   ]
+  },
+  {
+   "step": "restore",
+   "rc": 0,
+   "seconds": 20,
+   "expect": "pass",
+   "met": true,
+   "failed_checks": []
+  },
+  {
+   "step": "neg_fz",
+   "rc": 1,
+   "seconds": 20,
+   "expect": "only:trained suffix differs from the verified pretrained blocks",
+   "met": true,
+   "failed_checks": [
+    "trained suffix differs from the verified pretrained blocks"
+   ]
+  }
+ ],
+ "all_expectations_met": true
+}

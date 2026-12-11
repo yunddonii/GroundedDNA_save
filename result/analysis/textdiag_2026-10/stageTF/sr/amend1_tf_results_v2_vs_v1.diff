@@ -1,0 +1,113 @@
+12a13,20
+> v2 (2026-12-11, before any TF result; PREREGISTRATION_TF_AMEND1.md; supervision TF_design_selection_review_20261211):
+>   - the v1 "P only" sensitivity is relabelled "P admission, P/L tie-break": admissibility from P alone, ties broken exactly as in the
+>     main choice (P, then L within 1e-4, then the sparser); computation unchanged from v1 (parent decision TF_package_supervision_20261211);
+>   - each neighbour gets a status: admissible / not admissible (complete inputs, rule failed) / NOT ESTABLISHED (missing inputs), and
+>     "retained" says which; "retained" never means a local optimum, absence of harm, or worse neighbours;
+>   - the report shows next to each recommendation the per-axis support context (valid queries, chance, coverage, judged-exclusion rate,
+>     queries without a judged gallery) and the A-layer (whole 15-nt DNA) AP trade-offs, and the response curve includes E1.
+>   rule(), admissible() and the main choice are unchanged (v1 kept as v1_preserved/tf_results_v1_67080323.py).
+115,116c123,133
+< def choose(adm, ev_by_end):
+<     """adm = {nb: bool}; ev_by_end = {"P": E, "L": E}. Returns (choice, reason)."""
+---
+> def status(rec_by_end, keep=("R1", "R2", "R3", "R4", "R5"), ends=("P", "L")):
+>     """admissible / NOT ESTABLISHED (some input missing at an endpoint used) / not admissible (inputs complete, rule failed)."""
+>     if admissible(rec_by_end, keep, ends):
+>         return "admissible"
+>     if any(rec_by_end[e]["not_established"] for e in ends):
+>         return "NOT ESTABLISHED"
+>     return "not admissible"
+> 
+> 
+> def choose(adm, ev_by_end, st=None):
+>     """adm = {nb: bool}; ev_by_end = {"P": E, "L": E}; st = {nb: status} for the reason text (v2). Returns (choice, reason)."""
+119c136,137
+<         return "retained", "no admissible neighbour"
+---
+>         detail = ", ".join(f"{nb}: {st[nb]}" for nb in NBS) if st else ""
+>         return "retained", ("no neighbour satisfied the fixed acceptance rule on this round" + (f" ({detail})" if detail else ""))
+129c147
+<     return SPARSER, "tie at P and L within 1e-4 -> sparser"
+---
+>     return SPARSER, "tie at P and L within 1e-4 -> sparser (a declared sparsity preference, not semantic evidence)"
+198a217,225
+>                         # v2: label-side support context (identical for every arm / seed of one dataset and endpoint; checked)
+>                         sup = {**{q: m["coverage"][axis][q] for q in ("coverage", "judged_exclusion_rate_mean", "queries_without_judged_gallery")},
+>                                "valid_queries": m["B"][k]["ap_n"], "chance_ap": m["B"][k]["ap_chance"],
+>                                "A_valid_queries": m["A"][axis]["ap_n"], "A_chance_ap": m["A"][axis]["ap_chance"],
+>                                "share_pairs": (pc.get("counts") or {}).get("sh"), "unrelated_judged_pairs": (pc.get("counts") or {}).get("un")}
+>                         if "support" not in a:
+>                             a["support"], a["support_consistent"] = sup, True
+>                         elif sup != a["support"]:
+>                             a["support_consistent"] = False
+281c308,309
+<         ch, why = choose(adm, ev[ds])
+---
+>         st = {nb: status(recs[nb]) for nb in NBS}
+>         ch, why = choose(adm, ev[ds], st=st)
+287,288c315,317
+<         sens["P only"] = {"admissible": a3, "choice": choose(a3, ev[ds])[0]}
+<         res[ds] = {"rule": recs, "admissible": adm, "choice": ch, "why": ch and why, "sensitivity": sens,
+---
+>         # v2: same computation as v1, relabelled (admissibility at P only; tie-break P, then L, then the sparser, as in the main choice)
+>         sens["P admission, P/L tie-break"] = {"admissible": a3, "choice": choose(a3, ev[ds])[0]}
+>         res[ds] = {"rule": recs, "admissible": adm, "status": st, "choice": ch, "why": ch and why, "sensitivity": sens,
+307,309c336,347
+<     w("Pre-registered rule R1–R5 (PREREGISTRATION_TF.md §3) per dataset, neighbour and endpoint; admissible = R1–R5 at P AND at L. Selection "
+<       "uses validation labels (SR v2.2, validation query vs opt_train gallery); n = 3 seeds; bootstrap marks uncorrected; pair statistics "
+<       "without intervals. 'Best tested window' = on a one-dimensional .05 line only; no adoption.")
+---
+>     w("Pre-registered rule R1–R5 (PREREGISTRATION_TF.md §3, AMEND1) per dataset, neighbour and endpoint; admissible = R1–R5 at P AND at L. "
+>       "Selection uses validation labels (SR v2.2, validation query vs opt_train gallery); n = 3 seeds; P and L are two endpoints of the same "
+>       "runs, not independent replications; bootstrap marks uncorrected; pair statistics are point values without intervals. No adoption.")
+>     w("")
+>     w("How to read the choice: a chosen neighbour is rule-preferred among the tested windows (one .05 step on a one-dimensional line, the "
+>       "denser upper end clipped at .99), not an optimized or certified optimum. 'retained' means no neighbour satisfied the fixed acceptance "
+>       "rule on this round; it does not show a local optimum, absence of harm, or that the neighbours are worse. 'not admissible' = inputs "
+>       "complete, rule failed; 'NOT ESTABLISHED' = some input missing.")
+>     w("")
+>     w("Known rule limits: R1 is own-slot AP minus the mean of the other three local slots (not superiority over every slot, not improvement "
+>       "vs BU0); R2 is an uncorrected bootstrap sign count, not formal non-inferiority; R3 is the conjunction precision down AND U1 up; R5 can be "
+>       "met by one own axis while another metric trades off; E1 and the A-layer AP are not selection gates and are shown below.")
+314a353,359
+>         w("Neighbour status: " + "; ".join(f"{nb} {d['status'][nb]}" for nb in NBS) + ".")
+>         w("")
+>         word = ("retained" if d["choice"] == "retained" else "preferred")
+>         cand = ("the proposed window (BU0)" if d["choice"] == "retained" else f"{d['choice']} {tuple(win[d['choice']][ds])}")
+>         w(f"Claim form: among the predeclared nearby windows, {cand} was {word} under the fixed conservative R1–R5 validation rule, with the "
+>           "per-axis trade-offs below. This is a local tested-setting comparison, not proof of an optimum or of test-set generalization.")
+>         w("")
+324c369,386
+<         w("Sensitivity (reported, not used): " + "; ".join(f"{k} -> {v['choice']}" for k, v in d["sensitivity"].items()))
+---
+>         w("Sensitivity (reported, not used): " + "; ".join(f"{k} -> {v['choice']}" for k, v in d["sensitivity"].items())
+>           + " ('P admission, P/L tie-break' = admissibility from P alone; ties broken as in the main choice: P, then L, then the sparser).")
+>         w("")
+>         w("Support context next to this recommendation (labels only; identical for every arm and seed of one endpoint) and the A-layer "
+>           "(whole 15-nt DNA ranking) own-axis AP trade-offs (mean over seeds; marks = paired query bootstrap vs BU0 per seed):")
+>         w("")
+>         w("| end | axis (slot) | valid queries B / A | chance AP | coverage | judged-exclusion rate | queries w/o judged gallery | share pairs | "
+>           "unrelated judged pairs | A-layer AP BU0 / S / D | A marks S / D |")
+>         w("|---|---|---|---|---|---|---|---|---|---|---|")
+>         for end in ("P", "L"):
+>             for axis, a in out["evidence"][ds][end]["axes"].items():
+>                 sp = a.get("support") or {}
+>                 flag = "" if a.get("support_consistent", True) else " (DIFFERS across arms/seeds)"
+>                 atri = " / ".join(f4(mean(a[f"A_ap_{arm}"])) for arm in ("BU0",) + NBS)
+>                 w(f"| {end} | {axis} (slot{a['own_slot']}) | {sp.get('valid_queries')} / {sp.get('A_valid_queries')} | {f4(sp.get('chance_ap'))} | "
+>                   f"{f4(sp.get('coverage'))} | {f4(sp.get('judged_exclusion_rate_mean'))} | {sp.get('queries_without_judged_gallery')} | "
+>                   f"{sp.get('share_pairs')} | {sp.get('unrelated_judged_pairs')}{flag} | {atri} | "
+>                   f"{''.join(x or '?' for x in a['A_ap_marks_BU0TFS'])} / {''.join(x or '?' for x in a['A_ap_marks_BU0TFD'])} |")
+347c409,410
+<     w("## Response curve (descriptive; TW = stored stage TW, one further step sparser): mean own AP / own−other / precision / U1; val mean effective k")
+---
+>     w("## Response curve (descriptive; TW = stored stage TW, one further step sparser): mean own AP / own−other / precision / E1 / U1; "
+>       "val mean effective k")
+359,360c422,424
+<                 cell = lambda arm: f"{f4(mean(a[f'own_ap_{arm}']))} / {s4(mean(a[f'own_minus_other_{arm}']))} / {f4(mean(a[f'precision_{arm}']))} / {f4(mean(a[f'U1_{arm}']))}"
+<                 w(f"| {ds} | {end} | {axis} | {f4(t['own_ap'])} / {s4(t['own_minus_other'])} / {f4(t['precision'])} / {f4(t['U1'])} | "
+---
+>                 cell = lambda arm: (f"{f4(mean(a[f'own_ap_{arm}']))} / {s4(mean(a[f'own_minus_other_{arm}']))} / {f4(mean(a[f'precision_{arm}']))} / "
+>                                     f"{f4(mean(a[f'E1_{arm}']))} / {f4(mean(a[f'U1_{arm}']))}")
+>                 w(f"| {ds} | {end} | {axis} | {f4(t['own_ap'])} / {s4(t['own_minus_other'])} / {f4(t['precision'])} / {f4(t['E1'])} / {f4(t['U1'])} | "

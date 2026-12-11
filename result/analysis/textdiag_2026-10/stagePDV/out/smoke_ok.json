@@ -1,0 +1,29 @@
+{
+ "pass": true,
+ "input_check": {
+  "V1: exactly 2 forwards on the first train batch": true,
+  "V1: forward 1 tokens and global == clean": true,
+  "V1: forward 1 != aug0": true,
+  "V1: forward 1 != aug1": true,
+  "V1: forward 2 tokens and global == aug1": true,
+  "V1: forward 2 != clean and != aug0": true,
+  "V1: clean differs from aug0 in >= 1 row, tokens and global": true,
+  "V1: every train batch has exactly 2 forwards": true,
+  "V1: train batches 140, train forwards 280": true,
+  "V1: probe left the RNG states unchanged": true,
+  "V1: EMA forward counter +1 per forward on the first batch": true,
+  "control: exactly 2 forwards on the first train batch": true,
+  "control: forward 1 tokens and global == aug0": true,
+  "control: forward 1 != clean": true,
+  "control: forward 1 != aug1": true,
+  "control: forward 2 tokens and global == aug1": true,
+  "control: forward 2 != clean and != aug0": true,
+  "control: clean differs from aug0 in >= 1 row, tokens and global": true,
+  "control: every train batch has exactly 2 forwards": true,
+  "control: train batches 140, train forwards 280": true,
+  "control: probe left the RNG states unchanged": true,
+  "control: EMA forward counter +1 per forward on the first batch": true,
+  "same first-batch input fingerprints in V1 and control (no row IDs: fingerprint consistency only)": true,
+  "same eval forward count": true
+ }
+}

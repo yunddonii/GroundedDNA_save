@@ -1,0 +1,24 @@
+PASS  control  arm  failed=[] err=None
+PASS  control  replay  failed=[] err=None
+DETECTED  arm  new flag off in the arm  want='routing_adaptive_topp_full_range = True' failed=['routing_adaptive_topp_full_range = True'] err=None
+DETECTED  replay  new flag on in the replay  want='routing_adaptive_topp_full_range = False' failed=['routing_adaptive_topp_full_range = False'] err=None
+DETECTED  arm  top-p mask off in the arm  want='shared keys equal' failed=["shared keys equal except paths / date / tag / stop (and the arm's allowed change)"] err=None
+DETECTED  arm  routing_adaptive_topp False  want='routing_adaptive_topp True in run' failed=["shared keys equal except paths / date / tag / stop (and the arm's allowed change)", 'routing_adaptive_topp True in run and reference'] err=None
+DETECTED  arm  window changed (tau_max)  want='shared keys equal' failed=["shared keys equal except paths / date / tag / stop (and the arm's allowed change)"] err=None
+DETECTED  arm  entropy signal on  want='shared keys equal' failed=["shared keys equal except paths / date / tag / stop (and the arm's allowed change)"] err=None
+DETECTED  arm  TK mask key on  want='routing_entropy_adaptive_topk = False' failed=['routing_entropy_adaptive_topk = False'] err=None
+DETECTED  arm  a shared key changed (lambda_quant)  want='shared keys equal' failed=["shared keys equal except paths / date / tag / stop (and the arm's allowed change)"] err=None
+DETECTED  arm  a new key missing  want='key set = BU0 keys' failed=['key set = BU0 keys + exactly the new keys', 'dna_entropy_weight = 1.0'] err=None
+DETECTED  arm  an EK key off-default  want='text_code_kl_geometry = cosine' failed=['text_code_kl_geometry = cosine'] err=None
+DETECTED  arm  plan distill target premask  want='plan_distill_target postmask' failed=["shared keys equal except paths / date / tag / stop (and the arm's allowed change)", 'router_type sinkhorn and plan_distill_target postmask (as BU0)'] err=None
+DETECTED  arm  stop changed  want='stop_after_epoch = 1' failed=['stop_after_epoch = 1'] err=None
+DETECTED  arm  a log row missing  want='rows = epochs' failed=['rows = epochs 0..1 in order'] err=None
+DETECTED  arm  a non-finite train value  want='every train_* value finite' failed=['every train_* value finite in every row'] err=None
+DETECTED  arm  epoch-0 train effective k equal to BU0's  want='differs from BU0's' failed=["mechanism: epoch-0 train_routing_mean_effective_k differs from BU0's"] err=None
+DETECTED  arm  epoch-0 train effective k above 4  want='epoch-0 train_routing_mean_effective_k finite and within' failed=['mechanism: epoch-0 train_routing_mean_effective_k finite and within [1, 4]', "mechanism: epoch-0 train_routing_mean_effective_k differs from BU0's"] err=None
+DETECTED  arm  val effective k non-finite in row 1  want='val_routing_mean_effective_k finite' failed=['mechanism: val_routing_mean_effective_k finite and within [1, 4] in every row'] err=None
+DETECTED  arm  val all-slots fraction above 1 in row 1  want='val_routing_fraction_all_slots finite and within [0, 1]' failed=['mechanism: val_routing_fraction_all_slots finite and within [0, 1] in every row'] err=None
+DETECTED  arm  train all-slots fraction negative in row 0  want='train_routing_fraction_all_slots finite and within [0, 1]' failed=['mechanism: train_routing_fraction_all_slots finite and within [0, 1] in every row'] err=None
+DETECTED  arm  all-slots columns dropped from the arm log  want='header = BU0 header + train_ / val_routing_fraction_all_slots' failed=['header = BU0 header + train_ / val_routing_fraction_all_slots', 'mechanism: train_routing_fraction_all_slots finite and within [0, 1] in every row', 'mechanism: val_routing_fraction_all_slots finite and within [0, 1] in every row'] err=None
+DETECTED  replay  an all-slots column in the replay log  want='header = BU0 header' failed=['header = BU0 header'] err=None
+controls pass: True; mutants detected on the declared item 21/21

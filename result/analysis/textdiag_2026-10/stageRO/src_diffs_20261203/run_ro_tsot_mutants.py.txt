@@ -1,0 +1,119 @@
+"""(2026-12-03, stageRO) paired must-fail mutants for the RO / TSOT implementation. Each mutant is applied to its OWN scratch copy of
+the edited snapshot (the snapshot itself is never mutated); the paired tests (declared before the run) must FAIL on the mutant copy
+(pytest rc 1, each declared node reported FAILED, no collection error) and PASS on an unmutated scratch copy (positive control).
+Usage: GDNA_NUM_SEMANTIC_PARTS=5 python run_ro_tsot_mutants.py SNAPSHOT SCRATCH OUT.json"""
+import datetime
+import hashlib
+import json
+import os
+import py_compile
+import shutil
+import subprocess
+import sys
+
+SNAP, SCR, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+PY = sys.executable
+T = "tests/test_ro_tsot.py::"
+MUTANTS = [
+    ("M1_ro_forward_slot0_maps", "RO forward: every slot uses slot 0's W_c", "model_siglip2.py",
+     'c = torch.einsum("lrd,bld->blr", self.w_c, u)', 'c = torch.einsum("rd,bld->blr", self.w_c[0], u)',
+     [T + "test_ro_forward_formula_and_slot_ownership"]),
+    ("M2_ro_init_draw_before_queries", "RO init: a draw from the student generator before the queries", "model_siglip2.py",
+     "        g = torch.Generator().manual_seed(20261013)\n",
+     "        g = torch.Generator().manual_seed(20261013)\n        if readout != \"shared\":\n            torch.randn(dim, int(rank), generator=g)\n",
+     [T + "test_ro_init_orthonormal_identical_initial_readouts_same_queries_no_global_rng"]),
+    ("M3_ro_ckpt_guard_off", "RO checkpoint: the readout-mismatch guard disabled", "model_siglip2.py",
+     "        if held_other or lacks_own:\n", "        if False:\n",
+     [T + "test_ro_checkpoint_round_trip_and_mode_mismatch_raises"]),
+    ("M4_ro_validator_no_anchor_check", "RO validator: per_slot_lowrank accepted without --free_router anchors", "train_siglip2.py",
+     '        if mode != "anchors":\n            problems.append("--free_router_readout per_slot_lowrank requires',
+     '        if False:\n            problems.append("--free_router_readout per_slot_lowrank requires',
+     [T + "test_ro_validator_refuses"]),
+    ("M5_tsot_teacher_off", "TSOT: the caption-routed call keeps the base kwargs (flag inert)", "model_siglip2.py",
+     '        elif _tsot_gamma is not None and routing_mode == "text":\n', "        elif False:\n",
+     [T + "test_tsot_kwargs_per_call",
+      T + "test_tsot_caption_routed_plan_is_the_sparse_plan_and_caption_free_plans_are_the_base_plans",
+      T + "test_tsot_postmask_distillation_target_is_the_sparse_plan"]),
+    ("M6_tsot_every_call", "TSOT: gamma (and no top-p) on every call, caption-free included", "model_siglip2.py",
+     '        elif _tsot_gamma is not None and routing_mode == "text":\n', "        elif _tsot_gamma is not None:\n",
+     [T + "test_tsot_kwargs_per_call",
+      T + "test_tsot_caption_routed_plan_is_the_sparse_plan_and_caption_free_plans_are_the_base_plans"]),
+    ("M7_tsot_validator_allows_sot_everywhere", "TSOT validator: --no_routing_adaptive_topp accepted with teacher-only",
+     "train_siglip2.py",
+     '            if bool(getattr(args, "no_routing_adaptive_topp", False)):\n                sot.append("--routing_sparse_ot_teacher_only with',
+     '            if False:\n                sot.append("--routing_sparse_ot_teacher_only with',
+     [T + "test_tsot_validator_refuses"]),
+    ("M8_default_teacher_drops_topp", "default flags: the caption-routed call drops the top-p kwargs without the flag",
+     "model_siglip2.py",
+     '        elif _tsot_gamma is not None and routing_mode == "text":\n', '        elif routing_mode == "text":\n',
+     [T + "test_default_flags_are_bit_identical_to_the_unmodified_snapshot"]),
+]
+
+
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def copy_tree(dst):
+    shutil.copytree(SNAP, dst, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+
+
+def run(tree, nodes, tag):
+    bt = os.path.join(SCR, "bt_" + tag)
+    shutil.rmtree(bt, ignore_errors=True)
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", CUDA_VISIBLE_DEVICES="")
+    r = subprocess.run([PY, "-m", "pytest", "-q", "-rf", "-p", "no:cacheprovider", f"--basetemp={bt}", *nodes],
+                       cwd=tree, env=env, capture_output=True, text=True, timeout=1800)
+    shutil.rmtree(bt, ignore_errors=True)
+    lines = r.stdout.splitlines()
+    failed = sorted({ln.split(" ")[1].split("[")[0] for ln in lines if ln.startswith("FAILED ")})
+    summary = lines[-1] if lines else ""
+    return r.returncode, failed, summary, r.stdout[-3000:] + r.stderr[-2000:]
+
+
+def main():
+    assert os.environ.get("GDNA_NUM_SEMANTIC_PARTS") == "5"
+    assert shutil.disk_usage(os.path.dirname(SCR)).free > 5 * 2 ** 30, "less than 5 GiB free"
+    os.makedirs(SCR, exist_ok=False)
+    rec = {"started": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "snapshot": SNAP, "mutants": []}
+    ctrl = os.path.join(SCR, "control")
+    copy_tree(ctrl)
+    all_nodes = sorted({n for m in MUTANTS for n in m[5]})
+    rc, failed, summ, tail = run(ctrl, all_nodes, "control")
+    rec["control"] = {"rc": rc, "failed": failed, "summary": summ, "pass": rc == 0 and not failed}
+    print("control:", summ)
+    assert rc == 0, tail
+    for mid, what, rel, old, new, nodes in MUTANTS:
+        d = os.path.join(SCR, mid)
+        copy_tree(d)
+        p = os.path.join(d, rel)
+        s = open(p).read()
+        n_occ = s.count(old)
+        e = {"id": mid, "what": what, "file": rel, "occurrences": n_occ, "expected_failing": nodes}
+        if n_occ != 1:
+            e.update(detected=False, error="anchor not found exactly once")
+            rec["mutants"].append(e); print(mid, "ANCHOR", n_occ); continue
+        h0 = sha(p)
+        open(p, "w").write(s.replace(old, new))
+        e["sha_before"], e["sha_after"] = h0, sha(p)
+        py_compile.compile(p, cfile=os.path.join(SCR, "pyc_" + mid), doraise=True)
+        rc, failed, summ, tail = run(d, nodes, mid)
+        exp = sorted({n.split("[")[0] for n in nodes})
+        e.update(rc=rc, failed=failed, summary=summ,
+                 detected=(rc == 1 and "error" not in summ and all(x in failed for x in exp)))
+        if not e["detected"]:
+            e["tail"] = tail
+        rec["mutants"].append(e)
+        print(mid, "DETECTED" if e["detected"] else "NOT DETECTED", "|", summ)
+        shutil.rmtree(d)
+    shutil.rmtree(ctrl)
+    rec["finished"] = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    rec["all_detected"] = all(m["detected"] for m in rec["mutants"]) and rec["control"]["pass"]
+    with open(OUT, "x") as f:
+        json.dump(rec, f, indent=1)
+    print("ALL DETECTED" if rec["all_detected"] else "SOME NOT DETECTED")
+    return 0 if rec["all_detected"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

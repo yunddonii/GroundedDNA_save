@@ -1,0 +1,41 @@
+--- v1_preserved/run_tf_pre_amend2_c25f0e8e.sh	2026-12-11 17:52:37.710137560 +0900
++++ run_tf.sh	2026-12-11 19:52:57.855972441 +0900
+@@ -6,7 +6,10 @@
+ #                                             PINS_TF re-pins every stage-TW pinned path.)
+ #   run_tf.sh cells "G0 G1 G2 G3 G4 G5"      arms BU0TFS (G0-G2 = seeds 42 / 43 / 44) and BU0TFD (G3-G5 = seeds 42 / 43 / 44); each GPU
+ #                                             runs its (arm, seed) COCO (7200 s) -> NUS (7200 s) -> Flickr (3600 s); kill-after 60; a
+-#                                             queue stops at its own first failure. Needs out/smoke/SMOKE_OK.json (pass, same PIN sha).
++#                                             queue stops at its own first failure. AMEND2 (2026-12-11): needs the re-admission gate
++#                                             out/smoke_recheck_v2/SMOKE_OK_v2.json (smoke_recheck_v2.sh), identity-checked below; the
++#                                             original out/smoke/SMOKE_OK.json was never written (smoke check FAIL, rc 31) and is not read.
++#                                             Pre-AMEND2 runner: v1_preserved/run_tf_pre_amend2_c25f0e8e.sh.
+ #                                             Then (only if 18/18 rc 0) check_tf.py cells -> size caps -> PIN verify -> CELLS_OK.json ->
+ #                                             table_tf.py once.
+ # Preflight before any dispatch: output dir absent; PINS_TF.txt verified; gen_tf.py --check; no run dir for any tag (main and worktree
+@@ -71,8 +74,24 @@
+ PIN_SHA=$(sha256sum $PINS | cut -c1-64) || exit 3
+ pins || exit 3
+ if [ "$MODE" = cells ]; then
+-  timeout 120 $PY -I -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['pass'] is True and d['pins_sha256'] == sys.argv[2]" $L/out/smoke/SMOKE_OK.json "$PIN_SHA" \
+-    || { echo "[tf] no passing SMOKE_OK.json for this PIN file"; exit 8; }
++  timeout 120 $PY -I - "$L" "$PIN_SHA" <<'GATEEOF' || { echo "[tf] no valid SMOKE_OK_v2.json for this PIN file"; exit 8; }
++import hashlib, json, os, sys
++L, pin = sys.argv[1], sys.argv[2]
++sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
++g = json.load(open(os.path.join(L, "out", "smoke_recheck_v2", "SMOKE_OK_v2.json")))
++FF = "td1_flickr_V6fK64apG0PS"
++assert g["version"] == "tf_smoke_ok_v2" and g["pass"] is True, "version / pass"
++assert g["new_pins_sha256"] == pin, "gate PIN != current PINS_TF"
++assert g["original_pins_sha256"] == "2ab7e6226f734e1f8010e5134d1cc75d3b7e95de3285bf04d3800de651cd5645", "original PIN"
++assert g["original_pins_sha256"] == sha(os.path.join(L, "out", "smoke", "PINS_at_start.txt")), "original PIN copy"
++assert g["checker_sha256"] == sha(os.path.join(L, "check_tf.py")), "checker changed since the recheck"
++assert g["recheck_check_sha256"] == sha(os.path.join(L, "out", "smoke_recheck_v2", "smoke_check.json")), "recheck JSON"
++assert g["original_fail_check_sha256"] == sha(os.path.join(L, "out", "smoke", "smoke_check.json")), "original FAIL JSON"
++assert g["original_cells_txt_sha256"] == sha(os.path.join(L, "out", "smoke", "cells.txt")), "original cells.txt"
++assert g["tags"] == [FF + "BU0TFS_smoke1_s42", FF + "BU0TFD_smoke1_s42"], "tags"
++assert json.load(open(os.path.join(L, "out", "smoke_recheck_v2", "smoke_check.json")))["pass"] is True, "recheck pass"
++print("[tf] SMOKE_OK_v2 admitted")
++GATEEOF
+ fi
+ ( cd $L && timeout --kill-after=30 600 $PY -B -I gen_tf.py --check > /dev/null ) || { echo "[tf] construction check failed"; exit 5; }
+ nodir "${TAGS[@]}" || exit 4

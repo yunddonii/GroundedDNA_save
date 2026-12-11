@@ -1,0 +1,7 @@
+TMUX_RUN_START=2026-11-30 05:53:52  SESSION=t2score_pins_20261130
+TMUX_RUN_CMD=timeout --kill-after=60 3600 env OMP_NUM_THREADS=8 PYTHONDONTWRITEBYTECODE=1 /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/make_t2score_pins.py 
+[t2score-pins] 666 entries (68 sources, 566 data, 32 own, + JSON); sources changed since PINS_TCRTSR (all in the applied set): ['/home/yschoi/gdna_textdiag/config.py', '/home/yschoi/gdna_textdiag/model_siglip2.py', '/home/yschoi/gdna_textdiag/train_siglip2.py']
+[t2score-pins] PINS_T2SCORE.txt 26da4a29c403b5a48fc9ecd4ff649ce3649bda669b390d97993c973675360661  PINS_T2SCORE.json f89d11c0326d75c05a6bd171f9046d9e71059de6ea402b3abc051c2ed89c38e9
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=8
+TMUX_RUN_END=2026-11-30 05:54:00

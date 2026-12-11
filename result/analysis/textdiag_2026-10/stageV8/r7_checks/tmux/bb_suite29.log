@@ -1,0 +1,7 @@
+TMUX_RUN_START=2026-11-25 06:08:39  SESSION=bb_suite29
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/run_suite29.sh 
+suite rc=2 1 error in 8.21s new_vs_known=0 new_vs_suite28=0 source_unchanged_rc=0
+run_suite29 rc=1 (finished; new failures listed for attribution)
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=10
+TMUX_RUN_END=2026-11-25 06:08:49

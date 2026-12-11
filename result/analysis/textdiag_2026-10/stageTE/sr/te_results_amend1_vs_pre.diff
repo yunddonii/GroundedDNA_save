@@ -1,0 +1,14 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/sr/v1_preserved/te_results_pre_amend1_0120d8d5.py	2026-12-12 00:07:13.845252747 +0900
++++ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/sr/te_results.py	2026-12-12 00:33:43.260427123 +0900
+@@ -377,8 +377,9 @@
+       "neighbours per dataset, multiplicity not corrected. No adoption.")
+     w("")
+     w("How to read the choice: a chosen neighbour is rule-preferred among the tested windows (single-end .05 steps; the COCO / Flickr b-up end "
+-      "clipped at .99), not an optimized or certified optimum. 'retained' means no neighbour satisfied the fixed acceptance rule on this round; "
+-      "it does not show a local optimum, absence of harm, or that the neighbours are worse. 'not admissible' = inputs complete, rule failed; "
++      "clipped at .99), not an optimized or certified optimum. 'retained' means no alternative window was selected; read each neighbour's "
++      "status and the 'why' text (the reason can be that no neighbour was admissible, or that a tie-break input was missing). "
++      "It does not show a local optimum, absence of harm, or that the neighbours are worse. 'not admissible' = inputs complete, rule failed; "
+       "'NOT ESTABLISHED' = some input missing.")
+     w("")
+     w("Known rule limits: R1 is own-slot AP minus the mean of the other three local slots (not superiority over every slot, not improvement "

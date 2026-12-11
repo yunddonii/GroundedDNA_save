@@ -1,0 +1,16 @@
+[PASS] E has no gradient 
+[PASS] Q Q^T = I at init 
+[PASS] Q Q^T = I after 50 Adam steps 
+[PASS] pairwise L2 distances invariant max |diff| 8.88e-16
+[PASS] codeword cosines = caption-centroid cosines 
+[PASS] codebook moved (rotation learned) 
+[PASS] equal norms: L2-nearest == cosine-max 
+[PASS] free b keeps L2 shape max |diff| 1.55e-15
+[PASS] free b changes cosine geometry (expected True) max |dcos| 1.168, mean off-diag cos 1.000
+[PASS] VQ codebook term: Q grad non-zero, token grad zero (|dQ| 2.59e-04, |dz| 0.00e+00)
+[PASS] VQ commitment: Q grad zero, token grad non-zero (|dQ| 0.00e+00, |dz| 6.92e-04)
+[PASS] cosine KL (normalize(C)): Q grad non-zero, token grad non-zero (|dQ| 2.90e-03, |dz| 1.34e-04)
+[PASS] STE DNA path: Q grad zero, token grad non-zero (|dQ| 0.00e+00, |dz| 8.60e-05)
+[PASS] cosine KL invariant to s 
+
+ALL PASS

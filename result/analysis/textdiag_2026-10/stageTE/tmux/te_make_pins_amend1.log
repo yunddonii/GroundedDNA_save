@@ -1,0 +1,6 @@
+TMUX_RUN_START=2026-12-12 00:35:42  SESSION=te_make_pins_amend1
+TMUX_RUN_CMD=bash -c timeout\ --kill-after=30\ 1800\ bash\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/make_pins_te.sh 
+[pins] wrote /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/PINS_TE.txt: 972 paths (893 from PINS_TF, 79 added of which 0 already in PINS_TF), sha256 2a07044f2c0f20e4d2a64ff9a7a963573b12295e07d4e3d084aab04f742ba642
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=94
+TMUX_RUN_END=2026-12-12 00:37:16

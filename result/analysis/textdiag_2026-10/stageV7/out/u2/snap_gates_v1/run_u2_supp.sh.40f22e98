@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Stage V7 U2 semantic supplement (2026-11-13; PREREGISTRATION_U2_SUPP.md). CPU only. Exits with the failing status; one pass.
+#   run_u2_supp.sh smoke <outdir>   near_supp on CURRENT COCO s42 and dec_supp on CURRENT Flickr s42 into <outdir> (positive controls against
+#                                   stored readings: stageRA/rcd/out/curnear, stageV6/fixed_sgp_lr05/out/hs0/B0/decoding)
+#   run_u2_supp.sh full             after the v2 chain: near_supp + dec_supp for CURRENT 42-44 x 3 datasets and U2T / U2TP s42 -> out_v2/<arm>/
+#                                   {near_supp,dec_supp}/ -> summarize_u2_supp.py (U2_VERSION=v2)
+set -u
+TD=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10; cd $TD || exit 90
+PYB=/home/yschoi/.conda/envs/dna_hashing/bin; PY=$PYB/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stageV7
+RR=/data/yschoi/gdna_fixedh_route/u2v2/result; OV=$O/out_v2
+ENVR="env -u PYTHONPATH -u POSTBIO_DUMP OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= GDNA_NUM_SEMANTIC_PARTS=5"
+tagof() { case $1 in coco) echo td1_coco_V6c1fK64apG0PSLT10W15$2_N44_s$3;; nus) echo td1_nus_V6fK64apG0PS$2_N9_s$3;; flickr25k) echo td1_flickr_V6fK64apG0PS$2_N9_s$3;; esac; }
+ep() { case $1 in coco) echo e044;; *) echo e009;; esac; }
+grp() { case $1 in coco) echo coco_T10W15;; nus) echo nus_base;; flickr25k) echo flickr25k_base;; esac; }
+rdir() { local M; mapfile -t M < <(ls -d $RR/*_$1+bs+64+e+60+proj_lr+0.001 $R/*_$1+bs+64+e+60+proj_lr+0.001 2>/dev/null); [ ${#M[@]} -eq 1 ] || { echo "rdir $1: ${#M[@]} dirs" >&2; return 1; }; echo "${M[0]}"; }
+cfg() { case $1 in coco) REF=$C/mscoco_clip_tokens_s1_v6c1f; CAPF=captions_axes_v6r3a.jsonl; AXES=v6o; FIELD=C_other_object; EXTRA="";;
+  nus) REF=$C/nuswide_clip_tokens_s1_v6f; CAPF=captions_axes_v6r1.jsonl; AXES=v6c; FIELD=C_condition; EXTRA="";;
+  flickr25k) REF=$C/flickr25k_clip_tokens_s1_v6f; CAPF=captions_axes_v6r1.jsonl; AXES=v6c; FIELD=C_condition; EXTRA="--extra_rows_from_caption_file";; esac; }
+# supp <ds> <kind: near_supp | dec_supp> <arm> <seed> <outroot>   (same scorer arguments as run_u2.sh / run_u2v2.sh score())
+supp() { local ds=$1 k=$2 arm=$3 s=$4 root=$5 n d o a; n=$(grp $ds)_s$s; a=${arm}v2; [ "$arm" = CURRENT ] && a=""
+  d=$(rdir $(tagof $ds "$a" $s)) || return 1; d=$d/epoch_ckpt/$(ep $ds); cfg $ds; o=$root/$arm/$k; mkdir -p $o
+  [ -d "$d" ] || { echo "no checkpoint dir $d"; return 1; }; [ -s $o/$n.json ] && { echo "refusing to reuse $o/$n.json"; return 1; }
+  case $k in
+    near_supp) mkdir -p $o/gstrat; timeout 3600 nice -n 10 $ENVR $PY $O/near_supp.py --dist_out $o/$n.json -- --axes $AXES --boot 200 --oracle_mix 0.0 1.0 --caption_file $REF/$CAPF --reference_text_cache $REF $EXTRA --result_dir $d --out $o/gstrat/$n.json > $o/$n.log 2>&1;;
+    dec_supp) timeout 3600 nice -n 10 env PYTHONHASHSEED=0 $ENVR $PY $O/dec_supp.py --supp_out $o/$n.json -- --mode BIOG -- stagePD/codon_word_decoding.py --slot2_field $FIELD --slot3_field C_action --result_dir "$d" --caption_file $REF/$CAPF --out "$o/$n.scorer.json" > $o/$n.log 2>&1;;
+  esac; }
+export -f tagof ep grp rdir cfg supp; export PY R RR C O OV ENVR TD
+case ${1:-} in
+smoke)
+  root=${2:?outdir}; mkdir -p $root
+  ( supp coco near_supp CURRENT 42 $root ) & p1=$!; ( supp flickr25k dec_supp CURRENT 42 $root ) & p2=$!
+  wait $p1; r1=$?; wait $p2; r2=$?; echo "smoke near_supp rc=$r1 dec_supp rc=$r2"
+  $PY - "$root" <<'EOF'
+import json, sys
+root = sys.argv[1]; TD = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10"
+a = json.load(open(f"{root}/CURRENT/near_supp/coco_T10W15_s42.json")); b = json.load(open(f"{TD}/stageRA/rcd/out/curnear/coco_T10W15_s42.json"))
+same = all(a["per_axis"][ax]["all_pairs"][k] == b["per_axis"][ax]["all_pairs"][k] for ax in b["per_axis"] for k in ("pairs", "share_pairs"))
+same &= all(a["per_axis"][ax]["all_pairs"]["by_distance"][d]["n"] == b["per_axis"][ax]["all_pairs"]["by_distance"][d]["n"] and
+            a["per_axis"][ax]["all_pairs"]["by_distance"][d]["share"] == b["per_axis"][ax]["all_pairs"]["by_distance"][d]["share"] for ax in b["per_axis"] for d in b["per_axis"][ax]["all_pairs"]["by_distance"])
+print("[near_supp] all_pairs = stored curnear:", same, {ax: v for ax, v in a["supplement_S1"]["per_axis"].items()})
+x = json.load(open(f"{root}/CURRENT/dec_supp/flickr25k_base_s42.scorer.json")); y = json.load(open(f"{TD}/stageV6/fixed_sgp_lr05/out/hs0/B0/decoding/flickr25k_base_s42.json"))
+same2 = all(abs(x[l][k][i][j] - y[l][k][i][j]) <= 1e-9 for l in ("codon", "codeword") for k in ("D_slot_by_axis", "coverage") for i in range(4) for j in range(4))
+s = json.load(open(f"{root}/CURRENT/dec_supp/flickr25k_base_s42.json"))
+print("[dec_supp] scorer output = stored hash-0 decoding:", same2, "calls", s["decode_calls"], [a["by_theta"]["0.5"] for a in s["per_axis"]])
+sys.exit(0 if same and same2 else 1)
+EOF
+  rc=$?; [ $r1 -eq 0 ] && [ $r2 -eq 0 ] && [ $rc -eq 0 ]; rc=$?; echo "run_u2_supp smoke rc=$rc"; exit $rc;;
+full)
+  ( cd $O && sha256sum -c --quiet PINS_U2_SUPP.txt ) || { echo "supp pins broken"; exit 1; }
+  J=$OV/u2/jobs_supp.txt; : > $J
+  for s in 42 43 44; do for ds in coco nus flickr25k; do for k in near_supp dec_supp; do echo "$ds $k CURRENT $s $OV" >> $J; done; done; done
+  for arm in U2T U2TP; do for ds in coco nus flickr25k; do for k in near_supp dec_supp; do echo "$ds $k $arm 42 $OV" >> $J; done; done; done
+  xargs -P 8 -L 1 bash -c 'supp "$0" "$1" "$2" "$3" "$4"' < $J > $OV/u2/supp_scoring.log 2>&1; rc=$?
+  n=$(ls $OV/*/near_supp/*.json $OV/*/dec_supp/*_s4?.json 2>/dev/null | grep -vc scorer); echo "supp outputs: $n of 30"; [ "$n" -eq 30 ] || rc=1
+  if [ $rc -eq 0 ]; then U2_VERSION=v2 env -u PYTHONPATH $PY $O/summarize_u2_supp.py || rc=1; fi
+  echo "run_u2_supp full rc=$rc $(date '+%F %T')"; exit $rc;;
+*) echo "usage: run_u2_supp.sh smoke <outdir> | full"; exit 2;;
+esac

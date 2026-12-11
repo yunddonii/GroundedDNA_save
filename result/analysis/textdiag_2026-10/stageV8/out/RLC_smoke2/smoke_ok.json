@@ -1,0 +1,24 @@
+{
+ "arm": "RLC",
+ "checks": {
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 rc 0, one run dir": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 args = CURRENT + parser additions + arm flags (stop 1)": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 run dir is under the stage route": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 2 finite epochs": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 train_loss_caption_relation > 0 on every epoch": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 train_caption_relation_coverage > 0 on every epoch": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 train_loss_vq at epoch 0 differs from CURRENT (the change is live)": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 log line /\\[caption_relation\\] bound .*opt_train r/": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 log line /\\[caption_relation\\] first clean forward/": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 log line /\\[caption_relation\\] first training batc/": true,
+  "td1_flickr_V6fK64apG0PSRLCSMK2_s42 log line /\\[caption_relation\\] first-batch weighte/": true,
+  "smoke readings (mideval, decoding, near, collision stages, usage) present, finite, correctly shaped": true,
+  "smoke cell wall time recorded (10 s .. 3,600 s)": true
+ },
+ "smoke_wall_s": 76,
+ "guards_s": {
+  "coco_T10W15": 10800,
+  "nus_base": 3600,
+  "flickr25k_base": 3600
+ }
+}

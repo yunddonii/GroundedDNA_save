@@ -1,0 +1,86 @@
+--- verification/submitted_c86b0cb2/run_roscore_seeds_vs_run_roscore.diff	2026-12-03 12:24:48.644990568 +0900
++++ run_roscore_seeds_vs_run_roscore.diff	2026-12-03 13:25:59.669720694 +0900
+@@ -1,6 +1,6 @@
+ --- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/run_roscore.sh	2026-12-03 09:32:05.743487315 +0900
+-+++ run_roscore_seeds.sh	2026-12-03 12:20:20.921443494 +0900
+-@@ -1,39 +1,27 @@
+++++ run_roscore_seeds.sh	2026-12-03 13:16:10.823505215 +0900
++@@ -1,55 +1,52 @@
+  #!/usr/bin/env bash
+ -# RO / TSOT validation scoring runner (PREPARED; runs only after supervision review of this exact package). One invocation = the one
+ -# attempt; no automatic retry. No training, CPU only. Adapted from stageT2CT/score/run_t2score.sh (diff run_roscore_vs_run_t2score.diff):
+@@ -37,6 +37,10 @@
+ +#     exist. A failed stream (incl. a failed base reproduction control or mechanism stream) = no verdict for that seed (NOT ESTABLISHED),
+ +#     hence no 3-seed summary; partial artifacts kept; exit 20.
+ +# Exit / stream codes as run_roscore.sh; 16 = a seed verdict or the summary failed.
+++# (f6 correction 2, 2026-12-03) Preflight also re-runs the ONE shared completion check (seeds/seed_completion.py verify) against the
+++# completion record and the PIN's "completion" section: the record COMPLETE, the PIN names it (path, sha) with the same evidence, every
+++# bound file (stored launch plan, exec / cmd manifests, each planned lane's status and tmux cmd / status) unchanged, and the check
+++# recomputed now COMPLETE. Refused -> exit 6 with zero extractions and no out/ (training NOT ESTABLISHED: technical, not scientific).
+  set -u
+ -R=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score
+ +R=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds
+@@ -55,13 +59,17 @@
+ +MAN=$R/ro_seed_manifest.json
+ +MAN_SHA=@MAN_SHA@
+  OUT=$R/out
+++SEEDS=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds
+++SC=$SEEDS/seed_completion.py
+++COMP=$SEEDS/completion/SEED_COMPLETION.json
+  export CUDA_VISIBLE_DEVICES= GDNA_NUM_SEMANTIC_PARTS=5 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+  cd "$TD" || exit 2
+-@@ -41,15 +29,16 @@
++ [ "$MAN_SHA" != "@MAN_SHA""@" ] || { echo "[roscore] manifest sha placeholder not filled"; exit 2; }
+  timeout 1800 sha256sum -c --quiet "$PINS" || { echo "[roscore] pins broken"; exit 3; }
+  [ "$(sha256sum "$MAN" | cut -d' ' -f1)" = "$MAN_SHA" ] || { echo "[roscore] manifest sha differs from the fixed value"; exit 2; }
+  [ ! -e "$OUT" ] || { echo "[roscore] $OUT exists; runs once"; exit 4; }
+ -timeout 1800 "$PY" -I "$R/ro_check.py" static "$MAN" "$MAN_SHA" "$PINS" || { echo "[roscore] static identity refused; zero extractions"; exit 5; }
+++timeout 600 "$PY" -I "$SC" verify --seeds-dir "$SEEDS" --record "$COMP" --pins-json "$PINSJ" || { echo "[roscore] training completion NOT ESTABLISHED or its evidence changed (seed_completion verify refused); zero extractions"; exit 6; }
+ +timeout 1800 "$PY" -I "$R/ro_seed_check.py" static "$MAN" "$MAN_SHA" "$PINS" || { echo "[roscore] static identity refused; zero extractions"; exit 5; }
+  mkdir -p "$OUT" || exit 2
+  echo "[roscore] preflight ok; start $(date '+%F %T %Z')"
+@@ -78,7 +86,7 @@
+          continue
+      ref = e["reference"]
+      exp = repr(ref["legacy_mAP_at_R"]) if ref["kind"] == "base_repro_gate" else "-"
+-@@ -61,20 +50,20 @@
++@@ -61,20 +58,20 @@
+  EOF
+  }
+  
+@@ -105,7 +113,7 @@
+    return 0
+  }
+  
+-@@ -82,7 +71,7 @@
++@@ -82,7 +79,7 @@
+    local i=$1 name=$2 arm=$3 at=$4 seed=$5 ep=$6 epd=$7 out=$8 tmo=$9 thr=${10} exp=${11} stem rc E3 XP
+    stem=${out%.npz}; E3=$(printf 'e%03d' "$ep")
+    mkdir -p "$(dirname "$out")" "$OUT/verify/$ds/$E3" || return 2
+@@ -114,7 +122,7 @@
+    echo "[roscore] $ds $base $name extract $(date '+%H:%M:%S')"
+    timeout --kill-after=60 "$tmo" env -u PYTHONPATH -u POSTBIO_DUMP OMP_NUM_THREADS="$thr" MKL_NUM_THREADS="$thr" nice -n 10 \
+      "$PY" stageRA/postbio_score.py --mode BIOG -- "$S/sr_codes.py" --result_dir "$epd" --out "$out" > "$stem.log" 2>&1
+-@@ -95,7 +84,7 @@
++@@ -95,7 +92,7 @@
+      if [ "$at" = "BASE" ]; then echo "[roscore] BASE REPRODUCTION CONTROL FAILED at compat rc=$rc ($name): $base NOT ESTABLISHED"; return 30; fi
+      echo "[roscore] compat failed rc=$rc ($name)"; return 11
+    fi
+@@ -123,7 +131,7 @@
+      "$OUT/verify/$ds/$E3/${name}_verify.json" >> "$stem.log" 2>&1
+    rc=$?
+    if [ "$rc" -ne 0 ]; then
+-@@ -106,49 +95,49 @@
++@@ -106,49 +103,49 @@
+    return 0
+  }
+  
+@@ -193,7 +201,7 @@
+        mkdir -p "$(dirname "$mo")" || return 2
+        timeout --kill-after=60 3600 env -u PYTHONPATH -u POSTBIO_DUMP OMP_NUM_THREADS="$thr" MKL_NUM_THREADS="$thr" nice -n 10 "$PY" -I "$R/ro_mech.py" \
+          --ckpt_dir "$epd" --expect_readout "$rd" --expect_tsot "$ts" --out "$mo" > "${mo%.json}.log" 2>&1
+-@@ -159,30 +148,35 @@
++@@ -159,30 +156,35 @@
+    # 5. one table per endpoint
+    for EP in $eps; do
+      E3=$(printf 'e%03d' "$EP")

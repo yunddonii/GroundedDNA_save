@@ -1,0 +1,51 @@
+OK  S1 functions changed vs tf_results v2 = the declared ones: ['choose', 'main', 'md', 'score_p']
+OK  S2 functions new in te_results = sparseness_key, tf_curve: ['sparseness_key', 'tf_curve']; none dropped: []
+OK  S3 shared constants equal (SEEDS DS EP OWN LOCAL TIE VARIANTS TWR Q2 TABTW)
+OK  S4 TE constants: NBS ('BU0TEAD', 'BU0TEAU', 'BU0TEBD', 'BU0TEBU'), ORDER ('BU0TEAD', 'BU0TEBD', 'BU0TEAU', 'BU0TEBU'), SCORE_TAG TE, O under stageTE/sr
+OK  W1 replay on the real TF outputs: evidence == TF_RESULTS_20261211.json
+OK  W1 replay on the real TF outputs: problems == TF_RESULTS_20261211.json
+OK  W1 replay on the real TF outputs: decision == TF_RESULTS_20261211.json
+OK  W1 replay on the real TF outputs: sparsity_layer1 == TF_RESULTS_20261211.json
+OK  W1 replay on the real TF outputs: response_curve_tw == TF_RESULTS_20261211.json
+OK  W1 replay on the real TF outputs: bu0_cross_check == TF_RESULTS_20261211.json
+OK  W1 replay on the real TF outputs: da == TF_RESULTS_20261211.json
+OK  W2 the replayed decisions are the recorded ones: COCO / NUS / Flickr retained
+OK  W3 the comparison detects a 1e-12 change in one stored value
+OK  A1 four aliased neighbours: every rule record (P and L) == the aliased TF arm's record
+OK  A2 statuses == the aliased TF statuses; choices ['retained', 'retained', 'retained']
+OK  A3 the retained reason names all four neighbours with their status
+OK  A4 md() renders the four-neighbour report (arm names and TF curve columns present) 
+OK  A5 tf_curve(): val k of TF S < BU0 < TF D at P on every dataset (the stored TF k ordering)
+OK  C1 choose case none: retained (no neighbour satisfied the fixed acceptance rule on this round)
+OK  C1 choose case one: BU0TEBU (only admissible neighbour)
+OK  C1 choose case clear_P: BU0TEAD (larger worst-own-axis mean Δ own AP at P (+0.01000 vs BU0TEAU +0.00200))
+OK  C1 choose case worst_is_min: BU0TEAU (larger worst-own-axis mean Δ own AP at P (+0.00200 vs BU0TEAD -0.01000))
+OK  C1 choose case P_tie_L: BU0TEBU (larger worst-own-axis mean Δ own AP at L (+0.00400 vs BU0TEAD +0.00100))
+OK  C1 choose case PL_tie_k: BU0TEAU (tie at P and L within 1e-4 -> sparser (lower val mean effective k at P; a declared sparsity preference, not se)
+OK  C1 choose case full_tie_order_AU_BU: BU0TEAU (tie at P, L and sparseness -> fixed order AD, BD, AU, BU)
+OK  C1 choose case full_tie_order_BD_BU: BU0TEBD (tie at P, L and sparseness -> fixed order AD, BD, AU, BU)
+OK  C1 choose case full_tie_order_all: BU0TEAD (tie at P, L and sparseness -> fixed order AD, BD, AU, BU)
+OK  C1 choose case narrow_P_then_L: BU0TEBD (larger worst-own-axis mean Δ own AP at L (+0.00600 vs BU0TEAD +0.00500))
+OK  C1 choose case narrow_L_then_k: BU0TEBU (tie at P and L within 1e-4 -> sparser (lower val mean effective k at P; a declared sparsity preference, not se)
+OK  C1 choose case boundary_tie_9e-5: BU0TEAD (larger worst-own-axis mean Δ own AP at L (+0.00500 vs BU0TEBU +0.00100))
+OK  C1 choose case boundary_clear_1.1e-4: BU0TEBU (larger worst-own-axis mean Δ own AP at P (+0.00311 vs BU0TEAD +0.00300))
+OK  C1 choose case missing_P: retained (tie-break input missing at P)
+OK  C1 choose case missing_k: retained (tie-break input missing at the sparseness step (val mean effective k at P))
+OK  C2 decide() wiring (rule stubbed to pass): main BU0TEBD, 'P admission, P/L tie-break' BU0TEBD, 'drop R3' BU0TEBD
+OK  K mutant no_narrowing: declared case(s) ['narrow_P_then_L'] fail (failing: ['narrow_L_then_k', 'narrow_P_then_L'])
+OK  K mutant sparser_reversed: declared case(s) ['PL_tie_k'] fail (failing: ['PL_tie_k', 'narrow_L_then_k'])
+OK  K mutant order_reversed: declared case(s) ['full_tie_order_AU_BU', 'full_tie_order_all'] fail (failing: ['full_tie_order_AU_BU', 'full_tie_order_BD_BU', 'full_tie_order_all'])
+OK  K mutant tie_zero: declared case(s) ['P_tie_L', 'boundary_tie_9e-5'] fail (failing: ['P_tie_L', 'boundary_tie_9e-5', 'narrow_L_then_k', 'narrow_P_then_L'])
+OK  K mutant missing_k_falls_through: declared case(s) ['missing_k'] fail (failing: ['missing_k'])
+OK  K mutant worst_is_max: declared case(s) ['worst_is_min'] fail (failing: ['P_tie_L', 'boundary_clear_1.1e-4', 'narrow_L_then_k', 'narrow_P_then_L', 'worst_is_min'])
+OK  M1 TE manifest constants: ARMS ['BU0', 'BU0TEAD', 'BU0TEAU', 'BU0TEBD', 'BU0TEBU'], N_ENTRIES 90, families ['AD', 'AU', 'BD', 'BU'], windows = gen_te
+OK  M2 the real TE build refuses now, before any TE run exists ([te-sr-manifest] td1_coco_V6c1fK64apG0PSLT10W15BU0TEAD_N59_s42: 0 run dirs)
+OK  M3 te_sr_manifest.build() with the TF arms on the real TF runs: entries == the 54 of tf_sr_manifest.json 
+OK  M4 the real TF S Flickr run offered as BU0TEAD is refused on the window ( e9: args window ('0.55', '0.9') / full_range 'False', expected ('0.55', '0.95') / False (BU0: absent allowed))
+OK  M5 run_te_sr.sh scores five codes (BU0TEAD BU0TEAU BU0TEBD BU0TEBU BU0) into <ds>_TE_vs_BU0_s<seed>.json, the D-a loop covers BU0 + four arms, and the TF checker / pair tools are called from stageTF/sr
+OK  P1 make_te_sr_pins.main() on the scratch B rc 0 ([te-sr-pins] PINS_TESR.txt 53272b2ce83a1412fa00a36c0d7620fcb8d110d54bf8cfaa9b1ca89dee49d8ea  PINS_TESR.json 652cf4fd559d)
+OK  P2 scratch PINS_TESR.txt verifies (rc 0); JSON: 76 sources, 299 data, 48 fixed cache paths, manifest sha recorded, no source changed since PINS_TWSR
+OK  P3 tf_sr_check.py static on the replayed manifest + scratch PINS_TESR: rc 0 ([t2sr-check] static: all 54 entries ok)
+OK  P4 the same static call with a wrong manifest sha is refused (rc 1)
+[precheck-te-sr] 49/49 expectations hold
+rc=0

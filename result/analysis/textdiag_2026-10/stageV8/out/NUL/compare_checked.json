@@ -1,0 +1,10 @@
+{
+ "arm": "NUL",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "9d8c15cc2e929e591faf894a12ef2e445cdf79694d48b3c35b25f08d2284f067",
+  "compare.json": "78b33ff7a20574f0b65c7cbce1a633bdd3efea0ddd842a2254d555fd163a0b3c"
+ },
+ "screen_state": "FAIL"
+}

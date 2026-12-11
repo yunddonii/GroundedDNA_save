@@ -1,0 +1,14 @@
+TMUX_RUN_START=2026-11-26 22:38:24  SESSION=sr_tcsr_coco_20261126
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/tcsr/run_tcsr.sh 
+[tcsr] preflight ok; start 2026-11-26 22:38:26 KST
+[tcsr-check] CTRL_s42: identity ok
+[tcsr] 1/7 CTRL_s42 extract 22:38:26 timeout 7200s threads 8
+[tcsr] 1/7 CTRL_s42 done 22:40:36 gate pass
+[tcsr-check] BASE_s42: identity ok
+[tcsr] 2/7 BASE_s42 extract 22:40:36 timeout 7200s threads 8
+[tcsr] 2/7 BASE_s42 done 22:42:31 gate pass
+[tcsr-check] TC_s42: refused: ['checkpoint bytes differ from the manifest record']
+[tcsr] identity check failed before TC_s42; nothing run
+TMUX_RUN_RC=5
+TMUX_RUN_SECONDS=248
+TMUX_RUN_END=2026-11-26 22:42:32

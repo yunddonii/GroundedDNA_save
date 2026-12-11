@@ -1,0 +1,50 @@
+TMUX_RUN_START=2026-11-25 16:45:06  SESSION=v8bb_VTB2_smoke
+TMUX_RUN_CMD=bash /home/yschoi/gdna_bb_dev/db_text_suffix_20261125/tools/run_vtb2.sh smoke VTB2 2 
+linkok: 24 reference files shared
+=== td1_flickr_V6fK64apG0PSVTB2SMK_s42 rc=0 2026-11-25 16:46:43
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 rc 0
+[PASS] smoke: target run dir exists exactly once (1 found)
+[PASS] smoke: CPD reference run dir td1_flickr_V6fK64apG0PSCPDSMK_s42 exists exactly once (1 found)
+[PASS] smoke: args / epoch / log / checkpoint checks ran (both run dirs unique)
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 args = CPD + _pfx10t paths + VTB2 suffix keys
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 log.csv: exactly epochs 0..1, full rows, finite train_* / val_*
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 [clip-suffix] active line in the training log
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 [clip-suffix] init from the verified snapshot line in the training log
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 VB2: one optimizer-group line, 32 tensors, lr 1e-05
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 VB2: effective lr 1.000e-05 printed for all 2 epochs
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 vision group: 14,175,744 params, weight_decay = args (0.06)
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 [clip-text-suffix] init from the verified snapshot line
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 [clip-text-suffix] active line (text layer-10 prefix -> text blocks 10-11, trainable True)
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 one text optimizer group line: 32 tensors, 6,304,768 params, lr 1e-05, weight_decay = args
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 text group appended after the vision group
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 text effective lr 1.000e-05 printed once for each epoch 0..1
+[PASS] td1_flickr_V6fK64apG0PSVTB2SMK_s42 loader text-prefix line from the run's _pfx10t cache, shape (N, 4, 16, H)
+[PASS] final checkpoint: vision (32) and text (32) suffix tensors all finite
+[PASS] final checkpoint: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)
+[PASS] final checkpoint: 32 clip_vision_suffix tensors with the pretrained shapes
+[PASS] final checkpoint: no backbone.* tensor (slim / compact format)
+[PASS] final checkpoint: VB2 copy differs from the pretrained blocks
+[PASS] final checkpoint: text reference = verified snapshot 57c216476eef (text reference 1e40cf330a5b)
+[PASS] final checkpoint: 32 clip_text_suffix tensors = text blocks 10-11 names and shapes
+[PASS] final checkpoint: VTB2 text copy finite and differs from the pretrained blocks (trained)
+[PASS] flickr25k_base mideval: output parsed
+[PASS] flickr25k_base mideval: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base decoding: output parsed
+[PASS] flickr25k_base decoding: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base near: output parsed
+[PASS] flickr25k_base near: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base collision: output parsed
+[PASS] flickr25k_base collision: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base usage: output parsed
+[PASS] flickr25k_base usage: suffix path used ([clip-suffix] active in the scorer log)
+[PASS] flickr25k_base mideval: model built with the text suffix ([clip-text-suffix] init in the scorer log)
+[PASS] flickr25k_base decoding: model built with the text suffix ([clip-text-suffix] init in the scorer log)
+[PASS] flickr25k_base near: model built with the text suffix ([clip-text-suffix] init in the scorer log)
+[PASS] flickr25k_base collision: model built with the text suffix ([clip-text-suffix] init in the scorer log)
+[PASS] flickr25k_base usage: model built with the text suffix ([clip-text-suffix] init in the scorer log)
+[PASS] smoke cell wall time recorded (10 s .. 3,600 s)
+guards (s): {'coco_T10W15': 12000, 'nus_base': 3600, 'flickr25k_base': 3600} final checkpoint bytes: 140100609
+run_vtb2 smoke VTB2 rc=0 2026-11-25 16:50:10
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=304
+TMUX_RUN_END=2026-11-25 16:50:10

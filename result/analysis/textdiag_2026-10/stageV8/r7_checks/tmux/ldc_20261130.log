@@ -1,0 +1,8 @@
+TMUX_RUN_START=2026-11-30 23:33:20  SESSION=ldc_20261130
+TMUX_RUN_CMD=env -u PYTHONPATH OMP_NUM_THREADS=8 CUDA_VISIBLE_DEVICES= nice -n 10 timeout 3600 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageLDC/ldc.py --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageLDC/LDC_20261130.json 
+coco done 23:39:10
+nus done 23:42:42
+flickr done 23:44:06
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=647
+TMUX_RUN_END=2026-11-30 23:44:07

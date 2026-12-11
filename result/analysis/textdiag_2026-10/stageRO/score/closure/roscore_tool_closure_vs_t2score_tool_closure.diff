@@ -1,0 +1,73 @@
+--- ../../stageT2CT/score/closure/t2score_tool_closure.py	2026-11-30 05:56:26.425744752 +0900
++++ closure/roscore_tool_closure.py	2026-12-03 08:51:49.892161259 +0900
+@@ -1,10 +1,13 @@
+-"""(2026-11-30, T2CT scoring package) static import closure of the tool processes run_t2score.sh starts (all but the extraction, whose
+-imported files are recorded per entry in its sidecar and gated by t2sr_check verify). For each tool: a fresh process with the runner's
++"""(2026-12-03, RO / TSOT scoring package; copy of stageT2CT/score/closure/t2score_tool_closure.py, diff in
++roscore_tool_closure_vs_t2score_tool_closure.diff: the tool list is run_roscore.sh's, and a tool whose imports sit in a loader function
++(ro_primary.mods, t2_near._mods, ro_table.tcsr) has that function called after the module import -- it only extends sys.path and
++imports modules, reads no data.) Static import closure of the tool processes run_roscore.sh starts (all but the extraction, whose
++imported files are recorded per entry in its sidecar and gated by ro_check verify). For each tool: a fresh process with the runner's
+ flags (-I or not), cwd and environment imports the file as a module (its main guard keeps main() from running; no model is built and no
+ checkpoint, cache or data is read), then lists every loaded module file outside the Python environment. Each such file must be in
+-PINS_T2SCORE.txt with the same sha. Also lists, for every listed project file, imports written inside functions (an AST scan), which a
++PINS_ROSCORE.txt with the same sha. Also lists, for every listed project file, imports written inside functions (an AST scan), which a
+ module import does not load; those are reported for review, and each one that names a project file is checked against the PIN too.
+-Usage: t2score_tool_closure.py PINS_T2SCORE.txt OUT.json   (refuses to overwrite)"""
++Usage: roscore_tool_closure.py PINS_ROSCORE.txt OUT.json   (refuses to overwrite)"""
+ import ast
+ import hashlib
+ import json
+@@ -15,19 +18,21 @@
+ PY = "/home/yschoi/.conda/envs/dna_hashing/bin/python"
+ TD = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10"
+ ENVROOT = "/home/yschoi/.conda/envs/dna_hashing"
+-# (tool path relative to TD, runner flag -I?) as run_t2score.sh starts them (cwd = TD)
+-TOOLS = [("stageT2CT/score/t2sr_check.py", True), ("stageSR/sr_score.py", False), ("stageSR/sr_score.py", True),
+-         ("stageT2CT/score/t2_near.py", True), ("stageT2CT/score/t2_table.py", True), ("stageT2CT/score/t2_verdict.py", True),
+-         ("stageRA/collision_decomp.py", False), ("stageV7/u2_usage.py", False), ("stageTCX/score/tcx_output_cap.py", True)]
++# (tool path relative to TD, runner flag -I?, loader function to call or "") as run_roscore.sh starts them (cwd = TD)
++TOOLS = [("stageRO/score/ro_check.py", True, ""), ("stageSR/sr_score.py", False, ""), ("stageSR/sr_score.py", True, ""),
++         ("stageRO/score/t2_near.py", True, "_mods"), ("stageRO/score/ro_primary.py", True, "mods"), ("stageRO/score/ro_mech.py", True, ""),
++         ("stageRO/score/ro_table.py", True, "tcsr"), ("stageRO/score/ro_verdict.py", True, ""), ("stageTCX/score/tcx_output_cap.py", True, "")]
+ PROBE = r'''
+ import importlib.util, json, os, sys
+ p = sys.argv[1]
+ if sys.argv[2] == "0":
+     sys.path.insert(0, os.path.dirname(os.path.abspath(p)))   # a plain "python file.py" puts the script directory first
+-spec = importlib.util.spec_from_file_location("t2score_closure_probe", p)
++spec = importlib.util.spec_from_file_location("roscore_closure_probe", p)
+ m = importlib.util.module_from_spec(spec)
+-sys.modules["t2score_closure_probe"] = m
++sys.modules["roscore_closure_probe"] = m
+ spec.loader.exec_module(m)
++if sys.argv[3]:
++    getattr(m, sys.argv[3])()
+ files = sorted({os.path.realpath(f) for f in (getattr(x, "__file__", None) for x in list(sys.modules.values())) if f})
+ print("CLOSURE_JSON " + json.dumps(files))
+ '''
+@@ -69,12 +74,12 @@
+     env.pop("POSTBIO_DUMP", None)
+     rec = {"pins": [pins_p, sha(pins_p)], "tools": [], "pass": True}
+     project = set()
+-    for rel, iso in TOOLS:
++    for rel, iso, loader in TOOLS:
+         path = os.path.join(TD, rel)
+-        cmd = [PY] + (["-I"] if iso else []) + ["-c", PROBE, path, "1" if iso else "0"]
++        cmd = [PY] + (["-I"] if iso else []) + ["-c", PROBE, path, "1" if iso else "0", loader]
+         r = subprocess.run(cmd, cwd=TD, env=env, capture_output=True, text=True, timeout=600)
+         line = [x for x in r.stdout.splitlines() if x.startswith("CLOSURE_JSON ")]
+-        t = {"tool": rel, "isolated": iso, "rc": r.returncode, "tool_sha256": sha(path)}
++        t = {"tool": rel, "isolated": iso, "loader": loader, "rc": r.returncode, "tool_sha256": sha(path)}
+         if r.returncode != 0 or len(line) != 1:
+             t.update(ok=False, stderr_tail=r.stderr.strip().splitlines()[-5:])
+             rec["pass"] = False
+@@ -93,7 +98,7 @@
+     with open(out, "x") as f:
+         json.dump(rec, f, indent=1)
+     for t in rec["tools"]:
+-        print(f"{t['tool']:40s} -I={t['isolated']!s:5s} rc={t['rc']} files={t.get('n_project_files')} ok={t['ok']} "
++        print(f"{t['tool']:40s} {t['loader']:6s} -I={t['isolated']!s:5s} rc={t['rc']} files={t.get('n_project_files')} ok={t['ok']} "
+               f"bad={t.get('unpinned_or_changed', t.get('stderr_tail'))}")
+     print(f"PASS={rec['pass']} union={len(project)} files with in-function imports={len(rec['inner_imports'])}")
+     return 0 if rec["pass"] else 1

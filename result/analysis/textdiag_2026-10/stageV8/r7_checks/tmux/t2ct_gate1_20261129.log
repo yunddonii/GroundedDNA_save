@@ -1,0 +1,14 @@
+TMUX_RUN_START=2026-11-29 17:50:39  SESSION=t2ct_gate1_20261129
+TMUX_RUN_CMD=timeout --kill-after=120 21600 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2ct_gate1.sh 0\ 1 
+[t2ct-g1] start 2026-11-29 17:50:47 KST; pins 6bf31c6defc8ddd4cccdeafdff016abc998d4a0718fe572e86dad025b129dcc7; runner b6a9b7105b08ff642dd54ddce2dd19dd0adfc891350e3452a5fb2ebb8828860b; G-off GPU 0, G-mech GPU 1
+[t2ct-g1] td1_flickr_V6fK64apG0PSCPDT2OFF_N4_s42 rc=0 2026-11-29 17:53:12
+[t2ct-g1] td1_flickr_V6fK64apG0PSCPDT2MECH_N4_s42 rc=0 2026-11-29 17:53:22
+[t2ct-g1] G-off gate pass; SR extraction of the G-mech e004 2026-11-29 17:53:29
+[t2ct-g1] G-mech harness 2026-11-29 17:54:27
+[t2ct-g1] size /home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDT2OFF_N4_s42+bs+64+e+60+proj_lr+0.001 = 174661850 B (cap 2147483648)
+[t2ct-g1] size /home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDT2MECH_N4_s42+bs+64+e+60+proj_lr+0.001 = 174677698 B (cap 2147483648)
+[t2ct-g1] size /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/out/gate1 = 1847468 B (cap 1073741824)
+[t2ct-g1] gate1 ok 2026-11-29 17:55:33 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=294
+TMUX_RUN_END=2026-11-29 17:55:33

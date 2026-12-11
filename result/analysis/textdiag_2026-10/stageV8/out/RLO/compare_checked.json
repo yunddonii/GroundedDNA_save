@@ -1,0 +1,10 @@
+{
+ "arm": "RLO",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "d286d773fed21f437c7bea04cf49edf0c50b75f5b419844a16a5070701a7fed8",
+  "compare.json": "b547e421daf42d882c53fd12d287971910562bba62269864b06524d49d426a30"
+ },
+ "screen_state": "FAIL"
+}

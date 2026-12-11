@@ -1,0 +1,78 @@
+--- verification/submitted_c86b0cb2/SEED_EXEC_MANIFEST.json	2026-12-03 12:16:11.156256771 +0900
++++ SEED_EXEC_MANIFEST.json	2026-12-03 13:16:15.175107745 +0900
+@@ -1,23 +1,42 @@
+ {
+- "note": "CPD + RO seed lanes: the s42 RO exec file set (re-hashed, unchanged; run_ro_lane.sh replaced by run_ro_seed_lane.sh) + the 6 seed cmd files + their command manifest",
++ "note": "CPD + RO seed lanes: the s42 RO exec file set (re-hashed, unchanged; run_ro_lane.sh replaced by run_ro_seed_lane.sh) + the 6 seed cmd files + their command manifest + (f6) the 6 active training sources the s42 set lacked (= refit PIN shas) + the launcher and the completion checker",
+  "s42_exec_manifest": [
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/RO_EXEC_MANIFEST.json",
+   "32c2de0cefc2b944fa0ca800252ab8f6f291bcfde63755d623406b3e758a052a"
+  ],
+- "n_files": 48,
++ "f6_added_active_sources": {
++  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCK/compact_save.py": "d40a2b85446960a215351d4af3a9e8f598955582ef61fda9e168fd6db8dd81f7",
++  "/home/yschoi/gdna_textdiag/dna_utils/cache_provenance.py": "144f6c0e51517010898ab4d43cea1d0a06d6ca375d55e5e721550dd06453c73b",
++  "/home/yschoi/gdna_textdiag/dna_utils/run_identity.py": "1ffc4e6b29f372e0b249325ad92bc67065069d7ca04af47748e925d9698f186d",
++  "/home/yschoi/gdna_textdiag/p0_protocol.py": "da9aee20f221e896ca2cec3371bb1568568ec831b2c7eaf4f2b0f5f68fade399",
++  "/home/yschoi/gdna_textdiag/val_split.py": "95e415c6f43b714fc349c44c5d449e667429bc0f15fb4af9c4389e82ca9eecc2",
++  "/home/yschoi/gdna_textdiag/evaluation_siglip2.py": "72b4d24de0175b3c3c9b72f44c1040681c59134c9443c3762e770400adf505a0"
++ },
++ "f6_rotrf_pins_read": [
++  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageROT/refit/PINS_ROTRF.txt",
++  "07138114db03aa756445c36134fc4e3a5d3015f44a71fe36bae6272855c8509b"
++ ],
++ "f6_frozen": [
++  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/launch_seed_lanes.sh",
++  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/seed_completion.py"
++ ],
++ "n_files": 56,
+  "files": {
+   "/home/yschoi/gdna_textdiag/config.py": "9d1600ba7b54aa6cb97883eb65f9187cbdf0c2b6215b966d9e4fb1f0ef76b3c4",
+   "/home/yschoi/gdna_textdiag/dataloaders.py": "bcea1dd52efc38ba0fc62089e14bf1f1aaa6ad97de25985524dc03e70b1bce6b",
+   "/home/yschoi/gdna_textdiag/dna_utils/__init__.py": "385d762dc0332908c18c3a5beb1ba9421e51d49a106c4feba967cd70ec2152be",
+   "/home/yschoi/gdna_textdiag/dna_utils/anchor_memory.py": "5557052ef461b4dac9410008c555b65c10096bbe390c61f03b38119aff895b43",
+   "/home/yschoi/gdna_textdiag/dna_utils/bio_constraints.py": "d523a9a2ee11c976c85a3c0a6fcbd682fd2652053dbff793433bdf30d74b0a59",
++  "/home/yschoi/gdna_textdiag/dna_utils/cache_provenance.py": "144f6c0e51517010898ab4d43cea1d0a06d6ca375d55e5e721550dd06453c73b",
+   "/home/yschoi/gdna_textdiag/dna_utils/csv_logger.py": "68450e316bf775989f547b2593131e767e24903b3bef0893bda7a27055cb8d6f",
+   "/home/yschoi/gdna_textdiag/dna_utils/dna_code_utils.py": "fa634b9a8cf05db7160f936c24ae72b51c39a828caed64343f64ea12c9251888",
++  "/home/yschoi/gdna_textdiag/dna_utils/run_identity.py": "1ffc4e6b29f372e0b249325ad92bc67065069d7ca04af47748e925d9698f186d",
+   "/home/yschoi/gdna_textdiag/dna_utils/runtime_state.py": "cdab32494012f3f7199c7f05af81af547f5ddcbeb2131e166787dab94d26e333",
+   "/home/yschoi/gdna_textdiag/dna_utils/text_description_processor.py": "e2028a9d007de711eebcb1b00e7a5fcb37e593d06c28231f3fa9bbf0a0541221",
+   "/home/yschoi/gdna_textdiag/dna_utils/training_utils.py": "f1a6ef9a0383312e4d52e0d693656c778ea620e53e69dc61f75d2510946cddb8",
+   "/home/yschoi/gdna_textdiag/dna_utils/visualization.py": "f71796319f19915371ae1ba12e25f6fa37a30429860c6d84a15aa222607c25bd",
+   "/home/yschoi/gdna_textdiag/dna_utils/vlm_qwen25_descriptions.py": "0f8df8be6fc69282b4b50ebf65f799c84c250bb7d63b11a4b64683d4aaf05fee",
++  "/home/yschoi/gdna_textdiag/evaluation_siglip2.py": "72b4d24de0175b3c3c9b72f44c1040681c59134c9443c3762e770400adf505a0",
+   "/home/yschoi/gdna_textdiag/extraction_siglip2.py": "cf7d920597751bfacb6755df4889082b6be1821751ba1888c60de0702ac303ee",
+   "/home/yschoi/gdna_textdiag/loss_siglip2.py": "edb8498ff90a7f4d497ee8a0b5004067c4cd238b2cd46b0eba5d929c81ffc5fa",
+   "/home/yschoi/gdna_textdiag/model_siglip2.py": "ff5c96138c479e69dac25ea14761f562ab6d4405c1ab0c386c4da5e03fe4198f",
+@@ -29,7 +48,9 @@
+   "/home/yschoi/gdna_textdiag/models/sparse_ot.py": "6fa00dcc68f27834bf93638cbeb94cfbe6b81f2fbc8e14b49fed403db77b1d25",
+   "/home/yschoi/gdna_textdiag/models/text_encoder.py": "0ed8d4f6db5ce87f0f5c18ccc804a631fe0c2502ff218630c91b7217938c0a7b",
+   "/home/yschoi/gdna_textdiag/models/visual_encoder.py": "9d38599dcd07377c3e4b8f89a1da4f5965515529023761c26dae587592cf8565",
++  "/home/yschoi/gdna_textdiag/p0_protocol.py": "da9aee20f221e896ca2cec3371bb1568568ec831b2c7eaf4f2b0f5f68fade399",
+   "/home/yschoi/gdna_textdiag/pytest.ini": "e31e217851acd43548796e171efe172b33c37efbac1a2c8c30fcc33639e6ca98",
++  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCK/compact_save.py": "d40a2b85446960a215351d4af3a9e8f598955582ef61fda9e168fd6db8dd81f7",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/cmdgen_seeds_20261203/RO_SEED_CMD_MANIFEST.json": "323943300d1e772772cb47faf004d74a58d621a91d85de2116292fcd551ffdfe",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/cmdgen_seeds_20261203/cmds/td1_coco_V6c1fK64apG0PSLT10W15CPDXBRO_N59_s43.cmd": "1390472619423d368f876db4c06b42c8efd9d03fe6c51bf86fbca3db0ceb953f",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/cmdgen_seeds_20261203/cmds/td1_coco_V6c1fK64apG0PSLT10W15CPDXBRO_N59_s44.cmd": "9809af7cbf8744db1bff7682f581b5ce82fd0d21fd1d01f3eef7141d3d1e0703",
+@@ -37,7 +58,9 @@
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/cmdgen_seeds_20261203/cmds/td1_flickr_V6fK64apG0PSCPDXBRO_N59_s44.cmd": "6e58b1e647fa4ace754d89a37db28d2a9e7fc7ebac9a6e702e82ec314cc00255",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/cmdgen_seeds_20261203/cmds/td1_nus_V6fK64apG0PSCPDXBRO_N59_s43.cmd": "e4251c5ec35e4656d953967a3deec0825cf3f937a70a52f24301c8f2c4bc2d60",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/cmdgen_seeds_20261203/cmds/td1_nus_V6fK64apG0PSCPDXBRO_N59_s44.cmd": "2a51eba5568788e1f402ee4c73f27c0cee12c5651ca5d895e7937d92e769bf8b",
+-  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/run_ro_seed_lane.sh": "3019206b4f79631bf795c2abb47c942dd60dc87c72d6cef313f407bc0c8b24c1",
++  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/launch_seed_lanes.sh": "941fbd8b477cf931fa0172fec39d1a91632b36956473820c776ecbfd34de2f99",
++  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/run_ro_seed_lane.sh": "c34baf8ebba572fbed4bf00b23e9ab3f5d5c2dd23a647105d07ffe66a8773fb7",
++  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/seed_completion.py": "29e6eb1b4530634ce56a8d0930c3d20c74bf43665cf42a8697122b6a4a2c57ba",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/verify_ro_manifest.py": "5eb66d631b3bc00efb79de59baca18ce25be4575373662fe7c3d1eb859e6c705",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh": "ada5d8749bb274a441c874216f4ac3ea588ffe9ffb3c3d9ae34f201fd95fa2b0",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/storage_entry_r7.py": "f031d32b5c37a65e28c2fc97a9c4c893aec4ffb3c4c00049c0a4edd6cdc2ce33",
+@@ -53,6 +76,7 @@
+   "/home/yschoi/gdna_textdiag/tests/test_routing_sparse_ot.py": "040de3e31ffd4396e792ecb871c7f09c48323849e5c719cf96f61cefdce4d164",
+   "/home/yschoi/gdna_textdiag/tests/test_student_ss.py": "2274f3ea8ddb590005b6db516651653d79fbb9cc8cac3f2e4fbeccf03978d0bc",
+   "/home/yschoi/gdna_textdiag/tests/test_train_routing_mode.py": "0a3791921f300ba95b85f1d0f0633ff37c29519f3351f6278452ce47c7d415c2",
+-  "/home/yschoi/gdna_textdiag/train_siglip2.py": "b712251934f3f971569d1820e925613f36b906867cc3443826779358b23f968c"
++  "/home/yschoi/gdna_textdiag/train_siglip2.py": "b712251934f3f971569d1820e925613f36b906867cc3443826779358b23f968c",
++  "/home/yschoi/gdna_textdiag/val_split.py": "95e415c6f43b714fc349c44c5d449e667429bc0f15fb4af9c4389e82ca9eecc2"
+  }
+ }
+\ No newline at end of file

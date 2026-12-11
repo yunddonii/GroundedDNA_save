@@ -1,0 +1,167 @@
+1,14c1,11
+< """TCSR manifest builder (preparation; reads only run records, the attempt-2 records and the base BIOG mid-eval records).
+< 
+< TCSR = SR scoring, without training, of the existing COCO checkpoints of
+<   TC   (261028 ...V6c1fK64apG0PSTC_N44_s42/43/44, final checkpoint, epoch 44; = base + --cibhash_dynamic_tau_space centered)
+<   BASE (261022 ...V6c1fK64apG0PS_N44_s42/43/44, epoch_ckpt/e044, the matched v6 base of TC)
+< plus one POSITIVE-CONTROL re-extraction CTRL = CURRENT coco s42 e044, whose attempt-2 SR code file (f44f7eb0) must be
+< reproduced bitwise by the current tree. Entry order: CTRL first, then BASE / TC alternating by seed.
+< References:
+<   CTRL  attempt-2 code file + its extraction sidecar (legacy mAP@R) -- a GATE.
+<   BASE  the 10-30 stored BIOG offline mid-eval record. It predates the last edits of the BIOG wrapper (10-31 01:44) and the
+<         projection (10-30 22:33), so it is compared and REPORTED, not a gate.
+<   TC    no stored BIOG record (TC was scored on 10-28, before BIOG) -> historical comparison NA.
+< Usage: tcsr_manifest.py --out tcsr_manifest.json   (refuses to overwrite)
+< """
+---
+> """TCRTSR manifest builder: SR scoring of the TCRT runs (B26 / TC26 x seeds 42 / 43 / 44, trained 2026-11-27 on the current source).
+> Adapted from stageSR/tcsr/tcsr_manifest.py. The one rule that failed TCSR is reversed: every checkpoint sha is computed from the
+> file's BYTES now; the run's runtime sidecar must name the same sha, the same epoch and the same run / checkpoint (else refused).
+> 
+> Entries, in run order:
+>   CTRL_s42_e044   CURRENT coco s42 epoch_ckpt/e044 (positive control; its attempt-2 SR code f44f7eb0 must be reproduced bitwise)
+>   then for epoch 44 (primary endpoint), 19, 4 (fixed sensitivity epochs, declared before any score):
+>     BASE_s<seed>_e<ep>  = run td1_coco_V6c1fK64apG0PSB26_N44_s<seed>,  epoch_ckpt/e<ep>
+>     TC_s<seed>_e<ep>    = run td1_coco_V6c1fK64apG0PSTC26_N44_s<seed>, epoch_ckpt/e<ep>
+> Output codes: out/codes/e<ep>/<ARM>_coco_s<seed>.npz (BASE / TC labels so the TCSR table logic is reused unchanged).
+> Usage: tcrtsr_manifest.py --out tcrtsr_manifest.json   (refuses to overwrite)"""
+18a16
+> import re
+23c21
+< HERE = os.path.dirname(os.path.abspath(__file__))
+---
+> HERE = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/tcrtsr"
+25c23,24
+< CTRL_RUN = "261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42+bs+64+e+60+proj_lr+0.001"
+---
+> SUF = "+bs+64+e+60+proj_lr+0.001"
+> CTRL_RUN = "261031+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15_N44_s42" + SUF
+29,43c28,30
+< BASE_REF = os.path.join(TD, "stageRA", "postbio", "mideval", "coco_base_s{seed}_BIOG.json")
+< RUNS = [("CTRL", 42, CTRL_RUN, "epoch_ckpt/e044")]
+< for s in (42, 43, 44):
+<     RUNS.append(("BASE", s, f"261022+mscoco_setting1_td1_coco_V6c1fK64apG0PS_N44_s{s}+bs+64+e+60+proj_lr+0.001", "epoch_ckpt/e044"))
+<     RUNS.append(("TC", s, f"261028+mscoco_setting1_td1_coco_V6c1fK64apG0PSTC_N44_s{s}+bs+64+e+60+proj_lr+0.001", ""))
+< 
+< 
+< def run_rel(path):
+<     """'<run folder>/<sub path>' of a checkpoint / result path. Runs were trained under /home/yschoi/gdna_textdiag/result and
+<     later moved to /home/yschoi/GroundedDNA/result, so the records' absolute prefixes differ; the sha binding is the identity."""
+<     parts = os.path.normpath(str(path)).split(os.sep)
+<     for i, x in enumerate(parts):
+<         if "+mscoco_setting1_" in x:
+<             return "/".join(parts[i:])
+<     raise SystemExit(f"[tcsr-manifest] no run folder in {path}")
+---
+> EPOCHS = (44, 19, 4)
+> SEEDS = (42, 43, 44)
+> ARMS = (("BASE", "B26"), ("TC", "TC26"))
+54,95c41,97
+< def build():
+<     entries = []
+<     for arm, seed, run, sub in RUNS:
+<         run_dir = os.path.join(RESULT, run)
+<         epd = os.path.join(run_dir, sub) if sub else run_dir
+<         ck = os.path.join(epd, "model_state_dict.pth")
+<         rt_p = ck + ".runtime.json"
+<         rt = json.load(open(rt_p))
+<         if int(rt["checkpoint_epoch_zero_based"]) != 44:
+<             raise SystemExit(f"[tcsr-manifest] {arm} s{seed}: runtime epoch {rt['checkpoint_epoch_zero_based']} != 44")
+<         if run_rel(rt.get("checkpoint_path", "")) != run_rel(ck):
+<             raise SystemExit(f"[tcsr-manifest] {arm} s{seed}: runtime record names another run / checkpoint")
+<         e = {"arm": arm, "dataset": "coco", "seed": seed, "name": f"{arm}_s{seed}", "run_dir": run_dir, "epoch_dir": epd,
+<              "checkpoint": ck, "checkpoint_sha256": rt["checkpoint_sha256"], "runtime": rt_p, "runtime_sha256": sha(rt_p),
+<              "args": os.path.join(epd, "args.txt"), "args_sha256": sha(os.path.join(epd, "args.txt")),
+<              "config": os.path.join(run_dir, "config.pt"), "config_sha256": sha(os.path.join(run_dir, "config.pt")),
+<              "recorded_checkpoint_path": rt.get("checkpoint_path"), "epoch": 44, "timeout_s": 7200, "threads": 8,
+<              "out_npz": os.path.join(OUT_CODES, f"{arm}_coco_s{seed}.npz")}
+<         if arm == "CTRL":
+<             side = json.load(open(CTRL_SIDE))
+<             if sha(CTRL_CODE) != CTRL_CODE_SHA or side.get("npz_sha256") != CTRL_CODE_SHA:
+<                 raise SystemExit("[tcsr-manifest] CTRL attempt-2 code file / sidecar identity mismatch")
+<             e["reference"] = {"kind": "attempt2_code_gate", "code": CTRL_CODE, "code_sha256": CTRL_CODE_SHA,
+<                               "sidecar": CTRL_SIDE, "sidecar_sha256": sha(CTRL_SIDE),
+<                               "legacy_mAP_at_R": side["legacy_mAP_at_R"], "checkpoint_sha256": side["checkpoint_sha256"]}
+<             if side["checkpoint_sha256"] != e["checkpoint_sha256"]:
+<                 raise SystemExit("[tcsr-manifest] CTRL checkpoint differs from the attempt-2 extraction's")
+<         elif arm == "BASE":
+<             p = BASE_REF.format(seed=seed)
+<             r = json.load(open(p))
+<             if run_rel(r["result_dir"]) != run_rel(epd) or int(r["epoch"]) != 44:
+<                 raise SystemExit(f"[tcsr-manifest] BASE s{seed}: stored record result_dir/epoch differ")
+<             e["reference"] = {"kind": "historical_BIOG_report_only", "record": p, "record_sha256": sha(p),
+<                               "eval_mAP_at_R": r["eval_mAP_at_R"], "n_val": r["n_val"], "n_db": r["n_db"], "epoch": r["epoch"],
+<                               "note": "record 10-30 21:37-21:41 predates the BIOG wrapper (10-31 01:44) and projection "
+<                                       "(10-30 22:33) edits; compared and reported, not a gate"}
+<         else:
+<             e["reference"] = {"kind": "none", "note": "no stored BIOG record (TC scored 10-28, before BIOG); historical NA"}
+<         entries.append(e)
+<     return {"schema": "tcsr_manifest/1", "dataset": "coco",
+<             "purpose": "SR scoring without training: TC vs matched v6 base (3 seeds) + CURRENT s42 positive control",
+<             "entries": entries}
+---
+> def run_rel(path):
+>     parts = os.path.normpath(str(path)).split(os.sep)
+>     for i, x in enumerate(parts):
+>         if "+mscoco_setting1_" in x:
+>             return "/".join(parts[i:])
+>     raise SystemExit(f"[tcrtsr-manifest] no run folder in {path}")
+> 
+> 
+> def run_dir(tag, result=RESULT):
+>     pat = re.compile(r"^\d{6}\+mscoco_setting1_" + re.escape(tag) + re.escape(SUF) + "$")
+>     m = sorted(d for d in os.listdir(result) if pat.match(d))
+>     if len(m) != 1:
+>         raise SystemExit(f"[tcrtsr-manifest] {tag}: {len(m)} run dirs")
+>     return os.path.join(result, m[0])
+> 
+> 
+> def entry(arm, seed, ep, rdir, out_codes=OUT_CODES):
+>     epd = os.path.join(rdir, "epoch_ckpt", f"e{ep:03d}")
+>     ck = os.path.join(epd, "model_state_dict.pth")
+>     rt_p = ck + ".runtime.json"
+>     rt = json.load(open(rt_p))
+>     ck_sha = sha(ck)                                              # from the BYTES (the TCSR lesson)
+>     if rt.get("checkpoint_sha256") != ck_sha:
+>         raise SystemExit(f"[tcrtsr-manifest] {arm} s{seed} e{ep}: runtime sidecar sha != file bytes")
+>     if int(rt.get("checkpoint_epoch_zero_based", -1)) != ep:
+>         raise SystemExit(f"[tcrtsr-manifest] {arm} s{seed} e{ep}: runtime epoch {rt.get('checkpoint_epoch_zero_based')}")
+>     if run_rel(rt.get("checkpoint_path", "")) != run_rel(ck):
+>         raise SystemExit(f"[tcrtsr-manifest] {arm} s{seed} e{ep}: runtime record names another run / checkpoint")
+>     return {"arm": arm, "dataset": "coco", "seed": seed, "epoch": ep, "name": f"{arm}_s{seed}_e{ep:03d}", "run_dir": rdir,
+>             "epoch_dir": epd, "checkpoint": ck, "checkpoint_sha256": ck_sha, "runtime": rt_p, "runtime_sha256": sha(rt_p),
+>             "args": os.path.join(epd, "args.txt"), "args_sha256": sha(os.path.join(epd, "args.txt")),
+>             "config": os.path.join(rdir, "config.pt"), "config_sha256": sha(os.path.join(rdir, "config.pt")),
+>             "recorded_checkpoint_path": rt.get("checkpoint_path"), "timeout_s": 7200, "threads": 8,
+>             "out_npz": os.path.join(out_codes, f"e{ep:03d}", f"{arm}_coco_s{seed}.npz")}
+> 
+> 
+> def build(result=RESULT, out_codes=OUT_CODES):
+>     e = entry("CTRL", 42, 44, os.path.join(result, CTRL_RUN), out_codes)
+>     side = json.load(open(CTRL_SIDE))
+>     if sha(CTRL_CODE) != CTRL_CODE_SHA or side.get("npz_sha256") != CTRL_CODE_SHA:
+>         raise SystemExit("[tcrtsr-manifest] CTRL attempt-2 code file / sidecar identity mismatch")
+>     if side["checkpoint_sha256"] != e["checkpoint_sha256"]:
+>         raise SystemExit("[tcrtsr-manifest] CTRL checkpoint differs from the attempt-2 extraction's")
+>     e["reference"] = {"kind": "attempt2_code_gate", "code": CTRL_CODE, "code_sha256": CTRL_CODE_SHA, "sidecar": CTRL_SIDE,
+>                       "sidecar_sha256": sha(CTRL_SIDE), "legacy_mAP_at_R": side["legacy_mAP_at_R"],
+>                       "checkpoint_sha256": side["checkpoint_sha256"]}
+>     entries = [e]
+>     dirs = {(a, s): run_dir(f"td1_coco_V6c1fK64apG0PS{tag}_N44_s{s}", result) for a, tag in ARMS for s in SEEDS}
+>     for ep in EPOCHS:
+>         for s in SEEDS:
+>             for a, _ in ARMS:
+>                 x = entry(a, s, ep, dirs[(a, s)], out_codes)
+>                 x["reference"] = {"kind": "new_run", "note": "TCRT 2026-11-27 run on the current source"}
+>                 entries.append(x)
+>     return {"schema": "tcrtsr_manifest/1", "dataset": "coco", "epochs": list(EPOCHS), "primary_epoch": 44,
+>             "purpose": "SR scoring of TCRT: TC26 vs B26 (same current source), 3 seeds, e044 primary + e019 / e004 sensitivity, "
+>                        "CURRENT s42 positive control first", "entries": entries}
+103c105
+<         print(f"[tcsr-manifest] {a.out} exists; refusing to overwrite", file=sys.stderr)
+---
+>         print(f"[tcrtsr-manifest] {a.out} exists; refusing to overwrite", file=sys.stderr)
+108c110
+<     print(f"[tcsr-manifest] {len(m['entries'])} entries -> {a.out} sha256 {sha(a.out)}")
+---
+>     print(f"[tcrtsr-manifest] {len(m['entries'])} entries -> {a.out} sha256 {sha(a.out)}")

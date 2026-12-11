@@ -1,0 +1,2150 @@
+{
+ "title": "stageNUS input manifest (frozen before any metric is computed)",
+ "created": "2026-12-03 03:45:15 KST",
+ "spec": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNUS/NUS_HYPOTHESES.md",
+  "sha256": "23e803055ef8ecb53b7e09b365eb18a0ff08f16649c758e5f9d6de47bd81b926",
+  "binding": "v1 sections + Amendment 1"
+ },
+ "script": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNUS/nus_diag.py",
+  "sha256": "20d01e2225721db61773a27dd632a994e11f69334941feafe5c93b825d332f10"
+ },
+ "dependencies": {
+  "sr_metrics": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/sr_metrics.py",
+   "sha256": "f2016dcc875e6211a7f90ea481b2b90f25a8c01936589f6cebf1ec3946ae5ec6"
+  },
+  "col_ties": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCOL/col_ties.py",
+   "sha256": "2f24b0ad43e715d36a50ad692274cc23576ae3d8677ea16c24bf1362ac4b4ebf"
+  },
+  "slot_aware_projection": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/slot_aware_projection.py",
+   "sha256": "a490b42fdae96bdc01636a17ed42927daf7578802fa52715a192a81d4b1e6e16"
+  },
+  "bio_constraints": {
+   "path": "/home/yschoi/gdna_textdiag/dna_utils/bio_constraints.py",
+   "sha256": "d523a9a2ee11c976c85a3c0a6fcbd682fd2652053dbff793433bdf30d74b0a59"
+  },
+  "ndb_score_reference": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNDB/ndb_score.py",
+   "sha256": "7d3f38bff20970c1eef27f5076199709b4ee20aa2269dae5020d944be693852b"
+  },
+  "hypotheses": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNUS/NUS_HYPOTHESES.md",
+   "sha256": "23e803055ef8ecb53b7e09b365eb18a0ff08f16649c758e5f9d6de47bd81b926"
+  },
+  "ndb_results": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNDB/out/NDB_RESULTS_20261203.json",
+   "sha256": "93360096b646116693ad55b1545c10fc4d24c30f7110869e0de7d07298dce716"
+  },
+  "native_results": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNDB/out/NATIVE_RESULTS_20261203.json",
+   "sha256": "c8d5a751f7d806f75408676e32c7cad2d39166ac39630ad1fd9f184f054c1406"
+  }
+ },
+ "population": {
+  "n_query": 1050,
+  "n_gallery": 9450,
+  "reference": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_nus_s42.npz",
+  "rule": "every input: canonical (images/...) q / g paths in the same order and identical int8 labels"
+ },
+ "evaluator": {
+  "tie_aware": "sr_metrics.tie_ap_at_r (as stageNDB/ndb_score.py), R 5000, denominator min(n_rel, R), AP-valid queries; relevance = sr_metrics.legacy_label_relevance (>= 1 shared label); nucleotide Hamming",
+  "stable": "same denominator / truncation / queries; ranking = np.argsort(distance, kind='stable') (gallery order breaks ties); 'stable_rev' = the same on the reversed gallery order (sensitivity)",
+  "legacy": "orientation only: CalcTopMap (stable sort, denominator = hits in the top R, all queries; = sr_metrics.legacy_ap_at_r / baseline base_model._ap_at_r)",
+  "bootstrap": "paired query bootstrap B 2000, numpy default_rng(20261203) per comparison, percentile 95 %, unadjusted; query bootstrap is not training-seed uncertainty"
+ },
+ "panels": {
+  "B2": "NDB binary rerun, 9 methods",
+  "Q4": "NDB 15 x 4 quaternary, 9 methods",
+  "U0-FD": "native DNA, unsupervised (DNA24-15 = bee2018, PRIMO-15 = bee2021); predictor length-transfer, main-ineligible",
+  "rank_rule": "rank of a row of ours inside ONE panel = 1 + number of panel rows with a strictly higher value (n = panel size + 1); no pooled rank, no best-variant pick",
+  "top3_rule": "per panel, the 3 rows with the highest tie-aware GF mAP@R computed in this pass (ties by id); U0-FD has 2 rows, both used"
+ },
+ "concepts": [
+  "animal",
+  "beach",
+  "building",
+  "clouds",
+  "flowers",
+  "grass",
+  "lake",
+  "mountain",
+  "ocean",
+  "person",
+  "plants",
+  "reflection",
+  "road",
+  "rocks",
+  "sky",
+  "snow",
+  "sunset",
+  "tree",
+  "vehicle",
+  "water",
+  "window"
+ ],
+ "slots": [
+  "0 global",
+  "1 primary",
+  "2 condition (sky / weather / time / light)",
+  "3 state / motion (noun-free)",
+  "4 scene (place + ground)"
+ ],
+ "diagnostics": {
+  "D1": "tie-aware vs stable (same denominator) per GF row; reversed-order stable and legacy as labelled extras; ranks per panel",
+  "D2": "CUR-B e004 / e009 (= P) / e059, seeds 42-44, both variants; deltas vs e009 per seed",
+  "D3": "21 concepts: any-shared-label tie-aware AP averaged over the AP-valid queries carrying the concept; query / gallery support, prevalence, AP-valid count, multilabel overlap, chance AP; CURRENT / CPD and panel top-3 in the .md, every GF row in the .json; no single-concept relevance task",
+  "D4": "distance mask on the stored final GF code: omit one 3-nt group (slot j = bases 3j..3j+2) from the Hamming distance, j = 0..4, tie-aware AP unchanged otherwise, no reprojection; CURRENT / CPD s42-44 and (contrast; arbitrary bit groups) the panel top-3 rows",
+  "D5": "label-oracle gap = best-case-within-ties AP minus tie-expected AP (distance groups fixed, reorder only inside a group); exact d = 0 group separate from the other ties; purity / label-disjointness with coverage denominators; not attainable, labels never used for deployed reranking",
+  "D6": "GF minus RAW paired delta (same checkpoint, rows, nucleotide Hamming, tie-aware) where RAW is stored: NDB B2 / Q4, native, CURRENT s42 and CPD s42 (stageT2C raw codon, K1 = deployed path; BIOG(raw) == final checked above)",
+  "D7": "CURRENT / CPD seed spread (s42-44); baseline seed variability is not controlled"
+ },
+ "reading_rules": {
+  "H1": "supports if CURRENT s42's within-panel rank is better under the stable variant than under tie-aware in >= 1 panel AND its (stable - tie) exceeds that panel's median (stable - tie); against if the rank is the same in every panel; else mixed. Reversed-order stable and legacy reported; excess ties alone are not read as the cause",
+  "H2": "supports if CUR-B tie-aware e004 > e009 in all 3 seeds; against if e004 <= e009 in >= 2 seeds; else mixed. e059 vs e009 reported with the same rule; no endpoint adoption",
+  "H3": "D4 slot 3 (state / motion): supports (adverse contribution under this intervention) if omitting slot 3 raises CURRENT tie-aware mAP in all 3 seeds; against if it lowers it in all 3 seeds; else mixed. CPD reported alongside. D3 descriptive only",
+  "H4": "consistent if CURRENT s42's total oracle gap AND exact-d0 gap each exceed every panel top-3 row's; not consistent if its total gap is below the median of those rows; else mixed. A gap is an opportunity measure, not an attainable gain",
+  "H5": "supports if CURRENT s42's GF - RAW delta is below every baseline row's delta (B2, Q4, U0-FD); against if it is >= the median baseline delta; else mixed",
+  "H6": "supports if CURRENT s42 < min(s43, s44) AND the 3-seed mean ranks better than s42 in >= 1 panel; against if s42 >= the 3-seed mean; else mixed"
+ },
+ "entries": [
+  {
+   "id": "CURRENT_s42",
+   "role": "ours_final",
+   "panel": null,
+   "method": "CURRENT",
+   "variant": "V6fK64apG0PS N9 (stageSR attempt-2 final codes)",
+   "seed": 42,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_nus_s42.npz",
+   "sha256": "7e3c9d1e2f7c93c28127d6d86a7448b08d6fb5311dbf00f339e5d57469ee9dc9",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_nus_s42.json",
+    "sha256": "cea0de5f06cc8dba183e60ff3db52485d43594ecab10b3eac2357c83b00299d1"
+   },
+   "checkpoint_sha256": "13704ca9d82576643e2b77ac079df9c0cd642a1650436430209a83183a02b144",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P (fixed protocol endpoint)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "74a1f4b4c47ed9203a3dc7b23f7342ebae8c5455088684138e46721e6c35ccc3",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6928502035916433,
+   "wrapper_mode": "BIOG"
+  },
+  {
+   "id": "CURRENT_s43",
+   "role": "ours_final",
+   "panel": null,
+   "method": "CURRENT",
+   "variant": "V6fK64apG0PS N9 (stageSR attempt-2 final codes)",
+   "seed": 43,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_nus_s43.npz",
+   "sha256": "b2181629627ec0077764dbff15d2be383bfd923f3090ef84c0310c5f6bc168f7",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_nus_s43.json",
+    "sha256": "0b9126fa72055dc14980efd268fc3191d9c4671aba0b0676931f13d55e68200d"
+   },
+   "checkpoint_sha256": "02751c85580be991af5df2fdb5e40faae847d1bdd7c8875a17ee27bb3f9eda8f",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P (fixed protocol endpoint)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "dbe13b34f5026373077c6690bad9549abb5ef73d442c9d70319e921f10cd80d7",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6936729386388362,
+   "wrapper_mode": "BIOG"
+  },
+  {
+   "id": "CURRENT_s44",
+   "role": "ours_final",
+   "panel": null,
+   "method": "CURRENT",
+   "variant": "V6fK64apG0PS N9 (stageSR attempt-2 final codes)",
+   "seed": 44,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_nus_s44.npz",
+   "sha256": "f0286a2fa0f97d6bd80a94dbc8621a1b3ebbea93c4e31252655a0e9cb4af178d",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_nus_s44.json",
+    "sha256": "14a8a7d6a3c2a012c09a7e883923d5150266c5df52678e11c52062b83126202d"
+   },
+   "checkpoint_sha256": "c4db7e8768f9599e71e4534481fb1bc28667c677e00db6e6157e7eb66db783b9",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P (fixed protocol endpoint)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "5f50555e273c01389753029e8869f1f3004f945f9676222914f8f0773724faf4",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6923750363291606,
+   "wrapper_mode": "BIOG"
+  },
+  {
+   "id": "CPD_s42",
+   "role": "ours_final",
+   "panel": null,
+   "method": "CPD",
+   "variant": "V6fK64apG0PSCPD N9 (stageSR attempt-2 final codes)",
+   "seed": 42,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_nus_s42.npz",
+   "sha256": "902ba07fd58fc92195183e8c2f8d55d9a3502379deb16760aca4b7979a3a6e9c",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_nus_s42.json",
+    "sha256": "1c35379998e455db40e12907c3e9696774d11f00eaf4f91dececd4b653104bd8"
+   },
+   "checkpoint_sha256": "ba7081d9f37c285d70983d2461bc110bb7b2b3846a3763f3ac962113db38136d",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P (fixed protocol endpoint)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "958938cdad313437f976eba2eb57809d2640f0370d46bd68a6a2485193192ab4",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.7011678143560872,
+   "wrapper_mode": "BIOG"
+  },
+  {
+   "id": "CPD_s43",
+   "role": "ours_final",
+   "panel": null,
+   "method": "CPD",
+   "variant": "V6fK64apG0PSCPDXB N59 run, e009 checkpoint (stageTCX BASE)",
+   "seed": 43,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e009/BASE_nus_s43.npz",
+   "sha256": "a79c2776f0cb21b3cf7269f556ddcec59de07d1040b11df21cb9a69c8e054061",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e009/BASE_nus_s43.json",
+    "sha256": "defa61e7c4e6c30def604f62dd0c74755112a0c05a766d26361a498061a68303"
+   },
+   "checkpoint_sha256": "e327b81a754121f456a2d382ca04181843bbba3f509f7dddeeafb127d2551247",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P (fixed protocol endpoint)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "36caef181219c3cee6f367ad851e7d958525b91890b9afa55608f005c80f3df9",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6936799798705192,
+   "wrapper_mode": "BIOG"
+  },
+  {
+   "id": "CPD_s44",
+   "role": "ours_final",
+   "panel": null,
+   "method": "CPD",
+   "variant": "V6fK64apG0PSCPDXB N59 run, e009 checkpoint (stageTCX BASE)",
+   "seed": 44,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e009/BASE_nus_s44.npz",
+   "sha256": "df759f07c0ea3b785bfa450fd7950593f8f05589c3dfc94e973882c538ed759d",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e009/BASE_nus_s44.json",
+    "sha256": "02fcca6e14a371f0a107ebc7d37d463945d381407ac9a5a17f521bae6468fec0"
+   },
+   "checkpoint_sha256": "2c835976a3f037b8f142186d92fddd00b4bad737c773e20d1a0eb20801b8e4f0",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P (fixed protocol endpoint)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261128+nuswide_setting1_td1_nus_V6fK64apG0PSCPDXB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "45eee62016578e88d7d0847afec2ce505f5aebc80c7df047500177ee4b29e22d",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.7026335498471212,
+   "wrapper_mode": "BIOG"
+  },
+  {
+   "id": "CURB_e004_s42",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 42,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e004/CURB_nus_s42.npz",
+   "sha256": "a3f6ec486612e7464f716d06510d56702ae14763721ab59a561841f321dabab4",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e004/CURB_nus_s42.json",
+    "sha256": "12f9464be8d76df1219efc8f6059364626f42934f5bd61da71cfd6e2c01a404e"
+   },
+   "checkpoint_sha256": "824d17b649b87b191495611c6e1b8588f18fe56afb594ae1134fcf3c86b2fe43",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "epoch": 4,
+   "endpoint": "e004 (early, not P)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "03c6fd15852afaee215edf9503a76f84d7b7c95593a1afd93024c5e4ed6cb77b",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.7016577855653433,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e004"
+  },
+  {
+   "id": "CURB_e004_s43",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 43,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e004/CURB_nus_s43.npz",
+   "sha256": "202c15764538be35c71a9a1c557e595798c44845ad3e33a7d17ac4c299c06c88",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e004/CURB_nus_s43.json",
+    "sha256": "348447559bde824124e611f3ae450c649ab92766deca4c4aeaee89165f1054ac"
+   },
+   "checkpoint_sha256": "e62c220d750de2efe8ea2368861e515ab5f4cb0351e6908989740f92f6f51078",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "epoch": 4,
+   "endpoint": "e004 (early, not P)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "3f5a83198a0e38bc4b9cbba6fe677bddd3a3ffc2f6ecd54fc121051ec8ce2295",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.7121274038685832,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e004"
+  },
+  {
+   "id": "CURB_e004_s44",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 44,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e004/CURB_nus_s44.npz",
+   "sha256": "11976d3720c4b0159f25d140c20b0828a72814f46768b17e6d3ef041a23b17d9",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e004/CURB_nus_s44.json",
+    "sha256": "b6906baa305509f3850890bc07d5055cba839d411cada950f8e4b83d5c32c13b"
+   },
+   "checkpoint_sha256": "4c47e33e3433f33d7966ffae04b8a3debe5969d1478c34a52d85f8c22f3c9ed5",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e004",
+   "epoch": 4,
+   "endpoint": "e004 (early, not P)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "2b6334b939175b8445d69a08e9b78b449fea2109c89e4b4b08e72a6fefa04f3b",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.7044968159054565,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e004"
+  },
+  {
+   "id": "CURB_e009_s42",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 42,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e009/CURB_nus_s42.npz",
+   "sha256": "7e3c9d1e2f7c93c28127d6d86a7448b08d6fb5311dbf00f339e5d57469ee9dc9",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e009/CURB_nus_s42.json",
+    "sha256": "985dd84cb05edb9e7e477baebfc025e6272f1b845572b22bd4c07053c3335487"
+   },
+   "checkpoint_sha256": "13704ca9d82576643e2b77ac079df9c0cd642a1650436430209a83183a02b144",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "03c6fd15852afaee215edf9503a76f84d7b7c95593a1afd93024c5e4ed6cb77b",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6928502035916433,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e009"
+  },
+  {
+   "id": "CURB_e009_s43",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 43,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e009/CURB_nus_s43.npz",
+   "sha256": "b2181629627ec0077764dbff15d2be383bfd923f3090ef84c0310c5f6bc168f7",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e009/CURB_nus_s43.json",
+    "sha256": "7133f396cee27d156e81f3580b9000d3291ceec96ccbc607b6341017207d2012"
+   },
+   "checkpoint_sha256": "02751c85580be991af5df2fdb5e40faae847d1bdd7c8875a17ee27bb3f9eda8f",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "3f5a83198a0e38bc4b9cbba6fe677bddd3a3ffc2f6ecd54fc121051ec8ce2295",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6936729386388362,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e009"
+  },
+  {
+   "id": "CURB_e009_s44",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 44,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e009/CURB_nus_s44.npz",
+   "sha256": "f0286a2fa0f97d6bd80a94dbc8621a1b3ebbea93c4e31252655a0e9cb4af178d",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e009/CURB_nus_s44.json",
+    "sha256": "4abb8d6efd0e2bc17db747a6cff662255cc1a132bd605c0c65fe9d8ed3dcf3e7"
+   },
+   "checkpoint_sha256": "c4db7e8768f9599e71e4534481fb1bc28667c677e00db6e6157e7eb66db783b9",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "2b6334b939175b8445d69a08e9b78b449fea2109c89e4b4b08e72a6fefa04f3b",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6923750363291606,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e009"
+  },
+  {
+   "id": "CURB_e059_s42",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 42,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e059/CURB_nus_s42.npz",
+   "sha256": "e9db7d854e422375a7eae1adbfd10fb86106552dd4d032274f3130c250fce5fa",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e059/CURB_nus_s42.json",
+    "sha256": "e10657174a09bb83579c51ec91587e1e37199f3b14650f83a9e2594b071d0bd4"
+   },
+   "checkpoint_sha256": "6db5a36e5498f76a9a54275e2d488840c4fb0e06601579d9d9aac5257b366885",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059",
+   "epoch": 59,
+   "endpoint": "e059 (long horizon, not P)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "03c6fd15852afaee215edf9503a76f84d7b7c95593a1afd93024c5e4ed6cb77b",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6794210095105945,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e059"
+  },
+  {
+   "id": "CURB_e059_s43",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 43,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e059/CURB_nus_s43.npz",
+   "sha256": "86d35f052338eacba742abe90f7b138df1c19fbae3b9cf692b56b6211fad615a",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e059/CURB_nus_s43.json",
+    "sha256": "152bcca356adef4adc3b9c910d65d2661f4db50e1d22ef6a34baf44e6197559c"
+   },
+   "checkpoint_sha256": "a4c64355f3a6e17763fca6bddbe5d2a4c93be07b08e280514f7fa960360defc6",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059",
+   "epoch": 59,
+   "endpoint": "e059 (long horizon, not P)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "3f5a83198a0e38bc4b9cbba6fe677bddd3a3ffc2f6ecd54fc121051ec8ce2295",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6690826083363245,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e059"
+  },
+  {
+   "id": "CURB_e059_s44",
+   "role": "curb",
+   "panel": null,
+   "method": "CUR-B",
+   "variant": "V6fK64apG0PSCURB N59 (stageT2CT scoring codes)",
+   "seed": 44,
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e059/CURB_nus_s44.npz",
+   "sha256": "42926e09eaf97fdab89a46ec993e843951c0614d45872af1f172f41f2674171d",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/out/codes/nus/e059/CURB_nus_s44.json",
+    "sha256": "e9932c97fd0091c09a32a2f1e6b0869de3713c1d62d5829d3ce9a6b05cd6ab2f"
+   },
+   "checkpoint_sha256": "2f6adc3c22ac801d0bb2d1bef0eab3f5fca954d49125cd054f8bf8d694a49d78",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059",
+   "epoch": 59,
+   "endpoint": "e059 (long horizon, not P)",
+   "selection_rule": "fixed endpoint (no validation selection)",
+   "cache_protocol": "validation queries (carve_val_indices ratio 0.1, seed 42) vs opt_train gallery; feature cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; caption cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl; hash_target_mode siglip_cos; SR-format extraction (sr_codes sha 7916f03ef271) under the BIOG wrapper",
+   "projection": "BIOG global-first, inside the wrapper (projection sha a490b42fdae9) = final GF code",
+   "args_txt": {
+    "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+    "sha256": "2b6334b939175b8445d69a08e9b78b449fea2109c89e4b4b08e72a6fefa04f3b",
+    "siglip2_feature_cache_dir": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f",
+    "qwen_text_cache_path": "/home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl",
+    "val_split_ratio": "0.1",
+    "val_split_seed": "42",
+    "hash_target_mode": "siglip_cos"
+   },
+   "sidecar_legacy_mAP_at_R": 0.6835759220781714,
+   "wrapper_mode": "BIOG",
+   "curb_epoch_tag": "e059"
+  },
+  {
+   "id": "CURRENT_s42_RAW",
+   "role": "ours_raw",
+   "panel": null,
+   "method": "CURRENT",
+   "seed": 42,
+   "variant": "raw codon of the deployed forward before BIOG (stageT2C K1 = top-1 codeword's codon head; slot 0 raw)",
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/out/run1/t2c_CURRENT_nus.npz",
+   "sha256": "4c73a1cb7b1977c68861ba1b9b592395c7e49adc42ebb7458bba085444d97497",
+   "q_key": "q_raw_K1",
+   "g_key": "g_raw_K1",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/out/run1/t2c_CURRENT_nus.json",
+    "sha256": "8d992575af6663912c66098bd31f5fe68f4c26740f220c957c3e5a688dfc49ce"
+   },
+   "score_json": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/out/run1/score_CURRENT_nus.json",
+    "sha256": "f9e556b3999d1f88f38665665661009ad21440726f3eea333fcf0783fecbb1c4"
+   },
+   "checkpoint_sha256": "13704ca9d82576643e2b77ac079df9c0cd642a1650436430209a83183a02b144",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261022+nuswide_setting1_td1_nus_V6fK64apG0PS_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P",
+   "selection_rule": "fixed endpoint",
+   "pair_of": "CURRENT_s42",
+   "cache_protocol": "same rows / paths / labels as the stageSR attempt-2 codes (T2C gates)",
+   "projection": "none (raw codon); its BIOG global-first projection = the final code (checked below)",
+   "t2c_extract_gates_all_true": true,
+   "t2c_score_biog_gates": {
+    "q BIOG(K1 raw) = SR q_dna": true,
+    "q BIOG(K1 raw) = wrapper final": true,
+    "g BIOG(K1 raw) = SR g_dna": true,
+    "g BIOG(K1 raw) = wrapper final": true
+   }
+  },
+  {
+   "id": "CPD_s42_RAW",
+   "role": "ours_raw",
+   "panel": null,
+   "method": "CPD",
+   "seed": 42,
+   "variant": "raw codon of the deployed forward before BIOG (stageT2C K1 = top-1 codeword's codon head; slot 0 raw)",
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/out/run1/t2c_CPD_nus.npz",
+   "sha256": "308bb28c6305ca7da63746505e1ddb04500b744632a4a98ea7382d47cd3c3ff4",
+   "q_key": "q_raw_K1",
+   "g_key": "g_raw_K1",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/out/run1/t2c_CPD_nus.json",
+    "sha256": "b04244c605a22100d6c578933230a66f992796abeb135acd5c32b93fc1d0b426"
+   },
+   "score_json": {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2C/out/run1/score_CPD_nus.json",
+    "sha256": "5965133b557ba573a362a83b06fb1a3fa87989710f875c7acca9ba6d339f2946"
+   },
+   "checkpoint_sha256": "ba7081d9f37c285d70983d2461bc110bb7b2b3846a3763f3ac962113db38136d",
+   "result_dir": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009",
+   "epoch": 9,
+   "endpoint": "e009 = P",
+   "selection_rule": "fixed endpoint",
+   "pair_of": "CPD_s42",
+   "cache_protocol": "same rows / paths / labels as the stageSR attempt-2 codes (T2C gates)",
+   "projection": "none (raw codon); its BIOG global-first projection = the final code (checked below)",
+   "t2c_extract_gates_all_true": true,
+   "t2c_score_biog_gates": {
+    "q BIOG(K1 raw) = SR q_dna": true,
+    "q BIOG(K1 raw) = wrapper final": true,
+    "g BIOG(K1 raw) = SR g_dna": true,
+    "g BIOG(K1 raw) = wrapper final": true
+   }
+  },
+  {
+   "id": "B2_bihalf",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/bihalf_nuswide_s42_gf.npz",
+   "sha256": "aaeefbdae39ced1b593110ef67aef6909ee249a5634bbb9447ce2ac71ef27086",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/bihalf_nuswide_s42_gf.json",
+    "sha256": "99fced7d53b8e54dfbd6429d100b2041c2e15b3d6a4bc8b8e89816211a4ec95c"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "BiHalf",
+   "variant": "bihalf (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 99 (epoch file epoch_099.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "6e85efffae1f42728416c1b14b343ae7c72b9ee1c08c853bc90541e7ac93b3f4",
+   "ndb_cell": "bihalf:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/result/261202/bihalf_nuswide_30b_P0s1_seed42_p9c61fb25e8c8/p0_selection_only.json",
+    "sha256": "6830187b653d347759905b245d8544eb716a69220bd5d395e450c7113b4ad4f9"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5223388743875383,
+    "raw_selection_stable_sort_mAP_at_R": 0.6876150127726179,
+    "best_epoch": 99
+   }
+  },
+  {
+   "id": "B2_bihalf_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/bihalf_nuswide_s42.npz",
+   "sha256": "9e71b8efd99bdef8951994bdff5834b547b00fe14d06f2dbaadae6c6453775f6",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/bihalf_nuswide_s42.json",
+    "sha256": "3e210ecc3e58fc42b5b28832c193c783025efbbe80097d1d72b9e5290e9cb9d8"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_bihalf",
+   "panel": "B2",
+   "method": "BiHalf",
+   "variant": "bihalf (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 99 (epoch file epoch_099.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "6e85efffae1f42728416c1b14b343ae7c72b9ee1c08c853bc90541e7ac93b3f4",
+   "ndb_cell": "bihalf:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/result/261202/bihalf_nuswide_30b_P0s1_seed42_p9c61fb25e8c8/p0_selection_only.json",
+    "sha256": "6830187b653d347759905b245d8544eb716a69220bd5d395e450c7113b4ad4f9"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5223388743875383,
+    "raw_selection_stable_sort_mAP_at_R": 0.6876150127726179,
+    "best_epoch": 99
+   }
+  },
+  {
+   "id": "Q4_bihalf",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/bihalf_q4_nuswide_s42_gf.npz",
+   "sha256": "69cc9d5fd5405a52d2ef5c0e835d927d24a6181b606732c913d6c5bc56dec646",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/bihalf_q4_nuswide_s42_gf.json",
+    "sha256": "fe738605f736c2ccc1b0ec176805c28ad9be25b1371d051e9e1418897e878934"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "BiHalf",
+   "variant": "bihalf (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 99 (epoch file epoch_099.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "2c2655a83918fc36aea46e7035092fe32aa72bb6bac364b7fee76b20fef90b78",
+   "ndb_cell": "bihalf:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/result/261202/bihalf_q4_nuswide_30b_P0s1_seed42_p84ccdd33efcd/p0_selection_only.json",
+    "sha256": "411db8d43b393cd737cc3ac4cd886b970b85af5f8baf5609ebdcb299eb6d808f"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5558959472270003,
+    "raw_selection_stable_sort_mAP_at_R": 0.7145273633446565,
+    "best_epoch": 99
+   }
+  },
+  {
+   "id": "Q4_bihalf_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/bihalf_q4_nuswide_s42.npz",
+   "sha256": "b4adecbd1ac03301897cd334863edd251917a492711db4124fff56f2a5aa0666",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/bihalf_q4_nuswide_s42.json",
+    "sha256": "1543174e2ac767bd28279d02c1ac0db6a8099505c4685e7362542385a424c262"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_bihalf",
+   "panel": "Q4",
+   "method": "BiHalf",
+   "variant": "bihalf (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 99 (epoch file epoch_099.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "2c2655a83918fc36aea46e7035092fe32aa72bb6bac364b7fee76b20fef90b78",
+   "ndb_cell": "bihalf:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/result/261202/bihalf_q4_nuswide_30b_P0s1_seed42_p84ccdd33efcd/p0_selection_only.json",
+    "sha256": "411db8d43b393cd737cc3ac4cd886b970b85af5f8baf5609ebdcb299eb6d808f"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5558959472270003,
+    "raw_selection_stable_sort_mAP_at_R": 0.7145273633446565,
+    "best_epoch": 99
+   }
+  },
+  {
+   "id": "B2_cibhash",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/cibhash_nuswide_s42_gf.npz",
+   "sha256": "94065967e4d8b0b27434ee1688c57951cdee2fc98388d8ece437a19b2bad341c",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/cibhash_nuswide_s42_gf.json",
+    "sha256": "d5c97e999a8deb0f93467e04fa7db6bfdffbd14b32f19233c188a2f14b26664c"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "CIBHash",
+   "variant": "cibhash (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 4 (epoch file epoch_004.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "3510b7fea5e57e5afd0fd4f4ebb123a7facc6dbdbc44d7258f9423b3126a3616",
+   "ndb_cell": "cibhash:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/result/261202/cibhash_nuswide_30b_P0s1_seed42_pa6316c3b426a/p0_selection_only.json",
+    "sha256": "873d64dfb3774dac4596f2049e9b0eda5abead0b1ac6ddf8e0b294fac087b64f"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.48762904561662557,
+    "raw_selection_stable_sort_mAP_at_R": 0.6908512638975458,
+    "best_epoch": 4
+   }
+  },
+  {
+   "id": "B2_cibhash_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/cibhash_nuswide_s42.npz",
+   "sha256": "48754c25e1d53762d5ac1f87a59288619fe64a273929d3d4ff6aeb0c11ced9a9",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/cibhash_nuswide_s42.json",
+    "sha256": "1eba8197791d87cb61d9cf8323f26e6820561f5f1f5540ee4a94b40f714055bb"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_cibhash",
+   "panel": "B2",
+   "method": "CIBHash",
+   "variant": "cibhash (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 4 (epoch file epoch_004.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "3510b7fea5e57e5afd0fd4f4ebb123a7facc6dbdbc44d7258f9423b3126a3616",
+   "ndb_cell": "cibhash:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/result/261202/cibhash_nuswide_30b_P0s1_seed42_pa6316c3b426a/p0_selection_only.json",
+    "sha256": "873d64dfb3774dac4596f2049e9b0eda5abead0b1ac6ddf8e0b294fac087b64f"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.48762904561662557,
+    "raw_selection_stable_sort_mAP_at_R": 0.6908512638975458,
+    "best_epoch": 4
+   }
+  },
+  {
+   "id": "Q4_cibhash",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/cibhash_q4_nuswide_s42_gf.npz",
+   "sha256": "5ea043107743df742f0e3c73c2a9099985f8439530c71e47d64d6c6fc00123e5",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/cibhash_q4_nuswide_s42_gf.json",
+    "sha256": "64d602bcd01302ceb172bc361fd0667018afbb3f6819ff98b0547791f94dc7a0"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "CIBHash",
+   "variant": "cibhash (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 4 (epoch file epoch_004.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "5453fee2d0c492950cd64d238587388791eb2ee2eb9ea43a6910af92048c2144",
+   "ndb_cell": "cibhash:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/result/261202/cibhash_q4_nuswide_30b_P0s1_seed42_p03e07a7c6aa1/p0_selection_only.json",
+    "sha256": "50fe17a3f348a74f3241715646f56a9f2fb1239c43df2e3603f903fc399d70e0"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5314787889810152,
+    "raw_selection_stable_sort_mAP_at_R": 0.7205613547626464,
+    "best_epoch": 4
+   }
+  },
+  {
+   "id": "Q4_cibhash_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/cibhash_q4_nuswide_s42.npz",
+   "sha256": "8252b9ae4925833fa767c7591d9407569070fcca29250eb38873e1738e7d1d71",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/cibhash_q4_nuswide_s42.json",
+    "sha256": "96b6a82301f65b3b348b8b1c1654b497cb78b433006a95c61811f73c4d0fe777"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_cibhash",
+   "panel": "Q4",
+   "method": "CIBHash",
+   "variant": "cibhash (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 4 (epoch file epoch_004.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "5453fee2d0c492950cd64d238587388791eb2ee2eb9ea43a6910af92048c2144",
+   "ndb_cell": "cibhash:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/result/261202/cibhash_q4_nuswide_30b_P0s1_seed42_p03e07a7c6aa1/p0_selection_only.json",
+    "sha256": "50fe17a3f348a74f3241715646f56a9f2fb1239c43df2e3603f903fc399d70e0"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5314787889810152,
+    "raw_selection_stable_sort_mAP_at_R": 0.7205613547626464,
+    "best_epoch": 4
+   }
+  },
+  {
+   "id": "B2_cimon",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/cimon_nuswide_s42_gf.npz",
+   "sha256": "450db0113e141a29afad6e2d3713e7a8b0392fbbd66a0188f7623ec9c6cf2fbd",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/cimon_nuswide_s42_gf.json",
+    "sha256": "179b22482af4c4929038df66da4f29a0ba409ebec016ee00f8e1f941af485b9e"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "CIMON",
+   "variant": "cimon (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 144 (epoch file epoch_144.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "cf984c84c43091913c7288358f7cd052bdf863650e536f4cf57f0a399458d5b7",
+   "ndb_cell": "cimon:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/result/261202/cimon_nuswide_30b_P0s1_seed42_p4fd3c5f3bb46/p0_selection_only.json",
+    "sha256": "74c115675f94c5cfbab12bf00601ef3cc20ebaf31187c36e90d187ddbb88b7a9"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5563924805720675,
+    "raw_selection_stable_sort_mAP_at_R": 0.7253562214703388,
+    "best_epoch": 144
+   }
+  },
+  {
+   "id": "B2_cimon_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/cimon_nuswide_s42.npz",
+   "sha256": "14042b5f24e93a10fe2c90567071b0b3c3f05cf4a18ec9c81992498df48cd417",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/cimon_nuswide_s42.json",
+    "sha256": "aa301967b891bc23e7b5078b4489b1e179e4ac6bcea33e8f5999018ffaf977b3"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_cimon",
+   "panel": "B2",
+   "method": "CIMON",
+   "variant": "cimon (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 144 (epoch file epoch_144.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "cf984c84c43091913c7288358f7cd052bdf863650e536f4cf57f0a399458d5b7",
+   "ndb_cell": "cimon:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/result/261202/cimon_nuswide_30b_P0s1_seed42_p4fd3c5f3bb46/p0_selection_only.json",
+    "sha256": "74c115675f94c5cfbab12bf00601ef3cc20ebaf31187c36e90d187ddbb88b7a9"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5563924805720675,
+    "raw_selection_stable_sort_mAP_at_R": 0.7253562214703388,
+    "best_epoch": 144
+   }
+  },
+  {
+   "id": "Q4_cimon",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/cimon_q4_nuswide_s42_gf.npz",
+   "sha256": "2d9c9e91fb79a4ddfa35d32b1713cd00fad413d1a89ba487cfc9c0fbe1fac526",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/cimon_q4_nuswide_s42_gf.json",
+    "sha256": "8fc7350bcf24f994e3178ab98a6b16267d18c42d80e4eceae84573abaef56964"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "CIMON",
+   "variant": "cimon (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 119 (epoch file epoch_119.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "a5b4f955a423b451ba8948b3571d56015c42b5a79f4be35abf1c589a5717d5a4",
+   "ndb_cell": "cimon:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/result/261202/cimon_q4_nuswide_30b_P0s1_seed42_p6b1e442f58ce/p0_selection_only.json",
+    "sha256": "375b7de409b4aec89c57c52995db494f72c6a14ca61248c13f2234f03edee8e2"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5682520406637003,
+    "raw_selection_stable_sort_mAP_at_R": 0.7286400185367645,
+    "best_epoch": 119
+   }
+  },
+  {
+   "id": "Q4_cimon_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/cimon_q4_nuswide_s42.npz",
+   "sha256": "e2fd6c573fb5f5d3b8162fbf3dc876c9d9429d8eae35f1726f2aa644bc1856f4",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/cimon_q4_nuswide_s42.json",
+    "sha256": "05743513be64971ad2a7d4f68ca34a1003116855dfa2e6f95ffa323fe34689fa"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_cimon",
+   "panel": "Q4",
+   "method": "CIMON",
+   "variant": "cimon (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 119 (epoch file epoch_119.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "a5b4f955a423b451ba8948b3571d56015c42b5a79f4be35abf1c589a5717d5a4",
+   "ndb_cell": "cimon:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/result/261202/cimon_q4_nuswide_30b_P0s1_seed42_p6b1e442f58ce/p0_selection_only.json",
+    "sha256": "375b7de409b4aec89c57c52995db494f72c6a14ca61248c13f2234f03edee8e2"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5682520406637003,
+    "raw_selection_stable_sort_mAP_at_R": 0.7286400185367645,
+    "best_epoch": 119
+   }
+  },
+  {
+   "id": "B2_crovca",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/crovca_nuswide_s42_gf.npz",
+   "sha256": "a2232a21fd6c76f7648785173e478bf3960a5172c54e3de1eb24f70561048054",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/crovca_nuswide_s42_gf.json",
+    "sha256": "963e558df0e313384d07c19b7b47494f56812e091d6e048b87ac864d1f7f4cc7"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "CroVCA",
+   "variant": "crovca (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 4 (epoch file epoch_004.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "39980cff9d49a83214829621400a04bb1421a226c790f8f67740e15347b0c1c6",
+   "ndb_cell": "crovca:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/result/261203/crovca_nuswide_30b_P0s1_seed42_pd24a1a48d880/p0_selection_only.json",
+    "sha256": "032f7d6243020e937adda768704faaceed310c34b548b036693a120927be6fe9"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5115414916314741,
+    "raw_selection_stable_sort_mAP_at_R": 0.6975302907878547,
+    "best_epoch": 4
+   }
+  },
+  {
+   "id": "B2_crovca_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/crovca_nuswide_s42.npz",
+   "sha256": "149ce9d0caa84e2d114f276a28d73cac048cbed57bcdc3ff575cd1584dbf0108",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/crovca_nuswide_s42.json",
+    "sha256": "5eef6b26a2e83931380739cd8e9b2b56146aa2fb43dc9f975948bc454050b0eb"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_crovca",
+   "panel": "B2",
+   "method": "CroVCA",
+   "variant": "crovca (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 4 (epoch file epoch_004.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "39980cff9d49a83214829621400a04bb1421a226c790f8f67740e15347b0c1c6",
+   "ndb_cell": "crovca:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/result/261203/crovca_nuswide_30b_P0s1_seed42_pd24a1a48d880/p0_selection_only.json",
+    "sha256": "032f7d6243020e937adda768704faaceed310c34b548b036693a120927be6fe9"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5115414916314741,
+    "raw_selection_stable_sort_mAP_at_R": 0.6975302907878547,
+    "best_epoch": 4
+   }
+  },
+  {
+   "id": "Q4_crovca",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/crovca_q4_nuswide_s42_gf.npz",
+   "sha256": "9a142e57a112bfacdf3815faa5b9c491de5d89d349bf5cc6118972ed45149915",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/crovca_q4_nuswide_s42_gf.json",
+    "sha256": "a96bf25d8a07a2f176933c45f40c58d0ec19cf5f74db82c55929896daada92c3"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "CroVCA",
+   "variant": "crovca (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 4 (epoch file epoch_004.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "ccb9c6e8373d2e5228ff7ee385fa936b4c80dd387fab7e9aad12e3826d021b21",
+   "ndb_cell": "crovca:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/result/261203/crovca_q4_nuswide_30b_P0s1_seed42_p672cd46fb82d/p0_selection_only.json",
+    "sha256": "3382c64359233126c4a6422cafed8de7ce9738e2e3474a0b78a85cf6ea465714"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5839021380236326,
+    "raw_selection_stable_sort_mAP_at_R": 0.7501075880893732,
+    "best_epoch": 4
+   }
+  },
+  {
+   "id": "Q4_crovca_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/crovca_q4_nuswide_s42.npz",
+   "sha256": "8c1e1433f3c541e417ccb88d4efd01e778ae2d24dbafccb6ea62bfea986986f3",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/crovca_q4_nuswide_s42.json",
+    "sha256": "c428f6baa837be6f3525e3b26a0573fa601700f6aeb1792283efad956f65b531"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_crovca",
+   "panel": "Q4",
+   "method": "CroVCA",
+   "variant": "crovca (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 4 (epoch file epoch_004.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "ccb9c6e8373d2e5228ff7ee385fa936b4c80dd387fab7e9aad12e3826d021b21",
+   "ndb_cell": "crovca:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/result/261203/crovca_q4_nuswide_30b_P0s1_seed42_p672cd46fb82d/p0_selection_only.json",
+    "sha256": "3382c64359233126c4a6422cafed8de7ce9738e2e3474a0b78a85cf6ea465714"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5839021380236326,
+    "raw_selection_stable_sort_mAP_at_R": 0.7501075880893732,
+    "best_epoch": 4
+   }
+  },
+  {
+   "id": "B2_greedyhash",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/greedyhash_nuswide_s42_gf.npz",
+   "sha256": "ec701ca5f6ae4acbe0f11459af9212f1dab30740d3eeabe3f0f4a1612f990cd6",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/greedyhash_nuswide_s42_gf.json",
+    "sha256": "495b89905b4a30e917e1e9fd3eade2d93fe4ac58ab9ca871d4063ebb73f54cb3"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "GreedyHash",
+   "variant": "greedyhash (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 59 (epoch file epoch_059.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "8d0af674329bcb3d1b648555b1dbe4252bf14ff6a4b7cea23133920f4f4fdd9c",
+   "ndb_cell": "greedyhash:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/result/261203/greedyhash_nuswide_30b_P0s1_seed42_pd96418e8f1b0/p0_selection_only.json",
+    "sha256": "07570d61d23de337c7eaf58cca42f8225ff534370d05c5d51887612704213241"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.502772259671994,
+    "raw_selection_stable_sort_mAP_at_R": 0.642264932638486,
+    "best_epoch": 59
+   }
+  },
+  {
+   "id": "B2_greedyhash_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/greedyhash_nuswide_s42.npz",
+   "sha256": "162fc0409ebea7f15a25453e9552d375b80cd4a3266bce71ea28d05eb9a2d6ae",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/greedyhash_nuswide_s42.json",
+    "sha256": "8277e2f26da45196ca18a317f9c379ecd6066dba15c58b63c5c83254cd9b89a3"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_greedyhash",
+   "panel": "B2",
+   "method": "GreedyHash",
+   "variant": "greedyhash (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 59 (epoch file epoch_059.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "8d0af674329bcb3d1b648555b1dbe4252bf14ff6a4b7cea23133920f4f4fdd9c",
+   "ndb_cell": "greedyhash:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/result/261203/greedyhash_nuswide_30b_P0s1_seed42_pd96418e8f1b0/p0_selection_only.json",
+    "sha256": "07570d61d23de337c7eaf58cca42f8225ff534370d05c5d51887612704213241"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.502772259671994,
+    "raw_selection_stable_sort_mAP_at_R": 0.642264932638486,
+    "best_epoch": 59
+   }
+  },
+  {
+   "id": "Q4_greedyhash",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/greedyhash_q4_nuswide_s42_gf.npz",
+   "sha256": "96f7d15ec5b5a256e35052707f7df37d8123087b1b0d87051ce0b29c188e6a79",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/greedyhash_q4_nuswide_s42_gf.json",
+    "sha256": "a2f3556abff5399fd2024b9d4e501e3cb6d7bf299f5f1f997a9f751edead4996"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "GreedyHash",
+   "variant": "greedyhash (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 59 (epoch file epoch_059.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "01c3271cdcf3595ff4cdd42bb0fde049255b9b7051da34936685f0beaed58656",
+   "ndb_cell": "greedyhash:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/result/261202/greedyhash_q4_nuswide_30b_P0s1_seed42_pe3f1b026c6a3/p0_selection_only.json",
+    "sha256": "d3200da6b3b00f20fdc9a07fd66aaf1b4667d1fb51af3d5b17fed212eaf6e156"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.4708651347667552,
+    "raw_selection_stable_sort_mAP_at_R": 0.6272551757409505,
+    "best_epoch": 59
+   }
+  },
+  {
+   "id": "Q4_greedyhash_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/greedyhash_q4_nuswide_s42.npz",
+   "sha256": "e297a7d5a48d30bc72a4a3150d44a0e5d86fcdf9fb83d25c1bc3f7974d39e8f5",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/greedyhash_q4_nuswide_s42.json",
+    "sha256": "9e979062a3530086db22fbd21743faeec70bfcd4f7eec8b55d721599c900dca1"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_greedyhash",
+   "panel": "Q4",
+   "method": "GreedyHash",
+   "variant": "greedyhash (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 59 (epoch file epoch_059.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "01c3271cdcf3595ff4cdd42bb0fde049255b9b7051da34936685f0beaed58656",
+   "ndb_cell": "greedyhash:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/result/261202/greedyhash_q4_nuswide_30b_P0s1_seed42_pe3f1b026c6a3/p0_selection_only.json",
+    "sha256": "d3200da6b3b00f20fdc9a07fd66aaf1b4667d1fb51af3d5b17fed212eaf6e156"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.4708651347667552,
+    "raw_selection_stable_sort_mAP_at_R": 0.6272551757409505,
+    "best_epoch": 59
+   }
+  },
+  {
+   "id": "B2_hhch",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/hhch_nuswide_s42_gf.npz",
+   "sha256": "0bdb563555f5f21dd824eb0528abaac42fa6240b91ad5e55335f23ecf96f9e4d",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/hhch_nuswide_s42_gf.json",
+    "sha256": "ad07c5397a51f981580129d1e8228d64a6ac9f2e639c440a5ec3e0d5991eb73f"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "HHCH",
+   "variant": "hhch (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 49 (epoch file epoch_049.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "791f7147207e29a25df9fe7c8512b4b3ccdff135fd8ac7320e3e35556d3cf99b",
+   "ndb_cell": "hhch:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/result/261202/hhch_nuswide_30b_P0s1_seed42_pe788b29b5331/p0_selection_only.json",
+    "sha256": "8ee10c416c1657a404783b11a75701bbdcb2dae278eac61a031a26c10dcec7ac"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.3645331476882144,
+    "raw_selection_stable_sort_mAP_at_R": 0.5366576442597195,
+    "best_epoch": 49
+   }
+  },
+  {
+   "id": "B2_hhch_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/hhch_nuswide_s42.npz",
+   "sha256": "c6e3cb60a7c3ec41308b35e5da657d02a36a9e215dc5084d29c00dc50a3f445b",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/hhch_nuswide_s42.json",
+    "sha256": "4e26e109b0eb680f53a4e213a9b722a77b074b58332bf935de6964fc0ba8f8b3"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_hhch",
+   "panel": "B2",
+   "method": "HHCH",
+   "variant": "hhch (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 49 (epoch file epoch_049.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "791f7147207e29a25df9fe7c8512b4b3ccdff135fd8ac7320e3e35556d3cf99b",
+   "ndb_cell": "hhch:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/result/261202/hhch_nuswide_30b_P0s1_seed42_pe788b29b5331/p0_selection_only.json",
+    "sha256": "8ee10c416c1657a404783b11a75701bbdcb2dae278eac61a031a26c10dcec7ac"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.3645331476882144,
+    "raw_selection_stable_sort_mAP_at_R": 0.5366576442597195,
+    "best_epoch": 49
+   }
+  },
+  {
+   "id": "Q4_hhch",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/hhch_q4_nuswide_s42_gf.npz",
+   "sha256": "9cdf6752a0c4345a19750fc0eb4abb687ee4c14e5b87af802715bfc20558da55",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/hhch_q4_nuswide_s42_gf.json",
+    "sha256": "b429e51fa690f1422701e4f1a2a9139c57d4507a217dcae3a81960f38182b38b"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "HHCH",
+   "variant": "hhch (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 14 (epoch file epoch_014.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "d6b2e53c71da5f7b32a17cabca3a41ae1cbd6f214ab9a4fa2006b0c8df8caab1",
+   "ndb_cell": "hhch:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/result/261202/hhch_q4_nuswide_30b_P0s1_seed42_p45bf6c7ca7dc/p0_selection_only.json",
+    "sha256": "27c11b0db2bb161b6f2bac196ba866a597adf5dc51b3dd557912ca5d1bc44415"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.4946844582915256,
+    "raw_selection_stable_sort_mAP_at_R": 0.6533440630252991,
+    "best_epoch": 14
+   }
+  },
+  {
+   "id": "Q4_hhch_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/hhch_q4_nuswide_s42.npz",
+   "sha256": "f3940203fe103a510a0c40fdf9d698b2657ed79a6a75b75196f39c7d352ed637",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/hhch_q4_nuswide_s42.json",
+    "sha256": "8e9eb1ec4df425759bd53e2dfd3f321b5531124420b051e3e38b98877939d7c6"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_hhch",
+   "panel": "Q4",
+   "method": "HHCH",
+   "variant": "hhch (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 14 (epoch file epoch_014.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "d6b2e53c71da5f7b32a17cabca3a41ae1cbd6f214ab9a4fa2006b0c8df8caab1",
+   "ndb_cell": "hhch:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/result/261202/hhch_q4_nuswide_30b_P0s1_seed42_p45bf6c7ca7dc/p0_selection_only.json",
+    "sha256": "27c11b0db2bb161b6f2bac196ba866a597adf5dc51b3dd557912ca5d1bc44415"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.4946844582915256,
+    "raw_selection_stable_sort_mAP_at_R": 0.6533440630252991,
+    "best_epoch": 14
+   }
+  },
+  {
+   "id": "B2_mls3rduh",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/mls3rduh_nuswide_s42_gf.npz",
+   "sha256": "74d08dc1407f7c8fac890fe5a687a15be404b9be5022db14bed52ad0d17f5ebd",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/mls3rduh_nuswide_s42_gf.json",
+    "sha256": "aa839ebfca9f305027467ba4afbb0ed3d021d26f2c635ea931c6bddfdc16f9a9"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "MLS3RDUH",
+   "variant": "mls3rduh (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 144 (epoch file epoch_144.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "f0712530a6add3148142e515a2f4be7f8a6617c6481a7a2afc265bed463b57e2",
+   "ndb_cell": "mls3rduh:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/result/261202/mls3rduh_nuswide_30b_P0s1_seed42_p3b952877d0fa/p0_selection_only.json",
+    "sha256": "eca7120a4dce3966978cbc08d3ef274a260eec9bb8e00cbed5eaacf2095e2077"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5504585192213922,
+    "raw_selection_stable_sort_mAP_at_R": 0.7101866945578188,
+    "best_epoch": 144
+   }
+  },
+  {
+   "id": "B2_mls3rduh_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/mls3rduh_nuswide_s42.npz",
+   "sha256": "8e0b5bc90f848c3eddb0c8fa9fad9d3c5c819433356bace1d6a335e280a03876",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/codes/mls3rduh_nuswide_s42.json",
+    "sha256": "452581d11772b4c6d6f6bdfd2b763e48bc22dc6a6e5208a50ec7ad59270edf85"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_mls3rduh",
+   "panel": "B2",
+   "method": "MLS3RDUH",
+   "variant": "mls3rduh (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 144 (epoch file epoch_144.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "f0712530a6add3148142e515a2f4be7f8a6617c6481a7a2afc265bed463b57e2",
+   "ndb_cell": "mls3rduh:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane0/result/261202/mls3rduh_nuswide_30b_P0s1_seed42_p3b952877d0fa/p0_selection_only.json",
+    "sha256": "eca7120a4dce3966978cbc08d3ef274a260eec9bb8e00cbed5eaacf2095e2077"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5504585192213922,
+    "raw_selection_stable_sort_mAP_at_R": 0.7101866945578188,
+    "best_epoch": 144
+   }
+  },
+  {
+   "id": "Q4_mls3rduh",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/mls3rduh_q4_nuswide_s42_gf.npz",
+   "sha256": "ae44a6e8178c20d4738360586e9ed520d26aba582d08c4aba1ab45cd462792c8",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/mls3rduh_q4_nuswide_s42_gf.json",
+    "sha256": "cf3efa8896e102ef98f90ae4b2a9681e486b59403b8144801909ae456a39000e"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "MLS3RDUH",
+   "variant": "mls3rduh (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 149 (epoch file epoch_149.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "04117be45d2c0a497884f0163da026899dc499ea12d9f37fcad72a636a482b1b",
+   "ndb_cell": "mls3rduh:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/result/261202/mls3rduh_q4_nuswide_30b_P0s1_seed42_paf98667b4550/p0_selection_only.json",
+    "sha256": "de4d6152ba682e38db15cf73325a36a8f53acc585d2c19e1304f866dde7f3ccd"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5296569440724627,
+    "raw_selection_stable_sort_mAP_at_R": 0.6837774280009157,
+    "best_epoch": 149
+   }
+  },
+  {
+   "id": "Q4_mls3rduh_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/mls3rduh_q4_nuswide_s42.npz",
+   "sha256": "8b8719cfbd533a2a204b84a590159d9c1f51f1884f7096578de2771827d064c6",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/codes/mls3rduh_q4_nuswide_s42.json",
+    "sha256": "ab01f4cad65dc42a5e813086537eb2e92dd5b55185294048d3207dfeff1c2248"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_mls3rduh",
+   "panel": "Q4",
+   "method": "MLS3RDUH",
+   "variant": "mls3rduh (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 149 (epoch file epoch_149.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "04117be45d2c0a497884f0163da026899dc499ea12d9f37fcad72a636a482b1b",
+   "ndb_cell": "mls3rduh:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane1/result/261202/mls3rduh_q4_nuswide_30b_P0s1_seed42_paf98667b4550/p0_selection_only.json",
+    "sha256": "de4d6152ba682e38db15cf73325a36a8f53acc585d2c19e1304f866dde7f3ccd"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5296569440724627,
+    "raw_selection_stable_sort_mAP_at_R": 0.6837774280009157,
+    "best_epoch": 149
+   }
+  },
+  {
+   "id": "B2_oh",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/oh_nuswide_s42_gf.npz",
+   "sha256": "79e10f6eb5a1d740b23a7324a1ae4d0d2d28b3021447a6ddcb484f3c3473294b",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/oh_nuswide_s42_gf.json",
+    "sha256": "184983106a7206e4d88067ad3065cdece60bd52f5751bf312c5b5ae2e77f791b"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "OH",
+   "variant": "oh (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 44 (epoch file epoch_044.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "8bf90b1335352572fd6de53fc502d1397143c7544653646cbd9aec22e588d6dd",
+   "ndb_cell": "oh:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/result/261202/oh_nuswide_30b_P0s1_seed42_pfe8bb3d6565e/p0_selection_only.json",
+    "sha256": "d956af00e56175f5803f25eaf5abcd3c082d4b4176dd0c834aaf75e623dd9e68"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.560425848300602,
+    "raw_selection_stable_sort_mAP_at_R": 0.7264168384933395,
+    "best_epoch": 44
+   }
+  },
+  {
+   "id": "B2_oh_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/oh_nuswide_s42.npz",
+   "sha256": "6189060498f6b5fb8755bde73d5cd647c5dca219c9a31aa9c51c5dc11bff9710",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/codes/oh_nuswide_s42.json",
+    "sha256": "c96cadb605d92f7135bcdabcf12106b5a945205879f97773b5fa7ba6cfc6d15a"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_oh",
+   "panel": "B2",
+   "method": "OH",
+   "variant": "oh (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 44 (epoch file epoch_044.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "8bf90b1335352572fd6de53fc502d1397143c7544653646cbd9aec22e588d6dd",
+   "ndb_cell": "oh:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane4/result/261202/oh_nuswide_30b_P0s1_seed42_pfe8bb3d6565e/p0_selection_only.json",
+    "sha256": "d956af00e56175f5803f25eaf5abcd3c082d4b4176dd0c834aaf75e623dd9e68"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.560425848300602,
+    "raw_selection_stable_sort_mAP_at_R": 0.7264168384933395,
+    "best_epoch": 44
+   }
+  },
+  {
+   "id": "Q4_oh",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/oh_q4_nuswide_s42_gf.npz",
+   "sha256": "3704edbbf5385e90b21058192cff1f61fa1d7aa30b8a7f7b3a75b53635de6f46",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/oh_q4_nuswide_s42_gf.json",
+    "sha256": "dba38c5a92b7bc98aaa4c4234f444aa05918a984a2e82156c677327c5372e1f3"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "OH",
+   "variant": "oh (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 159 (epoch file epoch_159.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "d8f9075767e49d5a6b1316d9132af4e4beccbe5a8503833153d79bd0ee036aac",
+   "ndb_cell": "oh:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/result/261202/oh_q4_nuswide_30b_P0s1_seed42_p56fecd6cdc4a/p0_selection_only.json",
+    "sha256": "edb087c0e01bde0a19647ee161f6ed3618504a22471ffba577de3320ecda1cfd"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5560881223288502,
+    "raw_selection_stable_sort_mAP_at_R": 0.7143515716342881,
+    "best_epoch": 159
+   }
+  },
+  {
+   "id": "Q4_oh_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/oh_q4_nuswide_s42.npz",
+   "sha256": "29dcfd7f098612d823424b37eb34a711015ce8d8dd4cc33267be41f6006234a0",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/codes/oh_q4_nuswide_s42.json",
+    "sha256": "e7b9c5498e9f34018ad8fb4883e738ed9435d94a27bbb07fe79452eddf055847"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_oh",
+   "panel": "Q4",
+   "method": "OH",
+   "variant": "oh (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 159 (epoch file epoch_159.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "d8f9075767e49d5a6b1316d9132af4e4beccbe5a8503833153d79bd0ee036aac",
+   "ndb_cell": "oh:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane5/result/261202/oh_q4_nuswide_30b_P0s1_seed42_p56fecd6cdc4a/p0_selection_only.json",
+    "sha256": "edb087c0e01bde0a19647ee161f6ed3618504a22471ffba577de3320ecda1cfd"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5560881223288502,
+    "raw_selection_stable_sort_mAP_at_R": 0.7143515716342881,
+    "best_epoch": 159
+   }
+  },
+  {
+   "id": "B2_sdc_paper",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/sdc_paper_nuswide_s42_gf.npz",
+   "sha256": "6f20312582e5504dede4488a958b88d1a29f37f2b2fcb328158474c63772c8ae",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/sdc_paper_nuswide_s42_gf.json",
+    "sha256": "5d7cb6672e76c1ada68e60d509cedba9be486eb18a254771fea27c3354aa07c7"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "B2",
+   "method": "SDC",
+   "variant": "sdc-paper (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 54 (epoch file epoch_054.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "f25506a19394950997f65816b490060b0bbf54bba8b42e5f20235c1ec2159704",
+   "ndb_cell": "sdc-paper:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/result/261202/sdc_paper_nuswide_30b_P0s1_seed42_pb1effa553790/p0_selection_only.json",
+    "sha256": "74f0114f9eb564d9da353ed2cb0d15c6636ec209db6bc010395f1574b03b1514"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.45246076297429244,
+    "raw_selection_stable_sort_mAP_at_R": 0.6521768053621076,
+    "best_epoch": 54
+   }
+  },
+  {
+   "id": "B2_sdc_paper_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/sdc_paper_nuswide_s42.npz",
+   "sha256": "0028416eefd47ffd250ad416d4eaa168c62bd2ba610e5160bcefa14d073c4c2f",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/codes/sdc_paper_nuswide_s42.json",
+    "sha256": "e166c8b812772aa64b7a812edca6f2176248746719c7dfe955274d7626c309a8"
+   },
+   "projection": "none (raw 15-base code; sign (0 -> +1) then pair packing 00,01,10,11 -> 0,1,2,3)",
+   "pair_of": "B2_sdc_paper",
+   "panel": "B2",
+   "method": "SDC",
+   "variant": "sdc-paper (30-bit binary rerun, pair-packed to 15 bases)",
+   "seed": 42,
+   "endpoint": "E* epoch 54 (epoch file epoch_054.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "f25506a19394950997f65816b490060b0bbf54bba8b42e5f20235c1ec2159704",
+   "ndb_cell": "sdc-paper:NUSWIDE:binary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane2/result/261202/sdc_paper_nuswide_30b_P0s1_seed42_pb1effa553790/p0_selection_only.json",
+    "sha256": "74f0114f9eb564d9da353ed2cb0d15c6636ec209db6bc010395f1574b03b1514"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.45246076297429244,
+    "raw_selection_stable_sort_mAP_at_R": 0.6521768053621076,
+    "best_epoch": 54
+   }
+  },
+  {
+   "id": "Q4_sdc_paper",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/sdc_paper_q4_nuswide_s42_gf.npz",
+   "sha256": "38baa4ef09896fa0691bf6ecf5791b0eda2562fb16928eb817146fc3a3c0c1b6",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/sdc_paper_q4_nuswide_s42_gf.json",
+    "sha256": "112064a678a71d978e346db1054b3d0b1b6acf7508d62be91bed08283cecb238"
+   },
+   "projection": "global-first (dp_base_hamming_global_first_v1:lexicogr...) of the RAW file",
+   "panel": "Q4",
+   "method": "SDC",
+   "variant": "sdc-paper (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 34 (epoch file epoch_034.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "57aa849aa7eb68775d2b53f6c58365369a3c5d10d93f33abb0af4b90cb8a9a2f",
+   "ndb_cell": "sdc-paper:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/result/261202/sdc_paper_q4_nuswide_30b_P0s1_seed42_pe40269e9e8e7/p0_selection_only.json",
+    "sha256": "14b625ea4d2fb81a8e26b43713c475e9c01b47a0918078c104f87a851f52659a"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5087993813555017,
+    "raw_selection_stable_sort_mAP_at_R": 0.7077966832077244,
+    "best_epoch": 34
+   }
+  },
+  {
+   "id": "Q4_sdc_paper_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/sdc_paper_q4_nuswide_s42.npz",
+   "sha256": "d2234eb18b06179aa1f3e2f8e48a33587a83d10077ed0c3a94be9775e9f9232d",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/codes/sdc_paper_q4_nuswide_s42.json",
+    "sha256": "621817f9fc63ec000b16f1cced3148ca313d6af3558aa91c107c7eb89ba71c97"
+   },
+   "projection": "none (raw 15-base code; argmax base logits (quaternary); canonical 0=A 1=C 2=G 3=T)",
+   "pair_of": "Q4_sdc_paper",
+   "panel": "Q4",
+   "method": "SDC",
+   "variant": "sdc-paper (15 x 4 quaternary)",
+   "seed": 42,
+   "endpoint": "E* epoch 34 (epoch file epoch_034.pth)",
+   "selection_rule": "E* = argmax over stage-1 epochs of val_base_mAP_at_R (baseline evaluator: raw 15-base Hamming, stable sort, CalcTopMap AP@R 5000) on the validation split",
+   "cache_protocol": "stageNDB lane rerun; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f (substitute caches, today's code; main-ineligible)",
+   "checkpoint_sha256": "57aa849aa7eb68775d2b53f6c58365369a3c5d10d93f33abb0af4b90cb8a9a2f",
+   "ndb_cell": "sdc-paper:NUSWIDE:quaternary",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_ndb_runs/full/lane3/result/261202/sdc_paper_q4_nuswide_30b_P0s1_seed42_pe40269e9e8e7/p0_selection_only.json",
+    "sha256": "14b625ea4d2fb81a8e26b43713c475e9c01b47a0918078c104f87a851f52659a"
+   },
+   "ndb_record": {
+    "gf_tie_mAP_at_R": 0.5087993813555017,
+    "raw_selection_stable_sort_mAP_at_R": 0.7077966832077244,
+    "best_epoch": 34
+   }
+  },
+  {
+   "id": "U0FD_bee2018",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42_gf.npz",
+   "sha256": "930bfe8aababa4de9eddacf47cd0d38a17d1f3d2c4f0958b74c81b2457200cb5",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42_gf.json",
+    "sha256": "a63b5c35e851c838414611905c31b613b72d65b4ed26c933169f7ba998e63411"
+   },
+   "projection": "global-first of the RAW file",
+   "panel": "U0-FD",
+   "method": "DNA24-15",
+   "variant": "bee2018 analytic-transfer; unsupervised w.r.t. target labels (pseudo-pairs from opt_train CLIP feature distances); predictor length-transfer, main-ineligible",
+   "seed": 42,
+   "endpoint": "E* epoch 64 (epoch_064.pth)",
+   "selection_rule": "estar_sealed_verify_selection: E* = argmax of the trainer's stable-sort raw AP@R on validation",
+   "cache_protocol": "native lane; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; blockers ['validation_only_stage1_no_refit_no_official_test', 'substitute_train_only_cache']",
+   "checkpoint_sha256": "6096882e467ff7be3c762d1611d6e06af34df1dd1540c69dc57392ef276cdd17",
+   "native_cell": "bee2018:NUSWIDE",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane5/cells/bee2018_nuswide_15nt_s42/stage1/selection.json",
+    "sha256": "39d7bad3f4caec4525a184fe407867426035987f69fa080f84b870c135aedf9c"
+   },
+   "native_record": {
+    "gf_tie_mAP_at_R": 0.5246994852713416,
+    "raw_selection_stable_sort_mAP_at_R": 0.6920535682965875,
+    "best_epoch": 64
+   }
+  },
+  {
+   "id": "U0FD_bee2018_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42.npz",
+   "sha256": "7558b7870be2872aa147252c04227d3ff75963bb9d838f59905ee397d881c93a",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42.json",
+    "sha256": "de7dcaf1cd7d641b0e705162ba067e04ceaf0adc52d21cdd4ecdf94a0de1ed75"
+   },
+   "projection": "none (raw; argmax of the 4-way softmax per position (neural_raw), canonical bases)",
+   "pair_of": "U0FD_bee2018",
+   "panel": "U0-FD",
+   "method": "DNA24-15",
+   "variant": "bee2018 analytic-transfer; unsupervised w.r.t. target labels (pseudo-pairs from opt_train CLIP feature distances); predictor length-transfer, main-ineligible",
+   "seed": 42,
+   "endpoint": "E* epoch 64 (epoch_064.pth)",
+   "selection_rule": "estar_sealed_verify_selection: E* = argmax of the trainer's stable-sort raw AP@R on validation",
+   "cache_protocol": "native lane; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; blockers ['validation_only_stage1_no_refit_no_official_test', 'substitute_train_only_cache']",
+   "checkpoint_sha256": "6096882e467ff7be3c762d1611d6e06af34df1dd1540c69dc57392ef276cdd17",
+   "native_cell": "bee2018:NUSWIDE",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane5/cells/bee2018_nuswide_15nt_s42/stage1/selection.json",
+    "sha256": "39d7bad3f4caec4525a184fe407867426035987f69fa080f84b870c135aedf9c"
+   },
+   "native_record": {
+    "gf_tie_mAP_at_R": 0.5246994852713416,
+    "raw_selection_stable_sort_mAP_at_R": 0.6920535682965875,
+    "best_epoch": 64
+   }
+  },
+  {
+   "id": "U0FD_bee2021",
+   "role": "panel_gf",
+   "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42_gf.npz",
+   "sha256": "6c83c8f14df781d956140d6782961c00e6f41e09ec7615f526d7b0c00b5e8391",
+   "q_key": "q_dna",
+   "g_key": "g_dna",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42_gf.json",
+    "sha256": "f6cee90350e8b0bd5bc41a104e4c58ef14c50214c35ba0011c77a4d71899a80a"
+   },
+   "projection": "global-first of the RAW file",
+   "panel": "U0-FD",
+   "method": "PRIMO-15",
+   "variant": "bee2021 frozen-predictor length-transfer (diagnostic only); unsupervised w.r.t. target labels (pseudo-pairs from opt_train CLIP feature distances); predictor length-transfer, main-ineligible",
+   "seed": 42,
+   "endpoint": "E* epoch 99 (epoch_099.pth)",
+   "selection_rule": "estar_sealed_verify_selection: E* = argmax of the trainer's stable-sort raw AP@R on validation",
+   "cache_protocol": "native lane; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; blockers ['validation_only_stage1_no_refit_no_official_test', 'substitute_train_only_cache', 'primo_frozen_predictor_length_transfer']",
+   "checkpoint_sha256": "41e3233069d87ef7bee1869c1f311639aa1a82b2e45438af6da4014762a7d521",
+   "native_cell": "bee2021:NUSWIDE",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane3/cells/bee2021_nuswide_15nt_s42/stage1/selection.json",
+    "sha256": "8a3d2070abb747ebfde53793bcca18018aedafa4e7fb41cbb115d42a28b60a6c"
+   },
+   "native_record": {
+    "gf_tie_mAP_at_R": 0.5422065033193059,
+    "raw_selection_stable_sort_mAP_at_R": 0.689731302643891,
+    "best_epoch": 99
+   }
+  },
+  {
+   "id": "U0FD_bee2021_RAW",
+   "role": "panel_raw",
+   "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42.npz",
+   "sha256": "342c676bbfc709a0f2408d2327c19db826cf198ecbc7d594ce155fad46926088",
+   "q_key": "q_bases",
+   "g_key": "g_bases",
+   "sidecar": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42.json",
+    "sha256": "8b9e280ef05e287f4eeb31f3ea7558a1ea4b945232d9d2aaf899fcc77e6e1cd6"
+   },
+   "projection": "none (raw; argmax of the 4-way softmax per position (neural_raw), canonical bases)",
+   "pair_of": "U0FD_bee2021",
+   "panel": "U0-FD",
+   "method": "PRIMO-15",
+   "variant": "bee2021 frozen-predictor length-transfer (diagnostic only); unsupervised w.r.t. target labels (pseudo-pairs from opt_train CLIP feature distances); predictor length-transfer, main-ineligible",
+   "seed": 42,
+   "endpoint": "E* epoch 99 (epoch_099.pth)",
+   "selection_rule": "estar_sealed_verify_selection: E* = argmax of the trainer's stable-sort raw AP@R on validation",
+   "cache_protocol": "native lane; validation queries vs opt_train gallery; cache /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f; blockers ['validation_only_stage1_no_refit_no_official_test', 'substitute_train_only_cache', 'primo_frozen_predictor_length_transfer']",
+   "checkpoint_sha256": "41e3233069d87ef7bee1869c1f311639aa1a82b2e45438af6da4014762a7d521",
+   "native_cell": "bee2021:NUSWIDE",
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane3/cells/bee2021_nuswide_15nt_s42/stage1/selection.json",
+    "sha256": "8a3d2070abb747ebfde53793bcca18018aedafa4e7fb41cbb115d42a28b60a6c"
+   },
+   "native_record": {
+    "gf_tie_mAP_at_R": 0.5422065033193059,
+    "raw_selection_stable_sort_mAP_at_R": 0.689731302643891,
+    "best_epoch": 99
+   }
+  }
+ ],
+ "excluded": {
+  "koike2024:NUSWIDE / koike2026:NUSWIDE": "supervised (ground-truth train labels define the triplets); excluded prospectively by the 2026-12-03 user order"
+ },
+ "available_not_used": {
+  "stored binary E* NUS codes (bits -> pack -> GF would be needed)": [
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/bihalf_estar.npz",
+    "sha256": "2ba471836ad97eff636f24d710ee45c57c10d283a03b42972ca1160088007874"
+   },
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/cibhash_estar.npz",
+    "sha256": "ac5c633eb7b84bbfbc65f102a1c3a8cd0184c07b473a2f225a4b322ac77aba0a"
+   },
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/cimon_estar.npz",
+    "sha256": "62eaa298cdf21f9fb1db90a97d529db3b29415c53f170e1d866d46088f80a542"
+   },
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/crovca_estar.npz",
+    "sha256": "0d3eccd9876d60e6bb6e02aee93871784e7057572162289d4c005648ed39691c"
+   },
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/greedyhash_estar.npz",
+    "sha256": "9d26e67d58735302114405d69ab8061358c3c53e53501a8eafe3a47e37d27a0b"
+   },
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/hhch_estar.npz",
+    "sha256": "4123873f1f3133ee448f05c1e003f60104ba5f075ea02ec94afc12416700c523"
+   },
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/mls3rduh_estar.npz",
+    "sha256": "671641ce99136a9e7849f33d45ec4d700be3eef4ad5f2766aaa30e677875f97a"
+   },
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/oh_estar.npz",
+    "sha256": "cdd5280dcbc27207765740d7eb63e2438aad5909b05a04db81529370a3952075"
+   },
+   {
+    "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129/extract/nus/sdc_paper_estar.npz",
+    "sha256": "711329251935682f2cfede3d316cd1beb378651376d89363f219f059abb139bc"
+   }
+  ],
+  "reason": "the Amendment-1 panels are B2 / Q4 / U0-FD; the stored E* codes are the pre-NDB binary checkpoints (COL_TIES source of the H1 P(d10 = 0) quotes for CIMON / OH); the B2 reruns supersede them for the panel",
+  "stageT2CT CPDB e004 / e009 / e059": "outside the Amendment-1 roster (CUR-B only for D2)"
+ },
+ "unavailable": {
+  "CURRENT RAW s43 / s44, CPD RAW s43 / s44, CUR-B RAW": "not stored; never re-extracted",
+  "baseline seeds other than 42": "not stored"
+ },
+ "checks": {
+  "ndb_results_status": "OK",
+  "native_results_status": "OK",
+  "population_equal_to_CURRENT_s42": {
+   "CURRENT_s42": true,
+   "CURRENT_s43": true,
+   "CURRENT_s44": true,
+   "CPD_s42": true,
+   "CPD_s43": true,
+   "CPD_s44": true,
+   "CURB_e004_s42": true,
+   "CURB_e004_s43": true,
+   "CURB_e004_s44": true,
+   "CURB_e009_s42": true,
+   "CURB_e009_s43": true,
+   "CURB_e009_s44": true,
+   "CURB_e059_s42": true,
+   "CURB_e059_s43": true,
+   "CURB_e059_s44": true,
+   "CURRENT_s42_RAW": true,
+   "CPD_s42_RAW": true,
+   "B2_bihalf": true,
+   "B2_bihalf_RAW": true,
+   "Q4_bihalf": true,
+   "Q4_bihalf_RAW": true,
+   "B2_cibhash": true,
+   "B2_cibhash_RAW": true,
+   "Q4_cibhash": true,
+   "Q4_cibhash_RAW": true,
+   "B2_cimon": true,
+   "B2_cimon_RAW": true,
+   "Q4_cimon": true,
+   "Q4_cimon_RAW": true,
+   "B2_crovca": true,
+   "B2_crovca_RAW": true,
+   "Q4_crovca": true,
+   "Q4_crovca_RAW": true,
+   "B2_greedyhash": true,
+   "B2_greedyhash_RAW": true,
+   "Q4_greedyhash": true,
+   "Q4_greedyhash_RAW": true,
+   "B2_hhch": true,
+   "B2_hhch_RAW": true,
+   "Q4_hhch": true,
+   "Q4_hhch_RAW": true,
+   "B2_mls3rduh": true,
+   "B2_mls3rduh_RAW": true,
+   "Q4_mls3rduh": true,
+   "Q4_mls3rduh_RAW": true,
+   "B2_oh": true,
+   "B2_oh_RAW": true,
+   "Q4_oh": true,
+   "Q4_oh_RAW": true,
+   "B2_sdc_paper": true,
+   "B2_sdc_paper_RAW": true,
+   "Q4_sdc_paper": true,
+   "Q4_sdc_paper_RAW": true,
+   "U0FD_bee2018": true,
+   "U0FD_bee2018_RAW": true,
+   "U0FD_bee2021": true,
+   "U0FD_bee2021_RAW": true
+  },
+  "identities": {
+   "CURB_e009_s42 == CURRENT_s42": {
+    "q_dna_equal": true,
+    "g_dna_equal": true,
+    "checkpoint_sha_equal": true,
+    "npz_bytes_equal": true
+   },
+   "CURB_e009_s43 == CURRENT_s43": {
+    "q_dna_equal": true,
+    "g_dna_equal": true,
+    "checkpoint_sha_equal": true,
+    "npz_bytes_equal": true
+   },
+   "CURB_e009_s44 == CURRENT_s44": {
+    "q_dna_equal": true,
+    "g_dna_equal": true,
+    "checkpoint_sha_equal": true,
+    "npz_bytes_equal": true
+   },
+   "CPD_s42 (attempt-2) == TCX BASE e009 s42": {
+    "tcx_path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTCX/score/out/codes/nus/e009/BASE_nus_s42.npz",
+    "tcx_sha256": "902ba07fd58fc92195183e8c2f8d55d9a3502379deb16760aca4b7979a3a6e9c",
+    "q_dna_equal": true,
+    "g_dna_equal": true,
+    "checkpoint_sha_equal": true
+   },
+   "CURRENT_s42_RAW pairs with CURRENT_s42": {
+    "checkpoint_sha_equal": true,
+    "t2c_sr_codes_sha_equals_final_npz": true,
+    "wrapper_final_equals_final_q": true,
+    "wrapper_final_equals_final_g": true,
+    "GF(raw) equals final q (recomputed here, gf_batch_project_to_valid)": true,
+    "GF(raw) equals final g (recomputed here)": true,
+    "t2c_extract_gates_all_true": true,
+    "t2c_score_biog_gates_all_true": true
+   },
+   "CPD_s42_RAW pairs with CPD_s42": {
+    "checkpoint_sha_equal": true,
+    "t2c_sr_codes_sha_equals_final_npz": true,
+    "wrapper_final_equals_final_q": true,
+    "wrapper_final_equals_final_g": true,
+    "GF(raw) equals final q (recomputed here, gf_batch_project_to_valid)": true,
+    "GF(raw) equals final g (recomputed here)": true,
+    "t2c_extract_gates_all_true": true,
+    "t2c_score_biog_gates_all_true": true
+   }
+  },
+  "concept_order_check": {
+   "query_prevalence": {
+    "animal": 0.10857142857142857,
+    "beach": 0.10761904761904761,
+    "building": 0.11523809523809524,
+    "clouds": 0.4219047619047619,
+    "flowers": 0.05523809523809524,
+    "grass": 0.15142857142857144,
+    "lake": 0.19714285714285715,
+    "mountain": 0.08285714285714285,
+    "ocean": 0.16095238095238096,
+    "person": 0.1180952380952381,
+    "plants": 0.13333333333333333,
+    "reflection": 0.11428571428571428,
+    "road": 0.08761904761904762,
+    "rocks": 0.1,
+    "sky": 0.5619047619047619,
+    "snow": 0.07142857142857142,
+    "sunset": 0.12285714285714286,
+    "tree": 0.07428571428571429,
+    "vehicle": 0.08,
+    "water": 0.3514285714285714,
+    "window": 0.10571428571428572
+   },
+   "most_prevalent_query_concept": "sky",
+   "ok": true
+  }
+ }
+}

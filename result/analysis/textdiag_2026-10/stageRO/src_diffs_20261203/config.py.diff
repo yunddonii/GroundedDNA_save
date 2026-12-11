@@ -1,0 +1,38 @@
+--- src_20261203_pristine/config.py	2026-11-29 13:25:07.365111639 +0900
++++ src_20261203/config.py	2026-12-03 02:46:01.208613305 +0900
+@@ -658,6 +658,18 @@
+                  'used only where captions do not route). E >= 1 = two stages: '
+                  'from epoch E the student is frozen and EVERY training forward '
+                  'routes with it (captions remain loss targets only).')
++        # (2026-12-03, stageRO arm RO) per-slot low-rank readout of the student router. Default 'shared' = unchanged.
++        siglip2_arg.add_argument('--free_router_readout', dest='free_router_readout',
++            choices=['shared', 'per_slot_lowrank'], default='shared',
++            help="(2026-12-03, arm RO) readout of the --free_router student. shared (default) = the unchanged shared "
++                 "value map W_v (identity init). per_slot_lowrank = a_m = q_m + W_o[m] W_c[m] u_m with u_m the "
++                 "attention-pooled LayerNormed keys, W_c [L, r, D], W_o [L, D, r], no W_v; init W_c[m] = U^T, "
++                 "W_o[m] = U for one orthonormal U [D, r] from the student's own generator (identical initial readout matrices across slots). "
++                 "Requires --free_router anchors. A checkpoint of the other readout mode refuses to load.")
++        siglip2_arg.add_argument('--free_router_readout_rank', dest='free_router_readout_rank',
++            type=int, default=192,
++            help='(2026-12-03, arm RO) rank r of --free_router_readout per_slot_lowrank, 1 <= r <= D. Must stay 192 '
++                 '(the default) with the shared readout, where it is unused.')
+         # (2026-10-09, Stage S1) routing KEYS from a packed cache. Default = no change.
+         siglip2_arg.add_argument('--routing_key_source', dest='routing_key_source',
+             choices=['residual', 'packed_residual', 'packed_dense'], default='residual',
+@@ -749,6 +761,16 @@
+                  '(the student side of plan distillation). Needs the Sinkhorn router, --sinkhorn_lambda_b, '
+                  '--no_routing_adaptive_topp and no other routing mask or visual-mask marginal, no null centroid, no '
+                  '--routing_hard; gamma at the smallest epsilon >= 1. None (default) = off.')
++        siglip2_arg.add_argument('--routing_sparse_ot_teacher_only', dest='routing_sparse_ot_teacher_only',
++            action='store_true', default=False,
++            help='(2026-12-03, stageRO arm TSOT) apply --routing_sparse_ot_gamma_per_eps ONLY in caption-routed router '
++                 'calls (training forwards whose routing_mode is text): there the quadratic UOT plan replaces the '
++                 'confidence-adaptive top-p mask (pooling, the Wasserstein term, the postmask distillation target). Every '
++                 'caption-free call (the student call, codebook-mean / student-anchor routing, validation, extraction, '
++                 'deployment) keeps the entropic plan + top-p mask exactly. Requires --routing_sparse_ot_gamma_per_eps '
++                 'and an active --routing_adaptive_topp (so NOT --no_routing_adaptive_topp, the SOT-everywhere setting) and '
++                 '--plan_distill_target postmask. '
++                 'Off (default) = unchanged.')
+         siglip2_arg.add_argument('--routing_perplexity_topk',
+             dest='routing_perplexity_topk', action='store_true', default=False,
+             help='v84a: per-patch top-k routing where k = ceil(M^H_norm). '

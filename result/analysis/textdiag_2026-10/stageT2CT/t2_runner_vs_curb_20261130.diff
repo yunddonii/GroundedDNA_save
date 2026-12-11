@@ -1,0 +1,256 @@
+2,4c2,11
+< # T2CT CUR-B 9 + G-nest v2 runner (2026-11-29; PREREGISTRATION_T2CT 74d5679a §3 + AMEND1 05b334da F2 + AMEND2 981f9ba3 G2;
+< # manifests/GNEST_REF_MANIFEST_v2.json bcaa8001). NOT run: submitted for review.
+< # Usage (from the reviewed local wrapper v2): run_t2ct_curb.sh "G0 G1 G2 G3 G4 G5"    six distinct real, idle GPU indices
+---
+> # T2CT T2 cells runner (2026-11-29; PREREGISTRATION_T2CT 74d5679a §2-§3 + AMEND1 05b334da F1). Derived line by line from
+> # run_t2ct_curb.sh df02df0b (the reviewed CUR-B runner): same queues, timeouts, floor, caps, failure keeping, run-once guard, atomic record,
+> # full PIN check before and after. NOT run: submitted for review. One arm per run; each arm is a separate cleared run with its own PIN,
+> # manifest and output directory:
+> #   CURT2 : CUR-T2 x 9 = CUR-B(ds, s) + --codon_input_mix top2_weighted. Needs gate 1 AND the CUR-B 9 + G-nest v2 completion
+> #           (out/curb/CURB_OK.json, gnest_gate.json, the CUR-B tmux status, all bytes fixed; CUR-B 9/9 rc 0 and G-nest 9/9 PASS).
+> #           Base for every check = the OWN-seed CUR-B run (manifests/T2_BASE_MANIFEST_CURT2.json).
+> #   CPDT2 : CPD-T2 x 9 = TCX BASE XB(ds, s) + the same flag. Needs gate 1 (G-off + G-mech on CPD). Base = the own-seed TCX BASE run
+> #           (CPD-B, manifests/T2_BASE_MANIFEST_CPDT2.json bound to GREUSE_MANIFEST.json). CURRENT and CPD bases are never mixed.
+> # Usage (from the reviewed local wrapper v2): run_t2ct_t2.sh CURT2|CPDT2 "G0 G1 G2 G3 G4 G5"    six distinct real, idle GPU indices
+6c13
+< #     out/curb absent; PINS_T2CT_CURB.txt verified and copied (start copy); gen_t2ct.py --check;
+---
+> #     out/<arm> absent; PINS_T2CT_<ARM>.txt verified; gen_t2ct.py --check (CUR-T2 = CUR-B + flag, CPD-T2 = XB + flag, except the tag);
+8,11c15,20
+< #     rc=0); applied-source identity (POST_APPLY_SHA256.txt bytes = ad63f3eb.., its 4 lines verify on the shared tree);
+< #     G-nest preflight (check_t2ct_gnest.py preflight: manifest bytes = bcaa8001.., version 2, complete, exactly the 9 entries, every
+< #     reference file and new-key source file present with the manifest sha); no command path resolves into /data; the 9 CUR-B run dirs
+< #     absent (main result/ and the worktree result/); /home free >= 20000 + 9 x 2048 MiB; GPU indices valid / distinct / idle
+---
+> #     rc=0); applied-source identity (POST_APPLY_SHA256.txt bytes = ad63f3eb.., its lines verify on the shared tree); [CURT2 only] CUR-B
+> #     completion evidence (CURB_OK.json bytes = 8ce7da4b.., gnest_gate.json bytes = 645552ba.., CUR-B tmux status bytes = 700c4dad..,
+> #     rc=0; CURB_OK pass, 9 PASS, its three PIN shas = 65db5c15.., its gate sha = the gate file; the gate pass, 9 PASS); start PIN copy;
+> #     T2 preflight (check_t2ct_t2.py preflight: manifest bytes, arm rule, base record, every base file with the manifest sha and the
+> #     expected content); no command path resolves into /data and the runner's tags = the manifest's; the 9 T2 run dirs absent (main
+> #     result/ and the worktree result/); /home free >= 20000 + 9 x 2048 MiB; GPU indices valid / distinct / idle
+13,25c22,34
+< #           G3-G5. Per-cell timeout COCO 7200 s, NUS 7200 s, Flickr 3600 s (kill-after 60; about 2 x the TCX BASE N59 times measured on
+< #           11-28 under the same six-cell load: COCO 3306-3548 s, NUS 3568-3614 s, Flickr 1730-1786 s). A queue stops at its own first
+< #           failure (the later cell of that queue is not started and is listed as not started); queues already running are not killed.
+< #           Every cell's rc, GPU index + UUID, start, end and seconds go to out/curb/timings.tsv.
+< #   gates : only if all 9 cells end rc 0: exactly one run dir per tag -> check_t2ct_gnest.py gate (all 9 entries, per-entry PASS /
+< #           NOT ESTABLISHED, every failed item kept) -> size caps (each run <= 2 GiB, out/curb <= 1 GiB) -> PIN identity + verify ->
+< #           out/curb/CURB_OK.json. Any failed cell = rc 10 and NO gate is read (the logs, timings and run dirs stay as they are).
+< # Time limits (every stage bounded; worst case about 6.9 h, typical estimate about 1.6 h): PIN check 1800 s each, construction check 600 s,
+< # evidence / applied-source checks 120 s each, G-nest preflight 1800 s, path check 120 s, df 60 s, cells 10920 s worst (NUS + Flickr
+< # queue incl. kill-after), G-nest gate 3600 s, ten du 300 s each, record 300 s. Launch under an outer limit as well:
+< #   GDNA_TMUX_STATE_DIR=<state dir> tmux_local_run.sh <name> timeout --kill-after=120 28800 bash run_t2ct_curb.sh "G0 .. G5"
+< # Never falls back to /data (it calls no /data path; the launcher is the local wrapper). Runs once (out/curb must be absent); stops at the
+< # first failure; never retries, never overwrites, never deletes.
+---
+> #           G3-G5. Per-cell timeout COCO 7200 s, NUS 7200 s, Flickr 3600 s (kill-after 60; measured CUR-B under the same six-cell load on
+> #           11-29: COCO 3555-3661 s, NUS 3646-3780 s, Flickr 1744-1806 s; gate 1 measured top2 / top1 = 155 / 145 s for 5 Flickr epochs).
+> #           A queue stops at its own first failure (the later cell of that queue is not started and is listed as not started); queues
+> #           already running are not killed. Every cell's rc, GPU index + UUID, start, end and seconds go to out/<arm>/timings.tsv.
+> #   gates : only if all 9 cells end rc 0: exactly one run dir per tag -> check_t2ct_t2.py gate (all 9 entries, per-entry PASS /
+> #           NOT ESTABLISHED, every failed item kept) -> size caps (each run <= 2 GiB, out/<arm> <= 1 GiB) -> PIN identity + verify ->
+> #           out/<arm>/T2_OK.json. Any failed cell = rc 10 and NO gate is read (the logs, timings and run dirs stay as they are).
+> # Time limits (every stage bounded; worst case about 6.9 h, typical estimate about 1.7 h): PIN check 1800 s each, construction check 600 s,
+> # evidence / applied-source checks 120 s each, T2 preflight 1800 s, path check 120 s, df 60 s, cells 10920 s worst (NUS + Flickr queue
+> # incl. kill-after), T2 gate 3600 s, ten du 300 s each, record 300 s. Launch under an outer limit as well:
+> #   GDNA_TMUX_STATE_DIR=<state dir> tmux_local_run.sh <name> timeout --kill-after=120 28800 bash run_t2ct_t2.sh <ARM> "G0 .. G5"
+> # Never falls back to /data (it calls no /data path; the launcher is the local wrapper). Runs once per arm (out/<arm> must be absent);
+> # stops at the first failure; never retries, never overwrites, never deletes. It reads no mAP / SR / interpretability value.
+27c36
+< #     8 gate-1 evidence or applied-source identity failed, 9 G-nest preflight failed (a reference missing or changed),
+---
+> #     8 gate-1 / CUR-B evidence or applied-source identity failed, 9 T2 preflight failed (the arm rule, the base record or a base file),
+29c38
+< #     15 G-nest gate failed (at least one entry NOT ESTABLISHED), 18 record not written
+---
+> #     15 T2 gate failed (at least one entry NOT ESTABLISHED), 18 record not written
+37,39d45
+< PINS=$T/PINS_T2CT_CURB.txt
+< OUT=$T/out/curb
+< MAN=$T/manifests/GNEST_REF_MANIFEST_v2.json; MAN_SHA=bcaa8001278cf67a55844028324625697b50ab55cf55c88275aab6a7f58c8734
+49,52c55,76
+< TAGS=(td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42 td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43 td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44
+<       td1_nus_V6fK64apG0PSCURB_N59_s42 td1_nus_V6fK64apG0PSCURB_N59_s43 td1_nus_V6fK64apG0PSCURB_N59_s44
+<       td1_flickr_V6fK64apG0PSCURB_N59_s42 td1_flickr_V6fK64apG0PSCURB_N59_s43 td1_flickr_V6fK64apG0PSCURB_N59_s44)
+< pins() { ( cd $T && timeout --kill-after=30 1800 sha256sum -c --quiet $PINS ) || { echo "[t2ct-curb] pins broken (or the check timed out)"; return 1; }; }
+---
+> MAN_CURT2=$T/manifests/T2_BASE_MANIFEST_CURT2.json; MAN_CURT2_SHA=679cc2169d8f5fb4a95e4a7d8408f02e4542d5467badeabf4c2fb227e9b98706
+> MAN_CPDT2=$T/manifests/T2_BASE_MANIFEST_CPDT2.json; MAN_CPDT2_SHA=506f0013cdea00653cd0038484c37f56aa425e0921711860b1ae898fef1eaa69
+> CURBOK=$T/out/curb/CURB_OK.json; CURBOK_SHA=8ce7da4b488e029258233b7e0900fda0ca7496217bc1f6e1979507bfbec7ac39
+> CURBG=$T/out/curb/gnest_gate.json; CURBG_SHA=645552ba2490e7313d6eea0eb910d813e71e1a5cfa2973ada8f3f714e6064cfd
+> CURBST=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/t2ct_curb_20261129.status
+> CURBST_SHA=700c4dadf23a7c0e5badb02a4f1f6cacc1d6ba5729226edbd7a7c98367d59c71
+> CURBPIN=65db5c15fbafc2f298b3e974a03b8b99a971dcf03b0d47153f616e4636367734
+> TAGS_CURT2=(td1_coco_V6c1fK64apG0PSLT10W15CURT2_N59_s42 td1_coco_V6c1fK64apG0PSLT10W15CURT2_N59_s43 td1_coco_V6c1fK64apG0PSLT10W15CURT2_N59_s44
+>       td1_nus_V6fK64apG0PSCURT2_N59_s42 td1_nus_V6fK64apG0PSCURT2_N59_s43 td1_nus_V6fK64apG0PSCURT2_N59_s44
+>       td1_flickr_V6fK64apG0PSCURT2_N59_s42 td1_flickr_V6fK64apG0PSCURT2_N59_s43 td1_flickr_V6fK64apG0PSCURT2_N59_s44)
+> TAGS_CPDT2=(td1_coco_V6c1fK64apG0PSLT10W15CPDT2_N59_s42 td1_coco_V6c1fK64apG0PSLT10W15CPDT2_N59_s43 td1_coco_V6c1fK64apG0PSLT10W15CPDT2_N59_s44
+>       td1_nus_V6fK64apG0PSCPDT2_N59_s42 td1_nus_V6fK64apG0PSCPDT2_N59_s43 td1_nus_V6fK64apG0PSCPDT2_N59_s44
+>       td1_flickr_V6fK64apG0PSCPDT2_N59_s42 td1_flickr_V6fK64apG0PSCPDT2_N59_s43 td1_flickr_V6fK64apG0PSCPDT2_N59_s44)
+> ARM=${1:-}
+> case "$ARM" in
+>   CURT2) MAN=$MAN_CURT2; MAN_SHA=$MAN_CURT2_SHA; TAGS=("${TAGS_CURT2[@]}") ;;
+>   CPDT2) MAN=$MAN_CPDT2; MAN_SHA=$MAN_CPDT2_SHA; TAGS=("${TAGS_CPDT2[@]}") ;;
+>   *) echo "usage: run_t2ct_t2.sh CURT2|CPDT2 \"G0 G1 G2 G3 G4 G5\""; exit 2 ;;
+> esac
+> PINS=$T/PINS_T2CT_$ARM.txt
+> OUT=$T/out/${ARM,,}
+> pins() { ( cd $T && timeout --kill-after=30 1800 sha256sum -c --quiet $PINS ) || { echo "[t2ct-t2 $ARM] pins broken (or the check timed out)"; return 1; }; }
+55c79
+<   [ "$dfrc" -eq 0 ] || { echo "[t2ct-curb] df failed (rc $dfrc)"; return 1; }
+---
+>   [ "$dfrc" -eq 0 ] || { echo "[t2ct-t2 $ARM] df failed (rc $dfrc)"; return 1; }
+57,66c81,90
+<   [[ "$fm" =~ ^[0-9]+$ ]] || { echo "[t2ct-curb] df value '$fm' not numeric"; return 1; }
+<   [ $((fm / 1024)) -ge $FLOOR_MIB ] || { echo "[t2ct-curb] /home free $((fm / 1024)) MiB < $FLOOR_MIB"; return 1; }; }
+< gpuvalid() { local VALID g; declare -A SEEN; VALID=$(timeout 60 nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "[t2ct-curb] GPU index query failed"; return 7; }
+<   for g in "$@"; do [[ "$g" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$g" || { echo "[t2ct-curb] not a GPU index: $g"; return 2; }
+<     [ -z "${SEEN[$g]:-}" ] || { echo "[t2ct-curb] GPU $g given twice"; return 2; }; SEEN[$g]=1; done; return 0; }
+< gpufree() { local g u apps; apps=$(timeout 60 nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || { echo "[t2ct-curb] GPU query failed"; return 1; }
+<   for g in "$@"; do u=$(timeout 60 nvidia-smi --query-gpu=uuid --format=csv,noheader -i "$g") && [ -n "$u" ] || { echo "[t2ct-curb] GPU $g query failed"; return 1; }
+<     echo "$apps" | grep -q "$u" && { echo "[t2ct-curb] GPU $g busy"; return 1; }; done; return 0; }
+< nodir() { local t; for t in "$@"; do [ "$(ls -d $R/*_${t}+bs+* $WR/*_${t}+bs+* 2>/dev/null | wc -l)" -eq 0 ] || { echo "[t2ct-curb] a run dir for $t exists"; return 1; }; done; }
+< onedir() { local m; mapfile -t m < <(ls -d $R/*_$1$SUF 2>/dev/null); [ ${#m[@]} -eq 1 ] || { echo "[t2ct-curb] run dir for $1: ${#m[@]}" >&2; return 1; }; echo "${m[0]}"; }
+---
+>   [[ "$fm" =~ ^[0-9]+$ ]] || { echo "[t2ct-t2 $ARM] df value '$fm' not numeric"; return 1; }
+>   [ $((fm / 1024)) -ge $FLOOR_MIB ] || { echo "[t2ct-t2 $ARM] /home free $((fm / 1024)) MiB < $FLOOR_MIB"; return 1; }; }
+> gpuvalid() { local VALID g; declare -A SEEN; VALID=$(timeout 60 nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "[t2ct-t2 $ARM] GPU index query failed"; return 7; }
+>   for g in "$@"; do [[ "$g" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$g" || { echo "[t2ct-t2 $ARM] not a GPU index: $g"; return 2; }
+>     [ -z "${SEEN[$g]:-}" ] || { echo "[t2ct-t2 $ARM] GPU $g given twice"; return 2; }; SEEN[$g]=1; done; return 0; }
+> gpufree() { local g u apps; apps=$(timeout 60 nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || { echo "[t2ct-t2 $ARM] GPU query failed"; return 1; }
+>   for g in "$@"; do u=$(timeout 60 nvidia-smi --query-gpu=uuid --format=csv,noheader -i "$g") && [ -n "$u" ] || { echo "[t2ct-t2 $ARM] GPU $g query failed"; return 1; }
+>     echo "$apps" | grep -q "$u" && { echo "[t2ct-t2 $ARM] GPU $g busy"; return 1; }; done; return 0; }
+> nodir() { local t; for t in "$@"; do [ "$(ls -d $R/*_${t}+bs+* $WR/*_${t}+bs+* 2>/dev/null | wc -l)" -eq 0 ] || { echo "[t2ct-t2 $ARM] a run dir for $t exists"; return 1; }; done; }
+> onedir() { local m; mapfile -t m < <(ls -d $R/*_$1$SUF 2>/dev/null); [ ${#m[@]} -eq 1 ] || { echo "[t2ct-t2 $ARM] run dir for $1: ${#m[@]}" >&2; return 1; }; echo "${m[0]}"; }
+68,69c92,93
+<   [ $rc -eq 0 ] && [[ "$b" =~ ^[0-9]+$ ]] || { echo "[t2ct-curb] size of $p not measurable (du rc $rc, '$b')"; return 1; }
+<   echo "[t2ct-curb] size $p = $b B (cap $cap)"; echo "$b	$p" >> $OUT/sizes.tsv; [ "$b" -le "$cap" ] || { echo "[t2ct-curb] $p over the cap (kept)"; return 1; }; }
+---
+>   [ $rc -eq 0 ] && [[ "$b" =~ ^[0-9]+$ ]] || { echo "[t2ct-t2 $ARM] size of $p not measurable (du rc $rc, '$b')"; return 1; }
+>   echo "[t2ct-t2 $ARM] size $p = $b B (cap $cap)"; echo "$b	$p" >> $OUT/sizes.tsv; [ "$b" -le "$cap" ] || { echo "[t2ct-t2 $ARM] $p over the cap (kept)"; return 1; }; }
+77c101
+<   echo "[t2ct-curb] $t rc=$rc $((s1 - s0)) s $(date '+%F %T')"; return "$rc"; }
+---
+>   echo "[t2ct-t2 $ARM] $t rc=$rc $((s1 - s0)) s $(date '+%F %T')"; return "$rc"; }
+83c107
+< ARG=${1:-}; [ $# -eq 1 ] || { echo "usage: run_t2ct_curb.sh \"G0 G1 G2 G3 G4 G5\""; exit 2; }
+---
+> ARG=${2:-}; [ $# -eq 2 ] || { echo "usage: run_t2ct_t2.sh CURT2|CPDT2 \"G0 G1 G2 G3 G4 G5\""; exit 2; }
+85c109
+< [ ! -e $OUT ] || { echo "[t2ct-curb] $OUT exists; runs once"; exit 4; }
+---
+> [ ! -e $OUT ] || { echo "[t2ct-t2 $ARM] $OUT exists; runs once"; exit 4; }
+87c111
+< ( cd $T && timeout --kill-after=30 600 env GDNA_NUM_SEMANTIC_PARTS=5 $PY -I gen_t2ct.py --check > /dev/null ) || { echo "[t2ct-curb] construction check failed"; exit 5; }
+---
+> ( cd $T && timeout --kill-after=30 600 env GDNA_NUM_SEMANTIC_PARTS=5 $PY -I gen_t2ct.py --check > /dev/null ) || { echo "[t2ct-t2 $ARM] construction check failed"; exit 5; }
+89c113
+< [ "$(filesha $G1OK)" = "$G1OK_SHA" ] || { echo "[t2ct-curb] GATE1_OK.json is not the recorded file"; exit 8; }
+---
+> [ "$(filesha $G1OK)" = "$G1OK_SHA" ] || { echo "[t2ct-t2 $ARM] GATE1_OK.json is not the recorded file"; exit 8; }
+91,95c115,127
+<   || { echo "[t2ct-curb] GATE1_OK.json does not record a passed gate 1 with the gate-1 PIN"; exit 8; }
+< [ "$(filesha $G1ST)" = "$G1ST_SHA" ] && grep -qx 'rc=0' $G1ST || { echo "[t2ct-curb] the gate-1 tmux status is not the recorded rc=0 file"; exit 8; }
+< [ "$(filesha $APPLIED)" = "$APPLIED_SHA" ] || { echo "[t2ct-curb] POST_APPLY record is not the recorded file"; exit 8; }
+< ( cd $APPLIED_TREE && timeout --kill-after=10 120 sha256sum -c --quiet $APPLIED ) || { echo "[t2ct-curb] the shared tree is not the applied source"; exit 8; }
+< # G-nest v2: the whole reference set BEFORE any dispatch
+---
+>   || { echo "[t2ct-t2 $ARM] GATE1_OK.json does not record a passed gate 1 with the gate-1 PIN"; exit 8; }
+> [ "$(filesha $G1ST)" = "$G1ST_SHA" ] && grep -qx 'rc=0' $G1ST || { echo "[t2ct-t2 $ARM] the gate-1 tmux status is not the recorded rc=0 file"; exit 8; }
+> [ "$(filesha $APPLIED)" = "$APPLIED_SHA" ] || { echo "[t2ct-t2 $ARM] POST_APPLY record is not the recorded file"; exit 8; }
+> ( cd $APPLIED_TREE && timeout --kill-after=10 120 sha256sum -c --quiet $APPLIED ) || { echo "[t2ct-t2 $ARM] the shared tree is not the applied source"; exit 8; }
+> # [CURT2 only] CUR-B 9 + G-nest v2 completion evidence (S4: CUR-T2 only after CUR-B 9/9 and G-nest 9/9; bytes first, then content)
+> if [ "$ARM" = CURT2 ]; then
+>   [ "$(filesha $CURBOK)" = "$CURBOK_SHA" ] || { echo "[t2ct-t2 $ARM] CURB_OK.json is not the recorded file"; exit 8; }
+>   [ "$(filesha $CURBG)" = "$CURBG_SHA" ] || { echo "[t2ct-t2 $ARM] the CUR-B G-nest gate record is not the recorded file"; exit 8; }
+>   [ "$(filesha $CURBST)" = "$CURBST_SHA" ] && grep -qx 'rc=0' $CURBST || { echo "[t2ct-t2 $ARM] the CUR-B tmux status is not the recorded rc=0 file"; exit 8; }
+>   timeout --kill-after=10 120 $PY -I -c "import json,sys; d=json.load(open(sys.argv[1])); g=json.load(open(sys.argv[2])); assert d['pass'] is True and len(d['entries']) == 9 and all(v == 'PASS' for v in d['entries'].values()) and d['pins_sha256'] == d['start_pins_sha256'] == d['pins_at_start_copy_sha256'] == sys.argv[3] and d['gnest_gate_sha256'] == sys.argv[4]; assert g['pass'] is True and len(g['entries']) == 9 and all(v['status'] == 'PASS' for v in g['entries'].values())" $CURBOK $CURBG $CURBPIN $CURBG_SHA \
+>     || { echo "[t2ct-t2 $ARM] the CUR-B record does not show 9/9 cells and G-nest 9/9 PASS with the CUR-B PIN"; exit 8; }
+> fi
+> # T2 preflight: the arm rule and the whole base set BEFORE any dispatch
+98,102c130,134
+< START_PIN_SHA=$(sha256sum $PINS | cut -c1-64) && [ "$(sha256sum $OUT/PINS_at_start.txt | cut -c1-64)" = "$START_PIN_SHA" ] || { echo "[t2ct-curb] start PIN copy failed"; exit 4; }
+< timeout --kill-after=30 1800 $PY -I $T/check_t2ct_gnest.py preflight --manifest $MAN --manifest_sha $MAN_SHA --out $OUT/gnest_preflight.json \
+<   > $OUT/gnest_preflight.log 2>&1 || { echo "[t2ct-curb] G-nest preflight FAILED (a reference is missing or changed): zero cells started"; exit 9; }
+< # the runner's 9 tags = the manifest's curb tags; no argument path of the nine commands may resolve into /data
+< timeout --kill-after=10 120 $PY -I - $T/cmds $MAN "${TAGS[@]}" > $OUT/path_check.log 2>&1 <<'PYEOF' || { echo "[t2ct-curb] a command path resolves into /data, or the tags differ from the manifest (or the check failed)"; exit 5; }
+---
+> START_PIN_SHA=$(sha256sum $PINS | cut -c1-64) && [ "$(sha256sum $OUT/PINS_at_start.txt | cut -c1-64)" = "$START_PIN_SHA" ] || { echo "[t2ct-t2 $ARM] start PIN copy failed"; exit 4; }
+> timeout --kill-after=30 1800 $PY -I $T/check_t2ct_t2.py preflight --arm $ARM --manifest $MAN --manifest_sha $MAN_SHA --out $OUT/t2_preflight.json \
+>   > $OUT/t2_preflight.log 2>&1 || { echo "[t2ct-t2 $ARM] T2 preflight FAILED (the arm rule, the base record or a base file): zero cells started"; exit 9; }
+> # the runner's 9 tags = the manifest's T2 tags; no argument path of the nine commands may resolve into /data
+> timeout --kill-after=10 120 $PY -I - $T/cmds $MAN "${TAGS[@]}" > $OUT/path_check.log 2>&1 <<'PYEOF' || { echo "[t2ct-t2 $ARM] a command path resolves into /data, or the tags differ from the manifest (or the check failed)"; exit 5; }
+106,107c138,139
+< mt = sorted(e["curb_tag"] for e in json.load(open(man))["entries"])
+< print("manifest curb tags = runner tags:", mt == sorted(tags))
+---
+> mt = sorted(e["t2_tag"] for e in json.load(open(man))["entries"])
+> print("manifest T2 tags = runner tags:", mt == sorted(tags))
+121c153
+< declare -a U; for i in 0 1 2 3 4 5; do U[$i]=$(timeout 60 nvidia-smi --query-gpu=uuid --format=csv,noheader -i "${G[$i]}") && [ -n "${U[$i]}" ] || { echo "[t2ct-curb] GPU ${G[$i]} uuid query failed"; exit 7; }
+---
+> declare -a U; for i in 0 1 2 3 4 5; do U[$i]=$(timeout 60 nvidia-smi --query-gpu=uuid --format=csv,noheader -i "${G[$i]}") && [ -n "${U[$i]}" ] || { echo "[t2ct-t2 $ARM] GPU ${G[$i]} uuid query failed"; exit 7; }
+124c156
+< echo "[t2ct-curb] start $(date '+%F %T %Z'); pins $START_PIN_SHA; runner $(sha256sum $0 | cut -c1-64); GPUs ${G[*]}"
+---
+> echo "[t2ct-t2 $ARM] start $(date '+%F %T %Z'); pins $START_PIN_SHA; runner $(sha256sum $0 | cut -c1-64); GPUs ${G[*]}"
+131c163
+<   echo "[t2ct-curb] at least one cell failed (rc 0: $n0 of 9): $(tr '\n' ' ' < $OUT/cells.txt); not started: $(tr '\n' ' ' < $OUT/not_started.txt); no gate read"; exit 10; }
+---
+>   echo "[t2ct-t2 $ARM] at least one cell failed (rc 0: $n0 of 9): $(tr '\n' ' ' < $OUT/cells.txt); not started: $(tr '\n' ' ' < $OUT/not_started.txt); no gate read"; exit 10; }
+133,134c165,166
+< timeout --kill-after=30 3600 $PY -I $T/check_t2ct_gnest.py gate --manifest $MAN --manifest_sha $MAN_SHA --logdir $OUT --res $R --wt_res $WR \
+<   --out $OUT/gnest_gate.json > $OUT/gnest_gate.log 2>&1; grc=$?
+---
+> timeout --kill-after=30 3600 $PY -I $T/check_t2ct_t2.py gate --arm $ARM --manifest $MAN --manifest_sha $MAN_SHA --logdir $OUT --res $R --wt_res $WR \
+>   --out $OUT/t2_gate.json > $OUT/t2_gate.log 2>&1; grc=$?
+136c168
+< [ $grc -eq 0 ] || { echo "[t2ct-curb] G-nest gate FAILED (rc $grc): see $OUT/gnest_gate.json for the entries NOT ESTABLISHED"
+---
+> [ $grc -eq 0 ] || { echo "[t2ct-t2 $ARM] T2 gate FAILED (rc $grc): see $OUT/t2_gate.json for the entries NOT ESTABLISHED"
+139c171
+< [ "$(sha256sum $PINS | cut -c1-64)" = "$START_PIN_SHA" ] && cmp -s $PINS $OUT/PINS_at_start.txt || { echo "[t2ct-curb] the PIN file changed during the run"; exit 12; }
+---
+> [ "$(sha256sum $PINS | cut -c1-64)" = "$START_PIN_SHA" ] && cmp -s $PINS $OUT/PINS_at_start.txt || { echo "[t2ct-t2 $ARM] the PIN file changed during the run"; exit 12; }
+141c173
+< timeout --kill-after=30 300 $PY -I - "$OUT" "$PINS" "$0" "$START_PIN_SHA" "$MAN" "$MAN_SHA" "$G1OK" "$G1ST" "$APPLIED" "${RD[@]}" > $OUT/CURB_OK.log 2>&1 <<'PYEOF' || { echo "[t2ct-curb] record not written"; exit 18; }
+---
+> timeout --kill-after=30 300 $PY -I - "$OUT" "$PINS" "$0" "$START_PIN_SHA" "$MAN" "$MAN_SHA" "$G1OK" "$G1ST" "$APPLIED" "$ARM" "$CURBOK" "$CURBG" "$CURBST" "${RD[@]}" > $OUT/T2_OK.log 2>&1 <<'PYEOF' || { echo "[t2ct-t2 $ARM] record not written"; exit 18; }
+143,144c175,176
+< out, pins, runner, start_pin, man, man_sha, g1ok, g1st, applied = sys.argv[1:10]
+< runs = sys.argv[10:]
+---
+> out, pins, runner, start_pin, man, man_sha, g1ok, g1st, applied, arm, curbok, curbg, curbst = sys.argv[1:14]
+> runs = sys.argv[14:]
+146,147c178,179
+< gate = json.load(open(os.path.join(out, "gnest_gate.json")))
+< pre = json.load(open(os.path.join(out, "gnest_preflight.json")))
+---
+> gate = json.load(open(os.path.join(out, "t2_gate.json")))
+> pre = json.load(open(os.path.join(out, "t2_preflight.json")))
+149,150c181,182
+< rec = {"curb": "T2CT CUR-B 9 + G-nest v2", "pass": gate.get("pass") is True and pre.get("pass") is True and len(timings) == 9
+<        and all(r["rc"] == "0" for r in timings),
+---
+> rec = {"t2": f"T2CT {arm} x 9", "arm": arm, "pass": gate.get("pass") is True and pre.get("pass") is True and gate.get("arm") == pre.get("arm") == arm
+>        and len(timings) == 9 and all(r["rc"] == "0" for r in timings),
+154,156c186,189
+<        "post_apply_sha256": sha(applied), "gnest_preflight_sha256": sha(os.path.join(out, "gnest_preflight.json")),
+<        "gnest_gate_sha256": sha(os.path.join(out, "gnest_gate.json")), "timings": timings,
+<        "gpu_map": open(os.path.join(out, "gpu_map.tsv")).read().splitlines(), "run_dirs": runs,
+---
+>        "post_apply_sha256": sha(applied),
+>        "curb_evidence_sha256": ({"CURB_OK.json": sha(curbok), "gnest_gate.json": sha(curbg), "status": sha(curbst)} if arm == "CURT2" else None),
+>        "t2_preflight_sha256": sha(os.path.join(out, "t2_preflight.json")), "t2_gate_sha256": sha(os.path.join(out, "t2_gate.json")),
+>        "timings": timings, "gpu_map": open(os.path.join(out, "gpu_map.tsv")).read().splitlines(), "run_dirs": runs,
+162,163c195,196
+< json.dump(rec, open(os.path.join(out, "CURB_OK.json"), "x"), indent=1)
+< print(json.dumps({k: rec[k] for k in ("pass", "entries", "pins_sha256")}))
+---
+> json.dump(rec, open(os.path.join(out, "T2_OK.json"), "x"), indent=1)
+> print(json.dumps({k: rec[k] for k in ("arm", "pass", "entries", "pins_sha256")}))
+165c198
+< echo "[t2ct-curb] curb ok $(date '+%F %T %Z')"; exit 0
+---
+> echo "[t2ct-t2 $ARM] t2 ok $(date '+%F %T %Z')"; exit 0

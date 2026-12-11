@@ -1,0 +1,120 @@
+# CURRENT-BU0 direct commands for the GroundedDNA folder (2026-12-12)
+
+These are the recorded CURRENT-BU0 training commands (stage LRM, `--lambda_bu 0.0`, stop 59) with the storage-entry
+wrapper removed, so they start `train_siglip2.py` inside `/home/yschoi/GroundedDNA` directly. They are written down for
+reference. Nothing here was run for the merge, and no new GPU run is part of it.
+
+## How to run one
+
+```
+cd /home/yschoi/GroundedDNA
+env -u PYTHONPATH -u POSTBIO_DUMP CUDA_VISIBLE_DEVICES=<gpu> GDNA_NUM_SEMANTIC_PARTS=5 \
+  /home/yschoi/.conda/envs/dna_hashing/bin/python train_siglip2.py <argv below>
+```
+
+- Python: `/home/yschoi/.conda/envs/dna_hashing/bin/python` without `-I` (the recorded training runs did not use `-I`).
+- Environment: `PYTHONPATH` and `POSTBIO_DUMP` unset, `GDNA_NUM_SEMANTIC_PARTS=5`, one GPU through `CUDA_VISIBLE_DEVICES`.
+- Check `nvidia-smi` first and give only an idle GPU.
+- **Change `--tag` before running.** Run directories with these exact tags already exist under
+  `/home/yschoi/GroundedDNA/result`; a rerun with the same tag would write into them.
+- Inputs outside the repository: feature caches, caption files and whitening matrices under
+  `/home/yschoi/gdna_cache_dense/`, and `--dataset_dir /home/yschoi/GroundedDNA/dataset`. A fresh clone does not contain them.
+
+## What changes without the wrapper
+
+The recorded runs went through `result/analysis/textdiag_2026-10/stageV8/storage_entry_r7.py`. Removing it changes five things.
+
+| Item | Recorded runs (wrapper) | Direct command |
+|---|---|---|
+| Working directory | `/home/yschoi/gdna_textdiag` | `/home/yschoi/GroundedDNA` |
+| Module search path | stageCK, worktree root, worktree `scripts/` put first | the GroundedDNA folder (script directory) |
+| Trainer file executed | worktree `train_siglip2.py`, with `__file__` set to the GroundedDNA path | GroundedDNA `train_siglip2.py` (the copied worktree file) |
+| Run directory root | `/home/yschoi/GroundedDNA/result` | `/home/yschoi/GroundedDNA/result` (same) |
+| Checkpoint saving | `compact_save` installed: final/best checkpoints are written in compact form | no `compact_save`: final/best checkpoint files are larger |
+
+The wrapper also refused to start without `--no-post_eval_compositional`. The direct command has no such guard, so keep that flag.
+
+Static check (`direct_g_import_check.py`): the 37 local modules reachable from the trainer through import statements resolve to the
+same relative path with the same bytes in both modes once the 18 listed files are copied. This is a source-identity check. It does
+not prove equal numbers; no direct-mode training run was made.
+
+Stage tools (runners, scorers, checkers under `result/analysis/textdiag_2026-10/`) keep hard-coded `/home/yschoi/gdna_textdiag`
+paths and still run from that worktree. The D5 output-reservation hooks that the old GroundedDNA trainer imported
+(`scripts.d5_output_handoff`) are not in this trainer.
+
+## Commands
+
+Source files: `result/analysis/textdiag_2026-10/stageLRM/cmds/<tag>.cmd`.
+
+### `td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s42`
+
+source sha256 `90f06901c9591613a1bd821bf9efbc85587acb635ef14f634fb9f5a11f2daeef`
+
+```
+--tag td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s42 --axis_center none --backbone_type clip --save --bidirectional_token_prune_text_ratio 1.0 --bidirectional_token_prune_visual_ratio 1.0 --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset MSCOCO --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.5 --lambda_codon_joint 0.03 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.1 --lambda_text_hash_ntxent 0.1 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.1 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/captions_axes_v6r3a.jsonl --random_seed 42 --routing_adaptive_topp --routing_adaptive_topp_max 0.95 --routing_adaptive_topp_min 0.6 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 1.0 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 45 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/text_whiten_v6c1f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --epoch_checkpoint_every 5 --lambda_anchor_distill 1.0 --disable_global_gate --lambda_bu 0.0
+```
+
+### `td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s43`
+
+source sha256 `4c576487e02d5879851af07b397a2b2524c3bba0d8974fa72a1b88ec481f6662`
+
+```
+--tag td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s43 --axis_center none --backbone_type clip --save --bidirectional_token_prune_text_ratio 1.0 --bidirectional_token_prune_visual_ratio 1.0 --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset MSCOCO --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.5 --lambda_codon_joint 0.03 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.1 --lambda_text_hash_ntxent 0.1 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.1 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/captions_axes_v6r3a.jsonl --random_seed 43 --routing_adaptive_topp --routing_adaptive_topp_max 0.95 --routing_adaptive_topp_min 0.6 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 1.0 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 45 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/text_whiten_v6c1f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --epoch_checkpoint_every 5 --lambda_anchor_distill 1.0 --disable_global_gate --lambda_bu 0.0
+```
+
+### `td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s44`
+
+source sha256 `47ca2bff8c9b92f16e2bb283e67698f028b7478863006c767e58429be7edb63a`
+
+```
+--tag td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s44 --axis_center none --backbone_type clip --save --bidirectional_token_prune_text_ratio 1.0 --bidirectional_token_prune_visual_ratio 1.0 --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset MSCOCO --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.5 --lambda_codon_joint 0.03 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.1 --lambda_text_hash_ntxent 0.1 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.1 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/captions_axes_v6r3a.jsonl --random_seed 44 --routing_adaptive_topp --routing_adaptive_topp_max 0.95 --routing_adaptive_topp_min 0.6 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 1.0 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 45 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f/text_whiten_v6c1f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --epoch_checkpoint_every 5 --lambda_anchor_distill 1.0 --disable_global_gate --lambda_bu 0.0
+```
+
+### `td1_nus_V6fK64apG0PSBU0_N59_s42`
+
+source sha256 `527ea81c977083e0adc6dc9c31cd9256101fefdbd4ceb356ca33dfb2cdb093c2`
+
+```
+--tag td1_nus_V6fK64apG0PSBU0_N59_s42 --axis_center none --backbone_type clip --save --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset NUSWIDE --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.5 --lambda_codon_joint 0.05 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.05 --lambda_text_hash_ntxent 0.05 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.05 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl --random_seed 42 --routing_adaptive_topp --routing_adaptive_topp_max 0.8 --routing_adaptive_topp_min 0.4 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 0.5 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 10 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/text_whiten_v6f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --lambda_anchor_distill 1.0 --disable_global_gate --epoch_checkpoint_every 5 --lambda_bu 0.0
+```
+
+### `td1_nus_V6fK64apG0PSBU0_N59_s43`
+
+source sha256 `40e116b10d33c748616ef776ac8749234eff96498f1fa9385f6565e49dece663`
+
+```
+--tag td1_nus_V6fK64apG0PSBU0_N59_s43 --axis_center none --backbone_type clip --save --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset NUSWIDE --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.5 --lambda_codon_joint 0.05 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.05 --lambda_text_hash_ntxent 0.05 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.05 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl --random_seed 43 --routing_adaptive_topp --routing_adaptive_topp_max 0.8 --routing_adaptive_topp_min 0.4 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 0.5 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 10 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/text_whiten_v6f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --lambda_anchor_distill 1.0 --disable_global_gate --epoch_checkpoint_every 5 --lambda_bu 0.0
+```
+
+### `td1_nus_V6fK64apG0PSBU0_N59_s44`
+
+source sha256 `2c555dadc1e2210b9a854767eee027b583f622caea040c98a1107d4b9bebde70`
+
+```
+--tag td1_nus_V6fK64apG0PSBU0_N59_s44 --axis_center none --backbone_type clip --save --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset NUSWIDE --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.5 --lambda_codon_joint 0.05 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.05 --lambda_text_hash_ntxent 0.05 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.05 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl --random_seed 44 --routing_adaptive_topp --routing_adaptive_topp_max 0.8 --routing_adaptive_topp_min 0.4 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 0.5 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 10 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/nuswide_clip_tokens_s1_v6f/text_whiten_v6f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --lambda_anchor_distill 1.0 --disable_global_gate --epoch_checkpoint_every 5 --lambda_bu 0.0
+```
+
+### `td1_flickr_V6fK64apG0PSBU0_N59_s42`
+
+source sha256 `88458303fe9092eab144851006f541c2fb67a4322fee46611d762c15efb6d1f2`
+
+```
+--tag td1_flickr_V6fK64apG0PSBU0_N59_s42 --axis_center none --backbone_type clip --save --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset Flickr25k --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.0 --lambda_codon_joint 0.02 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.05 --lambda_text_hash_ntxent 0.05 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.05 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl --random_seed 42 --routing_adaptive_topp --routing_adaptive_topp_max 0.95 --routing_adaptive_topp_min 0.6 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 1.0 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 10 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f/text_whiten_v6f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --epoch_checkpoint_every 5 --lambda_anchor_distill 1.0 --disable_global_gate --lambda_bu 0.0
+```
+
+### `td1_flickr_V6fK64apG0PSBU0_N59_s43`
+
+source sha256 `e37a11e53c9eee2a5be8bddea4a549d1bd200743e1f24271e45080df19d84f5f`
+
+```
+--tag td1_flickr_V6fK64apG0PSBU0_N59_s43 --axis_center none --backbone_type clip --save --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset Flickr25k --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.0 --lambda_codon_joint 0.02 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.05 --lambda_text_hash_ntxent 0.05 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.05 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl --random_seed 43 --routing_adaptive_topp --routing_adaptive_topp_max 0.95 --routing_adaptive_topp_min 0.6 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 1.0 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 10 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f/text_whiten_v6f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --epoch_checkpoint_every 5 --lambda_anchor_distill 1.0 --disable_global_gate --lambda_bu 0.0
+```
+
+### `td1_flickr_V6fK64apG0PSBU0_N59_s44`
+
+source sha256 `0fb234f1dea73f99bf128ae4be6e1a552091b04417edfcbe0140e2f9ab76bbaa`
+
+```
+--tag td1_flickr_V6fK64apG0PSBU0_N59_s44 --axis_center none --backbone_type clip --save --c_global_source siglip2_global --cibhash_dynamic_tau --cibhash_dynamic_tau_skip_global --cibhash_ntxent_continuous --cibhash_ntxent_source visual_token --codebook_size 64 --dataset Flickr25k --dataset_dir /home/yschoi/GroundedDNA/dataset --epoch 60 --eta_base_balance 0.3 --eval_cache_dir /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f --eval --global_gate_init_logit 4.595 --hash_target_mode siglip_cos --keep_final_checkpoint --lambda_anchor 0 --lambda_cibhash_kl 0 --lambda_cibhash_ntxent 1.0 --lambda_codon_joint 0.02 --lambda_codon_text_anchor 0 --lambda_hash 0.0 --lambda_hash_hard 0.0 --lambda_ntxent 0.0 --lambda_recon 0 --lambda_text_code_kl 0.05 --lambda_text_hash_ntxent 0.05 --lambda_wasserstein 0.15 --lambda_xmodal_commit 0.05 --lr_schedule_horizon 60 --ntxent_dynamic_tau --ntxent_dynamic_tau_alpha 0.3 --ntxent_mode per_codebook --num_codebooks 5 --num_devices 0 --num_semantic_parts 5 --num_workers 4 --per_slot_text_adapter --no-post_eval_compositional --qwen_text_cache_path /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f/captions_axes_v6r1.jsonl --random_seed 44 --routing_adaptive_topp --routing_adaptive_topp_max 0.95 --routing_adaptive_topp_min 0.6 --selection_mode select --siglip2_feature_cache_dir /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f --sinkhorn_epsilon_final 0.1 --sinkhorn_epsilon_init 1.0 --sinkhorn_lambda_a 1.0 --sinkhorn_lambda_b 1.0 --sinkhorn_schedule_horizon 10 --stop_after_epoch 59 --text_code_kl_conf_threshold 0.2 --text_code_kl_skip_global --text_embed_transform partial_whiten --text_hash_ntxent_mode per_codebook --text_hash_ntxent_skip_global --text_whiten_npz /home/yschoi/gdna_cache_dense/flickr25k_clip_tokens_s1_v6f/text_whiten_v6f_perSlot_optTrain.npz --text_whiten_per_slot --no_gumbel_softmax --use_paired_aug_ntxent --val_split_ratio 0.1 --no_visualize --xmodal_commit_skip_global --routing_key_source packed_residual --free_router anchors --lambda_plan_distill 1.0 --plan_distill_target postmask --epoch_checkpoint_every 5 --lambda_anchor_distill 1.0 --disable_global_gate --lambda_bu 0.0
+```
+

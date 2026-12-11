@@ -1,0 +1,67 @@
+--- verification/submitted_8e1c039f/ro_verdict.py	2026-12-03 08:58:17.296774042 +0900
++++ ro_verdict.py	2026-12-03 09:33:34.147412145 +0900
+@@ -2,10 +2,10 @@
+ (3 datasets x endpoints P and L); recomputes no score. The two arms are judged separately, P and L separately, the two bases in separate
+ invocations (never pooled).
+ Per arm x endpoint: per dataset the table's "dataset met" (primary AND every applicable guard; NA = not met). "seed-expansion candidate"
+-iff met on >= 2 of the 3 datasets. Flickr SR axes are provisional, so two readings are always written side by side, and neither is
+-picked here: R1 (provisional Flickr SR guards evaluated as computed) and R2 (provisional Flickr SR guards not evaluable -> Flickr not met,
+-so a candidate needs COCO and NUS). Which reading binds is a supervision decision recorded in the package (open point), not a choice made
+-after the results.
++iff met on >= 2 of the 3 datasets. Flickr SR axes are provisional, so two readings are always written side by side: R2 (provisional
++Flickr SR guards not evaluable -> Flickr not met, so a candidate needs COCO AND NUS) is BINDING -- fixed by supervision before any arm metric
++(audit_RO_TSOT_score_package_20261203.txt, sha256 882917ee); R1 (provisional Flickr SR guards evaluated as computed) is descriptive
++sensitivity only. Under R2 Flickr is not evaluable for the semantic verdict; that is not evidence that the intervention worsened it.
+ Wording: "seed-expansion candidate" is not adoption, not a claim that every dataset improved, and not universal improvement; "not a
+ seed-expansion candidate" otherwise. A missing table refuses the verdict (the runner calls this only when all three streams of the base
+ ended 0; otherwise the base is NOT ESTABLISHED).
+@@ -20,11 +20,14 @@
+ EPOCHS = {"coco": {"P": 44, "L": 59}, "nus": {"P": 9, "L": 59}, "flickr": {"P": 9, "L": 59}}
+ ARM_TYPES = ("RO", "TSOT")
+ NEED = 2
++BINDING = "R2"          # supervision decision before any arm metric (audit_RO_TSOT_score_package_20261203.txt 882917ee); not a CLI choice
+ 
+ 
+ def judge(tables, base):
+     """tables: {(ds, 'P'|'L'): table JSON}. Returns the verdict record."""
+-    out = {"schema": "ro_verdict/1", "base": base, "rule": f"candidate iff dataset met on >= {NEED} of 3 (per arm x endpoint)", "arms": {}}
++    out = {"schema": "ro_verdict/1", "base": base, "rule": f"candidate iff dataset met on >= {NEED} of 3 (per arm x endpoint)",
++           "binding_reading": BINDING, "readings": {"R2": "BINDING: provisional Flickr SR guards not evaluable (Flickr not met)",
++                                                     "R1": "descriptive sensitivity only: provisional Flickr SR guards evaluated"}, "arms": {}}
+     for at in ARM_TYPES:
+         out["arms"][at] = {}
+         for X in ("P", "L"):
+@@ -44,21 +47,28 @@
+                 n = sum(met)
+                 row[r] = {"n_datasets_met": n, "seed_expansion_candidate": n >= NEED,
+                           "label": ("seed-expansion candidate" if n >= NEED else "not a seed-expansion candidate")}
++            row["binding"] = {"reading": BINDING, **row[BINDING]}
+             out["arms"][at][X] = row
+     out["scope"] = ("A seed-expansion candidate is not adoption, not a claim that all datasets improved and not universal improvement. "
+-                    "RO and TSOT, and the two bases, are separate comparisons. Seeds 43 / 44 only by a later decision.")
++                    "RO and TSOT, and the two bases, are separate comparisons. Seeds 43 / 44 only by a later decision. Under the binding R2 "
++                    "Flickr is not evaluable for the semantic verdict, which is not evidence that the intervention worsened it. Passing a "
++                    "point-tolerance guard, or an s@10 interval that includes zero, is not proof of equivalence. The query bootstrap is not "
++                    "training-seed uncertainty. P(>= 1 shared label | d = 0) is a label-overlap proxy (unlabelled gallery items stay in its "
++                    "denominator), not confirmed-negative precision.")
+     return out
+ 
+ 
+ def render(v):
+-    L = [f"# RO / TSOT verdict — base {v['base']} (seed 42; validation)", "", v["rule"] + ". R1 / R2 = the two Flickr readings (open point).",
+-         "", "| arm | endpoint | coco R1 | nus R1 | flickr R1 | R1 | flickr R2 | R2 |", "|---|---|---|---|---|---|---|---|"]
++    L = [f"# RO / TSOT verdict — base {v['base']} (seed 42; validation)", "", v["rule"] + ". BINDING reading: R2 (Flickr SR guards not "
++         "evaluable); R1 = descriptive sensitivity only.",
++         "", "| arm | endpoint | coco | nus | flickr R2 | VERDICT (R2, binding) | flickr R1 | R1 (sensitivity only) |", "|---|---|---|---|---|---|---|---|"]
+     for at, rows in v["arms"].items():
+         for X, r in rows.items():
+             d = r["datasets"]
+             yn = lambda x: "met" if x else "not met"  # noqa: E731
+-            L.append(f"| {v['base']}{at} | {X} | {yn(d['coco']['R1']['met'])} | {yn(d['nus']['R1']['met'])} | {yn(d['flickr']['R1']['met'])} | "
+-                     f"{r['R1']['label']} ({r['R1']['n_datasets_met']}/3) | {yn(d['flickr']['R2']['met'])} | {r['R2']['label']} ({r['R2']['n_datasets_met']}/3) |")
++            L.append(f"| {v['base']}{at} | {X} | {yn(d['coco']['R2']['met'])} | {yn(d['nus']['R2']['met'])} | {yn(d['flickr']['R2']['met'])} | "
++                     f"{r['binding']['label']} ({r['binding']['n_datasets_met']}/3) | {yn(d['flickr']['R1']['met'])} | "
++                     f"{r['R1']['label']} ({r['R1']['n_datasets_met']}/3) |")
+     L += ["", v["scope"]]
+     return "\n".join(L) + "\n"
+ 

@@ -1,0 +1,56 @@
+diff --git a/models/semantic_router.py b/models/semantic_router.py
+index 34b55c44..123c6e43 100644
+--- a/models/semantic_router.py
++++ b/models/semantic_router.py
+@@ -147,6 +147,7 @@ class SemanticSinkhornRouter(nn.Module):
+         part_marginal:    Optional[torch.Tensor] = None,  # [B, M] (a-1)
+         free_part_mask:   Optional[torch.Tensor] = None,  # [M] bool (a-2)
+         sparse_ot_gamma:  Optional[float] = None,         # (2026-10-29, addendum SOT)
++        dustbin:          Optional[tuple] = None,         # (2026-11-19, R6 NUL / NULG) (c_null [B], eligible [B, N] bool)
+     ) -> Dict[str, torch.Tensor]:
+         # ---- shape sanity ------------------------------------------------
+         B, N, D = visual_tokens.shape
+@@ -303,6 +304,34 @@ class SemanticSinkhornRouter(nn.Module):
+                 pmv = pmv * part_mask.to(dtype)
+             b = pmv / pmv.sum(dim=1, keepdim=True).clamp_min(1e-12)
+ 
++        # ---- 3b) (2026-11-19, R6) dustbin column ------------------------
++        # One extra LAST column with a free marginal (its scaling stays 1) and a caller-fixed, detached cost c_null per image.
++        # Only patches with eligible[b, n] may send mass to it: elsewhere its log-kernel is a finite -1e4 (exp = 0 in fp32), so
++        # the plan there is exactly 0 and every logsumexp / gradient stays finite, also when no patch of an image is eligible.
++        # The W cost below includes P_null * c_null. Note: the extra column changes the UOT row normaliser, so row masses differ
++        # from a separately solved 4-column plan; only this plan's own row mass is kept through the masks below.
++        free_mask_eff = free_part_mask
++        if dustbin is not None:
++            _bad = [n for n, v in (("sparse_ot_gamma", sparse_ot_gamma), ("part_marginal", part_marginal), ("cost_bias", cost_bias))
++                    if v is not None]
++            _bad += [n for n, v in (("specificity_weighted_marginal", specificity_weighted_marginal),
++                                    ("centered_consensus_mask", centered_consensus_mask)) if v]
++            if _bad:
++                raise ValueError("dustbin is not combined with " + ", ".join(_bad))
++            c_null, elig = dustbin
++            c_null = c_null.detach().to(device=device, dtype=log_K.dtype).reshape(B)
++            elig = elig.detach().to(device=device).bool().reshape(B, N) & visual_valid
++            log_k_null = torch.where(elig, (-c_null / max(eps_eff, 1e-6)).unsqueeze(1).expand(B, N),
++                                     torch.full((B, N), -1e4, device=device, dtype=log_K.dtype))
++            log_K = torch.cat([log_K, log_k_null.unsqueeze(-1)], dim=-1)                       # [B, N, M + 1]
++            cost = torch.cat([cost, c_null.view(B, 1, 1).expand(B, N, 1).to(cost.dtype)], dim=-1)
++            b = torch.cat([b, torch.ones(B, 1, device=device, dtype=b.dtype)], dim=1)          # ignored: free column
++            _free = torch.zeros(M + 1, dtype=torch.bool, device=device); _free[-1] = True
++            if free_part_mask is not None:
++                _free[:M] = free_part_mask.to(device).bool().reshape(M)
++            free_mask_eff = _free
++            M = M + 1
++
+         log_a = torch.log(a.clamp_min(1e-12))
+         log_b = torch.log(b.clamp_min(1e-12))
+ 
+@@ -316,7 +345,7 @@ class SemanticSinkhornRouter(nn.Module):
+             epsilon=eps_eff,
+             lambda_a=uot_lambda_a,
+             lambda_b=uot_lambda_b,
+-            free_col_mask=(free_part_mask.to(device) if free_part_mask is not None else None),
++            free_col_mask=(free_mask_eff.to(device) if free_mask_eff is not None else None),
+         )
+         P = torch.exp(log_P)                             # [B, N, M]
+         if centered_consensus_mask or hard_visual_mask:

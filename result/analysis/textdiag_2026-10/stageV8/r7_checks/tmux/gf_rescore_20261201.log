@@ -1,0 +1,20 @@
+TMUX_RUN_START=2026-12-01 21:18:33  SESSION=gf_rescore_20261201
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageGF/run_gf.sh 
+[gf] 21:18:33 ldc_qg
+[gf] ldc_qg rc=0
+[gf] 21:27:06 ldc_table
+[gf] ldc_table rc=0
+[gf] 21:27:06 srb_dna
+[gf] srb_dna rc=0
+[gf] 21:41:54 nf_nus
+[gf] nf_nus rc=0
+[gf] 21:51:20 nf_flickr
+[gf] nf_flickr rc=0
+[gf] 21:55:08 nf_table
+[gf] nf_table rc=1
+[gf] 21:55:08 figs
+[gf] figs rc=0
+[gf] done fail=1 21:57:23
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=2330
+TMUX_RUN_END=2026-12-01 21:57:23

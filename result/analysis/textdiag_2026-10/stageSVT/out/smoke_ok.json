@@ -1,0 +1,7 @@
+{
+ "pass": true,
+ "between_arms": {
+  "same first-batch input fingerprints in SV and NDT": true,
+  "same eval forward count": true
+ }
+}

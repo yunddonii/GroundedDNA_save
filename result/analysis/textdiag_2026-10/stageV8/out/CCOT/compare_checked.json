@@ -1,0 +1,10 @@
+{
+ "arm": "CCOT",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "0a92c0460f4c3b8f01365b733cbeca7beca69749c03f486d7d379ca4e3c7570a",
+  "compare.json": "9dead34e8cd0f313f1789107dbfe273ec9e60651e58fdec41995e294038a9129"
+ },
+ "screen_state": "FAIL"
+}

@@ -1,0 +1,68 @@
+{
+ "mode": "smoke",
+ "pass": true,
+ "entries": {
+  "td1_flickr_V6fK64apG0PSBU0RPL_N9_s42": {
+   "checks": {
+    "runner rc 0": true,
+    "exactly one run dir in main result/, none in the worktree result/": true,
+    "cell log names the round-7 route": true,
+    "cell log has no Traceback": true,
+    "args: same key set as the BU0 reference": true,
+    "args: shared keys equal except paths / date / tag / stop / lambda_codon_joint": true,
+    "args: reference lambda_codon_joint = 0.02": true,
+    "args: lambda_codon_joint = 0.02": true,
+    "args: lambda_bu = 0.0 in run and reference": true,
+    "args: stop_after_epoch = 9": true,
+    "args: random_seed and val_split_seed equal the reference": true,
+    "log: header = the BU0 header exactly": true,
+    "log: rows = epochs 0..9 in order": true,
+    "log: every train_* value finite in every row": true,
+    "e004 checkpoint present, bytes = its sidecar sha": true,
+    "e009 checkpoint present, bytes = its sidecar sha": true,
+    "final model_state_dict.pth present": true,
+    "gate R2: N1 same log.csv header": true,
+    "gate R2: N2 reference rows = epochs 0..9": true,
+    "gate R2: N2 new rows start with epochs 0..9": true,
+    "gate R2: N3 rows 0..9 identical as strings in every column": true,
+    "gate R2: N4 at least one epoch checkpoint to compare": true,
+    "gate R2: N4 e004 same keys and bit-identical tensors (new vs reference)": true,
+    "gate R2: N5 new e004 bytes = its runtime sidecar sha": true,
+    "gate R2: N4 e009 same keys and bit-identical tensors (new vs reference)": true,
+    "gate R2: N5 new e009 bytes = its runtime sidecar sha": true,
+    "gate R2: replay e004 bytes = its sidecar sha": true,
+    "gate R2: replay e009 bytes = its sidecar sha": true
+   },
+   "info": {
+    "run_dir": "/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0RPL_N9_s42+bs+64+e+60+proj_lr+0.001",
+    "gate_R2_info": {
+     "ref_e004_sidecar_match": true,
+     "ref_e004_sha256": "c37f1de18d9aaf37ced6ecdd299b115a03aace5c17d062b28bcf01f051b75fe1",
+     "ref_e009_sidecar_match": true,
+     "ref_e009_sha256": "4d0c54d1567720d3935f86dbd08994586dfa24ff8f8fa58b1087054b5f503871"
+    }
+   }
+  },
+  "td1_flickr_V6fK64apG0PSBU0CJ1_smoke1_s42": {
+   "checks": {
+    "runner rc 0": true,
+    "exactly one run dir in main result/, none in the worktree result/": true,
+    "cell log names the round-7 route": true,
+    "cell log has no Traceback": true,
+    "args: same key set as the BU0 reference": true,
+    "args: shared keys equal except paths / date / tag / stop / lambda_codon_joint": true,
+    "args: reference lambda_codon_joint = 0.02": true,
+    "args: lambda_codon_joint = 0.03": true,
+    "args: lambda_bu = 0.0 in run and reference": true,
+    "args: stop_after_epoch = 1": true,
+    "args: random_seed and val_split_seed equal the reference": true,
+    "log: header = the BU0 header exactly": true,
+    "log: rows = epochs 0..1 in order": true,
+    "log: every train_* value finite in every row": true
+   },
+   "info": {
+    "run_dir": "/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0CJ1_smoke1_s42+bs+64+e+60+proj_lr+0.001"
+   }
+  }
+ }
+}

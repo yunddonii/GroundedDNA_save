@@ -1,0 +1,12 @@
+TMUX_RUN_START=2026-11-29 15:11:01  SESSION=t2ct_gate1_mutants_20261129
+TMUX_RUN_CMD=/home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_gate1_mutants.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/t2ct_g1mut_run1 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/mutants_gate1_run1.json 
+Traceback (most recent call last):
+  File "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_gate1_mutants.py", line 76, in <module>
+    assert rc0 == 0 and "failed" not in t0, ("baseline must pass", t0)
+AssertionError: ('baseline must pass', '1 failed, 23 passed, 16 errors in 193.77s (0:03:13)')
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=196
+TMUX_RUN_END=2026-11-29 15:14:17
+bash: line 10: echo: write error: No space left on device
+bash: line 10: echo: write error: No space left on device
+bash: line 11: echo: write error: No space left on device

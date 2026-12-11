@@ -1,0 +1,103 @@
+{
+ "mode": "smoke",
+ "arms": [
+  "BU0TFS",
+  "BU0TFD"
+ ],
+ "pass": true,
+ "entries": {
+  "td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42": {
+   "checks": {
+    "runner rc 0": true,
+    "exactly one run dir in main result/, none in the worktree result/": true,
+    "cell log names the round-7 route": true,
+    "cell log has no Traceback": true,
+    "args: the BU0 reference has none of the new keys": true,
+    "args: key set = BU0 keys + exactly the new keys": true,
+    "args: shared keys equal except paths / date / tag / stop (and the arm's allowed change)": true,
+    "args: routing_adaptive_topp_min = 0.55 (BU0 0.6)": true,
+    "args: routing_adaptive_topp_max = 0.9 (BU0 0.95)": true,
+    "args: dna_entropy_weight = 1.0": true,
+    "args: text_code_kl_geometry = cosine": true,
+    "args: routing_entropy_adaptive_topk = False": true,
+    "args: routing_adaptive_topp_full_range = False": true,
+    "args: window 0 < min <= max < 1 (mask applied)": true,
+    "args: routing_adaptive_topp True in run and reference": true,
+    "args: router_type sinkhorn and plan_distill_target postmask (as BU0)": true,
+    "args: lambda_bu = 0.0 in run and reference": true,
+    "args: stop_after_epoch = 1": true,
+    "args: random_seed and val_split_seed equal the reference": true,
+    "log: header = BU0 header": true,
+    "log: rows = epochs 0..1 in order": true,
+    "log: every train_* value finite in every row": true,
+    "log: mechanism: epoch-0 train_routing_mean_effective_k finite and within [1, 4]": true,
+    "log: mechanism: epoch-0 train_routing_mean_effective_k differs from BU0's": true,
+    "log: mechanism: train_routing_mean_effective_k finite, >= 1 and < 4 in every row (empirical gate)": true,
+    "log: mechanism: val_routing_mean_effective_k finite and within [1, 4] inclusive in every row (AMEND2)": true
+   },
+   "info": {
+    "run_dir": "/home/yschoi/GroundedDNA/result/261211+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TFS_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+    "val_routing_mean_effective_k_report": {
+     "values": [
+      "3.985632558822632",
+      "3.975132591247559"
+     ],
+     "strict_below_4_every_row": true,
+     "rows_at_4": []
+    },
+    "epoch0_train_routing_mean_effective_k": {
+     "arm": "3.886353671603733",
+     "bu0": "3.9768298611111113"
+    }
+   }
+  },
+  "td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42": {
+   "checks": {
+    "runner rc 0": true,
+    "exactly one run dir in main result/, none in the worktree result/": true,
+    "cell log names the round-7 route": true,
+    "cell log has no Traceback": true,
+    "args: the BU0 reference has none of the new keys": true,
+    "args: key set = BU0 keys + exactly the new keys": true,
+    "args: shared keys equal except paths / date / tag / stop (and the arm's allowed change)": true,
+    "args: routing_adaptive_topp_min = 0.65 (BU0 0.6)": true,
+    "args: routing_adaptive_topp_max = 0.99 (BU0 0.95)": true,
+    "args: dna_entropy_weight = 1.0": true,
+    "args: text_code_kl_geometry = cosine": true,
+    "args: routing_entropy_adaptive_topk = False": true,
+    "args: routing_adaptive_topp_full_range = False": true,
+    "args: window 0 < min <= max < 1 (mask applied)": true,
+    "args: routing_adaptive_topp True in run and reference": true,
+    "args: router_type sinkhorn and plan_distill_target postmask (as BU0)": true,
+    "args: lambda_bu = 0.0 in run and reference": true,
+    "args: stop_after_epoch = 1": true,
+    "args: random_seed and val_split_seed equal the reference": true,
+    "log: header = BU0 header": true,
+    "log: rows = epochs 0..1 in order": true,
+    "log: every train_* value finite in every row": true,
+    "log: mechanism: epoch-0 train_routing_mean_effective_k finite and within [1, 4]": true,
+    "log: mechanism: epoch-0 train_routing_mean_effective_k differs from BU0's": true,
+    "log: mechanism: train_routing_mean_effective_k finite, >= 1 and < 4 in every row (empirical gate)": true,
+    "log: mechanism: val_routing_mean_effective_k finite and within [1, 4] inclusive in every row (AMEND2)": true
+   },
+   "info": {
+    "run_dir": "/home/yschoi/GroundedDNA/result/261211+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TFD_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+    "val_routing_mean_effective_k_report": {
+     "values": [
+      "4.0",
+      "4.0"
+     ],
+     "strict_below_4_every_row": false,
+     "rows_at_4": [
+      "0",
+      "1"
+     ]
+    },
+    "epoch0_train_routing_mean_effective_k": {
+     "arm": "3.9819852498372397",
+     "bu0": "3.9768298611111113"
+    }
+   }
+  }
+ }
+}

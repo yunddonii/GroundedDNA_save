@@ -1,0 +1,16 @@
+ax7c_score.py sha256 e78cc941e480c4f75af734a7d7a76744dc83043698946bfd074ca666cd37d1de
+recorded 2026-12-03 00:07:45 KST
+pilot_v7c dir at recording: ls: cannot access '/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/pilot_v7c': No such file or directory 
+prereg sha256 008090347fb270882459804f0703ee31e29e9a61098c466986c09560fefd5399
+dry run (code path only) on v7b stand-ins: old500=v7b greedy, fresh=v7b greedy, fresh_samp=v7b samp1, rows=old500 stand-in; numbers not v7c
+dep 776ab71e889c0987 stageAX7/ax7b_analyse.py
+dep aa419c986d1998de stageAX7/ax7_analyse.py
+dep a7c8c561ebf80781 stageAX/ax_lex.py
+dep 293124cc3e31bff0 stageAX/ax_fieldstats.py
+dep 7a8a6a1feefff228 stageAX/ax_common.py
+dep 55b43cfd900efb9b stageV6/pilot_v6_eval.py
+dep fac38294fd5dbca9 stagePD/diag6/pilot_slot2_eval.py
+dep 40547c8f99e32e05 stageS2/validate_pilot.py
+dep b827dbaa5d2d4bb1 stageS2/pilot_diagnostics.py
+dep bf2150ac78430848 stageS2/a3_v2_s2.py
+dep 4cc79e60dd3ee00f a3_v2.py

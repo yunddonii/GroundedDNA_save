@@ -1,0 +1,9 @@
+TMUX_RUN_START=2026-12-02 22:28:36  SESSION=ax7_smoke_20261202
+TMUX_RUN_CMD=env CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 timeout 1200 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/tools/qwen3_axes_v7.py --dataset mscoco --split pilot --pilot_n 16 --out_dir /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/smoke 
+mscoco pilot: 16 images, shard 0/1 16, remaining 16, prompt 50c1bb6541b6
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:00, 890.61it/s]Loading weights:  73%|███████▎  | 548/750 [00:00<00:00, 3003.05it/s]Loading weights: 100%|██████████| 750/750 [00:00<00:00, 3420.60it/s]
+  [16/16] 10s 1.57 img/s retried=0 still_bad=0
+DONE -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageAX7/out/smoke/mscoco_axes_v7_pilot.shard0of1.jsonl
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=125
+TMUX_RUN_END=2026-12-02 22:30:41

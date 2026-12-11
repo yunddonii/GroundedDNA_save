@@ -1,0 +1,27 @@
+TMUX_RUN_START=2026-12-06 20:07:07  SESSION=cc0_run_20261206
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCC0/run_cc0.sh 
+start 2026-12-06 20:07:07
+kept out/cc0_flickr_s42_P.json (same tool)
+cc0 flickr s42 L rc=0 20:08:35
+cc0 coco s42 P rc=0 20:08:47
+cc0 nus s42 P rc=0 20:08:49
+cc0 flickr s43 P rc=0 20:09:00
+cc0 flickr s43 L rc=0 20:09:21
+cc0 coco s42 L rc=0 20:09:28
+cc0 nus s42 L rc=0 20:09:38
+cc0 flickr s44 P rc=0 20:09:42
+cc0 coco s43 P rc=0 20:09:58
+cc0 flickr s44 L rc=0 20:10:14
+cc0 nus s43 P rc=0 20:10:26
+cc0 coco s43 L rc=0 20:10:30
+cc0 nus s43 L rc=0 20:11:11
+cc0 coco s44 P rc=0 20:11:18
+cc0 coco s44 L rc=0 20:11:46
+cc0 nus s44 P rc=0 20:11:56
+cc0 nus s44 L rc=0 20:12:31
+outputs 18 of 18; fail=0
+table rc=0
+end 2026-12-06 20:12:31
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=324
+TMUX_RUN_END=2026-12-06 20:12:31

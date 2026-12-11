@@ -1,0 +1,6 @@
+TMUX_RUN_START=2026-11-30 05:51:49  SESSION=t2sr_manifest_20261130
+TMUX_RUN_CMD=timeout --kill-after=60 3600 env OMP_NUM_THREADS=8 PYTHONDONTWRITEBYTECODE=1 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/t2sr_manifest.py --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/t2sr_manifest.json 
+[t2sr-manifest] 126 entries -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/t2sr_manifest.json sha256 d6fd0d8872a6ff6bc190b46770f3763a889b59f9edaa098ad64c733d89dcced5
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=11
+TMUX_RUN_END=2026-11-30 05:52:00

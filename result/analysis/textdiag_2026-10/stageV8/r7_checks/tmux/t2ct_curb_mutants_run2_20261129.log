@@ -1,0 +1,68 @@
+TMUX_RUN_START=2026-11-29 18:58:13  SESSION=t2ct_curb_mutants_run2_20261129
+TMUX_RUN_CMD=env -C /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_curb_mutants.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/curb_mut_run2 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/mutants_curb_run2.json 
+out-exists check removed                           rc=1 detected=True :: 1 failed, 19 passed, 56 deselected in 197.02s (0:03:17)
+PIN check before the run removed                   rc=1 detected=True :: 1 failed, 22 passed, 56 deselected in 207.40s (0:03:27)
+construction check removed                         rc=1 detected=True :: 1 failed, 12 passed, 56 deselected in 70.30s (0:01:10)
+GATE1_OK bytes check removed                       rc=1 detected=True :: 1 failed, 30 passed, 56 deselected in 246.65s (0:04:06)
+GATE1_OK content check removed                     rc=1 detected=True :: 1 failed, 31 passed, 56 deselected in 253.99s (0:04:13)
+gate-1 status check removed                        rc=1 detected=True :: 1 failed, 33 passed, 56 deselected in 257.41s (0:04:17)
+POST_APPLY bytes check removed                     rc=1 detected=True :: 1 failed, 34 passed, 56 deselected in 264.93s (0:04:24)
+applied-tree check removed                         rc=1 detected=True :: 1 failed, 35 passed, 56 deselected in 269.84s (0:04:29)
+G-nest preflight rc ignored                        rc=1 detected=True :: 1 failed, 1 passed, 56 deselected in 24.71s
+path-check rc ignored                              rc=1 detected=True :: 1 failed, 5 passed, 56 deselected in 50.97s
+path check: /data condition off                    rc=1 detected=True :: 1 failed, 38 passed, 56 deselected in 262.76s (0:04:22)
+path check: manifest-tag condition off             rc=1 detected=True :: 1 failed, 5 passed, 56 deselected in 51.09s
+run-dir absence check removed                      rc=1 detected=True :: 1 failed, 20 passed, 56 deselected in 191.78s (0:03:11)
+disk floor removed                                 rc=1 detected=True :: 1 failed, 28 passed, 56 deselected in 228.46s (0:03:48)
+disk floor lowered to 20000 MiB                    rc=1 detected=True :: 1 failed, 28 passed, 56 deselected in 235.99s (0:03:55)
+df status ignored                                  rc=0 detected=False :: 40 passed, 56 deselected in 255.97s (0:04:15)
+GPU validity check removed                         rc=1 detected=True :: 1 failed, 25 passed, 56 deselected in 222.02s (0:03:42)
+GPU idle check removed                             rc=1 detected=True :: 1 failed, 23 passed, 56 deselected in 206.70s (0:03:26)
+cell rc ignored                                    rc=1 detected=True :: 1 failed, 15 passed, 56 deselected in 150.85s (0:02:30)
+queue continues after a failed cell                rc=1 detected=True :: 1 failed, 15 passed, 56 deselected in 150.41s (0:02:30)
+NUS and Flickr run in parallel on one GPU          rc=1 detected=True :: 1 failed, 56 deselected in 13.32s
+G-nest gate rc ignored                             rc=1 detected=True :: 1 failed, 6 passed, 56 deselected in 57.62s
+size caps removed                                  rc=1 detected=True :: 1 failed, 56 deselected in 13.17s
+start-PIN identity check removed                   rc=1 detected=True :: 1 failed, 18 passed, 56 deselected in 182.79s (0:03:02)
+PIN check after the run removed                    rc=1 detected=True :: 1 failed, 17 passed, 56 deselected in 173.32s (0:02:53)
+cell without timeout                               rc=1 detected=True :: 1 failed, 36 passed, 56 deselected in 257.24s (0:04:17)
+GPU query without timeout                          rc=0 detected=False :: 40 passed, 56 deselected in 259.45s (0:04:19)
+du without timeout                                 rc=1 detected=True :: 1 failed, 36 passed, 56 deselected in 263.17s (0:04:23)
+manifest sha check off                             rc=1 detected=True :: 1 failed, 10 passed in 1.89s
+manifest version / complete check off              rc=1 detected=True :: 1 failed, 1 passed in 1.85s
+manifest 9-entry check off                         rc=1 detected=True :: 1 failed, 4 passed in 1.86s
+manifest P check off                               rc=1 detected=True :: 1 failed, 6 passed in 1.89s
+manifest expect check off                          rc=1 detected=True :: 1 failed, 7 passed in 1.87s
+manifest codon_input_mix check off                 rc=1 detected=True :: 1 failed, 9 passed in 1.89s
+reference file check off                           rc=1 detected=True :: 1 failed, 12 passed in 11.86s
+new-key source check off                           rc=1 detected=True :: 1 failed, 15 passed in 26.92s
+runner rc check off                                rc=1 detected=True :: 1 failed, 36 passed in 52.89s
+run-dir count check off                            rc=1 detected=True :: 1 failed, 41 passed in 53.82s
+ambiguous entry read further                       rc=1 detected=True :: 1 failed, 42 passed in 57.12s
+changed-reference entry read further               rc=1 detected=True :: 1 failed, 44 passed in 56.19s
+route check off                                    rc=1 detected=True :: 1 failed, 37 passed in 53.06s
+Traceback check off                                rc=1 detected=True :: 1 failed, 38 passed in 51.09s
+reference-key check off                            rc=1 detected=True :: 1 failed, 28 passed in 38.15s
+shared-key check off                               rc=1 detected=True :: 1 failed, 21 passed in 42.37s
+seeds re-allowed in the shared keys                rc=1 detected=True :: 1 failed, 21 passed in 41.79s
+random_seed check off                              rc=1 detected=True :: 1 failed, 21 passed in 38.24s
+val_split_seed check off                           rc=1 detected=True :: 1 failed, 22 passed in 41.49s
+new-key set check off                              rc=1 detected=True :: 1 failed, 25 passed in 45.83s
+new-key value check off                            rc=1 detected=True :: 1 failed, 24 passed in 42.35s
+stop check off                                     rc=1 detected=True :: 1 failed, 29 passed in 50.22s
+tag check off                                      rc=1 detected=True :: 1 failed, 30 passed in 50.92s
+log epoch check off                                rc=1 detected=True :: 1 failed, 33 passed in 50.25s
+log finite check off                               rc=1 detected=True :: 1 failed, 34 passed in 52.77s
+nest gate not called                               rc=1 detected=True :: 1 failed, 18 passed in 35.42s
+stage exceptions propagate                         rc=1 detected=True :: 1 failed, 45 passed in 51.72s
+stage exception recorded as a pass                 rc=1 detected=True :: 1 failed, 45 passed in 54.64s
+entry backstop off                                 rc=1 detected=True :: 1 failed, 51 passed in 63.68s (0:01:03)
+preflight per-entry catch off                      rc=1 detected=True :: 1 failed, 52 passed in 61.99s (0:01:01)
+unreadable manifest raises                         rc=1 detected=True :: 1 failed, 53 passed in 69.33s (0:01:09)
+reference-stage error counted as no problem        rc=1 detected=True :: 1 failed, 49 passed in 62.88s (0:01:02)
+gate pass ignores the entries                      rc=1 detected=True :: 1 failed, 51 passed in 61.57s (0:01:01)
+preflight pass ignores missing references          rc=1 detected=True :: 1 failed, 12 passed in 12.03s
+DETECTED 60/62
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=6746
+TMUX_RUN_END=2026-11-29 20:50:39

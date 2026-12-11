@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-11-29 13:34:20  SESSION=t2ct_suite_seq2_20261129
+TMUX_RUN_CMD=bash -c bash\ /home/yschoi/gdna_bb_dev/t2ct_20261129/run_suite_t2ct.sh\ /home/yschoi/gdna_bb_dev/t2ct_20261129/src\ /home/yschoi/gdna_bb_dev/t2ct_20261129/suite_snap_v2\;\ a=\$\?\;\ bash\ /home/yschoi/gdna_bb_dev/t2ct_20261129/run_suite_t2ct.sh\ /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/t2ct_pristine_src\ /home/yschoi/gdna_bb_dev/t2ct_20261129/suite_pristine_v2\;\ b=\$\?\;\ echo\ \"seq\ rc\ snap=\$a\ pristine=\$b\"\;\ \[\ \$a\ -eq\ 0\ \]\ \&\&\ \[\ \$b\ -eq\ 0\ \] 
+suite rc=1 121 failed, 2031 passed, 55 skipped, 7 warnings, 4 errors, 40 subtests passed in 621.72s (0:10:21) failed=119 errors=4 source_unchanged_rc=0
+run_suite_t2ct rc=0
+suite rc=1 121 failed, 1975 passed, 55 skipped, 7 warnings, 4 errors, 40 subtests passed in 605.87s (0:10:05) failed=119 errors=4 source_unchanged_rc=0
+run_suite_t2ct rc=0
+seq rc snap=0 pristine=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=1234
+TMUX_RUN_END=2026-11-29 13:54:54

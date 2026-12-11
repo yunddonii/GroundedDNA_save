@@ -1,0 +1,18 @@
+{
+ "arm": "G1V11",
+ "checks": {
+  "td1_flickr_V6fK64apG0PSG1V11SMK_s42 rc 0, one run dir": true,
+  "td1_flickr_V6fK64apG0PSG1V11SMK_s42 args = CURRENT + parser additions + arm flags (stop 1)": true,
+  "td1_flickr_V6fK64apG0PSG1V11SMK_s42 run dir is under the stage route": true,
+  "td1_flickr_V6fK64apG0PSG1V11SMK_s42 2 finite epochs": true,
+  "td1_flickr_V6fK64apG0PSG1V11SMK_s42 identity: 21 train columns x 2 epochs equal to the stored CURRENT run": true,
+  "smoke readings (mideval, decoding, near, collision stages, usage) present, finite, correctly shaped": true,
+  "smoke cell wall time recorded (10 s .. 3,600 s)": true
+ },
+ "smoke_wall_s": 58,
+ "guards_s": {
+  "coco_T10W15": 8400,
+  "nus_base": 3600,
+  "flickr25k_base": 3600
+ }
+}

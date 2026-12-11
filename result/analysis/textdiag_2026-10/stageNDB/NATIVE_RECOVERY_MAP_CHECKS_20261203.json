@@ -1,0 +1,287 @@
+{
+ "tool": "stageNDB/check_native_recovery_map.py",
+ "sha256": "6db362c80a325da9c38c41408b223dc275a0ba4de616a2c2e7d8635596e8703b",
+ "native_score_sha256": "f2dbf8451e02acfc57d6d7e571e2bc948d9123211279a0ab55da7bfdf792c564",
+ "created": "2026-12-03 02:55:05 KST",
+ "work_dir": "/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3",
+ "n_cases": 23,
+ "n_pass": 23,
+ "cases": [
+  {
+   "case": "V1 exact mapping: preserved original + one full-horizon replacement -> accepted from the new root, all checks pass",
+   "expected": [
+    "accepted",
+    "/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/new"
+   ],
+   "got": [
+    "accepted",
+    "/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/new"
+   ],
+   "pass": true
+  },
+  {
+   "case": "V2 pinned (real) roots are not the fixture roots -> the pinned map refuses the fixture (no record in its roots)",
+   "expected": [
+    "refused",
+    "outside the pinned old / new roots"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: record(s) outside the pinned old / new roots: ['/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/new', '/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/old']"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original altered (rc 1) -> refused",
+   "expected": [
+    "refused",
+    "original record"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: original record {'cell': 'bee2018:MSCOCO', 'rc': 1, 'selection_json': None, 'selection_audit': None, 'best_epoch': None} != pinned {'cell': 'bee2018:MSCOCO', 'rc': 124, 'selection_json': None, 'selection_audit': None, 'best_epoch': None}"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original altered (selection_json set) -> refused",
+   "expected": [
+    "refused",
+    "original record"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: original record {'cell': 'bee2018:MSCOCO', 'rc': 124, 'selection_json': '/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/new/x.json', 'selection_audit': None, 'best_epoch': None} != pinned {'cell': 'bee2018:MSCOCO', 'rc': 124,"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original altered (selection_audit set) -> refused",
+   "expected": [
+    "refused",
+    "original record"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: original record {'cell': 'bee2018:MSCOCO', 'rc': 124, 'selection_json': None, 'selection_audit': '/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/new/a.json', 'best_epoch': None} != pinned {'cell': 'bee2018:MSCOCO', 'rc': 124,"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original altered (best_epoch 64) -> refused",
+   "expected": [
+    "refused",
+    "original record"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: original record {'cell': 'bee2018:MSCOCO', 'rc': 124, 'selection_json': None, 'selection_audit': None, 'best_epoch': 64} != pinned {'cell': 'bee2018:MSCOCO', 'rc': 124, 'selection_json': None, 'selection_audit': None, 'best_epoch': None}"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original altered (extra key) -> refused",
+   "expected": [
+    "refused",
+    "original record"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: original record {'cell': 'bee2018:MSCOCO', 'rc': 124, 'selection_json': None, 'selection_audit': None, 'best_epoch': None, 'note': 'x'} != pinned {'cell': 'bee2018:MSCOCO', 'rc': 124, 'selection_json': None, 'selection_audit': None, 'best_epoch': None}"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original altered (rc string) -> refused",
+   "expected": [
+    "refused",
+    "original record"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: original record {'cell': 'bee2018:MSCOCO', 'rc': '124', 'selection_json': None, 'selection_audit': None, 'best_epoch': None} != pinned {'cell': 'bee2018:MSCOCO', 'rc': 124, 'selection_json': None, 'selection_audit': None, 'best_epoch': None}"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original lane-status rc changed to 1 -> refused",
+   "expected": [
+    "refused",
+    "original lane-status rc"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: original lane-status rc ['1'] != pinned ['124']"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original lane without exec_manifest_end=OK -> refused",
+   "expected": [
+    "refused",
+    "original lane fails the normal lane checks"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: original lane fails the normal lane checks: no exec_manifest_end=OK; status says INELIGIBLE / MISMATCH"
+   ],
+   "pass": true
+  },
+  {
+   "case": "A original absent (old root not given) -> refused",
+   "expected": [
+    "refused",
+    "0 records in the old root"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: 0 records in the old root (exactly 1 preserved original required)"
+   ],
+   "pass": true
+  },
+  {
+   "case": "D third attempt of the mapped cell in another lane -> refused",
+   "expected": [
+    "refused",
+    "outside the pinned old / new roots"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: record(s) outside the pinned old / new roots: ['/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/x1']"
+   ],
+   "pass": true
+  },
+  {
+   "case": "D second record of the mapped cell in the old root -> refused",
+   "expected": [
+    "refused",
+    "2 records in the old root"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: 2 records in the old root (exactly 1 preserved original required)"
+   ],
+   "pass": true
+  },
+  {
+   "case": "D second record of the mapped cell in the new root -> refused",
+   "expected": [
+    "refused",
+    "2 records in the new root"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: 2 records in the new root (exactly 1 replacement required)"
+   ],
+   "pass": true
+  },
+  {
+   "case": "D unmapped cell twice (both rc 0) -> refused (unchanged rule)",
+   "expected": [
+    "refused",
+    "2 records across lanes"
+   ],
+   "got": [
+    "refused",
+    "2 records across lanes (ambiguous)"
+   ],
+   "pass": true
+  },
+  {
+   "case": "D unmapped cell failed + succeeded -> refused (no success-wins)",
+   "expected": [
+    "refused",
+    "2 records across lanes"
+   ],
+   "got": [
+    "refused",
+    "2 records across lanes (ambiguous)"
+   ],
+   "pass": true
+  },
+  {
+   "case": "F replacement rc 124 -> refused",
+   "expected": [
+    "refused",
+    "rc != 0"
+   ],
+   "got": [
+    "refused",
+    "rc != 0 (jsonl rc 124, status rc ['124'])"
+   ],
+   "pass": true
+  },
+  {
+   "case": "F replacement without its imports=OK line -> refused",
+   "expected": [
+    "refused",
+    "no 'imports=OK' status line"
+   ],
+   "got": [
+    "refused",
+    "no 'imports=OK' status line for this cell"
+   ],
+   "pass": true
+  },
+  {
+   "case": "F replacement GF file missing -> refused",
+   "expected": [
+    "refused",
+    "code files missing"
+   ],
+   "got": [
+    "refused",
+    "code files missing: ['gf']"
+   ],
+   "pass": true
+  },
+  {
+   "case": "F replacement lane without exec_manifest_end=OK -> refused",
+   "expected": [
+    "refused",
+    "lane ineligible"
+   ],
+   "got": [
+    "refused",
+    "lane ineligible: no exec_manifest_end=OK; status says INELIGIBLE / MISMATCH"
+   ],
+   "pass": true
+  },
+  {
+   "case": "F replacement absent (new root not given) -> refused",
+   "expected": [
+    "refused",
+    "0 records in the new root"
+   ],
+   "got": [
+    "refused",
+    "recovery mapping: 0 records in the new root (exactly 1 replacement required)"
+   ],
+   "pass": true
+  },
+  {
+   "case": "F smoke replacement (not E*) -> refused by the unchanged check_cell",
+   "expected": [
+    "refused_by_check_cell",
+    "smoke selection (not E*)"
+   ],
+   "got": [
+    "refused_by_check_cell",
+    "audit is a smoke selection (not E*); refused outside a dry run"
+   ],
+   "pass": true
+  },
+  {
+   "case": "V1 again after all restores -> accepted",
+   "expected": [
+    "accepted",
+    "/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/new"
+   ],
+   "got": [
+    "accepted",
+    "/tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/recmap_check3/new"
+   ],
+   "pass": true
+  }
+ ]
+}

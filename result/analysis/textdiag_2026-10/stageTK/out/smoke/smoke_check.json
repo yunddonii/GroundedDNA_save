@@ -1,0 +1,86 @@
+{
+ "mode": "smoke",
+ "arm": "BU0ETK",
+ "pass": true,
+ "entries": {
+  "td1_flickr_V6fK64apG0PSBU0RPLTK_N9_s42": {
+   "checks": {
+    "runner rc 0": true,
+    "exactly one run dir in main result/, none in the worktree result/": true,
+    "cell log names the round-7 route": true,
+    "cell log has no Traceback": true,
+    "args: the BU0 reference has none of the new keys": true,
+    "args: key set = BU0 keys + exactly the new keys": true,
+    "args: shared keys equal except paths / date / tag / stop (and the arm's allowed change)": true,
+    "args: no_routing_adaptive_topp = False (BU0 False)": true,
+    "args: dna_entropy_weight = 1.0": true,
+    "args: text_code_kl_geometry = cosine": true,
+    "args: routing_entropy_adaptive_topk = False": true,
+    "args: routing_adaptive_topp True in run and reference": true,
+    "args: router_type sinkhorn and plan_distill_target postmask (as BU0)": true,
+    "args: lambda_bu = 0.0 in run and reference": true,
+    "args: stop_after_epoch = 9": true,
+    "args: random_seed and val_split_seed equal the reference": true,
+    "log: header = BU0 header": true,
+    "log: rows = epochs 0..9 in order": true,
+    "log: every train_* value finite in every row": true,
+    "e004 checkpoint present, bytes = its sidecar sha": true,
+    "e009 checkpoint present, bytes = its sidecar sha": true,
+    "final model_state_dict.pth present": true,
+    "gate R2: N1 same log.csv header": true,
+    "gate R2: N2 reference rows = epochs 0..9": true,
+    "gate R2: N2 new rows start with epochs 0..9": true,
+    "gate R2: N3 rows 0..9 identical as strings in every column": true,
+    "gate R2: N4 at least one epoch checkpoint to compare": true,
+    "gate R2: N4 e004 same keys and bit-identical tensors (new vs reference)": true,
+    "gate R2: N5 new e004 bytes = its runtime sidecar sha": true,
+    "gate R2: N4 e009 same keys and bit-identical tensors (new vs reference)": true,
+    "gate R2: N5 new e009 bytes = its runtime sidecar sha": true,
+    "gate R2: replay e004 bytes = its sidecar sha": true,
+    "gate R2: replay e009 bytes = its sidecar sha": true
+   },
+   "info": {
+    "run_dir": "/home/yschoi/GroundedDNA/result/261209+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0RPLTK_N9_s42+bs+64+e+60+proj_lr+0.001",
+    "gate_R2_info": {
+     "ref_e004_sidecar_match": true,
+     "ref_e004_sha256": "c37f1de18d9aaf37ced6ecdd299b115a03aace5c17d062b28bcf01f051b75fe1",
+     "ref_e009_sidecar_match": true,
+     "ref_e009_sha256": "4d0c54d1567720d3935f86dbd08994586dfa24ff8f8fa58b1087054b5f503871"
+    }
+   }
+  },
+  "td1_flickr_V6fK64apG0PSBU0ETK_smoke1_s42": {
+   "checks": {
+    "runner rc 0": true,
+    "exactly one run dir in main result/, none in the worktree result/": true,
+    "cell log names the round-7 route": true,
+    "cell log has no Traceback": true,
+    "args: the BU0 reference has none of the new keys": true,
+    "args: key set = BU0 keys + exactly the new keys": true,
+    "args: shared keys equal except paths / date / tag / stop (and the arm's allowed change)": true,
+    "args: no_routing_adaptive_topp = True (BU0 False)": true,
+    "args: dna_entropy_weight = 1.0": true,
+    "args: text_code_kl_geometry = cosine": true,
+    "args: routing_entropy_adaptive_topk = True": true,
+    "args: routing_adaptive_topp True in run and reference": true,
+    "args: router_type sinkhorn and plan_distill_target postmask (as BU0)": true,
+    "args: lambda_bu = 0.0 in run and reference": true,
+    "args: stop_after_epoch = 1": true,
+    "args: random_seed and val_split_seed equal the reference": true,
+    "log: header = BU0 header": true,
+    "log: rows = epochs 0..1 in order": true,
+    "log: every train_* value finite in every row": true,
+    "log: mechanism: epoch-0 train_routing_mean_effective_k finite and within [1, 4]": true,
+    "log: mechanism: epoch-0 train_routing_mean_effective_k differs from BU0's": true,
+    "log: mechanism: val_routing_mean_effective_k finite and within [1, 4] in every row": true
+   },
+   "info": {
+    "run_dir": "/home/yschoi/GroundedDNA/result/261209+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0ETK_smoke1_s42+bs+64+e+60+proj_lr+0.001",
+    "epoch0_train_routing_mean_effective_k": {
+     "arm": "3.982177998860677",
+     "bu0": "3.9768298611111113"
+    }
+   }
+  }
+ }
+}

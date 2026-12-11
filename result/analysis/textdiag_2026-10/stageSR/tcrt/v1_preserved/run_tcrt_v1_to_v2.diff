@@ -1,0 +1,23 @@
+6c6,7
+< #   run_tcrt.sh cells "G1 .. G6"     refuses without smoke_ok.json -> 6 cells in parallel (B26 / TC26 x s42-44), guard from the smoke
+---
+> #   run_tcrt.sh cells "G1 .. G6"     (v2) six distinct real GPU indices + smoke_gate.py (smoke rc 0, every check, same source /
+> #                                    command / PIN identity) -> 6 cells in parallel (B26 / TC26 x s42-44), guard from the smoke
+7a9
+> # v2 (2026-11-27): cells-mode GPU validation and the smoke gate; smoke mode unchanged from v1 (c0e8305c, kept in v1_preserved/).
+15a18,19
+> ST=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux
+> V1PIN=$T/PINS_TCRT_v1_a76048e7.txt; V1SHA=a76048e77dfe6b0fc7c16f5a119dd0e1ed7873452cac68bb88d3c10d6d68d2ed
+57a62,68
+> # (v2, supervision 26886a69 section 3) six DISTINCT, real GPU indices; anything else starts zero cells
+> VALID=$(nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "[tcrt] GPU index query failed"; exit 7; }
+> declare -A SEEN
+> for g in "${G[@]}"; do
+>   [[ "$g" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$g" || { echo "[tcrt] not a GPU index: $g"; exit 2; }
+>   [ -z "${SEEN[$g]:-}" ] || { echo "[tcrt] GPU $g given twice"; exit 2; }; SEEN[$g]=1
+> done
+58a70,73
+> # (v2) the smoke must have ended normally with every check passed, under the same source / command / PIN identity
+> mkdir -p $T/out/gates || exit 4
+> $PY -I $T/smoke_gate.py --tcrt $T --status $ST/tcrt_smoke_20261126.status --tmuxlog $ST/tcrt_smoke_20261126.log --v1pins $V1PIN --v1sha $V1SHA \
+>   --out $T/out/gates/cells_gate_$(date +%Y%m%d_%H%M%S).json || { echo "[tcrt] smoke gate failed; zero cells started"; exit 8; }

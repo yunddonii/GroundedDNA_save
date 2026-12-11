@@ -1,0 +1,8 @@
+TMUX_RUN_START=2026-11-28 21:42:21  SESSION=maq_run1_20261128
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageMAQ/run_maq.sh 
+[maq] start 2026-11-28 21:42:23 KST
+[maq] flickr extract 2026-11-28 21:42:23
+[maq] flickr extraction failed (log /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageMAQ/out/run1/extract_flickr.log)
+TMUX_RUN_RC=10
+TMUX_RUN_SECONDS=10
+TMUX_RUN_END=2026-11-28 21:42:31

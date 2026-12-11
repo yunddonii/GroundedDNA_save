@@ -1,0 +1,297 @@
+--- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/tf_results.py	2026-12-11 18:23:57.490863434 +0900
++++ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/sr/te_results.py	2026-12-12 00:07:13.845252747 +0900
+@@ -1,24 +1,17 @@
+-"""TF results (PREREGISTRATION_TF.md sections 3 / 4). No model, no scoring: reads the outputs of run_tf_sr.sh (v2.2 score JSONs, their
+-contract checks, pair recounts, verify records, D-a) and the layer-1 table TABLE_TF.json, applies the pre-registered rule R1-R5 per
+-dataset / neighbour / endpoint, the pre-fixed choice, the sensitivity variants, and writes the response curve TW -> S -> BU0 -> D.
+-Rule (fixed 12-11 before any TF result; same wording as the verified 12-11 rule, AMEND1):
+-  R1 own - other > 0 in 3/3 seeds for every own axis under c   (own-slot B-layer AP minus the mean of the other three local slots)
+-  R2 no own axis with own-slot AP marked ▼ (paired query bootstrap vs BU0) in >= 2/3 seeds
+-  R3 no own axis where, in >= 2/3 seeds, exact own-slot precision falls AND U1 rises in the same seed
+-  R4 layer-1 retrieval guard "no harm" (D1-D4)
+-  R5 some own axis with ▲ in >= 2/3 seeds, or with precision up AND U1 down in >= 2/3 seeds
+-  c admissible iff R1-R5 at P AND at L; any NOT ESTABLISHED input -> not admissible.
+-Choice: none -> proposed window retained; one -> round-1 winner; both -> larger worst-own-axis mean Δ own-slot AP at P (tie within 1e-4 ->
+-the same at L -> the sparser).
+-v2 (2026-12-11, before any TF result; PREREGISTRATION_TF_AMEND1.md; supervision TF_design_selection_review_20261211):
+-  - the v1 "P only" sensitivity is relabelled "P admission, P/L tie-break": admissibility from P alone, ties broken exactly as in the
+-    main choice (P, then L within 1e-4, then the sparser); computation unchanged from v1 (parent decision TF_package_supervision_20261211);
+-  - each neighbour gets a status: admissible / not admissible (complete inputs, rule failed) / NOT ESTABLISHED (missing inputs), and
+-    "retained" says which; "retained" never means a local optimum, absence of harm, or worse neighbours;
+-  - the report shows next to each recommendation the per-axis support context (valid queries, chance, coverage, judged-exclusion rate,
+-    queries without a judged gallery) and the A-layer (whole 15-nt DNA) AP trade-offs, and the response curve includes E1.
+-  rule(), admissible() and the main choice are unchanged (v1 kept as v1_preserved/tf_results_v1_67080323.py).
+-Usage: tf_results.py --table TABLE_TF.json --out_json OUT.json --out_md OUT.md   (refuses existing outputs)"""
++"""TE results (PREREGISTRATION_TE.md sections 3 / 4). Derived from stageTF/sr/tf_results.py v2 (diff kept in te_results_vs_tf.diff). No model,
++no scoring: reads the outputs of run_te_sr.sh (v2.2 score JSONs, contract checks, pair recounts, verify records, D-a) and the layer-1 table
++TABLE_TE.json, applies the pre-registered rule R1-R5 per dataset / neighbour / endpoint, the pre-fixed choice, the sensitivity variants,
++and writes the response curves along the a-line (AD -> BU0 -> AU) and the b-line (BD -> BU0 -> BU) with the stored stage-TF S / D and
++stage-TW points beside them.
++Rule (= stage TF, AMEND1 wording; functions sym / own_other / rule / admissible / worst_axis_delta / status are byte-identical to
++tf_results.py v2): R1 own - other > 0 in 3/3 seeds for every own axis; R2 no own axis with own-slot AP ▼ in >= 2/3 seeds; R3 no own axis
++where, in >= 2/3 seeds, precision falls AND U1 rises in the same seed; R4 layer-1 guard "no harm" (D1-D4); R5 some own axis ▲ in >= 2/3
++seeds, or precision up AND U1 down in >= 2/3 seeds. c admissible iff R1-R5 at P AND at L; any NOT ESTABLISHED input -> not admissible.
++Choice (four neighbours): none -> proposed window retained; one -> that neighbour; two or more -> the larger worst-own-axis mean Δ own AP
++at P (candidates within 1e-4 of the best go on), then the same at L, then the lower seed-mean val mean effective k at P (the sparser),
++then the fixed order AD, BD, AU, BU. With two candidates this is the stage-TF choice.
++The module globals NBS / O / SCORE_TAG let the precheck replay the code on the stored stage-TF evidence (S, D as two neighbours).
++Usage: te_results.py --table TABLE_TE.json --out_json OUT.json --out_md OUT.md   (refuses existing outputs)"""
+ import argparse
+ import hashlib
+ import json
+@@ -26,20 +19,23 @@
+ import sys
+ 
+ TD = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10"
+-B = os.path.join(TD, "stageTF", "sr")
++B = os.path.join(TD, "stageTE", "sr")
+ O = os.path.join(B, "out")
+ SEEDS = (42, 43, 44)
+ DS = ("coco", "nus", "flickr")
+ EP = {"coco": {"P": 44, "L": 59}, "nus": {"P": 9, "L": 59}, "flickr": {"P": 9, "L": 59}}
+ OWN = {"coco": {"O": 1, "A": 3, "L": 4}, "nus": {"object": 1, "scene": 4}, "flickr": {"object": 1, "condition": 2, "scene": 4}}
+ LOCAL = (1, 2, 3, 4)
+-NBS = ("BU0TFS", "BU0TFD")
+-SPARSER = "BU0TFS"
++NBS = ("BU0TEAD", "BU0TEAU", "BU0TEBD", "BU0TEBU")
++ORDER = ("BU0TEAD", "BU0TEBD", "BU0TEAU", "BU0TEBU")      # final fixed tie order (PREREGISTRATION_TE.md section 3)
++SHORT = {"BU0TEAD": "AD", "BU0TEAU": "AU", "BU0TEBD": "BD", "BU0TEBU": "BU", "BU0TFS": "S", "BU0TFD": "D", "BU0": "BU0"}
++SCORE_TAG = "TE"
+ TIE = 1e-4
+ VARIANTS = {"drop R3": ("R1", "R2", "R4", "R5"), "drop R5": ("R1", "R2", "R3", "R4"), "drop R3 and R5": ("R1", "R2", "R4")}
+ TWR = os.path.join(TD, "stageTW/sr/TW_SR_RESULTS_20261210.json")
+ Q2 = os.path.join(TD, "stageTW/analysis_20261210/out_q2/q2_flickr_rescore.json")
+ TABTW = os.path.join(TD, "stageTW/out/table/TABLE_TW.json")
++TFR = os.path.join(TD, "stageTF/sr/TF_RESULTS_20261211.json")
+ 
+ 
+ def sha(p):
+@@ -129,27 +125,49 @@
+     return "not admissible"
+ 
+ 
++def sparseness_key(ev_by_end, nb):
++    """seed-mean val mean effective k at P (lower = sparser); None if missing."""
++    k = (ev_by_end["P"].get("allocation", {}).get(nb) or {}).get("val_routing_mean_effective_k") or []
++    return mean(k) if len(k) == 3 and all(x is not None for x in k) else None
++
++
+ def choose(adm, ev_by_end, st=None):
+-    """adm = {nb: bool}; ev_by_end = {"P": E, "L": E}; st = {nb: status} for the reason text (v2). Returns (choice, reason)."""
++    """adm = {nb: bool}; ev_by_end = {"P": E, "L": E}; st = {nb: status} for the reason text. Returns (choice, reason)."""
+     ok = [nb for nb in NBS if adm.get(nb)]
+     if not ok:
+         detail = ", ".join(f"{nb}: {st[nb]}" for nb in NBS) if st else ""
+         return "retained", ("no neighbour satisfied the fixed acceptance rule on this round" + (f" ({detail})" if detail else ""))
+     if len(ok) == 1:
+         return ok[0], "only admissible neighbour"
++    cand = list(ok)
+     for end in ("P", "L"):
+-        w = {nb: worst_axis_delta(ev_by_end[end], nb) for nb in ok}
++        w = {nb: worst_axis_delta(ev_by_end[end], nb) for nb in cand}
+         if any(v is None for v in w.values()):
+             return "retained", f"tie-break input missing at {end}"
+-        a, b = w[NBS[0]], w[NBS[1]]
+-        if abs(a - b) > TIE:
+-            return (NBS[0] if a > b else NBS[1]), f"larger worst-own-axis mean Δ own AP at {end} ({a:+.5f} vs {b:+.5f})"
+-    return SPARSER, "tie at P and L within 1e-4 -> sparser (a declared sparsity preference, not semantic evidence)"
++        best = max(w.values())
++        top = [nb for nb in cand if w[nb] >= best - TIE]
++        if len(top) == 1:
++            others = ", ".join(f"{nb} {w[nb]:+.5f}" for nb in cand if nb != top[0])
++            return top[0], f"larger worst-own-axis mean Δ own AP at {end} ({w[top[0]]:+.5f} vs {others})"
++        cand = top
++    k = {nb: sparseness_key(ev_by_end, nb) for nb in cand}
++    if any(v is None for v in k.values()):
++        return "retained", "tie-break input missing at the sparseness step (val mean effective k at P)"
++    lo = min(k.values())
++    sp = [nb for nb in cand if k[nb] == lo]
++    if len(sp) == 1:
++        return sp[0], ("tie at P and L within 1e-4 -> sparser (lower val mean effective k at P; a declared sparsity preference, "
++                       "not semantic evidence)")
++    cand = sp
++    for nb in ORDER:
++        if nb in cand:
++            return nb, "tie at P, L and sparseness -> fixed order AD, BD, AU, BU"
++    return cand[0], "tie -> first candidate"
+ 
+ 
+-# ---------------------------------------------------------------- evidence from the TF outputs
++# ---------------------------------------------------------------- evidence from the TE outputs
+ def score_p(ds, ep, s):
+-    return os.path.join(O, "score", ds, f"e{ep:03d}", f"{ds}_TF_vs_BU0_s{s}.json")
++    return os.path.join(O, "score", ds, f"e{ep:03d}", f"{ds}_{SCORE_TAG}_vs_BU0_s{s}.json")
+ 
+ 
+ def evidence(table):
+@@ -327,20 +345,41 @@
+     return "NA" if x is None else f"{x:+.4f}"
+ 
+ 
++def tf_curve():
++    """Stored stage-TF S / D (both ends moved by .05) per own axis: mean own AP, own-other, precision, E1, U1; val mean effective k."""
++    tfr = jl(TFR)
++    out = {}
++    for ds in DS:
++        for end in ("P", "L"):
++            E = tfr["evidence"][ds][end]
++            row = {}
++            for arm in ("BU0TFS", "BU0TFD"):
++                k = mean(E["allocation"].get(arm, {}).get("val_routing_mean_effective_k", []))
++                ax = {axis: {q: mean(a[f"{q}_{arm}"]) for q in ("own_ap", "own_minus_other", "precision", "E1", "U1")}
++                      for axis, a in E["axes"].items()}
++                row[arm] = {"val_mean_effective_k": k, "axes": ax}
++            out[f"{ds}|{end}"] = row
++    return out
++
++
+ def md(out):
+     L = []
+     w = L.append
+     win = out["windows"]
+-    w("# Stage TF results: confidence-adaptive top-p window, one .05 step sparser (S) / denser (D) around the proposed window")
++    sh = lambda nb: SHORT.get(nb, nb)
++    names = " / ".join(sh(nb) for nb in NBS)
++    w("# Stage TE results: confidence-adaptive top-p window, ONE end moved by one step (AD a down, AU a up, BD b down, BU b up) around the "
++      "proposed window")
+     w("")
+-    w("Pre-registered rule R1–R5 (PREREGISTRATION_TF.md §3, AMEND1) per dataset, neighbour and endpoint; admissible = R1–R5 at P AND at L. "
+-      "Selection uses validation labels (SR v2.2, validation query vs opt_train gallery); n = 3 seeds; P and L are two endpoints of the same "
+-      "runs, not independent replications; bootstrap marks uncorrected; pair statistics are point values without intervals. No adoption.")
++    w("Pre-registered rule R1–R5 (PREREGISTRATION_TE.md §3 = stage TF AMEND1 wording) per dataset, neighbour and endpoint; admissible = R1–R5 "
++      "at P AND at L. Selection uses validation labels (SR v2.2, validation query vs opt_train gallery); n = 3 seeds; P and L are two endpoints "
++      "of the same runs, not independent replications; bootstrap marks uncorrected; pair statistics are point values without intervals; four "
++      "neighbours per dataset, multiplicity not corrected. No adoption.")
+     w("")
+-    w("How to read the choice: a chosen neighbour is rule-preferred among the tested windows (one .05 step on a one-dimensional line, the "
+-      "denser upper end clipped at .99), not an optimized or certified optimum. 'retained' means no neighbour satisfied the fixed acceptance "
+-      "rule on this round; it does not show a local optimum, absence of harm, or that the neighbours are worse. 'not admissible' = inputs "
+-      "complete, rule failed; 'NOT ESTABLISHED' = some input missing.")
++    w("How to read the choice: a chosen neighbour is rule-preferred among the tested windows (single-end .05 steps; the COCO / Flickr b-up end "
++      "clipped at .99), not an optimized or certified optimum. 'retained' means no neighbour satisfied the fixed acceptance rule on this round; "
++      "it does not show a local optimum, absence of harm, or that the neighbours are worse. 'not admissible' = inputs complete, rule failed; "
++      "'NOT ESTABLISHED' = some input missing.")
+     w("")
+     w("Known rule limits: R1 is own-slot AP minus the mean of the other three local slots (not superiority over every slot, not improvement "
+       "vs BU0); R2 is an uncorrected bootstrap sign count, not formal non-inferiority; R3 is the conjunction precision down AND U1 up; R5 can be "
+@@ -348,7 +387,8 @@
+     w("")
+     for ds in DS:
+         d = out["decision"][ds]
+-        w(f"## {ds}: BU0 {tuple(win['BU0'][ds])}, S {tuple(win['BU0TFS'][ds])}, D {tuple(win['BU0TFD'][ds])} -> **{d['choice']}** ({d['why']})")
++        w(f"## {ds}: BU0 {tuple(win['BU0'][ds])}, " + ", ".join(f"{sh(nb)} {tuple(win[nb][ds])}" for nb in NBS)
++          + f" -> **{d['choice']}** ({d['why']})")
+         w("")
+         w("Neighbour status: " + "; ".join(f"{nb} {d['status'][nb]}" for nb in NBS) + ".")
+         w("")
+@@ -367,23 +407,23 @@
+                   f"{'; '.join(r['not_established']) or '—'} | {'; '.join(r['failing']) or '—'} |")
+         w("")
+         w("Sensitivity (reported, not used): " + "; ".join(f"{k} -> {v['choice']}" for k, v in d["sensitivity"].items())
+-          + " ('P admission, P/L tie-break' = admissibility from P alone; ties broken as in the main choice: P, then L, then the sparser).")
++          + " ('P admission, P/L tie-break' = admissibility from P alone; ties broken as in the main choice).")
+         w("")
+         w("Support context next to this recommendation (labels only; identical for every arm and seed of one endpoint) and the A-layer "
+           "(whole 15-nt DNA ranking) own-axis AP trade-offs (mean over seeds; marks = paired query bootstrap vs BU0 per seed):")
+         w("")
+-        w("| end | axis (slot) | valid queries B / A | chance AP | coverage | judged-exclusion rate | queries w/o judged gallery | share pairs | "
+-          "unrelated judged pairs | A-layer AP BU0 / S / D | A marks S / D |")
++        w(f"| end | axis (slot) | valid queries B / A | chance AP | coverage | judged-exclusion rate | queries w/o judged gallery | share pairs | "
++          f"unrelated judged pairs | A-layer AP BU0 / {names} | A marks {names} |")
+         w("|---|---|---|---|---|---|---|---|---|---|---|")
+         for end in ("P", "L"):
+             for axis, a in out["evidence"][ds][end]["axes"].items():
+                 sp = a.get("support") or {}
+                 flag = "" if a.get("support_consistent", True) else " (DIFFERS across arms/seeds)"
+                 atri = " / ".join(f4(mean(a[f"A_ap_{arm}"])) for arm in ("BU0",) + NBS)
++                marks = " / ".join("".join(x or "?" for x in a[f"A_ap_marks_{nb}"]) for nb in NBS)
+                 w(f"| {end} | {axis} (slot{a['own_slot']}) | {sp.get('valid_queries')} / {sp.get('A_valid_queries')} | {f4(sp.get('chance_ap'))} | "
+                   f"{f4(sp.get('coverage'))} | {f4(sp.get('judged_exclusion_rate_mean'))} | {sp.get('queries_without_judged_gallery')} | "
+-                  f"{sp.get('share_pairs')} | {sp.get('unrelated_judged_pairs')}{flag} | {atri} | "
+-                  f"{''.join(x or '?' for x in a['A_ap_marks_BU0TFS'])} / {''.join(x or '?' for x in a['A_ap_marks_BU0TFD'])} |")
++                  f"{sp.get('share_pairs')} | {sp.get('unrelated_judged_pairs')}{flag} | {atri} | {marks} |")
+         w("")
+         for end in ("P", "L"):
+             E = out["evidence"][ds][end]
+@@ -398,31 +438,36 @@
+             w("- val mean effective k (mean over seeds): " + ", ".join(f"{a} {f4(mean(al[a]['val_routing_mean_effective_k']))}" for a in al)
+               + "; one-slot share: " + ", ".join(f"{a} {f4(mean(al[a]['val_routing_fraction_top1']))}" for a in al))
+             w("")
+-            w("| axis (slot) | n | chance | own AP BU0 / S / D | marks S / D | own−other BU0 / S / D | precision BU0 / S / D | E1 BU0 / S / D | U1 BU0 / S / D |")
++            w(f"| axis (slot) | n | chance | own AP BU0 / {names} | marks {names} | own−other BU0 / {names} | precision BU0 / {names} | "
++              f"E1 BU0 / {names} | U1 BU0 / {names} |")
+             w("|---|---|---|---|---|---|---|---|---|")
+             for axis, a in E["axes"].items():
+                 tri = lambda q: " / ".join(f4(mean(a[f"{q}_{arm}"])) for arm in ("BU0",) + NBS)
+-                w(f"| {axis} (slot{a['own_slot']}) | {a.get('n_query')} | {f4(a.get('chance'))} | {tri('own_ap')} | "
+-                  f"{''.join(x or '?' for x in a['own_ap_marks_BU0TFS'])} / {''.join(x or '?' for x in a['own_ap_marks_BU0TFD'])} | "
++                marks = " / ".join("".join(x or "?" for x in a[f"own_ap_marks_{nb}"]) for nb in NBS)
++                w(f"| {axis} (slot{a['own_slot']}) | {a.get('n_query')} | {f4(a.get('chance'))} | {tri('own_ap')} | {marks} | "
+                   f"{tri('own_minus_other')} | {tri('precision')} | {tri('E1')} | {tri('U1')} |")
+             w("")
+-    w("## Response curve (descriptive; TW = stored stage TW, one further step sparser): mean own AP / own−other / precision / E1 / U1; "
+-      "val mean effective k")
++    w("## Response curves (descriptive): mean own AP / own−other / precision / E1 / U1; val mean effective k. a-line AD -> BU0 -> AU, "
++      "b-line BD -> BU0 -> BU; stored reference points: stage-TF S / D (both ends moved), stage TW (a further sparser window)")
+     w("")
+-    w("| dataset | end | axis | TW | S | BU0 | D |")
+-    w("|---|---|---|---|---|---|---|")
++    w("| dataset | end | axis | TW | TF S | AD | BD | BU0 | AU | BU | TF D |")
++    w("|---|---|---|---|---|---|---|---|---|---|---|")
+     for ds in DS:
+         for end in ("P", "L"):
+             tw = out["response_curve_tw"][f"{ds}|{end}"]
++            tf = out["response_curve_tf"][f"{ds}|{end}"]
+             E = out["evidence"][ds][end]
+             ks = {a: mean(E["allocation"].get(a, {}).get("val_routing_mean_effective_k", [])) for a in ("BU0",) + NBS}
+-            w(f"| {ds} | {end} | mean k | {f4(tw['val_mean_effective_k'])} | {f4(ks['BU0TFS'])} | {f4(ks['BU0'])} | {f4(ks['BU0TFD'])} |")
++            w(f"| {ds} | {end} | mean k | {f4(tw['val_mean_effective_k'])} | {f4(tf['BU0TFS']['val_mean_effective_k'])} | "
++              f"{f4(ks.get('BU0TEAD'))} | {f4(ks.get('BU0TEBD'))} | {f4(ks['BU0'])} | {f4(ks.get('BU0TEAU'))} | {f4(ks.get('BU0TEBU'))} | "
++              f"{f4(tf['BU0TFD']['val_mean_effective_k'])} |")
+             for axis, a in E["axes"].items():
+                 t = tw["axes"][axis]
+-                cell = lambda arm: (f"{f4(mean(a[f'own_ap_{arm}']))} / {s4(mean(a[f'own_minus_other_{arm}']))} / {f4(mean(a[f'precision_{arm}']))} / "
+-                                    f"{f4(mean(a[f'E1_{arm}']))} / {f4(mean(a[f'U1_{arm}']))}")
+-                w(f"| {ds} | {end} | {axis} | {f4(t['own_ap'])} / {s4(t['own_minus_other'])} / {f4(t['precision'])} / {f4(t['E1'])} / {f4(t['U1'])} | "
+-                  f"{cell('BU0TFS')} | {cell('BU0')} | {cell('BU0TFD')} |")
++                fmt = lambda v: f"{f4(v['own_ap'])} / {s4(v['own_minus_other'])} / {f4(v['precision'])} / {f4(v['E1'])} / {f4(v['U1'])}"
++                cell = lambda arm: (fmt({q: mean(a[f"{q}_{arm}"]) for q in ("own_ap", "own_minus_other", "precision", "E1", "U1")})
++                                    if f"own_ap_{arm}" in a else "NA")
++                w(f"| {ds} | {end} | {axis} | {fmt(t)} | {fmt(tf['BU0TFS']['axes'][axis])} | {cell('BU0TEAD')} | {cell('BU0TEBD')} | "
++                  f"{cell('BU0')} | {cell('BU0TEAU')} | {cell('BU0TEBU')} | {fmt(tf['BU0TFD']['axes'][axis])} |")
+     w("")
+     cc = out["bu0_cross_check"]
+     w(f"BU0 cross-check vs stored stage-TW / Q2 values (report only): {cc['compared']} compared, {len(cc['mismatches'])} mismatches.")
+@@ -437,22 +482,26 @@
+     a = ap.parse_args(argv)
+     for p in (a.out_json, a.out_md):
+         if os.path.lexists(p):
+-            print(f"[tf-results] {p} exists; refusing", file=sys.stderr)
++            print(f"[te-results] {p} exists; refusing", file=sys.stderr)
+             return 2
+     table = jl(a.table)
++    if table.get("arms") != list(NBS):
++        print(f"[te-results] table arms {table.get('arms')} != {list(NBS)}; refusing", file=sys.stderr)
++        return 3
+     ev, problems = evidence(table)
+-    out = {"prereg": "stageTF/PREREGISTRATION_TF.md", "windows": {"BU0": table["window_bu0"], **table["window_arm"]},
+-           "inputs": {"table": {"path": a.table, "sha256": sha(a.table)}, "tw_results": sha(TWR), "q2": sha(Q2), "table_tw": sha(TABTW)},
++    out = {"prereg": "stageTE/PREREGISTRATION_TE.md", "windows": {"BU0": table["window_bu0"], **table["window_arm"]},
++           "inputs": {"table": {"path": a.table, "sha256": sha(a.table)}, "tw_results": sha(TWR), "q2": sha(Q2), "table_tw": sha(TABTW),
++                      "tf_results": sha(TFR)},
+            "this_sha256": sha(os.path.abspath(__file__)), "problems": problems, "evidence": ev, "decision": decide(ev),
+            "sparsity_layer1": {nb: {end: table["results"][nb][end]["sparsity"] for end in ("P", "L")} for nb in NBS},
+-           "response_curve_tw": tw_curve(), "bu0_cross_check": bu0_cross_check(ev), "da": da()}
++           "response_curve_tw": tw_curve(), "response_curve_tf": tf_curve(), "bu0_cross_check": bu0_cross_check(ev), "da": da()}
+     with open(a.out_json, "x") as f:
+         json.dump(out, f, indent=1, allow_nan=False)
+     with open(a.out_md, "x") as f:
+         f.write(md(out))
+     for ds in DS:
+-        print(f"[tf-results] {ds}: {out['decision'][ds]['choice']} ({out['decision'][ds]['why']})")
+-    print(f"[tf-results] problems {len(problems)}; BU0 cross-check mismatches {len(out['bu0_cross_check']['mismatches'])}")
++        print(f"[te-results] {ds}: {out['decision'][ds]['choice']} ({out['decision'][ds]['why']})")
++    print(f"[te-results] problems {len(problems)}; BU0 cross-check mismatches {len(out['bu0_cross_check']['mismatches'])}")
+     return 0
+ 
+ 

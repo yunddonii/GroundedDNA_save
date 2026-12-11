@@ -1,0 +1,62 @@
+2,9c2,10
+< # Stage BB D-b (2026-11-25; DB_TEXT_CONSUMERS v3.1 section 10): runner of arm VTB2. A COPY of the pinned stageBB/run_bb.sh (which stays
+< # unchanged: it is in PINS_BB_FZ / VB2) with only: ARM fixed to VTB2; commands from stageBB/cmds written by gen_vtb2.py; PINS_BB_VTB2.txt;
+< # the checker check_bb_db.py (check_bb.py + the text-suffix checks); smoke_ok.json resolved by resolve_smoke_ok.resolve() imported from the
+< # pinned file (normal path out/VTB2_smoke/smoke_ok.json; there is no VTB2 recovery folder); and a gate that the scorers' reference files in
+< # the _pfx10 caches are the SAME inodes as the _pfx10t files the cells train on (the scorers keep the FZ / VB2 reference caches, so the
+< # three arms share one scoring cohort; the Flickr near scorer has no extra DB rows, as for FZ / VB2). The tables are written by table_bb_db.py.
+< #   run_vtb2.sh smoke VTB2 GPU          one Flickr cell (epochs 0-1) + the five scorers -> check_bb_db.py --check-smoke -> out/VTB2_smoke/smoke_ok.json
+< #   run_vtb2.sh cells VTB2 "<3 gpus>"   refuses without smoke_ok.json -> 3 cells -> --check-cells -> 15 scorers -> --check-scoring. One pass, no retry.
+---
+> # Stage BB decay-0 contrast (2026-11-27; user order "1과 2 진행."; A05 section 5a): runner of arm VB2D0 = VB2 with suffix weight decay 0.
+> # A COPY of gdna_bb_dev/.../tools/run_vtb2.sh (itself a copy of the pinned stageBB/run_bb.sh; both stay unchanged) with only:
+> #   ARM fixed to VB2D0; O = stageBB/d0 (commands d0/cmds from gen_vb2d0.py, PINS d0/PINS_BB_VB2D0.txt, outputs d0/out); the checker
+> #   d0/check_vb2d0.py (check_bb.py + weight-decay-0 checks), with BB_OUT_ROOT=d0/out; the VTB2-only linkok gate removed (VB2D0 reads the
+> #   same _pfx10 caches as VB2 / FZ); cells: three DISTINCT real GPU indices, and smoke_ok accepted only through
+> #   check_vb2d0.py --resolve-smoke-ok (smoke_ok all PASS + the smoke tmux status rc=0 + the smoke command unchanged).
+> #   run_vb2d0.sh smoke VB2D0 GPU          one Flickr cell (epochs 0-1) + the five scorers -> --check-smoke -> out/VB2D0_smoke/smoke_ok.json
+> #   run_vb2d0.sh cells VB2D0 "<3 gpus>"   refuses without a resolved smoke_ok -> 3 cells -> --check-cells -> 15 scorers -> --check-scoring.
+> #   One pass, no retry. Launch the smoke as tmux session v8bb_VB2D0_smoke with GDNA_TMUX_STATE_DIR=$ST (below).
+12,14c13,16
+< PYB=/home/yschoi/.conda/envs/dna_hashing/bin; PY=$PYB/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stageBB
+< MODE=${1:-}; ARM=${2:-}; [[ "$ARM" =~ ^VTB2$ ]] || { echo "usage: run_vtb2.sh smoke VTB2 GPU | cells VTB2 \"<3 gpus>\""; exit 2; }
+< TOOLS=/home/yschoi/gdna_bb_dev/db_text_suffix_20261125/tools
+---
+> PYB=/home/yschoi/.conda/envs/dna_hashing/bin; PY=$PYB/python; R=/home/yschoi/GroundedDNA/result; C=/home/yschoi/gdna_cache_dense; O=$TD/stageBB/d0
+> export BB_OUT_ROOT=$O/out
+> ST=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux; SMOKE_SESSION=v8bb_VB2D0_smoke
+> MODE=${1:-}; ARM=${2:-}; [[ "$ARM" =~ ^VB2D0$ ]] || { echo "usage: run_vb2d0.sh smoke VB2D0 GPU | cells VB2D0 \"<3 gpus>\""; exit 2; }
+32,37d33
+< # (D-b) the scorers' reference files (captions, frozen text_part, whitening, has_text, image ids) must be the same inodes in _pfx10 and
+< # _pfx10t: the cells train on _pfx10t, the scorers read the FZ / VB2 reference caches.
+< linkok() { local d f n=0; for d in mscoco_clip_tokens_s1_v6c1f nuswide_clip_tokens_s1_v6f flickr25k_clip_tokens_s1_v6f; do
+<   for f in $(cd $C/${d}_pfx10 && ls captions_*.jsonl text_part.f16.npy text_whiten_* has_text.bool.npy image_ids.json 2>/dev/null); do
+<     [ -f $C/${d}_pfx10t/$f ] && [ "$(stat -c %d:%i $C/${d}_pfx10/$f)" = "$(stat -c %d:%i $C/${d}_pfx10t/$f)" ] || { echo "linkok: $d $f differs"; return 1; }
+<     n=$((n + 1)); done; done; [ $n -ge 15 ] || { echo "linkok: only $n files checked"; return 1; }; echo "linkok: $n reference files shared"; }
+66c62
+< CHK=$TOOLS/check_bb_db.py
+---
+> CHK=$O/check_vb2d0.py
+71c67
+<   pins || exit 1; linkok || exit 1; floorm smoke || exit 1; gpufree $g || exit 1
+---
+>   pins || exit 1; floorm smoke || exit 1; gpufree $g || exit 1
+87c83,86
+<   pins || exit 1; linkok || exit 1; floorm launch || exit 1; gpufree "${G[@]}" || exit 1
+---
+>   VALID=$(nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "GPU index query failed"; exit 2; }
+>   declare -A SEEN; for gg in "${G[@]}"; do [[ "$gg" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$gg" || { echo "not a GPU index: $gg"; exit 2; }
+>     [ -z "${SEEN[$gg]:-}" ] || { echo "GPU $gg given twice"; exit 2; }; SEEN[$gg]=1; done
+>   pins || exit 1; floorm launch || exit 1; gpufree "${G[@]}" || exit 1
+89c88
+<   SOK=$($PY -I $TOOLS/resolve_vtb2_smoke_ok.py) || { echo "no usable smoke_ok.json (refusal above)"; exit 1; }
+---
+>   SOK=$(env -u PYTHONPATH HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= $PY $CHK --resolve-smoke-ok $ST/$SMOKE_SESSION.status) || { echo "no usable smoke_ok.json (refusal above)"; exit 1; }
+111c110
+< *) echo "usage: run_vtb2.sh smoke VTB2 GPU | cells VTB2 \"<3 gpus>\""; exit 2;;
+---
+> *) echo "usage: run_vb2d0.sh smoke VB2D0 GPU | cells VB2D0 \"<3 gpus>\""; exit 2;;
+113c112
+< echo "run_vtb2 $MODE $ARM rc=$rc $(date '+%F %T')"; exit "$rc"
+---
+> echo "run_vb2d0 $MODE $ARM rc=$rc $(date '+%F %T')"; exit "$rc"

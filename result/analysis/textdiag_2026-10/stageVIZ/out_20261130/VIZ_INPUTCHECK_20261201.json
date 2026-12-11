@@ -1,0 +1,13 @@
+{
+ "pass": true,
+ "coco": {
+  "files": 7,
+  "problems": []
+ },
+ "nus": {
+  "files": 7,
+  "problems": []
+ },
+ "p6_fixed_rows_checked": 42,
+ "p6_fixed_bad": []
+}

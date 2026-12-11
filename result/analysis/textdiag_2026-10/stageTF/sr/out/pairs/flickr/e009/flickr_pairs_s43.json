@@ -1,0 +1,203 @@
+{
+ "dataset": "flickr",
+ "score": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/score/flickr/e009/flickr_TF_vs_BU0_s43.json",
+  "sha256": "365f459a26e4713738bb7c6741cd6a4770465df276b15a482ae1eb22df3f7835"
+ },
+ "sidecar": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/score/flickr/e009/flickr_TF_vs_BU0_s43.json.contract.json",
+  "sha256": "69387a9fb6c83af73875c8b21352799b3d09b46d01bf860af184dbeaff9d17e9"
+ },
+ "inputs": {
+  "BU0TFS_s43": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/flickr/e009/BU0TFS_flickr_s43.npz",
+   "sha256": "86ef246e634a761840f0d5b7e1797c988c7263fbf1077986256f15443ff5312b"
+  },
+  "BU0TFD_s43": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/flickr/e009/BU0TFD_flickr_s43.npz",
+   "sha256": "1e164bb8b7d76b1a9c5bd25dac50af0f259e0c233066bc5e31cf6134e5e6c59c"
+  },
+  "BU0_s43": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/sr/out/codes/flickr/e009/BU0_flickr_s43.npz",
+   "sha256": "532a99e15176d1bc52d8d7f524a56cc8859eae3690c49e81c403d4dc4f2f749a"
+  }
+ },
+ "contract_state": "v2.2",
+ "own_axes": {
+  "object": 1,
+  "condition": 2,
+  "scene": 4
+ },
+ "report_only": {},
+ "train_admission": {
+  "dataset": "flickr",
+  "train_txt": "/home/yschoi/GroundedDNA/dataset/Flickr25k/setting1/train.txt",
+  "train_txt_sha256": "16320e1b7afb0b8ec138e26ad2aa3348bc09a733332ce2354122c1f2b7c47108",
+  "rows": 5000,
+  "evidence": {
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/PINS_TWSR.txt": "f1c6af102373a73fd67c44e3516bb1410e9b6ae6f7e181842749562b8fd5bbf2",
+   "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/sr/run_tw_sr.log": "280213f36e9f6f579bb9a1892c2a13ad71bbcf85c02b753b3a3ce152e926d3de"
+  },
+  "basis": "released stage-TW SR run 2026-12-10 (frozen build_axes overlap assertion)"
+ },
+ "gates": {
+  "sidecar names this score file": true,
+  "score inputs = given codes": true,
+  "score population check": true,
+  "contract v2.2 + train-only builder": true,
+  "recount = scorer pair block: BU0TFS_s43 object": true,
+  "recount = scorer pair block: BU0TFS_s43 condition": true,
+  "recount = scorer pair block: BU0TFS_s43 scene": true,
+  "recount = scorer pair block: BU0TFD_s43 object": true,
+  "recount = scorer pair block: BU0TFD_s43 condition": true,
+  "recount = scorer pair block: BU0TFD_s43 scene": true,
+  "recount = scorer pair block: BU0_s43 object": true,
+  "recount = scorer pair block: BU0_s43 condition": true,
+  "recount = scorer pair block: BU0_s43 scene": true
+ },
+ "pass": true,
+ "this_sha256": "63338d0be23d8452052a3995c031897aa909210fee29d3442bdd4796c40a60af",
+ "pairs": {
+  "BU0TFS_s43": {
+   "object": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.053193767244385445,
+    "U1": 0.008307655991997148,
+    "precision": 0.8570724494825037,
+    "counts": {
+     "tp": 43475,
+     "sh": 817295,
+     "hj": 50725,
+     "un": 872689,
+     "hu": 7250,
+     "j": 1689984
+    }
+   },
+   "condition": {
+    "own_slot": 2,
+    "report_only": false,
+    "E1": 0.16823601676542854,
+    "U1": 0.013235624018544829,
+    "precision": 0.9776998509123743,
+    "counts": {
+     "tp": 46561,
+     "sh": 276760,
+     "hj": 47623,
+     "un": 80238,
+     "hu": 1062,
+     "j": 356998
+    }
+   },
+   "scene": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.09123333357087375,
+    "U1": 0.007075847561169958,
+    "precision": 0.9505512863347811,
+    "counts": {
+     "tp": 25605,
+     "sh": 280654,
+     "hj": 26937,
+     "un": 188246,
+     "hu": 1332,
+     "j": 468900
+    }
+   }
+  },
+  "BU0TFD_s43": {
+   "object": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.05359509112376804,
+    "U1": 0.007547935175073824,
+    "precision": 0.8692796189720182,
+    "counts": {
+     "tp": 43803,
+     "sh": 817295,
+     "hj": 50390,
+     "un": 872689,
+     "hu": 6587,
+     "j": 1689984
+    }
+   },
+   "condition": {
+    "own_slot": 2,
+    "report_only": false,
+    "E1": 0.1534506431565255,
+    "U1": 0.01684987163189511,
+    "precision": 0.9691472125236759,
+    "counts": {
+     "tp": 42469,
+     "sh": 276760,
+     "hj": 43821,
+     "un": 80238,
+     "hu": 1352,
+     "j": 356998
+    }
+   },
+   "scene": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.07875889885766817,
+    "U1": 0.013673597314152757,
+    "precision": 0.8956965718453683,
+    "counts": {
+     "tp": 22104,
+     "sh": 280654,
+     "hj": 24678,
+     "un": 188246,
+     "hu": 2574,
+     "j": 468900
+    }
+   }
+  },
+  "BU0_s43": {
+   "object": {
+    "own_slot": 1,
+    "report_only": false,
+    "E1": 0.06794119626328314,
+    "U1": 0.008952788450410169,
+    "precision": 0.8766517737326535,
+    "counts": {
+     "tp": 55528,
+     "sh": 817295,
+     "hj": 63341,
+     "un": 872689,
+     "hu": 7813,
+     "j": 1689984
+    }
+   },
+   "condition": {
+    "own_slot": 2,
+    "report_only": false,
+    "E1": 0.25756250903309724,
+    "U1": 0.02203444751863207,
+    "precision": 0.9757977303527673,
+    "counts": {
+     "tp": 71283,
+     "sh": 276760,
+     "hj": 73051,
+     "un": 80238,
+     "hu": 1768,
+     "j": 356998
+    }
+   },
+   "scene": {
+    "own_slot": 4,
+    "report_only": false,
+    "E1": 0.062204707575876345,
+    "U1": 0.0038938410377909755,
+    "precision": 0.9597053487988566,
+    "counts": {
+     "tp": 17458,
+     "sh": 280654,
+     "hj": 18191,
+     "un": 188246,
+     "hu": 733,
+     "j": 468900
+    }
+   }
+  }
+ }
+}

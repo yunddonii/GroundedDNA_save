@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-12-09 03:01:01  SESSION=tk_smoke_20261209
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTK/run_tk.sh smoke 0\ 1 
+[tk] /home free 21879 MiB (floor 21500)
+[tk] smoke start 2026-12-09 03:01:18 KST; pins 69dcdb3b1ca1d1897fc055f916d5471ce956bed96c9bdf803c198fe704f29d1b; runner 9cc520abd72b2049ebccf01d3cc0601b7dd72669b0cce587da687df3b1e6ae1c; GPUs 0 1
+[tk] td1_flickr_V6fK64apG0PSBU0ETK_smoke1_s42 rc=0 71 s 2026-12-09 03:02:30
+[tk] td1_flickr_V6fK64apG0PSBU0RPLTK_N9_s42 rc=0 308 s 2026-12-09 03:06:27
+[tk] smoke ok 2026-12-09 03:06:47 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTK/out/smoke/SMOKE_OK.json
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=346
+TMUX_RUN_END=2026-12-09 03:06:47

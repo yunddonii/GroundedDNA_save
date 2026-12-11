@@ -1,0 +1,37 @@
+TMUX_RUN_START=2026-11-25 22:34:38  SESSION=srb_mutants2
+TMUX_RUN_CMD=timeout 2400 env -u PYTHONPATH /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/run_srb_mutants.py --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/mutants_srb_run2.json --basetemp /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/pyt/mut1 
+M01_native_rule_gt True
+M02_gt0_rule_ge True
+M03_no_finite_checks True
+M04_accept_dna_baseline True
+M05_delta_reversed True
+M06_no_same_population True
+M07_no_label_check True
+M08_no_split_membership True
+M09_guard_noop True
+M10_no_recorded_sha True
+M11_no_config_check True
+M12_anchor_step1_uses_native True
+M13_anchor_no_sha True
+M14_regress_same_always True
+M15_ignore_judged_mask True
+M16_manifest_no_estar_agreement True
+M17_extract_overwrite True
+M18_score_overwrite True
+M19_checkpoint_guard_off True
+M20_regress_pass_without_arrays True
+M21_manifest_no_same_as_estar True
+M22_no_official_check True
+M23_anchor_no_stored_bits_check True
+M24_rows_hash_unchecked True
+R1_runner_no_srb_pins True
+R2_runner_no_sr_pins True
+R3_runner_reuses_stage_dir True
+R4_runner_continues_after_failure True
+R5_runner_no_output_cap True
+R6_runner_no_score_precheck True
+R7_runner_extracts_oh_final_twice True
+detected 31/31
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=381
+TMUX_RUN_END=2026-11-25 22:40:59

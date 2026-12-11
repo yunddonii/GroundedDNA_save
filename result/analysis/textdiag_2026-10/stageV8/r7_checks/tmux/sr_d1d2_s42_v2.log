@@ -1,0 +1,8 @@
+TMUX_RUN_START=2026-11-25 23:20:18  SESSION=sr_d1d2_s42_v2
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag/run_d1d2.sh 
+[d1d2] start 2026-11-25 23:20:21 KST
+[d1d2] rc=0 20s
+[d1d2] done 2026-11-25 23:20:41 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=23
+TMUX_RUN_END=2026-11-25 23:20:41

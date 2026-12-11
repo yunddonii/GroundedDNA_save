@@ -1,0 +1,36 @@
+{
+ "pass": true,
+ "checks": {
+  "log.csv: same header, >= 2 epoch rows, every cell equal": true,
+  "config: both tags are single strings": true,
+  "config: new keys = the three BB parser keys": true,
+  "config: BB parser keys at their defaults": true,
+  "config: 'date' = each run directory's own date prefix": true,
+  "config: every shared key equal (run-location keys equal up to tag and date)": true,
+  "checkpoint: same keys, every tensor equal": true,
+  "checkpoint: no clip_vision_suffix.* key": true,
+  "runtime sidecar: same epoch and effective epsilon": true
+ },
+ "info": {
+  "log_rows": 2,
+  "log_columns": 54,
+  "log_differences_first3": [],
+  "config_extra": [
+   "clip_suffix_lr",
+   "clip_vision_suffix",
+   "train_clip_vision_blocks"
+  ],
+  "config_missing": [],
+  "config_unequal": [],
+  "config_loc_unequal": [],
+  "tags": [
+   "td1_flickr_V6fK64apG0PSG1V14SMK_s42",
+   "td1_flickr_V6fK64apG0PSCPDSMK_s42"
+  ],
+  "n_shared_keys": 449,
+  "checkpoint_tensors": 61,
+  "checkpoint_unequal_first3": []
+ },
+ "new": "/home/yschoi/GroundedDNA/result/261125+flickr25k_setting1_td1_flickr_V6fK64apG0PSG1V14SMK_s42+bs+64+e+60+proj_lr+0.001",
+ "ref": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDSMK_s42+bs+64+e+60+proj_lr+0.001"
+}

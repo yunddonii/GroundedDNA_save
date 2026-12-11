@@ -1,0 +1,12 @@
+--- out/TXS_attempt2_prep/gen_step.pre_attempt2.py	2026-11-19 02:58:40.420480991 +0900
++++ gen_step.py	2026-11-19 02:58:40.456477710 +0900
+@@ -62,7 +62,8 @@
+ 
+ 
+ # smoke attempt per arm (2026-11-17): a failed smoke keeps its tag and folder; a repaired smoke gets a new tag (SMK2 ...) and folder.
+-SMOKE_ATTEMPT = {"RLA": 2, "RLB": 2, "RLC": 2}   # attempt 1 of these stopped at the first-batch state check (text-prototype tracker)
++SMOKE_ATTEMPT = {"RLA": 2, "RLB": 2, "RLC": 2,   # attempt 1 of these stopped at the first-batch state check (text-prototype tracker)
++                 "TXS": 2}                       # (2026-11-19) attempt 1 stalled after 2 iterations (DataLoader wait suspected); same flags
+ 
+ 
+ def _att(arm):

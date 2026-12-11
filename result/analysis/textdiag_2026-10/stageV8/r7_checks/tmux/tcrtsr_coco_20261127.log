@@ -1,0 +1,107 @@
+TMUX_RUN_START=2026-11-27 04:26:41  SESSION=tcrtsr_coco_20261127
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/tcrtsr/run_tcrtsr.sh 
+[tcrtsr-check] static CTRL_s42_e044: ok
+[tcrtsr-check] static BASE_s42_e044: ok
+[tcrtsr-check] static TC_s42_e044: ok
+[tcrtsr-check] static BASE_s43_e044: ok
+[tcrtsr-check] static TC_s43_e044: ok
+[tcrtsr-check] static BASE_s44_e044: ok
+[tcrtsr-check] static TC_s44_e044: ok
+[tcrtsr-check] static BASE_s42_e019: ok
+[tcrtsr-check] static TC_s42_e019: ok
+[tcrtsr-check] static BASE_s43_e019: ok
+[tcrtsr-check] static TC_s43_e019: ok
+[tcrtsr-check] static BASE_s44_e019: ok
+[tcrtsr-check] static TC_s44_e019: ok
+[tcrtsr-check] static BASE_s42_e004: ok
+[tcrtsr-check] static TC_s42_e004: ok
+[tcrtsr-check] static BASE_s43_e004: ok
+[tcrtsr-check] static TC_s43_e004: ok
+[tcrtsr-check] static BASE_s44_e004: ok
+[tcrtsr-check] static TC_s44_e004: ok
+[tcrtsr-check] static: all 19 entries ok
+[tcrtsr] preflight ok; start 2026-11-27 04:26:49 KST
+[tcrtsr-check] CTRL_s42_e044: identity ok
+[tcrtsr] 1/19 CTRL_s42_e044 extract 04:26:49 timeout 7200s threads 8
+[tcrtsr] 1/19 CTRL_s42_e044 done 04:28:45 gate pass
+[tcrtsr-check] BASE_s42_e044: identity ok
+[tcrtsr] 2/19 BASE_s42_e044 extract 04:28:45 timeout 7200s threads 8
+[tcrtsr] 2/19 BASE_s42_e044 done 04:30:47 gate pass
+[tcrtsr-check] TC_s42_e044: identity ok
+[tcrtsr] 3/19 TC_s42_e044 extract 04:30:47 timeout 7200s threads 8
+[tcrtsr] 3/19 TC_s42_e044 done 04:32:38 gate pass
+[tcrtsr-check] BASE_s43_e044: identity ok
+[tcrtsr] 4/19 BASE_s43_e044 extract 04:32:39 timeout 7200s threads 8
+[tcrtsr] 4/19 BASE_s43_e044 done 04:34:23 gate pass
+[tcrtsr-check] TC_s43_e044: identity ok
+[tcrtsr] 5/19 TC_s43_e044 extract 04:34:23 timeout 7200s threads 8
+[tcrtsr] 5/19 TC_s43_e044 done 04:36:38 gate pass
+[tcrtsr-check] BASE_s44_e044: identity ok
+[tcrtsr] 6/19 BASE_s44_e044 extract 04:36:38 timeout 7200s threads 8
+[tcrtsr] 6/19 BASE_s44_e044 done 04:38:38 gate pass
+[tcrtsr-check] TC_s44_e044: identity ok
+[tcrtsr] 7/19 TC_s44_e044 extract 04:38:38 timeout 7200s threads 8
+[tcrtsr] 7/19 TC_s44_e044 done 04:40:42 gate pass
+[tcrtsr] score e044 coco_TC_vs_BASE_s42 start 04:40:42 timeout 2400s
+[tcrtsr] score e044 s42 rc=0 120s
+[tcrtsr] score e044 coco_TC_vs_BASE_s43 start 04:42:42 timeout 2400s
+[tcrtsr] score e044 s43 rc=0 110s
+[tcrtsr] score e044 coco_TC_vs_BASE_s44 start 04:44:32 timeout 2400s
+[tcrtsr] score e044 s44 rc=0 114s
+[tcrtsr] pass e044 complete 2026-11-27 04:46:26 KST
+[tcrtsr-check] BASE_s42_e019: identity ok
+[tcrtsr] 8/19 BASE_s42_e019 extract 04:46:26 timeout 7200s threads 8
+[tcrtsr] 8/19 BASE_s42_e019 done 04:48:23 gate pass
+[tcrtsr-check] TC_s42_e019: identity ok
+[tcrtsr] 9/19 TC_s42_e019 extract 04:48:23 timeout 7200s threads 8
+[tcrtsr] 9/19 TC_s42_e019 done 04:50:31 gate pass
+[tcrtsr-check] BASE_s43_e019: identity ok
+[tcrtsr] 10/19 BASE_s43_e019 extract 04:50:31 timeout 7200s threads 8
+[tcrtsr] 10/19 BASE_s43_e019 done 04:52:38 gate pass
+[tcrtsr-check] TC_s43_e019: identity ok
+[tcrtsr] 11/19 TC_s43_e019 extract 04:52:38 timeout 7200s threads 8
+[tcrtsr] 11/19 TC_s43_e019 done 04:54:38 gate pass
+[tcrtsr-check] BASE_s44_e019: identity ok
+[tcrtsr] 12/19 BASE_s44_e019 extract 04:54:38 timeout 7200s threads 8
+[tcrtsr] 12/19 BASE_s44_e019 done 04:56:30 gate pass
+[tcrtsr-check] TC_s44_e019: identity ok
+[tcrtsr] 13/19 TC_s44_e019 extract 04:56:30 timeout 7200s threads 8
+[tcrtsr] 13/19 TC_s44_e019 done 04:58:31 gate pass
+[tcrtsr] score e019 coco_TC_vs_BASE_s42 start 04:58:31 timeout 2400s
+[tcrtsr] score e019 s42 rc=0 116s
+[tcrtsr] score e019 coco_TC_vs_BASE_s43 start 05:00:27 timeout 2400s
+[tcrtsr] score e019 s43 rc=0 113s
+[tcrtsr] score e019 coco_TC_vs_BASE_s44 start 05:02:20 timeout 2400s
+[tcrtsr] score e019 s44 rc=0 116s
+[tcrtsr] pass e019 complete 2026-11-27 05:04:17 KST
+[tcrtsr-check] BASE_s42_e004: identity ok
+[tcrtsr] 14/19 BASE_s42_e004 extract 05:04:17 timeout 7200s threads 8
+[tcrtsr] 14/19 BASE_s42_e004 done 05:06:21 gate pass
+[tcrtsr-check] TC_s42_e004: identity ok
+[tcrtsr] 15/19 TC_s42_e004 extract 05:06:22 timeout 7200s threads 8
+[tcrtsr] 15/19 TC_s42_e004 done 05:08:27 gate pass
+[tcrtsr-check] BASE_s43_e004: identity ok
+[tcrtsr] 16/19 BASE_s43_e004 extract 05:08:27 timeout 7200s threads 8
+[tcrtsr] 16/19 BASE_s43_e004 done 05:10:21 gate pass
+[tcrtsr-check] TC_s43_e004: identity ok
+[tcrtsr] 17/19 TC_s43_e004 extract 05:10:22 timeout 7200s threads 8
+[tcrtsr] 17/19 TC_s43_e004 done 05:12:22 gate pass
+[tcrtsr-check] BASE_s44_e004: identity ok
+[tcrtsr] 18/19 BASE_s44_e004 extract 05:12:22 timeout 7200s threads 8
+[tcrtsr] 18/19 BASE_s44_e004 done 05:14:23 gate pass
+[tcrtsr-check] TC_s44_e004: identity ok
+[tcrtsr] 19/19 TC_s44_e004 extract 05:14:23 timeout 7200s threads 8
+[tcrtsr] 19/19 TC_s44_e004 done 05:16:18 gate pass
+[tcrtsr] score e004 coco_TC_vs_BASE_s42 start 05:16:18 timeout 2400s
+[tcrtsr] score e004 s42 rc=0 116s
+[tcrtsr] score e004 coco_TC_vs_BASE_s43 start 05:18:14 timeout 2400s
+[tcrtsr] score e004 s43 rc=0 112s
+[tcrtsr] score e004 coco_TC_vs_BASE_s44 start 05:20:06 timeout 2400s
+[tcrtsr] score e004 s44 rc=0 116s
+[tcrtsr] pass e004 complete 2026-11-27 05:22:02 KST
+[tcrtsr] post-run pins rc=0
+[tcrtsr] output bytes 96667424
+[tcrtsr] all done 2026-11-27 05:22:07 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=3326
+TMUX_RUN_END=2026-11-27 05:22:07

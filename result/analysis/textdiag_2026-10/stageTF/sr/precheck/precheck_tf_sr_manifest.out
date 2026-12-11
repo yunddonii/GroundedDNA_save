@@ -1,0 +1,5 @@
+OK   M1 BU0 entries + TW stored refs
+OK   M2 TW run refused as TF arm (window) 6/6
+OK   M3 same TW run passes with the TW window 6/6
+OK   M4 windows from gen_tf, arm order
+ALL OK

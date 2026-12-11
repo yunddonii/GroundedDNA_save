@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-12-05 17:08:57  SESSION=cj_smoke_20261205
+TMUX_RUN_CMD=timeout --kill-after=120 4800 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCJ/run_cj.sh smoke 0\ 1 
+[cj] /home free 29788 MiB (floor 21500)
+[cj] smoke start 2026-12-05 17:09:08 KST; pins 65966e257bc461bd2549b4a0d7c2b3cb4a3c0be33f83bdd9461bb815c58d2ad0; runner 57d287cad5582ab0d0b6f6f383731a58de42ff358d07b264953ab4fe8fe0ff2b; GPUs 0 1
+[cj] td1_flickr_V6fK64apG0PSBU0CJ1_smoke1_s42 rc=0 65 s 2026-12-05 17:10:13
+[cj] td1_flickr_V6fK64apG0PSBU0RPL_N9_s42 rc=0 301 s 2026-12-05 17:14:09
+[cj] smoke ok 2026-12-05 17:14:26 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCJ/out/smoke/SMOKE_OK.json
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=329
+TMUX_RUN_END=2026-12-05 17:14:26

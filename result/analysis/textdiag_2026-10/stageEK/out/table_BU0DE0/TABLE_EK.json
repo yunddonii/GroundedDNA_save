@@ -1,0 +1,1096 @@
+{
+ "prereg": "stageEK/PREREGISTRATION_EK.md",
+ "arm": "BU0DE0",
+ "flag": [
+  "--dna_entropy_weight",
+  "0.0"
+ ],
+ "results": {
+  "P": {
+   "cells": [
+    {
+     "dataset": "coco",
+     "epoch": 44,
+     "per_seed": {
+      "42": {
+       "arm": {
+        "eval_mAP_at_R": 0.5974621916166295,
+        "eval_unique_code_ratio": 0.44822222222222224,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9670088959180319,
+        "eval_duplicate_rate": 0.5517777777777777,
+        "val_loss_codon_joint": 0.06877162426710129,
+        "train_loss_entropy": 0.9357695049709744,
+        "train_loss_quant": 0.05238309152921041,
+        "train_loss_base_balance": 0.0099692984951867,
+        "train_loss_text_code_kl": 0.47141179593404137,
+        "ema_eff_codewords": 53.21491340115919,
+        "ema_worst_max_ratio": 6.243515506140611
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6125898798303644,
+        "eval_unique_code_ratio": 0.46066666666666667,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9740188884425518,
+        "eval_duplicate_rate": 0.5393333333333333,
+        "val_loss_codon_joint": 0.29761047077178954,
+        "train_loss_entropy": 0.49476855744255915,
+        "train_loss_quant": 0.023116709113121033,
+        "train_loss_base_balance": 0.024869861953788333,
+        "train_loss_text_code_kl": 0.45482685322231714,
+        "ema_eff_codewords": 52.88408535496143,
+        "ema_worst_max_ratio": 6.452691348928635
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.015127688213734891,
+        "eval_unique_code_ratio": -0.012444444444444425,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": -0.007009992524519948,
+        "eval_duplicate_rate": 0.01244444444444437,
+        "val_loss_codon_joint": -0.22883884650468825,
+        "train_loss_entropy": 0.4410009475284153,
+        "train_loss_quant": 0.02926638241608938,
+        "train_loss_base_balance": -0.014900563458601633,
+        "train_loss_text_code_kl": 0.016584942711724227,
+        "ema_eff_codewords": 0.33082804619775885,
+        "ema_worst_max_ratio": -0.20917584278802437
+       }
+      },
+      "43": {
+       "arm": {
+        "eval_mAP_at_R": 0.6201713695972292,
+        "eval_unique_code_ratio": 0.43966666666666665,
+        "eval_dead_code_ratio_mean": 0.003125,
+        "eval_mean_base_normalized_entropy": 0.9718354921283444,
+        "eval_duplicate_rate": 0.5603333333333333,
+        "val_loss_codon_joint": 0.06513835352659225,
+        "train_loss_entropy": 0.9523711191813151,
+        "train_loss_quant": 0.055188317855199176,
+        "train_loss_base_balance": 0.008505761596891615,
+        "train_loss_text_code_kl": 0.467336695988973,
+        "ema_eff_codewords": 53.24744064190943,
+        "ema_worst_max_ratio": 6.587191156460601
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6197870711076549,
+        "eval_unique_code_ratio": 0.46744444444444444,
+        "eval_dead_code_ratio_mean": 0.00625,
+        "eval_mean_base_normalized_entropy": 0.9784618715664446,
+        "eval_duplicate_rate": 0.5325555555555556,
+        "val_loss_codon_joint": 0.29304304575920104,
+        "train_loss_entropy": 0.5089283173878988,
+        "train_loss_quant": 0.025592465625868904,
+        "train_loss_base_balance": 0.02447230171495014,
+        "train_loss_text_code_kl": 0.471210599899292,
+        "ema_eff_codewords": 53.05805658941612,
+        "ema_worst_max_ratio": 7.922951828258314
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.00038429848957433066,
+        "eval_unique_code_ratio": -0.02777777777777779,
+        "eval_dead_code_ratio_mean": -0.003125,
+        "eval_mean_base_normalized_entropy": -0.006626379438100183,
+        "eval_duplicate_rate": 0.02777777777777779,
+        "val_loss_codon_joint": -0.22790469223260879,
+        "train_loss_entropy": 0.44344280179341633,
+        "train_loss_quant": 0.029595852229330272,
+        "train_loss_base_balance": -0.015966540118058523,
+        "train_loss_text_code_kl": -0.0038739039103189987,
+        "ema_eff_codewords": 0.1893840524933097,
+        "ema_worst_max_ratio": -1.335760671797713
+       }
+      },
+      "44": {
+       "arm": {
+        "eval_mAP_at_R": 0.6010142113998654,
+        "eval_unique_code_ratio": 0.43944444444444447,
+        "eval_dead_code_ratio_mean": 0.003125,
+        "eval_mean_base_normalized_entropy": 0.9534858905466581,
+        "eval_duplicate_rate": 0.5605555555555555,
+        "val_loss_codon_joint": 0.06827066808938981,
+        "train_loss_entropy": 0.9355071665445963,
+        "train_loss_quant": 0.055635415156682334,
+        "train_loss_base_balance": 0.009821494622362984,
+        "train_loss_text_code_kl": 0.47825000614590113,
+        "ema_eff_codewords": 53.754426690830385,
+        "ema_worst_max_ratio": 7.408896557341635
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6199235209833021,
+        "eval_unique_code_ratio": 0.459,
+        "eval_dead_code_ratio_mean": 0.003125,
+        "eval_mean_base_normalized_entropy": 0.9860725713959084,
+        "eval_duplicate_rate": 0.5409999999999999,
+        "val_loss_codon_joint": 0.2867000482082367,
+        "train_loss_entropy": 0.5415899386935764,
+        "train_loss_quant": 0.027833641290664672,
+        "train_loss_base_balance": 0.021002228213681116,
+        "train_loss_text_code_kl": 0.47083060773213703,
+        "ema_eff_codewords": 54.37674297445476,
+        "ema_worst_max_ratio": 5.7529910547850935
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.018909309583436618,
+        "eval_unique_code_ratio": -0.019555555555555548,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": -0.032586680849250316,
+        "eval_duplicate_rate": 0.019555555555555548,
+        "val_loss_codon_joint": -0.21842938011884688,
+        "train_loss_entropy": 0.3939172278510199,
+        "train_loss_quant": 0.027801773866017662,
+        "train_loss_base_balance": -0.011180733591318132,
+        "train_loss_text_code_kl": 0.0074193984137641,
+        "ema_eff_codewords": -0.6223162836243716,
+        "ema_worst_max_ratio": 1.655905502556542
+       }
+      }
+     },
+     "mean_delta_vs_bu0": {
+      "eval_mAP_at_R": -0.011217566435865725,
+      "eval_unique_code_ratio": -0.01992592592592592,
+      "eval_dead_code_ratio_mean": -0.0010416666666666667,
+      "eval_mean_base_normalized_entropy": -0.015407684270623482,
+      "eval_duplicate_rate": 0.019925925925925903,
+      "val_loss_codon_joint": -0.22505763961871464,
+      "train_loss_entropy": 0.4261203257242838,
+      "train_loss_quant": 0.02888800283714577,
+      "train_loss_base_balance": -0.014015945722659429,
+      "train_loss_text_code_kl": 0.006710145738389776,
+      "ema_eff_codewords": -0.03403472831110103,
+      "ema_worst_max_ratio": 0.03698966265693482
+     },
+     "rules": {
+      "D1 mean dmAP >= -.008": false,
+      "D2 not all three dmAP < 0": true,
+      "D3 mean dunique >= -.05": true,
+      "D4 mean ddead <= +.05": true
+     },
+     "status": "harm",
+     "why": []
+    },
+    {
+     "dataset": "nus",
+     "epoch": 9,
+     "per_seed": {
+      "42": {
+       "arm": {
+        "eval_mAP_at_R": 0.7098332872135008,
+        "eval_unique_code_ratio": 0.5281481481481481,
+        "eval_dead_code_ratio_mean": 0.0125,
+        "eval_mean_base_normalized_entropy": 0.9774514133253909,
+        "eval_duplicate_rate": 0.47185185185185186,
+        "val_loss_codon_joint": 0.03654189979746228,
+        "train_loss_entropy": 1.1184237186492436,
+        "train_loss_quant": 0.0817481222102251,
+        "train_loss_base_balance": 0.005271844662055767,
+        "train_loss_text_code_kl": 1.0643494855285323,
+        "ema_eff_codewords": 58.14153551364605,
+        "ema_worst_max_ratio": 3.655110458175409
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.7033528118327774,
+        "eval_unique_code_ratio": 0.5505820105820106,
+        "eval_dead_code_ratio_mean": 0.0125,
+        "eval_mean_base_normalized_entropy": 0.9820169221837057,
+        "eval_duplicate_rate": 0.4494179894179894,
+        "val_loss_codon_joint": 0.11963950912157695,
+        "train_loss_entropy": 0.858642013388336,
+        "train_loss_quant": 0.061442835923855896,
+        "train_loss_base_balance": 0.010975691628834558,
+        "train_loss_text_code_kl": 1.0092156183151972,
+        "ema_eff_codewords": 59.052049110763804,
+        "ema_worst_max_ratio": 4.272170953627816
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.006480475380723383,
+        "eval_unique_code_ratio": -0.022433862433862473,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": -0.0045655088583148595,
+        "eval_duplicate_rate": 0.022433862433862473,
+        "val_loss_codon_joint": -0.08309760932411467,
+        "train_loss_entropy": 0.2597817052609076,
+        "train_loss_quant": 0.020305286286369198,
+        "train_loss_base_balance": -0.005703846966778791,
+        "train_loss_text_code_kl": 0.05513386721333502,
+        "ema_eff_codewords": -0.910513597117756,
+        "ema_worst_max_ratio": -0.617060495452407
+       }
+      },
+      "43": {
+       "arm": {
+        "eval_mAP_at_R": 0.6982166165598729,
+        "eval_unique_code_ratio": 0.5349206349206349,
+        "eval_dead_code_ratio_mean": 0.009375,
+        "eval_mean_base_normalized_entropy": 0.972993525756375,
+        "eval_duplicate_rate": 0.4650793650793651,
+        "val_loss_codon_joint": 0.03548781525521051,
+        "train_loss_entropy": 1.1163942092814774,
+        "train_loss_quant": 0.08032531632317437,
+        "train_loss_base_balance": 0.0052734282187053136,
+        "train_loss_text_code_kl": 1.0421315644279359,
+        "ema_eff_codewords": 58.3378714684571,
+        "ema_worst_max_ratio": 3.6783302090536125
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6933155843222601,
+        "eval_unique_code_ratio": 0.5706878306878307,
+        "eval_dead_code_ratio_mean": 0.003125,
+        "eval_mean_base_normalized_entropy": 0.9882987830894758,
+        "eval_duplicate_rate": 0.4293121693121693,
+        "val_loss_codon_joint": 0.12588475164912996,
+        "train_loss_entropy": 0.8435180207913515,
+        "train_loss_quant": 0.0625509343576179,
+        "train_loss_base_balance": 0.010676132200886963,
+        "train_loss_text_code_kl": 1.0183989081811653,
+        "ema_eff_codewords": 58.57949623161129,
+        "ema_worst_max_ratio": 3.529937093139528
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.004901032237612735,
+        "eval_unique_code_ratio": -0.03576719576719578,
+        "eval_dead_code_ratio_mean": 0.0062499999999999995,
+        "eval_mean_base_normalized_entropy": -0.015305257333100841,
+        "eval_duplicate_rate": 0.03576719576719578,
+        "val_loss_codon_joint": -0.09039693639391945,
+        "train_loss_entropy": 0.27287618849012585,
+        "train_loss_quant": 0.017774381965556474,
+        "train_loss_base_balance": -0.005402703982181649,
+        "train_loss_text_code_kl": 0.023732656246770567,
+        "ema_eff_codewords": -0.24162476315418502,
+        "ema_worst_max_ratio": 0.14839311591408455
+       }
+      },
+      "44": {
+       "arm": {
+        "eval_mAP_at_R": 0.7057745533395894,
+        "eval_unique_code_ratio": 0.4891005291005291,
+        "eval_dead_code_ratio_mean": 0.00625,
+        "eval_mean_base_normalized_entropy": 0.9634922997067108,
+        "eval_duplicate_rate": 0.510899470899471,
+        "val_loss_codon_joint": 0.03091881253889629,
+        "train_loss_entropy": 1.1228171567563658,
+        "train_loss_quant": 0.08113509692842998,
+        "train_loss_base_balance": 0.005001450786514888,
+        "train_loss_text_code_kl": 1.0842476258454499,
+        "ema_eff_codewords": 57.25555587398843,
+        "ema_worst_max_ratio": 4.798323782607743
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.7035953133812693,
+        "eval_unique_code_ratio": 0.5593650793650794,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9864048189527785,
+        "eval_duplicate_rate": 0.4406349206349206,
+        "val_loss_codon_joint": 0.11913488427797954,
+        "train_loss_entropy": 0.8396646953764416,
+        "train_loss_quant": 0.05964858612686238,
+        "train_loss_base_balance": 0.011121970768328066,
+        "train_loss_text_code_kl": 1.0384015187258442,
+        "ema_eff_codewords": 58.69852776379929,
+        "ema_worst_max_ratio": 3.4898960033100206
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.002179239958320034,
+        "eval_unique_code_ratio": -0.07026455026455031,
+        "eval_dead_code_ratio_mean": 0.00625,
+        "eval_mean_base_normalized_entropy": -0.022912519246067742,
+        "eval_duplicate_rate": 0.07026455026455036,
+        "val_loss_codon_joint": -0.08821607173908325,
+        "train_loss_entropy": 0.2831524613799242,
+        "train_loss_quant": 0.021486510801567597,
+        "train_loss_base_balance": -0.006120519981813178,
+        "train_loss_text_code_kl": 0.045846107119605684,
+        "ema_eff_codewords": -1.4429718898108632,
+        "ema_worst_max_ratio": 1.3084277792977224
+       }
+      }
+     },
+     "mean_delta_vs_bu0": {
+      "eval_mAP_at_R": 0.004520249192218717,
+      "eval_unique_code_ratio": -0.04282186948853619,
+      "eval_dead_code_ratio_mean": 0.004166666666666667,
+      "eval_mean_base_normalized_entropy": -0.014261095145827815,
+      "eval_duplicate_rate": 0.0428218694885362,
+      "val_loss_codon_joint": -0.08723687248570579,
+      "train_loss_entropy": 0.27193678504365254,
+      "train_loss_quant": 0.01985539301783109,
+      "train_loss_base_balance": -0.005742356976924539,
+      "train_loss_text_code_kl": 0.04157087685990376,
+      "ema_eff_codewords": -0.8650367500276014,
+      "ema_worst_max_ratio": 0.2799201332531333
+     },
+     "rules": {
+      "D1 mean dmAP >= -.008": true,
+      "D2 not all three dmAP < 0": true,
+      "D3 mean dunique >= -.05": true,
+      "D4 mean ddead <= +.05": true
+     },
+     "status": "no harm",
+     "why": []
+    },
+    {
+     "dataset": "flickr",
+     "epoch": 9,
+     "per_seed": {
+      "42": {
+       "arm": {
+        "eval_mAP_at_R": 0.7339746345565468,
+        "eval_unique_code_ratio": 0.5771111111111111,
+        "eval_dead_code_ratio_mean": 0.021875,
+        "eval_mean_base_normalized_entropy": 0.9553730098521355,
+        "eval_duplicate_rate": 0.42288888888888887,
+        "val_loss_codon_joint": 0.04343978261947632,
+        "train_loss_entropy": 1.1052550252278646,
+        "train_loss_quant": 0.08323619588216145,
+        "train_loss_base_balance": 0.006695288333627912,
+        "train_loss_text_code_kl": 1.0628109520806206,
+        "ema_eff_codewords": 58.6551188913827,
+        "ema_worst_max_ratio": 2.9612706935415805
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.7434946314085598,
+        "eval_unique_code_ratio": 0.5862222222222222,
+        "eval_dead_code_ratio_mean": 0.03125,
+        "eval_mean_base_normalized_entropy": 0.9588171113231012,
+        "eval_duplicate_rate": 0.4137777777777778,
+        "val_loss_codon_joint": 0.21998036551475525,
+        "train_loss_entropy": 0.7969263704087999,
+        "train_loss_quant": 0.05801565472284953,
+        "train_loss_base_balance": 0.020126658704545764,
+        "train_loss_text_code_kl": 1.0860933956570096,
+        "ema_eff_codewords": 58.81533418871103,
+        "ema_worst_max_ratio": 2.90841705801822
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.00951999685201299,
+        "eval_unique_code_ratio": -0.00911111111111107,
+        "eval_dead_code_ratio_mean": -0.009375000000000001,
+        "eval_mean_base_normalized_entropy": -0.0034441014709657436,
+        "eval_duplicate_rate": 0.00911111111111107,
+        "val_loss_codon_joint": -0.17654058289527894,
+        "train_loss_entropy": 0.3083286548190647,
+        "train_loss_quant": 0.025220541159311924,
+        "train_loss_base_balance": -0.013431370370917852,
+        "train_loss_text_code_kl": -0.023282443576388978,
+        "ema_eff_codewords": -0.16021529732832818,
+        "ema_worst_max_ratio": 0.05285363552336042
+       }
+      },
+      "43": {
+       "arm": {
+        "eval_mAP_at_R": 0.7511140740876426,
+        "eval_unique_code_ratio": 0.5755555555555556,
+        "eval_dead_code_ratio_mean": 0.025,
+        "eval_mean_base_normalized_entropy": 0.9692503743959968,
+        "eval_duplicate_rate": 0.4244444444444444,
+        "val_loss_codon_joint": 0.040634893864393236,
+        "train_loss_entropy": 1.1030601026746962,
+        "train_loss_quant": 0.08286048804389105,
+        "train_loss_base_balance": 0.006438085873921712,
+        "train_loss_text_code_kl": 1.1035758683946397,
+        "ema_eff_codewords": 58.68619627435605,
+        "ema_worst_max_ratio": 3.2749182133126533
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.7527684689920795,
+        "eval_unique_code_ratio": 0.5793333333333334,
+        "eval_dead_code_ratio_mean": 0.040625,
+        "eval_mean_base_normalized_entropy": 0.9710932815219745,
+        "eval_duplicate_rate": 0.42066666666666663,
+        "val_loss_codon_joint": 0.2093389332294464,
+        "train_loss_entropy": 0.7993306774563259,
+        "train_loss_quant": 0.058230293803744844,
+        "train_loss_base_balance": 0.01863749392827352,
+        "train_loss_text_code_kl": 1.0418001624213324,
+        "ema_eff_codewords": 58.791218572669074,
+        "ema_worst_max_ratio": 3.0931277555597307
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.0016543949044368622,
+        "eval_unique_code_ratio": -0.003777777777777769,
+        "eval_dead_code_ratio_mean": -0.015625,
+        "eval_mean_base_normalized_entropy": -0.0018429071259776775,
+        "eval_duplicate_rate": 0.003777777777777769,
+        "val_loss_codon_joint": -0.16870403936505318,
+        "train_loss_entropy": 0.3037294252183703,
+        "train_loss_quant": 0.02463019424014621,
+        "train_loss_base_balance": -0.012199408054351806,
+        "train_loss_text_code_kl": 0.06177570597330728,
+        "ema_eff_codewords": -0.10502229831302401,
+        "ema_worst_max_ratio": 0.18179045775292257
+       }
+      },
+      "44": {
+       "arm": {
+        "eval_mAP_at_R": 0.746390715640091,
+        "eval_unique_code_ratio": 0.5511111111111111,
+        "eval_dead_code_ratio_mean": 0.021875,
+        "eval_mean_base_normalized_entropy": 0.945589653564347,
+        "eval_duplicate_rate": 0.4488888888888889,
+        "val_loss_codon_joint": 0.04723477295041084,
+        "train_loss_entropy": 1.1061934458414713,
+        "train_loss_quant": 0.0835825932820638,
+        "train_loss_base_balance": 0.006636190053489473,
+        "train_loss_text_code_kl": 1.0846706381903755,
+        "ema_eff_codewords": 59.1861352788424,
+        "ema_worst_max_ratio": 3.6814983870616493
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.7450691618173403,
+        "eval_unique_code_ratio": 0.5546666666666666,
+        "eval_dead_code_ratio_mean": 0.040625,
+        "eval_mean_base_normalized_entropy": 0.9602302424630837,
+        "eval_duplicate_rate": 0.44533333333333336,
+        "val_loss_codon_joint": 0.22967056274414063,
+        "train_loss_entropy": 0.7844963794284396,
+        "train_loss_quant": 0.055984796418084036,
+        "train_loss_base_balance": 0.018811988009346855,
+        "train_loss_text_code_kl": 1.0801845058865018,
+        "ema_eff_codewords": 58.85216187661632,
+        "ema_worst_max_ratio": 3.2627966919147995
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.0013215538227506762,
+        "eval_unique_code_ratio": -0.003555555555555534,
+        "eval_dead_code_ratio_mean": -0.018750000000000003,
+        "eval_mean_base_normalized_entropy": -0.014640588898736762,
+        "eval_duplicate_rate": 0.003555555555555534,
+        "val_loss_codon_joint": -0.1824357897937298,
+        "train_loss_entropy": 0.32169706641303164,
+        "train_loss_quant": 0.027597796863979764,
+        "train_loss_base_balance": -0.012175797955857381,
+        "train_loss_text_code_kl": 0.0044861323038736245,
+        "ema_eff_codewords": 0.3339734022260785,
+        "ema_worst_max_ratio": 0.41870169514684985
+       }
+      }
+     },
+     "mean_delta_vs_bu0": {
+      "eval_mAP_at_R": -0.003284279311233059,
+      "eval_unique_code_ratio": -0.005481481481481458,
+      "eval_dead_code_ratio_mean": -0.014583333333333335,
+      "eval_mean_base_normalized_entropy": -0.006642532498560061,
+      "eval_duplicate_rate": 0.005481481481481458,
+      "val_loss_codon_joint": -0.1758934706846873,
+      "train_loss_entropy": 0.3112517154834889,
+      "train_loss_quant": 0.025816177421145965,
+      "train_loss_base_balance": -0.012602192127042347,
+      "train_loss_text_code_kl": 0.014326464900263977,
+      "ema_eff_codewords": 0.02291193552824211,
+      "ema_worst_max_ratio": 0.2177819294743776
+     },
+     "rules": {
+      "D1 mean dmAP >= -.008": true,
+      "D2 not all three dmAP < 0": true,
+      "D3 mean dunique >= -.05": true,
+      "D4 mean ddead <= +.05": true
+     },
+     "status": "no harm",
+     "why": []
+    }
+   ],
+   "verdict": "harm on coco"
+  },
+  "L": {
+   "cells": [
+    {
+     "dataset": "coco",
+     "epoch": 59,
+     "per_seed": {
+      "42": {
+       "arm": {
+        "eval_mAP_at_R": 0.604722375915419,
+        "eval_unique_code_ratio": 0.4484444444444444,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.96073968376744,
+        "eval_duplicate_rate": 0.5515555555555556,
+        "val_loss_codon_joint": 0.07910738891363144,
+        "train_loss_entropy": 0.928349688635932,
+        "train_loss_quant": 0.05050921999083625,
+        "train_loss_base_balance": 0.009431220382452012,
+        "train_loss_text_code_kl": 0.4402920174068875,
+        "ema_eff_codewords": 53.40817541821464,
+        "ema_worst_max_ratio": 5.86152526152753
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6060615719342769,
+        "eval_unique_code_ratio": 0.4653333333333333,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9778509385046104,
+        "eval_duplicate_rate": 0.5346666666666666,
+        "val_loss_codon_joint": 0.3337586045265198,
+        "train_loss_entropy": 0.4575658406151666,
+        "train_loss_quant": 0.020744408938619827,
+        "train_loss_base_balance": 0.025088981601927015,
+        "train_loss_text_code_kl": 0.4149248555501302,
+        "ema_eff_codewords": 52.94584068714753,
+        "ema_worst_max_ratio": 5.33979552688133
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.0013391960188579022,
+        "eval_unique_code_ratio": -0.016888888888888898,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": -0.017111254737170345,
+        "eval_duplicate_rate": 0.016888888888888953,
+        "val_loss_codon_joint": -0.25465121561288834,
+        "train_loss_entropy": 0.47078384802076545,
+        "train_loss_quant": 0.02976481105221642,
+        "train_loss_base_balance": -0.015657761219475003,
+        "train_loss_text_code_kl": 0.025367161856757303,
+        "ema_eff_codewords": 0.4623347310671093,
+        "ema_worst_max_ratio": 0.5217297346461995
+       }
+      },
+      "43": {
+       "arm": {
+        "eval_mAP_at_R": 0.6225238943905016,
+        "eval_unique_code_ratio": 0.45555555555555555,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9754771876511065,
+        "eval_duplicate_rate": 0.5444444444444445,
+        "val_loss_codon_joint": 0.06900745022296906,
+        "train_loss_entropy": 0.9358311123318143,
+        "train_loss_quant": 0.051355076524946426,
+        "train_loss_base_balance": 0.009051150391499202,
+        "train_loss_text_code_kl": 0.4524903818766276,
+        "ema_eff_codewords": 53.487578347255194,
+        "ema_worst_max_ratio": 6.723885189832726
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6092964612626829,
+        "eval_unique_code_ratio": 0.4686666666666667,
+        "eval_dead_code_ratio_mean": 0.00625,
+        "eval_mean_base_normalized_entropy": 0.9831854970806048,
+        "eval_duplicate_rate": 0.5313333333333333,
+        "val_loss_codon_joint": 0.3217285287380218,
+        "train_loss_entropy": 0.48211493788825144,
+        "train_loss_quant": 0.022016383608182272,
+        "train_loss_base_balance": 0.025263074040412902,
+        "train_loss_text_code_kl": 0.44156804762946233,
+        "ema_eff_codewords": 52.94631743504431,
+        "ema_worst_max_ratio": 7.546488298309412
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.01322743312781871,
+        "eval_unique_code_ratio": -0.013111111111111129,
+        "eval_dead_code_ratio_mean": -0.00625,
+        "eval_mean_base_normalized_entropy": -0.0077083094294982946,
+        "eval_duplicate_rate": 0.013111111111111184,
+        "val_loss_codon_joint": -0.25272107851505277,
+        "train_loss_entropy": 0.4537161744435628,
+        "train_loss_quant": 0.029338692916764154,
+        "train_loss_base_balance": -0.0162119236489137,
+        "train_loss_text_code_kl": 0.010922334247165266,
+        "ema_eff_codewords": 0.5412609122108876,
+        "ema_worst_max_ratio": -0.8226031084766863
+       }
+      },
+      "44": {
+       "arm": {
+        "eval_mAP_at_R": 0.6077871776394905,
+        "eval_unique_code_ratio": 0.4348888888888889,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9579544925513894,
+        "eval_duplicate_rate": 0.5651111111111111,
+        "val_loss_codon_joint": 0.07559405386447907,
+        "train_loss_entropy": 0.9216493733723958,
+        "train_loss_quant": 0.05244623637199402,
+        "train_loss_base_balance": 0.010114083083139526,
+        "train_loss_text_code_kl": 0.4595393089718289,
+        "ema_eff_codewords": 53.95416674317039,
+        "ema_worst_max_ratio": 5.126369478719847
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6221177496676633,
+        "eval_unique_code_ratio": 0.4667777777777778,
+        "eval_dead_code_ratio_mean": 0.003125,
+        "eval_mean_base_normalized_entropy": 0.9823543515020611,
+        "eval_duplicate_rate": 0.5332222222222223,
+        "val_loss_codon_joint": 0.2946683683395386,
+        "train_loss_entropy": 0.5144317347208659,
+        "train_loss_quant": 0.024501246200667487,
+        "train_loss_base_balance": 0.021243663205040824,
+        "train_loss_text_code_kl": 0.46146517986721464,
+        "ema_eff_codewords": 53.433642014010125,
+        "ema_worst_max_ratio": 7.567895375384822
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.014330572028172783,
+        "eval_unique_code_ratio": -0.03188888888888891,
+        "eval_dead_code_ratio_mean": -0.003125,
+        "eval_mean_base_normalized_entropy": -0.02439985895067165,
+        "eval_duplicate_rate": 0.031888888888888856,
+        "val_loss_codon_joint": -0.2190743144750595,
+        "train_loss_entropy": 0.40721763865152993,
+        "train_loss_quant": 0.027944990171326532,
+        "train_loss_base_balance": -0.011129580121901298,
+        "train_loss_text_code_kl": -0.0019258708953857617,
+        "ema_eff_codewords": 0.5205247291602646,
+        "ema_worst_max_ratio": -2.4415258966649747
+       }
+      }
+     },
+     "mean_delta_vs_bu0": {
+      "eval_mAP_at_R": -0.0008141116397373249,
+      "eval_unique_code_ratio": -0.020629629629629647,
+      "eval_dead_code_ratio_mean": -0.0031250000000000006,
+      "eval_mean_base_normalized_entropy": -0.01640647437244676,
+      "eval_duplicate_rate": 0.020629629629629664,
+      "val_loss_codon_joint": -0.24214886953433354,
+      "train_loss_entropy": 0.44390588703861944,
+      "train_loss_quant": 0.0290161647134357,
+      "train_loss_base_balance": -0.014333088330096666,
+      "train_loss_text_code_kl": 0.011454541736178936,
+      "ema_eff_codewords": 0.5080401241460871,
+      "ema_worst_max_ratio": -0.9141330901651538
+     },
+     "rules": {
+      "D1 mean dmAP >= -.008": true,
+      "D2 not all three dmAP < 0": true,
+      "D3 mean dunique >= -.05": true,
+      "D4 mean ddead <= +.05": true
+     },
+     "status": "no harm",
+     "why": []
+    },
+    {
+     "dataset": "nus",
+     "epoch": 59,
+     "per_seed": {
+      "42": {
+       "arm": {
+        "eval_mAP_at_R": 0.6965855226300149,
+        "eval_unique_code_ratio": 0.5557671957671958,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9727849490967475,
+        "eval_duplicate_rate": 0.4442328042328042,
+        "val_loss_codon_joint": 0.043218580796605066,
+        "train_loss_entropy": 1.053659176296658,
+        "train_loss_quant": 0.06679388919204632,
+        "train_loss_base_balance": 0.006240636018848924,
+        "train_loss_text_code_kl": 0.697540365955817,
+        "ema_eff_codewords": 54.021275520136705,
+        "ema_worst_max_ratio": 4.562905168878349
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6828730895301033,
+        "eval_unique_code_ratio": 0.6123809523809524,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9861546510501821,
+        "eval_duplicate_rate": 0.38761904761904764,
+        "val_loss_codon_joint": 0.19496395071347555,
+        "train_loss_entropy": 0.6343428366524833,
+        "train_loss_quant": 0.04224918736351861,
+        "train_loss_base_balance": 0.014019754109559236,
+        "train_loss_text_code_kl": 0.7224882725306919,
+        "ema_eff_codewords": 55.58602155126893,
+        "ema_worst_max_ratio": 5.394972882652452
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.013712433099911658,
+        "eval_unique_code_ratio": -0.05661375661375656,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": -0.013369701953434565,
+        "eval_duplicate_rate": 0.05661375661375656,
+        "val_loss_codon_joint": -0.1517453699168705,
+        "train_loss_entropy": 0.4193163396441748,
+        "train_loss_quant": 0.024544701828527707,
+        "train_loss_base_balance": -0.0077791180907103115,
+        "train_loss_text_code_kl": -0.02494790657487489,
+        "ema_eff_codewords": -1.5647460311322234,
+        "ema_worst_max_ratio": -0.8320677137741024
+       }
+      },
+      "43": {
+       "arm": {
+        "eval_mAP_at_R": 0.6816789292365631,
+        "eval_unique_code_ratio": 0.5801058201058201,
+        "eval_dead_code_ratio_mean": 0.003125,
+        "eval_mean_base_normalized_entropy": 0.9715675777074354,
+        "eval_duplicate_rate": 0.4198941798941799,
+        "val_loss_codon_joint": 0.04078443639335178,
+        "train_loss_entropy": 1.0584850969264117,
+        "train_loss_quant": 0.06620439052581788,
+        "train_loss_base_balance": 0.006189566141083127,
+        "train_loss_text_code_kl": 0.683347881256588,
+        "ema_eff_codewords": 54.36304516438863,
+        "ema_worst_max_ratio": 4.9418225786213075
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.690349884548291,
+        "eval_unique_code_ratio": 0.606984126984127,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9852287261589486,
+        "eval_duplicate_rate": 0.39301587301587304,
+        "val_loss_codon_joint": 0.20309312508219765,
+        "train_loss_entropy": 0.6135289332475612,
+        "train_loss_quant": 0.03799865192837185,
+        "train_loss_base_balance": 0.014618101895801604,
+        "train_loss_text_code_kl": 0.6764706554110088,
+        "ema_eff_codewords": 55.6602651955636,
+        "ema_worst_max_ratio": 3.567439387541893
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.008670955311727901,
+        "eval_unique_code_ratio": -0.026878306878306835,
+        "eval_dead_code_ratio_mean": 0.003125,
+        "eval_mean_base_normalized_entropy": -0.013661148451513228,
+        "eval_duplicate_rate": 0.026878306878306835,
+        "val_loss_codon_joint": -0.16230868868884588,
+        "train_loss_entropy": 0.4449561636788505,
+        "train_loss_quant": 0.028205738597446024,
+        "train_loss_base_balance": -0.008428535754718478,
+        "train_loss_text_code_kl": 0.006877225845579149,
+        "ema_eff_codewords": -1.297220031174973,
+        "ema_worst_max_ratio": 1.3743831910794144
+       }
+      },
+      "44": {
+       "arm": {
+        "eval_mAP_at_R": 0.6880189096815842,
+        "eval_unique_code_ratio": 0.5814814814814815,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9730129388565457,
+        "eval_duplicate_rate": 0.4185185185185185,
+        "val_loss_codon_joint": 0.041585132607391904,
+        "train_loss_entropy": 1.0620579666056962,
+        "train_loss_quant": 0.06675905333624946,
+        "train_loss_base_balance": 0.006076078870624462,
+        "train_loss_text_code_kl": 0.6946641661628844,
+        "ema_eff_codewords": 52.51686882788634,
+        "ema_worst_max_ratio": 5.489326376418351
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.6918134342942363,
+        "eval_unique_code_ratio": 0.6030687830687831,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.984772783875858,
+        "eval_duplicate_rate": 0.3969312169312169,
+        "val_loss_codon_joint": 0.20496725803329832,
+        "train_loss_entropy": 0.6218417128305587,
+        "train_loss_quant": 0.038310738492895055,
+        "train_loss_base_balance": 0.015535948216599762,
+        "train_loss_text_code_kl": 0.7013732147216797,
+        "ema_eff_codewords": 54.65723779494817,
+        "ema_worst_max_ratio": 4.61265009693941
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.0037945246126520615,
+        "eval_unique_code_ratio": -0.0215873015873016,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": -0.011759845019312265,
+        "eval_duplicate_rate": 0.0215873015873016,
+        "val_loss_codon_joint": -0.1633821254259064,
+        "train_loss_entropy": 0.4402162537751375,
+        "train_loss_quant": 0.028448314843354403,
+        "train_loss_base_balance": -0.0094598693459753,
+        "train_loss_text_code_kl": -0.006709048558795283,
+        "ema_eff_codewords": -2.140368967061832,
+        "ema_worst_max_ratio": 0.8766762794789411
+       }
+      }
+     },
+     "mean_delta_vs_bu0": {
+      "eval_mAP_at_R": 0.0004156510585105651,
+      "eval_unique_code_ratio": -0.035026455026454996,
+      "eval_dead_code_ratio_mean": 0.0010416666666666667,
+      "eval_mean_base_normalized_entropy": -0.012930231808086686,
+      "eval_duplicate_rate": 0.035026455026454996,
+      "val_loss_codon_joint": -0.1591453946772076,
+      "train_loss_entropy": 0.4348295856993876,
+      "train_loss_quant": 0.02706625175644271,
+      "train_loss_base_balance": -0.008555841063801363,
+      "train_loss_text_code_kl": -0.008259909762697007,
+      "ema_eff_codewords": -1.6674450097896762,
+      "ema_worst_max_ratio": 0.4729972522614177
+     },
+     "rules": {
+      "D1 mean dmAP >= -.008": true,
+      "D2 not all three dmAP < 0": true,
+      "D3 mean dunique >= -.05": true,
+      "D4 mean ddead <= +.05": true
+     },
+     "status": "no harm",
+     "why": []
+    },
+    {
+     "dataset": "flickr",
+     "epoch": 59,
+     "per_seed": {
+      "42": {
+       "arm": {
+        "eval_mAP_at_R": 0.7053794304294936,
+        "eval_unique_code_ratio": 0.7117777777777777,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.958927761796108,
+        "eval_duplicate_rate": 0.28822222222222227,
+        "val_loss_codon_joint": 0.0645268207192421,
+        "train_loss_entropy": 0.9808867916531033,
+        "train_loss_quant": 0.05770538753933377,
+        "train_loss_base_balance": 0.007790464321772258,
+        "train_loss_text_code_kl": 0.6580132937961155,
+        "ema_eff_codewords": 53.81108718301914,
+        "ema_worst_max_ratio": 5.059029297222911
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.7150028438351298,
+        "eval_unique_code_ratio": 0.7051111111111111,
+        "eval_dead_code_ratio_mean": 0.003125,
+        "eval_mean_base_normalized_entropy": 0.9730930370723347,
+        "eval_duplicate_rate": 0.29488888888888887,
+        "val_loss_codon_joint": 0.4331649765968323,
+        "train_loss_entropy": 0.43036495208740233,
+        "train_loss_quant": 0.02190468626552158,
+        "train_loss_base_balance": 0.02758508904774984,
+        "train_loss_text_code_kl": 0.5995062467787001,
+        "ema_eff_codewords": 55.62866652872492,
+        "ema_worst_max_ratio": 3.688919816286623
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": -0.009623413405636216,
+        "eval_unique_code_ratio": 0.006666666666666599,
+        "eval_dead_code_ratio_mean": -0.003125,
+        "eval_mean_base_normalized_entropy": -0.014165275276226796,
+        "eval_duplicate_rate": -0.006666666666666599,
+        "val_loss_codon_joint": -0.3686381558775902,
+        "train_loss_entropy": 0.550521839565701,
+        "train_loss_quant": 0.035800701273812185,
+        "train_loss_base_balance": -0.01979462472597758,
+        "train_loss_text_code_kl": 0.05850704701741538,
+        "ema_eff_codewords": -1.8175793457057807,
+        "ema_worst_max_ratio": 1.370109480936288
+       }
+      },
+      "43": {
+       "arm": {
+        "eval_mAP_at_R": 0.7134146373796932,
+        "eval_unique_code_ratio": 0.7026666666666667,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9629125590457471,
+        "eval_duplicate_rate": 0.29733333333333334,
+        "val_loss_codon_joint": 0.06902998608350754,
+        "train_loss_entropy": 0.9739600253634982,
+        "train_loss_quant": 0.056457826879289415,
+        "train_loss_base_balance": 0.008137395941548877,
+        "train_loss_text_code_kl": 0.6199574084811741,
+        "ema_eff_codewords": 53.80649895801781,
+        "ema_worst_max_ratio": 6.089481150945116
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.7122085839394888,
+        "eval_unique_code_ratio": 0.6971111111111111,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9729027365255188,
+        "eval_duplicate_rate": 0.3028888888888889,
+        "val_loss_codon_joint": 0.4342886748313904,
+        "train_loss_entropy": 0.42010845650566947,
+        "train_loss_quant": 0.01943828699323866,
+        "train_loss_base_balance": 0.0267281244330936,
+        "train_loss_text_code_kl": 0.6511906526353625,
+        "ema_eff_codewords": 55.74307516177514,
+        "ema_worst_max_ratio": 4.007803924399108
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.0012060534402044132,
+        "eval_unique_code_ratio": 0.005555555555555536,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": -0.009990177479771711,
+        "eval_duplicate_rate": -0.005555555555555536,
+        "val_loss_codon_joint": -0.36525868874788286,
+        "train_loss_entropy": 0.5538515688578287,
+        "train_loss_quant": 0.03701953988605075,
+        "train_loss_base_balance": -0.018590728491544722,
+        "train_loss_text_code_kl": -0.031233244154188378,
+        "ema_eff_codewords": -1.9365762037573262,
+        "ema_worst_max_ratio": 2.0816772265460077
+       }
+      },
+      "44": {
+       "arm": {
+        "eval_mAP_at_R": 0.7101074353443305,
+        "eval_unique_code_ratio": 0.7004444444444444,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.955630758618289,
+        "eval_duplicate_rate": 0.2995555555555556,
+        "val_loss_codon_joint": 0.06688689655065537,
+        "train_loss_entropy": 0.9704580485026042,
+        "train_loss_quant": 0.056237282964918346,
+        "train_loss_base_balance": 0.00841176219118966,
+        "train_loss_text_code_kl": 0.5931602266099718,
+        "ema_eff_codewords": 54.42852054498631,
+        "ema_worst_max_ratio": 6.819886682021971
+       },
+       "bu0": {
+        "eval_mAP_at_R": 0.7068891115646494,
+        "eval_unique_code_ratio": 0.6942222222222222,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": 0.9656589331206017,
+        "eval_duplicate_rate": 0.3057777777777778,
+        "val_loss_codon_joint": 0.47838525152206424,
+        "train_loss_entropy": 0.4095762799580892,
+        "train_loss_quant": 0.018083335889710322,
+        "train_loss_base_balance": 0.03446893077426486,
+        "train_loss_text_code_kl": 0.6123203972710504,
+        "ema_eff_codewords": 55.033494468085735,
+        "ema_worst_max_ratio": 4.707553459726051
+       },
+       "delta_vs_bu0": {
+        "eval_mAP_at_R": 0.0032183237796811204,
+        "eval_unique_code_ratio": 0.00622222222222224,
+        "eval_dead_code_ratio_mean": 0.0,
+        "eval_mean_base_normalized_entropy": -0.010028174502312748,
+        "eval_duplicate_rate": -0.00622222222222224,
+        "val_loss_codon_joint": -0.41149835497140885,
+        "train_loss_entropy": 0.560881768544515,
+        "train_loss_quant": 0.03815394707520803,
+        "train_loss_base_balance": -0.026057168583075205,
+        "train_loss_text_code_kl": -0.019160170661078557,
+        "ema_eff_codewords": -0.604973923099422,
+        "ema_worst_max_ratio": 2.11233322229592
+       }
+      }
+     },
+     "mean_delta_vs_bu0": {
+      "eval_mAP_at_R": -0.0017330120619168943,
+      "eval_unique_code_ratio": 0.006148148148148125,
+      "eval_dead_code_ratio_mean": -0.0010416666666666667,
+      "eval_mean_base_normalized_entropy": -0.011394542419437085,
+      "eval_duplicate_rate": -0.006148148148148125,
+      "val_loss_codon_joint": -0.3817983998656273,
+      "train_loss_entropy": 0.5550850589893482,
+      "train_loss_quant": 0.03699139607835699,
+      "train_loss_base_balance": -0.02148084060019917,
+      "train_loss_text_code_kl": 0.0027045440673828156,
+      "ema_eff_codewords": -1.453043157520843,
+      "ema_worst_max_ratio": 1.854706643259405
+     },
+     "rules": {
+      "D1 mean dmAP >= -.008": true,
+      "D2 not all three dmAP < 0": true,
+      "D3 mean dunique >= -.05": true,
+      "D4 mean ddead <= +.05": true
+     },
+     "status": "no harm",
+     "why": []
+    }
+   ],
+   "verdict": "no harm on all three"
+  }
+ },
+ "de0_minus_dn0": [
+  {
+   "endpoint": "P",
+   "dataset": "coco",
+   "epoch": 44,
+   "mean": {
+    "eval_mAP_at_R": -0.00688595756585612,
+    "eval_unique_code_ratio": -0.0022962962962962776,
+    "eval_dead_code_ratio_mean": 0.0010416666666666667,
+    "eval_mean_base_normalized_entropy": -0.0010085164723454925,
+    "eval_duplicate_rate": 0.002296296296296204,
+    "val_loss_codon_joint": -0.0024647664626439394,
+    "train_loss_entropy": null,
+    "train_loss_quant": 0.00039763700520550893,
+    "train_loss_base_balance": null,
+    "train_loss_text_code_kl": 0.011461891527529114,
+    "ema_eff_codewords": -0.48225150940522826,
+    "ema_worst_max_ratio": -0.011857578739771371
+   }
+  },
+  {
+   "endpoint": "P",
+   "dataset": "nus",
+   "epoch": 9,
+   "mean": {
+    "eval_mAP_at_R": -0.0008196908351767821,
+    "eval_unique_code_ratio": -0.010511463844797194,
+    "eval_dead_code_ratio_mean": 0.005208333333333333,
+    "eval_mean_base_normalized_entropy": -0.008006409742656873,
+    "eval_duplicate_rate": 0.010511463844797212,
+    "val_loss_codon_joint": 0.0003459971741078388,
+    "train_loss_entropy": null,
+    "train_loss_quant": 0.00013104082205097253,
+    "train_loss_base_balance": null,
+    "train_loss_text_code_kl": 0.016329063671186066,
+    "ema_eff_codewords": -0.5364602065510743,
+    "ema_worst_max_ratio": 0.09057960675833272
+   }
+  },
+  {
+   "endpoint": "P",
+   "dataset": "flickr",
+   "epoch": 9,
+   "mean": {
+    "eval_mAP_at_R": -0.001414599567645632,
+    "eval_unique_code_ratio": 0.018518518518518528,
+    "eval_dead_code_ratio_mean": -0.014583333333333335,
+    "eval_mean_base_normalized_entropy": 0.00896912792132809,
+    "eval_duplicate_rate": -0.018518518518518528,
+    "val_loss_codon_joint": 0.00010776962836583452,
+    "train_loss_entropy": null,
+    "train_loss_quant": 0.0009887930905377363,
+    "train_loss_base_balance": null,
+    "train_loss_text_code_kl": -0.025897974932635275,
+    "ema_eff_codewords": 0.36646542902383317,
+    "ema_worst_max_ratio": 0.10134969718848345
+   }
+  },
+  {
+   "endpoint": "L",
+   "dataset": "coco",
+   "epoch": 59,
+   "mean": {
+    "eval_mAP_at_R": -0.002249917842630659,
+    "eval_unique_code_ratio": -0.007296296296296301,
+    "eval_dead_code_ratio_mean": -0.0010416666666666667,
+    "eval_mean_base_normalized_entropy": -0.00020613651354476717,
+    "eval_duplicate_rate": 0.007296296296296319,
+    "val_loss_codon_joint": 0.001887286623318991,
+    "train_loss_entropy": null,
+    "train_loss_quant": -0.000558620117328786,
+    "train_loss_base_balance": null,
+    "train_loss_text_code_kl": 0.018351572248670806,
+    "ema_eff_codewords": -0.14949574465744556,
+    "ema_worst_max_ratio": 0.14142095044033512
+   }
+  },
+  {
+   "endpoint": "L",
+   "dataset": "nus",
+   "epoch": 59,
+   "mean": {
+    "eval_mAP_at_R": 0.006677073556590048,
+    "eval_unique_code_ratio": -0.016472663139329786,
+    "eval_dead_code_ratio_mean": 0.0,
+    "eval_mean_base_normalized_entropy": -0.006009858384232143,
+    "eval_duplicate_rate": 0.016472663139329786,
+    "val_loss_codon_joint": 0.0008021839743568802,
+    "train_loss_entropy": null,
+    "train_loss_quant": -0.0009852285654246191,
+    "train_loss_base_balance": null,
+    "train_loss_text_code_kl": 0.005028935588856864,
+    "ema_eff_codewords": 0.28671256905884235,
+    "ema_worst_max_ratio": -0.8686526986815405
+   }
+  },
+  {
+   "endpoint": "L",
+   "dataset": "flickr",
+   "epoch": 59,
+   "mean": {
+    "eval_mAP_at_R": 0.005985802987147348,
+    "eval_unique_code_ratio": 0.016592592592592565,
+    "eval_dead_code_ratio_mean": -0.0020833333333333333,
+    "eval_mean_base_normalized_entropy": 0.007337814161999745,
+    "eval_duplicate_rate": -0.016592592592592565,
+    "val_loss_codon_joint": 0.0028685656189918474,
+    "train_loss_entropy": null,
+    "train_loss_quant": -0.0013191886124787517,
+    "train_loss_base_balance": null,
+    "train_loss_text_code_kl": -0.0017100683141637596,
+    "ema_eff_codewords": -0.08786403609190548,
+    "ema_worst_max_ratio": 1.237957296882774
+   }
+  }
+ ]
+}

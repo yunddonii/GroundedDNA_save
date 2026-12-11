@@ -1,0 +1,27 @@
+TMUX_RUN_START=2026-12-04 23:19:34  SESSION=lrm_cells_20261204
+TMUX_RUN_CMD=timeout --kill-after=120 30000 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageLRM/run_lrm.sh cells 0\ 1\ 2\ 3\ 4\ 5 
+[lrm] /home free 38987 MiB (floor 34400)
+[lrm] cells start 2026-12-04 23:19:50 KST; pins cfdc801b2d052caf13dcca9b5b42e29756148b954796e943d9fd28151861f4ed; runner 8605498f3c355b94604a36ac5db502990cfa146ed56c7ab3a9a16a32ca3a21ad; GPUs 0 1 2 3 4 5
+[lrm] td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s42 rc=0 3459 s 2026-12-05 00:17:29
+[lrm] td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s43 rc=0 3545 s 2026-12-05 00:18:55
+[lrm] td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s44 rc=0 3593 s 2026-12-05 00:19:43
+[lrm] td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s44 rc=0 3611 s 2026-12-05 00:20:01
+[lrm] td1_coco_V6c1fK64apG0PSLT10W15QU0_N59_s43 rc=0 3612 s 2026-12-05 00:20:02
+[lrm] td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s42 rc=0 3759 s 2026-12-05 00:22:29
+[lrm] td1_nus_V6fK64apG0PSQU0_N59_s42 rc=0 3707 s 2026-12-05 01:19:16
+[lrm] td1_nus_V6fK64apG0PSBU0_N59_s44 rc=0 3621 s 2026-12-05 01:20:22
+[lrm] td1_nus_V6fK64apG0PSQU0_N59_s44 rc=0 3653 s 2026-12-05 01:20:36
+[lrm] td1_nus_V6fK64apG0PSBU0_N59_s43 rc=0 3748 s 2026-12-05 01:21:23
+[lrm] td1_nus_V6fK64apG0PSQU0_N59_s43 rc=0 3713 s 2026-12-05 01:21:55
+[lrm] td1_nus_V6fK64apG0PSBU0_N59_s42 rc=0 3686 s 2026-12-05 01:23:55
+[lrm] td1_flickr_V6fK64apG0PSQU0_N59_s42 rc=0 1788 s 2026-12-05 01:49:04
+[lrm] td1_flickr_V6fK64apG0PSBU0_N59_s44 rc=0 1756 s 2026-12-05 01:49:38
+[lrm] td1_flickr_V6fK64apG0PSQU0_N59_s44 rc=0 1832 s 2026-12-05 01:51:08
+[lrm] td1_flickr_V6fK64apG0PSBU0_N59_s43 rc=0 1843 s 2026-12-05 01:52:06
+[lrm] td1_flickr_V6fK64apG0PSQU0_N59_s43 rc=0 1827 s 2026-12-05 01:52:22
+[lrm] td1_flickr_V6fK64apG0PSBU0_N59_s42 rc=0 1789 s 2026-12-05 01:53:44
+[lrm] cells ok 2026-12-05 01:54:15 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageLRM/out/cells/CELLS_OK.json
+[lrm] table written 2026-12-05 01:54:17 KST: /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageLRM/out/table/TABLE_LRM.md
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=9283
+TMUX_RUN_END=2026-12-05 01:54:17

@@ -1,0 +1,36 @@
+{
+ "ckpt_dir": "/home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059",
+ "model_sha256": "5bddf3fb0873efd2d96cc7e1fc9618fddf9f0248f98f57e9d3e9668195242e4f",
+ "tool_sha256": "4a7d9d758953c4b7416d12683c492d1352a5bd9e7f4b0fd055967267a2264533",
+ "epoch": 59,
+ "split": "random (multi-label split)",
+ "n_val": 500,
+ "n_db": 4500,
+ "device": "cuda",
+ "by_iters": {
+  "20": {
+   "eval_mAP_at_R": 0.7068891115646494,
+   "eval_mAP": 0.7068891115646494,
+   "eval_unique_code_ratio": 0.6942222222222222,
+   "eval_dead_code_ratio_mean": 0.0
+  },
+  "10": {
+   "eval_mAP_at_R": 0.7068891115646494,
+   "eval_mAP": 0.7068891115646494,
+   "eval_unique_code_ratio": 0.6942222222222222,
+   "eval_dead_code_ratio_mean": 0.0
+  },
+  "50": {
+   "eval_mAP_at_R": 0.7068891115646494,
+   "eval_mAP": 0.7068891115646494,
+   "eval_unique_code_ratio": 0.6942222222222222,
+   "eval_dead_code_ratio_mean": 0.0
+  },
+  "200": {
+   "eval_mAP_at_R": 0.7068891115646494,
+   "eval_mAP": 0.7068891115646494,
+   "eval_unique_code_ratio": 0.6942222222222222,
+   "eval_dead_code_ratio_mean": 0.0
+  }
+ }
+}

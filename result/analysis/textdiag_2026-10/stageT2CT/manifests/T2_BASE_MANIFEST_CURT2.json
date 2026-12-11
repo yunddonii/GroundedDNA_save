@@ -1,0 +1,680 @@
+{
+ "version": 1,
+ "arm": "CURT2",
+ "base_kind": "CUR-B, 11-29 (this tree, flag omitted = top1, stop 59)",
+ "base_record": [
+  "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/out/curb/CURB_OK.json",
+  "8ce7da4b488e029258233b7e0900fda0ca7496217bc1f6e1979507bfbec7ac39"
+ ],
+ "complete": true,
+ "missing": [],
+ "rule": "T2 args = base args except save paths / date / tag, plus exactly the arm's changed / new keys; log = base header + the 32 codon_mix columns, epochs 0..59; checkpoints e004..e059 with sidecars; P and L keys / shapes / dtypes = the base",
+ "entries": [
+  {
+   "arm": "CURT2",
+   "dataset": "coco",
+   "seed": 42,
+   "t2_tag": "td1_coco_V6c1fK64apG0PSLT10W15CURT2_N59_s42",
+   "base_tag": "td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42",
+   "P": 44,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "42",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "d612fc4270b9aaf26400024e79197a2cb223671785aff3fd1c3e40d85220bd55",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "520ed3b9dc6feb37ad4d272e0d43937765aad349c48be222206270af30185d13",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+     "sha256": "27c73d2c5e83774c4bee81a807563f64dd2cb24c2aacdd7838cf688f5f8a71d1",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth.runtime.json",
+     "sha256": "a5bc605bfa7f5b73c673d7ef5423728d3250c8c54825a1cdc54cd0796931093f",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "cb286cd131b8895003e61ab0e482018ea2d6e0fffe0536478f9ba06537e822c5",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "abb9446f63329b1ca63315226f4944574a86aa98d787b6e73706f972fc31bfa0",
+     "exists": true
+    }
+   }
+  },
+  {
+   "arm": "CURT2",
+   "dataset": "coco",
+   "seed": 43,
+   "t2_tag": "td1_coco_V6c1fK64apG0PSLT10W15CURT2_N59_s43",
+   "base_tag": "td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43",
+   "P": 44,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "43",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "093ba29c46fefc82f896cd9a4d1f5d50f6532404277c64d70e3aad9a7c28343f",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "b36cfc98aaea80fb702f332221d17fd62e1b0e293b4d83b0451f2a722e7e7144",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+     "sha256": "0a125197d6a870ba50370b678a1b96fbd781be48d97148598c980f253873f234",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth.runtime.json",
+     "sha256": "3cbf50af0f02d34a107cb16e7124cc34b3db08b47835cd3122d33e28451cbdf0",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "3bdc2b678703db250a8da0d6c4ff61b9ed0280419ac3db00e0fee43717a6dd47",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "d29932ad77528eea1c872f81371f567bde30cd405a50bf0d069b93d28c670130",
+     "exists": true
+    }
+   }
+  },
+  {
+   "arm": "CURT2",
+   "dataset": "coco",
+   "seed": 44,
+   "t2_tag": "td1_coco_V6c1fK64apG0PSLT10W15CURT2_N59_s44",
+   "base_tag": "td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44",
+   "P": 44,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "44",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "21d92df6965d02b5ca2321e56d122da70e21d7ffd12b1bf58eeb0677ff0da201",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "1ad7507f4973afbb38d06064745e54b1b977d35657ef4fc1ff95b9385ef08dc5",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth",
+     "sha256": "7f2183b4f656998547ab04951ec79f53b13313fe91439df3d0c15a099af937c4",
+     "exists": true
+    },
+    "epoch_ckpt/e044/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e044/model_state_dict.pth.runtime.json",
+     "sha256": "7fe7d5526a775265e576cc42d953ffb3f16a90b996280b4c8f8d4beb1f0d24ca",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "8f152468b9455b831066be4d721e9e2d98f99d40d16721fc3573a1409d19668f",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "9d0214b2868c99ac1c82a61a9960de7766dd654b045260dedca83a3019fd8060",
+     "exists": true
+    }
+   }
+  },
+  {
+   "arm": "CURT2",
+   "dataset": "nus",
+   "seed": 42,
+   "t2_tag": "td1_nus_V6fK64apG0PSCURT2_N59_s42",
+   "base_tag": "td1_nus_V6fK64apG0PSCURB_N59_s42",
+   "P": 9,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "42",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "03c6fd15852afaee215edf9503a76f84d7b7c95593a1afd93024c5e4ed6cb77b",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "15d4aca9de294b676889273da9131f0d3bad30f346e2d1e7bae358cf2b92156e",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "13704ca9d82576643e2b77ac079df9c0cd642a1650436430209a83183a02b144",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "5559656ea3e05466df3eaf51e15d855d63e3f4facaa901ef3b9085577094c87a",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "6db5a36e5498f76a9a54275e2d488840c4fb0e06601579d9d9aac5257b366885",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "f30fbc540cfed91435837e9c12dd00632561e616113352e1dec20e5a80ff6df1",
+     "exists": true
+    }
+   }
+  },
+  {
+   "arm": "CURT2",
+   "dataset": "nus",
+   "seed": 43,
+   "t2_tag": "td1_nus_V6fK64apG0PSCURT2_N59_s43",
+   "base_tag": "td1_nus_V6fK64apG0PSCURB_N59_s43",
+   "P": 9,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "43",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "3f5a83198a0e38bc4b9cbba6fe677bddd3a3ffc2f6ecd54fc121051ec8ce2295",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "0877378393711fd968038f2084fb8585f65940a87eec17a6528a82ab310facf1",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "02751c85580be991af5df2fdb5e40faae847d1bdd7c8875a17ee27bb3f9eda8f",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "8531a8223459bb7b9cbd665113d2ba84f738aee38bb00a2a113f3a7706f6ed9e",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "a4c64355f3a6e17763fca6bddbe5d2a4c93be07b08e280514f7fa960360defc6",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "20ff8837d84d50234a4d39b4c83bfc47ddd5070f1851a2d86a468473f97e8e69",
+     "exists": true
+    }
+   }
+  },
+  {
+   "arm": "CURT2",
+   "dataset": "nus",
+   "seed": 44,
+   "t2_tag": "td1_nus_V6fK64apG0PSCURT2_N59_s44",
+   "base_tag": "td1_nus_V6fK64apG0PSCURB_N59_s44",
+   "P": 9,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "44",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "2b6334b939175b8445d69a08e9b78b449fea2109c89e4b4b08e72a6fefa04f3b",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "b0e63aff999ab940b72eea607e00d4d2a8f6fbcff138680020a687409c99ad31",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "c4db7e8768f9599e71e4534481fb1bc28667c677e00db6e6157e7eb66db783b9",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "38cba94f84c56eb073bfa7f593eefd702500b6d2a533ef4ce6d25dbf0fe5ba30",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "2f6adc3c22ac801d0bb2d1bef0eab3f5fca954d49125cd054f8bf8d694a49d78",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+nuswide_setting1_td1_nus_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "65633aa5c34d4c7fbaa36900f0297a073b443e874903de58877e64be00f29348",
+     "exists": true
+    }
+   }
+  },
+  {
+   "arm": "CURT2",
+   "dataset": "flickr",
+   "seed": 42,
+   "t2_tag": "td1_flickr_V6fK64apG0PSCURT2_N59_s42",
+   "base_tag": "td1_flickr_V6fK64apG0PSCURB_N59_s42",
+   "P": 9,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "42",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "af3270ce1c5a952218123fdfb8f5cefb5567c056f1f0cb016b27db7cff520a43",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "b811699a979204b9323e337beb768a7729c0ee9dd1f9d854126fb51cfbcd0e1c",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "e911ce8587b75855e7bd6217c90bf6f5b1380c7deb2fccbc7a56ae51a4630ac0",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "1985f772db6a83aa533699b5ad1283d41df0ade6168b00e9f6b2164747864bcd",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "75be1c4a7acd33fc563d87f2858234d989a04e63fc603d75e465b0d8b6aa0d60",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s42+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "40ec5c5eda4ecf48aad8322b2b8e98a60e2c790f3322d8fd932c650cec0dfe45",
+     "exists": true
+    }
+   }
+  },
+  {
+   "arm": "CURT2",
+   "dataset": "flickr",
+   "seed": 43,
+   "t2_tag": "td1_flickr_V6fK64apG0PSCURT2_N59_s43",
+   "base_tag": "td1_flickr_V6fK64apG0PSCURB_N59_s43",
+   "P": 9,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "43",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "651b2fa8e94f3b4818dbcb82439317b0157edea68221c9574a9b80fb669ad82d",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "dbd7f90b1d054afc1ad1c9a77437689bf06e716be249ab98fbd078bd18e9cf8a",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "ba87e5b71010d65c8103b2eeada22606372e63da67ab06d94c62f6486c3c027b",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "4345c135c9763fe4c4317bf6e06cadb802dadcf2081c0b234acc1063359e9743",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "efcb34ab9f56b4f3f0cd887150e926eb768b700f62eabf6b45982ceacdcc53aa",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s43+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "36f91e35434334dee5ed946e37e34c4375fe8f5b3984028587dc61f4896ece6f",
+     "exists": true
+    }
+   }
+  },
+  {
+   "arm": "CURT2",
+   "dataset": "flickr",
+   "seed": 44,
+   "t2_tag": "td1_flickr_V6fK64apG0PSCURT2_N59_s44",
+   "base_tag": "td1_flickr_V6fK64apG0PSCURB_N59_s44",
+   "P": 9,
+   "L": 59,
+   "ckpt_epochs": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59
+   ],
+   "base_run": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001",
+   "expect": {
+    "random_seed": "44",
+    "val_split_seed": "42",
+    "stop_after_epoch": "59",
+    "codon_input_mix": "top2_weighted"
+   },
+   "changed": {
+    "codon_input_mix": [
+     "top1",
+     "top2_weighted"
+    ]
+   },
+   "expected_new_keys": {},
+   "base_values": {
+    "codon_input_mix": "top1",
+    "routing_plan_detach_pool": "False"
+   },
+   "base_absent": [],
+   "files": {
+    "args.txt": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/args.txt",
+     "sha256": "000f6b3783101a9e0e46df56ae290c9a373ba8b24e545c3d7d52126ef5f22d9c",
+     "exists": true
+    },
+    "log.csv": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/log.csv",
+     "sha256": "d5788c2576bcadbe0fb87b454db036c6a4c64e95882c4e1d91c703b3e9355ac1",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth",
+     "sha256": "73e2ca5607449d9aaa220ba6f59d1d015014f36f9f46bdb0f4645a56e2defc35",
+     "exists": true
+    },
+    "epoch_ckpt/e009/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e009/model_state_dict.pth.runtime.json",
+     "sha256": "b9056c266b98251fcb8381e4be18ef8d085dcccda32d4a3e1d7fb0fcecfd1aa8",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth",
+     "sha256": "0f115e63c0cf172a82e03d2c9ec45ef480b648dc69136112a6ef8fc2f5c188be",
+     "exists": true
+    },
+    "epoch_ckpt/e059/model_state_dict.pth.runtime.json": {
+     "path": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCURB_N59_s44+bs+64+e+60+proj_lr+0.001/epoch_ckpt/e059/model_state_dict.pth.runtime.json",
+     "sha256": "0c09a264ac3ec0e5c1aaff52e127fd79832b3584bb49dfe5e127592de563652d",
+     "exists": true
+    }
+   }
+  }
+ ]
+}

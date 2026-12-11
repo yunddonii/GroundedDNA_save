@@ -1,0 +1,6 @@
+TMUX_RUN_START=2026-12-02 20:51:32  SESSION=cs_embed_20261202
+TMUX_RUN_CMD=timeout\ 1800\ /home/yschoi/.conda/envs/dna_hashing/bin/python\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCS/cs_embed.py\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCS/out/caption_emb_mpnet.npz 
+/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux/cs_embed_20261202.cmd: line 3: timeout 1800 /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCS/cs_embed.py /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCS/out/caption_emb_mpnet.npz: No such file or directory
+TMUX_RUN_RC=127
+TMUX_RUN_SECONDS=0
+TMUX_RUN_END=2026-12-02 20:51:32

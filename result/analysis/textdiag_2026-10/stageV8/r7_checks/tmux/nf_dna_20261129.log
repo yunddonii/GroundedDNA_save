@@ -1,0 +1,83 @@
+TMUX_RUN_START=2026-11-29 05:52:51  SESSION=nf_dna_20261129
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/run_nf_prod.sh 
+[nf-prod] 2026-11-29 05:52:51 KST core=75ef2bbb153459cace216dac542164898b1b5172b6f896fd15a2403e76f01762 size=8da75c64410b5ee2993fceb5ef9c167e120442f8550f1d515f7b5c3b939b4d2f env=-i HOME PATH=/usr/bin:/bin LANG=C.UTF-8 TZ=Asia/Seoul
+[nf-prod] stripped variables (names only): AI_AGENT APPLICATION_INSIGHTS_NO_STATSBEAT BROWSER _CE_CONDA _CE_M CLAUDE_AGENT_SDK_VERSION CLAUDECODE CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING CLAUDE_CODE_ENABLE_TASKS CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE_EXECPATH CLAUDE_CODE_MESSAGING_SOCKET CLAUDE_CODE_MESSAGING_TOKEN CLAUDE_CODE_SESSION_ID CLAUDE_EFFORT CLAUDE_PID CODEX_HOME _CONDA_EXE CONDA_EXE CONDA_PYTHON_EXE _CONDA_ROOT CONDA_SHLVL COPILOT_CLI_ENABLED_FEATURE_FLAGS COPILOT_OTEL_FILE_EXPORTER_PATH COREPACK_ENABLE_AUTO_PIN CUDA_HOME CUDA_INC_DIR DBUS_SESSION_BUS_ADDRESS ELECTRON_RUN_AS_NODE GIT_EDITOR HISTTIMEFORMAT LD_LIBRARY_PATH LESSCLOSE LESSOPEN LOGNAME LS_COLORS MCP_CONNECTION_NONBLOCKING MOTD_SHOWN MXC_BIN_DIR NoDefaultCurrentDirectoryInExePath OLDPWD PWD SHELL SHLVL SSH_CLIENT SSH_CONNECTION TERM TERM_PROGRAM TERM_PROGRAM_VERSION TMUX TMUX_PANE USER VIRTUAL_ENV VSCODE_AGENT_FOLDER VSCODE_CLI_REQUIRE_TOKEN VSCODE_CWD VSCODE_ESM_ENTRYPOINT VSCODE_HANDLES_SIGPIPE VSCODE_HANDLES_UNCAUGHT_ERRORS VSCODE_IPC_HOOK_CLI VSCODE_NLS_CONFIG VSCODE_RECONNECTION_GRACE_TIME XDG_DATA_DIRS XDG_RUNTIME_DIR XDG_SESSION_CLASS XDG_SESSION_ID XDG_SESSION_TYPE 
+[nf] start 2026-11-29 05:52:55 KST pins_pre=ok out=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna_nf/out_20261129 dry=0
+[nf] 05:52:55 control_ext_coco_cibhash_estar
+[nf] control_ext_coco_cibhash_estar rc=0
+[nf] 05:52:59 control_ext_coco_cibhash_final
+[nf] control_ext_coco_cibhash_final rc=0
+[nf] 05:53:03 control_score_coco
+[nf] control_score_coco rc=0
+[nf] control passed
+[nf] 05:54:41 ext_nus_cibhash_estar
+[nf] ext_nus_cibhash_estar rc=0
+[nf] 05:54:46 ext_nus_cibhash_final
+[nf] ext_nus_cibhash_final rc=0
+[nf] 05:54:49 ext_nus_cimon_estar
+[nf] ext_nus_cimon_estar rc=0
+[nf] 05:54:53 ext_nus_cimon_final
+[nf] ext_nus_cimon_final rc=0
+[nf] 05:54:59 ext_nus_mls3rduh_estar
+[nf] ext_nus_mls3rduh_estar rc=0
+[nf] 05:55:02 ext_nus_mls3rduh_final
+[nf] ext_nus_mls3rduh_final rc=0
+[nf] 05:55:06 ext_nus_greedyhash_estar
+[nf] ext_nus_greedyhash_estar rc=0
+[nf] 05:55:09 ext_nus_bihalf_estar
+[nf] ext_nus_bihalf_estar rc=0
+[nf] 05:55:12 ext_nus_oh_estar
+[nf] ext_nus_oh_estar rc=0
+[nf] 05:55:16 ext_nus_oh_final
+[nf] ext_nus_oh_final rc=0
+[nf] 05:55:19 ext_nus_sdc_paper_estar
+[nf] ext_nus_sdc_paper_estar rc=0
+[nf] 05:55:23 ext_nus_sdc_paper_final
+[nf] ext_nus_sdc_paper_final rc=0
+[nf] 05:55:26 ext_nus_hhch_estar
+[nf] ext_nus_hhch_estar rc=0
+[nf] 05:55:29 ext_nus_hhch_final
+[nf] ext_nus_hhch_final rc=0
+[nf] 05:55:33 ext_nus_crovca_estar
+[nf] ext_nus_crovca_estar rc=0
+[nf] 05:55:36 ext_flickr_cibhash_estar
+[nf] ext_flickr_cibhash_estar rc=0
+[nf] 05:55:39 ext_flickr_cibhash_final
+[nf] ext_flickr_cibhash_final rc=0
+[nf] 05:55:42 ext_flickr_cimon_estar
+[nf] ext_flickr_cimon_estar rc=0
+[nf] 05:55:46 ext_flickr_cimon_final
+[nf] ext_flickr_cimon_final rc=0
+[nf] 05:55:52 ext_flickr_mls3rduh_estar
+[nf] ext_flickr_mls3rduh_estar rc=0
+[nf] 05:55:57 ext_flickr_greedyhash_estar
+[nf] ext_flickr_greedyhash_estar rc=0
+[nf] 05:56:03 ext_flickr_bihalf_estar
+[nf] ext_flickr_bihalf_estar rc=0
+[nf] 05:56:08 ext_flickr_oh_estar
+[nf] ext_flickr_oh_estar rc=0
+[nf] 05:56:14 ext_flickr_oh_final
+[nf] ext_flickr_oh_final rc=0
+[nf] 05:56:20 ext_flickr_sdc_paper_estar
+[nf] ext_flickr_sdc_paper_estar rc=0
+[nf] 05:56:25 ext_flickr_sdc_paper_final
+[nf] ext_flickr_sdc_paper_final rc=0
+[nf] 05:56:29 ext_flickr_hhch_estar
+[nf] ext_flickr_hhch_estar rc=0
+[nf] 05:56:34 ext_flickr_hhch_final
+[nf] ext_flickr_hhch_final rc=0
+[nf] 05:56:39 ext_flickr_crovca_estar
+[nf] ext_flickr_crovca_estar rc=0
+[nf] 05:56:43 score_nus
+[nf] score_nus rc=0
+[nf] 06:05:35 score_flickr
+[nf] score_flickr rc=0
+[nf] 06:09:34 table
+[nf] table rc=0
+[nf] pins_post=ok
+[nf] size_check du_rc=0 bytes=137176689 cap=536870912 rc=0
+[nf] ok 2026-11-29 06:09:38 KST
+[nf] final rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=1007
+TMUX_RUN_END=2026-11-29 06:09:38

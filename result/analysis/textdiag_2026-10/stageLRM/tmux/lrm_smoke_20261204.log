@@ -1,0 +1,11 @@
+TMUX_RUN_START=2026-12-04 23:13:54  SESSION=lrm_smoke_20261204
+TMUX_RUN_CMD=timeout --kill-after=120 4800 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageLRM/run_lrm.sh smoke 0\ 1\ 2 
+[lrm] /home free 39333 MiB (floor 21500)
+[lrm] smoke start 2026-12-04 23:14:07 KST; pins cfdc801b2d052caf13dcca9b5b42e29756148b954796e943d9fd28151861f4ed; runner 8605498f3c355b94604a36ac5db502990cfa146ed56c7ab3a9a16a32ca3a21ad; GPUs 0 1 2
+[lrm] td1_flickr_V6fK64apG0PSBU0_smoke1_s42 rc=0 61 s 2026-12-04 23:15:08
+[lrm] td1_flickr_V6fK64apG0PSQU0_smoke1_s42 rc=0 65 s 2026-12-04 23:15:12
+[lrm] td1_flickr_V6fK64apG0PSCURBRPL_N9_s42 rc=0 296 s 2026-12-04 23:19:03
+[lrm] smoke ok 2026-12-04 23:19:22 KST -> /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageLRM/out/smoke/SMOKE_OK.json
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=328
+TMUX_RUN_END=2026-12-04 23:19:22

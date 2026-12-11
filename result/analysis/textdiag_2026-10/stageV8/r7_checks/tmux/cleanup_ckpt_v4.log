@@ -1,0 +1,24 @@
+TMUX_RUN_START=2026-11-24 21:25:27  SESSION=cleanup_ckpt_v4
+TMUX_RUN_CMD=nice -n 10 /home/yschoi/.conda/envs/dna_hashing/bin/python cleanup_20261124/cleanup_discarded_ckpts_v4.py run cleanup_20261124/plan_v3.json 164d7cad5e9220304b3918fdee9cce4a5e0eb00fba8d22617cec5d2de295824b 
+0/775 0s {'deleted': 0, 'slimmed': 0, 'skipped': 1, 'failed': 0}
+50/775 9s {'deleted': 0, 'slimmed': 0, 'skipped': 51, 'failed': 0}
+100/775 16s {'deleted': 0, 'slimmed': 0, 'skipped': 101, 'failed': 0}
+150/775 22s {'deleted': 0, 'slimmed': 0, 'skipped': 151, 'failed': 0}
+200/775 28s {'deleted': 0, 'slimmed': 0, 'skipped': 201, 'failed': 0}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10666.80it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+250/775 107s {'deleted': 32, 'slimmed': 14, 'skipped': 205, 'failed': 0}
+300/775 111s {'deleted': 82, 'slimmed': 14, 'skipped': 205, 'failed': 0}
+350/775 116s {'deleted': 132, 'slimmed': 14, 'skipped': 205, 'failed': 0}
+400/775 161s {'deleted': 182, 'slimmed': 14, 'skipped': 205, 'failed': 0}
+450/775 178s {'deleted': 232, 'slimmed': 14, 'skipped': 205, 'failed': 0}
+500/775 184s {'deleted': 282, 'slimmed': 14, 'skipped': 205, 'failed': 0}
+550/775 204s {'deleted': 332, 'slimmed': 14, 'skipped': 205, 'failed': 0}
+600/775 259s {'deleted': 380, 'slimmed': 16, 'skipped': 205, 'failed': 0}
+650/775 282s {'deleted': 426, 'slimmed': 16, 'skipped': 209, 'failed': 0}
+700/775 291s {'deleted': 476, 'slimmed': 16, 'skipped': 209, 'failed': 0}
+750/775 306s {'deleted': 524, 'slimmed': 16, 'skipped': 211, 'failed': 0}
+done {'deleted': 547, 'slimmed': 16, 'skipped': 212, 'failed': 0}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=313
+TMUX_RUN_END=2026-11-24 21:30:40

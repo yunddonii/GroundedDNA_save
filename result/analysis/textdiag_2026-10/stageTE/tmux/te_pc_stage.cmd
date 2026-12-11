@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -uo pipefail
+bash -c cd\ /tmp\ \&\&\ timeout\ --kill-after=30\ 1800\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/v22_check/run_sandboxed.sh\ env\ CUDA_VISIBLE_DEVICES=\ OMP_NUM_THREADS=8\ /home/yschoi/.conda/envs/dna_hashing/bin/python\ -I\ -B\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/precheck/precheck_te_stage.py\ /tmp/claude-1003/s/188552557628/scratchpad/te_pc_stage_001055\ \>\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/precheck/precheck_te_stage.out\ 2\>\&1\;\ rc=\$\?\;\ echo\ rc=\$rc\ \>\>\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/precheck/precheck_te_stage.out\;\ exit\ \$rc 

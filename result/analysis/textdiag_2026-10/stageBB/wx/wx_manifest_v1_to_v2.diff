@@ -1,0 +1,34 @@
+1c1,2
+< """WX manifest: the six entries of wx_diag.py with byte identities. CTRL_<ds> first (positive control), then VTB2_<ds>.
+---
+> """(v2, 2026-11-27, supervision 78e8d221 X2: + config.pt, the full cache read set, n_opt_rows)
+> WX manifest: the six entries of wx_diag.py with byte identities. CTRL_<ds> first (positive control), then VTB2_<ds>.
+60c61,62
+<          "checkpoint_sha256": cs, "runtime": ck + ".runtime.json", "args": os.path.join(d, "args.txt"), "cache": cache,
+---
+>          "checkpoint_sha256": cs, "runtime": ck + ".runtime.json", "args": os.path.join(d, "args.txt"),
+>          "config": os.path.join(d, "config.pt"), "cache": cache,
+65c67
+<     for k in ("runtime", "args", "whiten_npz", "text_part", "text_prefix_l10", "text_prefix_mask", "text_prefix_eos", "opt_rows"):
+---
+>     for k in ("runtime", "args", "config", "whiten_npz", "text_part", "text_prefix_l10", "text_prefix_mask", "text_prefix_eos", "opt_rows"):
+66a69,77
+>     # (v2, supervision 78e8d221 X2) the whole read set of Part A / Part B: every regular file of the cache the model and the training
+>     # dataset read (incl. the paired visual prefixes / globals the gradient forward consumes) + the caption cache path from args
+>     files = sorted(os.path.join(cache, f) for f in os.listdir(cache) if os.path.isfile(os.path.join(cache, f)))
+>     q = args_val(d, "qwen_text_cache_path")
+>     if os.path.isfile(q):
+>         files.append(q)
+>     e["read_set"] = {f: _memo_sha(f) for f in files}
+>     import numpy as np
+>     e["n_opt_rows"] = int(len(np.load(e["opt_rows"])))
+67a79,87
+> 
+> 
+> _MEMO = {}
+> 
+> 
+> def _memo_sha(p):
+>     if p not in _MEMO:
+>         _MEMO[p] = sha(p)
+>     return _MEMO[p]

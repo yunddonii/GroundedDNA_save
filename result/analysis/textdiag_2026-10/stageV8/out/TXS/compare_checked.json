@@ -1,0 +1,10 @@
+{
+ "arm": "TXS",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "3860bd024dbb74c2cf5eae150785af2eaea31ba08f95d5b970ca64566b02589d",
+  "compare.json": "c2c31335d951ac6147cc1b18d50596613e913ed8972f25c623f8da738f3fb74c"
+ },
+ "screen_state": "FAIL"
+}

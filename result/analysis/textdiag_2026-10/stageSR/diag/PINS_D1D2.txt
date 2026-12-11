@@ -1,0 +1,7 @@
+8162a9c5be3632072e5bbd53248c1b11864c1ccb453c8dd32db13325e87afb5f  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag/diag_d1d2.py
+103fdc29f1fb869ddc142ccccd8a3783c3f628c3d717deba92eba55f68ffea7a  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag/run_d1d2.sh
+5d8900696c5f7ca9197ff62aad79472113e3ee087f745bf089eaefae7f7e288f  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag/tests/conftest.py
+60ad4882b42d4a404f73dd70904969a47188d17afbaad103867a50f4d963d770  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag/tests/test_d1d2.py
+777ef504abfeba349930485bb32ecd5b6529129a3e010f7852e1437cb049b732  /home/yschoi/GroundedDNA/dataset/MSCOCO/annotations/instances_train2014.json
+e1b4d1bc54906827b1a029981b1c77f2088bd4462569b7615db7929070c3ab47  /home/yschoi/GroundedDNA/dataset/MSCOCO/annotations/instances_val2014.json
+a0359c39cb36bdc8e8e84856b7e550c4ed0d799c77cb0948cfde9dcbf23f1b12  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/diag/../SCORE_PINS_attempt2_20261125.txt

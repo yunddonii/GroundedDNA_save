@@ -1,0 +1,31 @@
+TMUX_RUN_START=2026-11-30 02:56:24  SESSION=t2score_mutants_run1_20261130
+TMUX_RUN_CMD=timeout --kill-after=60 5400 /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/run_t2score_mutants.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/t2score_mut1 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/score/mutants_t2score_run1.json 
+check: stored_code_gate not a stored kind          rc=1 detected=True :: 1 failed, 26 passed in 15.92s
+check: mix rule off                                rc=1 detected=True :: 1 failed, 28 passed in 15.74s
+check: stored arrays gate always true              rc=1 detected=True :: 1 failed, 25 passed in 15.96s
+check: stored legacy gate always true              rc=1 detected=True :: 1 failed, 25 passed in 15.93s
+check: report compare becomes a gate               rc=1 detected=True :: 1 failed, 27 passed in 15.66s
+check: report code change not refused              rc=1 detected=True :: 1 failed, 30 passed in 15.84s
+check: unknown kind accepted                       rc=1 detected=True :: 1 failed, 31 passed in 16.29s
+check: static stored pins off                      rc=1 detected=True :: 1 failed, 32 passed in 15.72s
+manifest: mix expectation off                      rc=1 detected=True :: 1 failed, 34 passed in 15.64s
+manifest: TCX code sha off                         rc=1 detected=True :: 1 failed, 35 passed in 16.14s
+manifest: G-reuse sha off                          rc=1 detected=True :: 1 failed, 36 passed in 15.93s
+manifest: CPDB not gated                           rc=1 detected=True :: 1 failed, 33 passed in 16.11s
+manifest: report compare at every endpoint         rc=1 detected=True :: 1 failed, 33 passed in 16.32s
+near: exact-count gate off                         rc=1 detected=True :: 1 failed, 12 passed in 5.93s
+near: input identity gate off                      rc=1 detected=True :: 1 failed, 13 passed in 8.96s
+near: Hamming <= 1 replaced by <= 2                rc=0 detected=False :: 41 passed in 16.92s
+table: near pass not required                      rc=1 detected=True :: 1 failed, 14 passed in 15.96s
+table: near score identity off                     rc=1 detected=True :: 1 failed, 14 passed in 16.19s
+verdict: B2n off                                   rc=1 detected=True :: 1 failed, 17 passed in 16.08s
+verdict: C1n off                                   rc=1 detected=True :: 1 failed, 19 passed in 16.36s
+verdict: B1n threshold 1                           rc=1 detected=True :: 1 failed, 22 passed in 15.66s
+verdict: nap ignores C2-C4                         rc=0 detected=False :: 41 passed in 15.75s
+verdict: require_near not enforced                 rc=0 detected=False :: 41 passed in 15.92s
+runner: verdicts without --require_near            rc=1 detected=True :: 1 failed, 38 passed in 16.14s
+runner: CPDB compat without --expect               rc=1 detected=True :: 1 failed, 38 passed in 15.33s
+DETECTED 22/25
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=410
+TMUX_RUN_END=2026-11-30 03:03:14

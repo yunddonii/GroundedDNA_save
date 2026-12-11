@@ -1,0 +1,82 @@
+--- src_20261203_pristine/train_siglip2.py	2026-11-29 13:30:33.763267507 +0900
++++ src_20261203/train_siglip2.py	2026-12-03 02:46:01.204613670 +0900
+@@ -1006,10 +1006,20 @@
+     deployment anchors must live in the CLIP space), --axis_center none and no null centroid / global-caption
+     route; the grounding loss needs --routing_space adapted (under clip_dense the plan has no trainable input).
+     (2026-10-28, addendum PDT) also checks --routing_plan_detach_pool: Sinkhorn router, --lambda_wasserstein > 0,
+-    --routing_space adapted, and none of the pooling variants the detach does not cover."""
++    --routing_space adapted, and none of the pooling variants the detach does not cover.
++    (2026-12-03, arm TSOT) --routing_sparse_ot_teacher_only: needs --routing_sparse_ot_gamma_per_eps and an active
++    --routing_adaptive_topp (refused with --no_routing_adaptive_topp = SOT everywhere), caption routing in training
++    (train_routing_mode text, text supervision), no --anchor_mix / scheduled sampling / --bidirectional_prune_only,
++    --plan_distill_target postmask (Amendment 1); every other SOT refusal still applies."""
+     space = str(getattr(args, "routing_space", "adapted") or "adapted")
+     lam = float(getattr(args, "lambda_ground_distill", 0.0) or 0.0)
+     _sot = getattr(args, "routing_sparse_ot_gamma_per_eps", None)
++    # (2026-12-03, arm TSOT) --routing_sparse_ot_teacher_only: gamma reaches the caption-routed call only and replaces the
++    # top-p mask there; caption-free calls keep the entropic plan + the confidence-adaptive top-p mask, so the mask must
++    # stay ON (refused with --no_routing_adaptive_topp, which is the SOT-everywhere setting) and captions must route.
++    _tsot = bool(getattr(args, "routing_sparse_ot_teacher_only", False))
++    if _tsot and _sot is None:
++        raise ValueError("--routing_sparse_ot_teacher_only requires --routing_sparse_ot_gamma_per_eps")
+     if _sot is not None:
+         # (2026-10-29, addendum SOT) the sparse plan replaces the routing mask; the solver covers relaxed slot marginals
+         # and gamma >= 0.5 (checked to machine precision for gamma >= 10; here gamma at the smallest epsilon >= 1).
+@@ -1018,7 +1028,26 @@
+             sot.append("--routing_sparse_ot_gamma_per_eps must be > 0")
+         if str(getattr(args, "router_type", "sinkhorn")) != "sinkhorn":
+             sot.append("--routing_sparse_ot_gamma_per_eps needs --router_type sinkhorn")
+-        if bool(getattr(args, "routing_adaptive_topp", False)) and not bool(getattr(args, "no_routing_adaptive_topp", False)):
++        if _tsot:
++            if bool(getattr(args, "no_routing_adaptive_topp", False)):
++                sot.append("--routing_sparse_ot_teacher_only with --no_routing_adaptive_topp is the SOT-everywhere setting "
++                           "(caption-free calls would lose the top-p mask): drop one of the two")
++            elif not bool(getattr(args, "routing_adaptive_topp", False)):
++                sot.append("--routing_sparse_ot_teacher_only keeps the top-p mask on caption-free calls: add --routing_adaptive_topp")
++            for bad, name in (
++                    (str(getattr(args, "train_routing_mode", "text")) != "text", "--train_routing_mode other than text"),
++                    (bool(getattr(args, "disable_text_supervision", False)), "--disable_text_supervision"),
++                    (bool(getattr(args, "anchor_mix", False)), "--anchor_mix"),
++                    (float(getattr(args, "anchor_ss_p_start", 0.0) or 0.0) > 0.0
++                     or float(getattr(args, "anchor_ss_p_end", 0.0) or 0.0) > 0.0,
++                     "--anchor_ss_p_start/--anchor_ss_p_end > 0 (rows of one caption-routed call would be routed by other anchors)"),
++                    (bool(getattr(args, "bidirectional_prune_only", False)), "--bidirectional_prune_only")):
++                if bad:
++                    sot.append(f"--routing_sparse_ot_teacher_only does not combine with {name}")
++            # (Amendment 1, item 2) the distillation target is the plan the teacher pools with: the sparse plan
++            if str(getattr(args, "plan_distill_target", "premask") or "premask") != "postmask":
++                sot.append("--routing_sparse_ot_teacher_only needs --plan_distill_target postmask (the sparse teacher plan is the target)")
++        elif bool(getattr(args, "routing_adaptive_topp", False)) and not bool(getattr(args, "no_routing_adaptive_topp", False)):
+             sot.append("--routing_sparse_ot_gamma_per_eps replaces the top-p mask: add --no_routing_adaptive_topp")
+         for flag in ("routing_topk", "routing_topp"):
+             if getattr(args, flag, None) is not None:
+@@ -1457,7 +1486,9 @@
+         routing_text_evidence_penalty > 0, routing_token_ot_evidence, routing_specificity_marginal,
+         lambda_path_consistency > 0;
+       * two-stage (freeze_epoch >= 1) with --text_code_kl_path notext or --cibhash_path != text
+-        (after the freeze every training forward is already caption-free).
++        (after the freeze every training forward is already caption-free);
++      * (2026-12-03, arm RO) --free_router_readout per_slot_lowrank without --free_router anchors or with
++        --free_router_readout_rank < 1; a non-default rank with the shared readout (inert). rank <= D: model build.
+     """
+     mode = str(getattr(args, "free_router", "none") or "none")
+     lam = float(getattr(args, "lambda_plan_distill", 0.0) or 0.0)
+@@ -1487,6 +1518,18 @@
+             problems.append("--plan_distill_select kl_lowest requires --free_router anchors and --lambda_plan_distill > 0 (inert otherwise)")
+         if keep == 1.0:
+             problems.append("--plan_distill_select kl_lowest with --plan_distill_keep 1.0 keeps every patch (inert)")
++    # (2026-12-03, arm RO) per-slot low-rank student readout
++    ro = str(getattr(args, "free_router_readout", "shared") or "shared")
++    rk = getattr(args, "free_router_readout_rank", 192)
++    if ro not in ("shared", "per_slot_lowrank"):
++        problems.append(f"--free_router_readout must be shared|per_slot_lowrank (got {ro!r})")
++    elif ro == "per_slot_lowrank":
++        if mode != "anchors":
++            problems.append("--free_router_readout per_slot_lowrank requires --free_router anchors (inert otherwise)")
++        if rk is None or int(rk) < 1:
++            problems.append(f"--free_router_readout_rank must be >= 1 (got {rk})")
++    elif rk is not None and int(rk) != 192:
++        problems.append("--free_router_readout_rank is used only with --free_router_readout per_slot_lowrank (inert otherwise)")
+     lad = float(getattr(args, "lambda_anchor_distill", 0.0) or 0.0)
+     if lad < 0.0:
+         problems.append(f"--lambda_anchor_distill must be >= 0 (got {lad})")

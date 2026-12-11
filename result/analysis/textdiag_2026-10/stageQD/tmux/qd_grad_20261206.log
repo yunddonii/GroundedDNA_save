@@ -1,0 +1,21 @@
+TMUX_RUN_START=2026-12-06 01:59:06  SESSION=qd_grad_20261206
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageQD/run_qd.sh 
+start 2026-12-06 01:59:06
+harness rc=0
+2026-12-06 01:59:17
+fidelity rc=0
+2026-12-06 01:59:28
+qd nus e004 rc=0
+qd coco e004 rc=0
+qd flickr e004 rc=0
+qd coco e044 rc=0
+qd nus e009 rc=0
+qd flickr e009 rc=0
+qd coco e059 rc=0
+qd nus e059 rc=0
+qd flickr e059 rc=0
+qd outputs 9 of 9; fail=0
+end 2026-12-06 02:02:12
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=186
+TMUX_RUN_END=2026-12-06 02:02:12

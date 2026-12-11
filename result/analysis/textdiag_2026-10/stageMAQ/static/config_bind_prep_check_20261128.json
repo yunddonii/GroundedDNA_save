@@ -1,0 +1,23 @@
+{
+ "coco": {
+  "selected": "/home/yschoi/GroundedDNA/result/261124+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15CPD_N44_s42+bs+64+e+60+proj_lr+0.001/config.pt",
+  "sha256": "d332fae706c896af9770362c0b821dff09dbf855aa2144cd5e2d0f4db01b380b",
+  "helper": "/home/yschoi/gdna_textdiag/dna_utils/args_txt_sign.py",
+  "helper_sha256": "e890542004efbd9f048e3a475e1aeabb1e94c78903324e475becf279837d8544",
+  "endpoint_config_present": false
+ },
+ "nus": {
+  "selected": "/home/yschoi/GroundedDNA/result/261124+nuswide_setting1_td1_nus_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/config.pt",
+  "sha256": "0d6a1e36c4fe9b676598cce82785af38a11c66199569d1984316ef51463fceee",
+  "helper": "/home/yschoi/gdna_textdiag/dna_utils/args_txt_sign.py",
+  "helper_sha256": "e890542004efbd9f048e3a475e1aeabb1e94c78903324e475becf279837d8544",
+  "endpoint_config_present": false
+ },
+ "flickr": {
+  "selected": "/home/yschoi/GroundedDNA/result/261124+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPD_N9_s42+bs+64+e+60+proj_lr+0.001/config.pt",
+  "sha256": "d1947c25e24a872d964135045e3134ce222eb0de8276b9d7aba7929775c3f3ec",
+  "helper": "/home/yschoi/gdna_textdiag/dna_utils/args_txt_sign.py",
+  "helper_sha256": "e890542004efbd9f048e3a475e1aeabb1e94c78903324e475becf279837d8544",
+  "endpoint_config_present": false
+ }
+}

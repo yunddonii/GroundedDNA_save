@@ -1,0 +1,36 @@
+{
+ "arm": "FZ",
+ "checks": {
+  "td1_flickr_V6fK64apG0PSFZSMK_s42 rc 0": true,
+  "smoke: target run dir exists exactly once (1 found)": true,
+  "smoke: CPD reference run dir td1_flickr_V6fK64apG0PSCPDSMK_s42 exists exactly once (1 found)": true,
+  "smoke: args / epoch / log / checkpoint checks ran (both run dirs unique)": true,
+  "args = CPD smoke + pfx cache paths + arm flags + new parser keys at defaults": true,
+  "2 finite epochs": true,
+  "[clip-suffix] active line in the training log": true,
+  "[clip-suffix] init from the verified snapshot line in the training log": true,
+  "FZ: no suffix optimizer group (frozen copy)": true,
+  "final checkpoint: pretrained reference = verified prefix snapshot 57c216476eef (identity f00adab251f7)": true,
+  "final checkpoint: 32 clip_vision_suffix tensors with the pretrained shapes": true,
+  "final checkpoint: no backbone.* tensor (slim / compact format)": true,
+  "final checkpoint: FZ copy equals the pretrained blocks": true,
+  "flickr25k_base mideval: output parsed": true,
+  "flickr25k_base mideval: suffix path used ([clip-suffix] active in the scorer log)": true,
+  "flickr25k_base decoding: output parsed": true,
+  "flickr25k_base decoding: suffix path used ([clip-suffix] active in the scorer log)": true,
+  "flickr25k_base near: output parsed": true,
+  "flickr25k_base near: suffix path used ([clip-suffix] active in the scorer log)": true,
+  "flickr25k_base collision: output parsed": true,
+  "flickr25k_base collision: suffix path used ([clip-suffix] active in the scorer log)": true,
+  "flickr25k_base usage: output parsed": true,
+  "flickr25k_base usage: suffix path used ([clip-suffix] active in the scorer log)": true,
+  "smoke cell wall time recorded (10 s .. 3,600 s)": true
+ },
+ "smoke_wall_s": 61,
+ "guards_s": {
+  "coco_T10W15": 8400,
+  "nus_base": 3600,
+  "flickr25k_base": 3600
+ },
+ "final_checkpoint_bytes": 114870760
+}

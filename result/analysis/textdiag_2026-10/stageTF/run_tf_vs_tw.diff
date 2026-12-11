@@ -1,0 +1,154 @@
+2,9c2,12
+< # TW runner (2026-12-10; PREREGISTRATION_TW.md). Derived from stageTR/run_tr.sh (same cell / queue / gpu / df helpers).
+< #   run_tw.sh smoke "Ga"                     the BU0TW Flickr s42 stop-1 smoke on Ga (1200 s), then check_tw.py smoke -> out/smoke/SMOKE_OK.json.
+< #                                             (No replay gate: the tree is the TR tree; PINS_TW re-pins every PINS_TR path.)
+< #   run_tw.sh cells "G0 G1 G2 G3 G4 G5"      arm BU0TW; needs out/smoke/SMOKE_OK.json (pass, same PIN sha). G0-G2 run COCO
+< #                                             s42 / s43 / s44 (7200 s each); G3-G5 run NUS then Flickr for s42 / s43 / s44 (7200 / 3600 s;
+< #                                             kill-after 60); a queue stops at its own first failure. Then (only if 9/9 rc 0)
+< #                                             check_tw.py cells -> size caps -> PIN verify -> CELLS_OK.json -> table_tw.py once.
+< # Preflight before any dispatch: output dir absent; PINS_TW.txt verified; gen_tw.py --check; no run dir for any tag (main and worktree
+---
+> # TF runner (2026-12-11; PREREGISTRATION_TF.md section 5). Derived from the stage-TW runner (diff kept in run_tf_vs_tw.diff; same cell /
+> # queue / gpu / df helpers).
+> #   run_tf.sh smoke "Ga Gb"                  the BU0TFS and BU0TFD Flickr s42 stop-1 smokes, one per GPU in parallel (1200 s each), then
+> #                                             check_tf.py smoke -> out/smoke/SMOKE_OK.json. (No replay gate: the tree is the TR tree;
+> #                                             PINS_TF re-pins every stage-TW pinned path.)
+> #   run_tf.sh cells "G0 G1 G2 G3 G4 G5"      arms BU0TFS (G0-G2 = seeds 42 / 43 / 44) and BU0TFD (G3-G5 = seeds 42 / 43 / 44); each GPU
+> #                                             runs its (arm, seed) COCO (7200 s) -> NUS (7200 s) -> Flickr (3600 s); kill-after 60; a
+> #                                             queue stops at its own first failure. Needs out/smoke/SMOKE_OK.json (pass, same PIN sha).
+> #                                             Then (only if 18/18 rc 0) check_tf.py cells -> size caps -> PIN verify -> CELLS_OK.json ->
+> #                                             table_tf.py once.
+> # Preflight before any dispatch: output dir absent; PINS_TF.txt verified; gen_tf.py --check; no run dir for any tag (main and worktree
+14c17
+< L=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW
+---
+> L=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF
+19c22
+< PINS=$L/PINS_TW.txt
+---
+> PINS=$L/PINS_TF.txt
+22c25
+< pins() { ( cd / && timeout --kill-after=30 1800 sha256sum --check --strict --quiet $PINS ) || { echo "[tw] pins broken (or the check timed out)"; return 1; }; }
+---
+> pins() { ( cd / && timeout --kill-after=30 1800 sha256sum --check --strict --quiet $PINS ) || { echo "[tf] pins broken (or the check timed out)"; return 1; }; }
+24c27
+<   [ "$dfrc" -eq 0 ] || { echo "[tw] df failed (rc $dfrc)"; return 1; }
+---
+>   [ "$dfrc" -eq 0 ] || { echo "[tf] df failed (rc $dfrc)"; return 1; }
+26,35c29,38
+<   [[ "$fm" =~ ^[0-9]+$ ]] || { echo "[tw] df value '$fm' not numeric"; return 1; }
+<   [ $((fm / 1024)) -ge $1 ] || { echo "[tw] /home free $((fm / 1024)) MiB < $1"; return 1; }; echo "[tw] /home free $((fm / 1024)) MiB (floor $1)"; }
+< gpuvalid() { local VALID g; declare -A SEEN; VALID=$(timeout 60 nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "[tw] GPU index query failed"; return 7; }
+<   for g in "$@"; do [[ "$g" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$g" || { echo "[tw] not a GPU index: $g"; return 2; }
+<     [ -z "${SEEN[$g]:-}" ] || { echo "[tw] GPU $g given twice"; return 2; }; SEEN[$g]=1; done; return 0; }
+< gpufree() { local g u apps; apps=$(timeout 60 nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || { echo "[tw] GPU query failed"; return 1; }
+<   for g in "$@"; do u=$(timeout 60 nvidia-smi --query-gpu=uuid --format=csv,noheader -i "$g") && [ -n "$u" ] || { echo "[tw] GPU $g query failed"; return 1; }
+<     echo "$apps" | grep -q "$u" && { echo "[tw] GPU $g busy"; return 1; }; done; return 0; }
+< nodir() { local t; for t in "$@"; do [ "$(ls -d $R/*_${t}+bs+* $WR/*_${t}+bs+* 2>/dev/null | wc -l)" -eq 0 ] || { echo "[tw] a run dir for $t exists"; return 1; }; done; }
+< onedir() { local m; mapfile -t m < <(ls -d $R/*_$1$SUF 2>/dev/null); [ ${#m[@]} -eq 1 ] || { echo "[tw] run dir for $1: ${#m[@]}" >&2; return 1; }; echo "${m[0]}"; }
+---
+>   [[ "$fm" =~ ^[0-9]+$ ]] || { echo "[tf] df value '$fm' not numeric"; return 1; }
+>   [ $((fm / 1024)) -ge $1 ] || { echo "[tf] /home free $((fm / 1024)) MiB < $1"; return 1; }; echo "[tf] /home free $((fm / 1024)) MiB (floor $1)"; }
+> gpuvalid() { local VALID g; declare -A SEEN; VALID=$(timeout 60 nvidia-smi --query-gpu=index --format=csv,noheader) || { echo "[tf] GPU index query failed"; return 7; }
+>   for g in "$@"; do [[ "$g" =~ ^[0-9]+$ ]] && echo "$VALID" | tr -d ' ' | grep -qx "$g" || { echo "[tf] not a GPU index: $g"; return 2; }
+>     [ -z "${SEEN[$g]:-}" ] || { echo "[tf] GPU $g given twice"; return 2; }; SEEN[$g]=1; done; return 0; }
+> gpufree() { local g u apps; apps=$(timeout 60 nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || { echo "[tf] GPU query failed"; return 1; }
+>   for g in "$@"; do u=$(timeout 60 nvidia-smi --query-gpu=uuid --format=csv,noheader -i "$g") && [ -n "$u" ] || { echo "[tf] GPU $g query failed"; return 1; }
+>     echo "$apps" | grep -q "$u" && { echo "[tf] GPU $g busy"; return 1; }; done; return 0; }
+> nodir() { local t; for t in "$@"; do [ "$(ls -d $R/*_${t}+bs+* $WR/*_${t}+bs+* 2>/dev/null | wc -l)" -eq 0 ] || { echo "[tf] a run dir for $t exists"; return 1; }; done; }
+> onedir() { local m; mapfile -t m < <(ls -d $R/*_$1$SUF 2>/dev/null); [ ${#m[@]} -eq 1 ] || { echo "[tf] run dir for $1: ${#m[@]}" >&2; return 1; }; echo "${m[0]}"; }
+37,38c40,41
+<   [ $rc -eq 0 ] && [[ "$b" =~ ^[0-9]+$ ]] || { echo "[tw] size of $p not measurable (du rc $rc, '$b')"; return 1; }
+<   echo "$b	$p" >> $OUT/sizes.tsv; [ "$b" -le "$cap" ] || { echo "[tw] $p over the cap (kept)"; return 1; }; }
+---
+>   [ $rc -eq 0 ] && [[ "$b" =~ ^[0-9]+$ ]] || { echo "[tf] size of $p not measurable (du rc $rc, '$b')"; return 1; }
+>   echo "$b	$p" >> $OUT/sizes.tsv; [ "$b" -le "$cap" ] || { echo "[tf] $p over the cap (kept)"; return 1; }; }
+46c49
+<   echo "[tw] $t rc=$rc $((s1 - s0)) s $(date '+%F %T')"; return "$rc"; }
+---
+>   echo "[tf] $t rc=$rc $((s1 - s0)) s $(date '+%F %T')"; return "$rc"; }
+50c53
+< uuids() { local i; U=(); for i in "${!G[@]}"; do U[$i]=$(timeout 60 nvidia-smi --query-gpu=uuid --format=csv,noheader -i "${G[$i]}") && [ -n "${U[$i]}" ] || { echo "[tw] GPU ${G[$i]} uuid query failed"; return 1; }
+---
+> uuids() { local i; U=(); for i in "${!G[@]}"; do U[$i]=$(timeout 60 nvidia-smi --query-gpu=uuid --format=csv,noheader -i "${G[$i]}") && [ -n "${U[$i]}" ] || { echo "[tf] GPU ${G[$i]} uuid query failed"; return 1; }
+55,56c58,59
+<   smoke) [ $# -eq 2 ] || { echo "usage: run_tw.sh smoke \"Ga\" | cells \"G0 .. G5\""; exit 2; }; ARG=$2 ;;
+<   cells) [ $# -eq 2 ] || { echo "usage: run_tw.sh smoke \"Ga\" | cells \"G0 .. G5\""; exit 2; }; ARG=$2 ;;
+---
+>   smoke) [ $# -eq 2 ] || { echo "usage: run_tf.sh smoke \"Ga Gb\" | cells \"G0 .. G5\""; exit 2; }; ARG=$2 ;;
+>   cells) [ $# -eq 2 ] || { echo "usage: run_tf.sh smoke \"Ga Gb\" | cells \"G0 .. G5\""; exit 2; }; ARG=$2 ;;
+61,65c64,68
+<   smoke) [ ${#G[@]} -eq 1 ] || { echo "give exactly 1 GPU"; exit 2; }; OUT=$L/out/smoke
+<          TAGS=(${FF}BU0TW_smoke1_s42); TMO=(1200); FLOOR=21500 ;;
+<   cells) [ ${#G[@]} -eq 6 ] || { echo "give exactly 6 GPUs"; exit 2; }; OUT=$L/out/cells; ARM=BU0TW
+<          TAGS=(); for s in 42 43 44; do TAGS+=(${FC}${ARM}_N59_s$s); done; for s in 42 43 44; do TAGS+=(${FN}${ARM}_N59_s$s ${FF}${ARM}_N59_s$s); done
+<          FLOOR=27600 ;;
+---
+>   smoke) [ ${#G[@]} -eq 2 ] || { echo "give exactly 2 GPUs"; exit 2; }; OUT=$L/out/smoke
+>          TAGS=(${FF}BU0TFS_smoke1_s42 ${FF}BU0TFD_smoke1_s42); TMO=(1200 1200); FLOOR=21500 ;;
+>   cells) [ ${#G[@]} -eq 6 ] || { echo "give exactly 6 GPUs"; exit 2; }; OUT=$L/out/cells
+>          TAGS=(); for arm in BU0TFS BU0TFD; do for s in 42 43 44; do TAGS+=(${FC}${arm}_N59_s$s ${FN}${arm}_N59_s$s ${FF}${arm}_N59_s$s); done; done
+>          FLOOR=37500 ;;
+67c70
+< [ ! -e $OUT ] || { echo "[tw] $OUT exists; runs once"; exit 4; }
+---
+> [ ! -e $OUT ] || { echo "[tf] $OUT exists; runs once"; exit 4; }
+72c75
+<     || { echo "[tw] no passing SMOKE_OK.json for this PIN file"; exit 8; }
+---
+>     || { echo "[tf] no passing SMOKE_OK.json for this PIN file"; exit 8; }
+74c77
+< ( cd $L && timeout --kill-after=30 600 $PY -B -I gen_tw.py --check > /dev/null ) || { echo "[tw] construction check failed"; exit 5; }
+---
+> ( cd $L && timeout --kill-after=30 600 $PY -B -I gen_tf.py --check > /dev/null ) || { echo "[tf] construction check failed"; exit 5; }
+83c86
+< echo "[tw] $MODE start $(date '+%F %T %Z'); pins $PIN_SHA; runner $(sha256sum $0 | cut -c1-64); GPUs ${G[*]}"
+---
+> echo "[tf] $MODE start $(date '+%F %T %Z'); pins $PIN_SHA; runner $(sha256sum $0 | cut -c1-64); GPUs ${G[*]}"
+86c89
+<   ( queue ${G[0]} ${U[0]} "${TAGS[0]}:${TMO[0]}" ) & pids+=($!)
+---
+>   for i in 0 1; do ( queue ${G[$i]} ${U[$i]} "${TAGS[$i]}:${TMO[$i]}" ) & pids+=($!); done
+88,89c91
+<   for i in 0 1 2; do ( queue ${G[$i]} ${U[$i]} "${TAGS[$i]}:7200" ) & pids+=($!); done
+<   for i in 0 1 2; do ( queue ${G[$((3 + i))]} ${U[$((3 + i))]} "${TAGS[$((3 + 2 * i))]}:7200" "${TAGS[$((4 + 2 * i))]}:3600" ) & pids+=($!); done
+---
+>   for i in 0 1 2 3 4 5; do ( queue ${G[$i]} ${U[$i]} "${TAGS[$((3 * i))]}:7200" "${TAGS[$((3 * i + 1))]}:7200" "${TAGS[$((3 * i + 2))]}:3600" ) & pids+=($!); done
+94c96
+<   echo "[tw] at least one cell failed (rc 0: $n0 of $n): $(tr '\n' ' ' < $OUT/cells.txt); not started: $(tr '\n' ' ' < $OUT/not_started.txt); nothing checked"; exit 10; }
+---
+>   echo "[tf] at least one cell failed (rc 0: $n0 of $n): $(tr '\n' ' ' < $OUT/cells.txt); not started: $(tr '\n' ' ' < $OUT/not_started.txt); nothing checked"; exit 10; }
+96,97c98,99
+< timeout --kill-after=30 3600 $PY -B -I $L/check_tw.py $MODE --logdir $OUT --out $OUT/${MODE}_check.json > $OUT/${MODE}_check.log 2>&1 \
+<   || { echo "[tw] check_tw $MODE FAILED: see $OUT/${MODE}_check.json"; exit 14; }
+---
+> timeout --kill-after=30 3600 $PY -B -I $L/check_tf.py $MODE --logdir $OUT --out $OUT/${MODE}_check.json > $OUT/${MODE}_check.log 2>&1 \
+>   || { echo "[tf] check_tf $MODE FAILED: see $OUT/${MODE}_check.json"; exit 14; }
+99c101
+< [ "$(sha256sum $PINS | cut -c1-64)" = "$PIN_SHA" ] && cmp -s $PINS $OUT/PINS_at_start.txt || { echo "[tw] the PIN file changed during the run"; exit 12; }
+---
+> [ "$(sha256sum $PINS | cut -c1-64)" = "$PIN_SHA" ] && cmp -s $PINS $OUT/PINS_at_start.txt || { echo "[tf] the PIN file changed during the run"; exit 12; }
+102c104
+< timeout --kill-after=30 300 $PY -I - "$OUT" "$MODE" "$PIN_SHA" "$0" "$REC" "BU0TW" > $OUT/record.log 2>&1 <<'PYEOF' || { echo "[tw] record not written"; exit 18; }
+---
+> timeout --kill-after=30 300 $PY -I - "$OUT" "$MODE" "$PIN_SHA" "$0" "$REC" "BU0TFS,BU0TFD" > $OUT/record.log 2>&1 <<'PYEOF' || { echo "[tf] record not written"; exit 18; }
+108c110
+< r = {"tw": mode, "arm": arm, "pass": chk.get("pass") is True and all(t["rc"] == "0" for t in tim), "pins_sha256": pin,
+---
+> r = {"tf": mode, "arms": arm.split(","), "pass": chk.get("pass") is True and all(t["rc"] == "0" for t in tim), "pins_sha256": pin,
+114c116
+< print(json.dumps({k: r[k] for k in ("tw", "arm", "pass", "pins_sha256")}))
+---
+> print(json.dumps({k: r[k] for k in ("tf", "arms", "pass", "pins_sha256")}))
+116c118
+< echo "[tw] $MODE ok $(date '+%F %T %Z') -> $REC"
+---
+> echo "[tf] $MODE ok $(date '+%F %T %Z') -> $REC"
+118,120c120,122
+<   timeout --kill-after=30 1800 $PY -B -I $L/table_tw.py --cells_check $OUT/cells_check.json --out_dir $L/out/table > $OUT/table.log 2>&1 \
+<     || { echo "[tw] table_tw failed (see $OUT/table.log)"; exit 19; }
+<   echo "[tw] table written $(date '+%F %T %Z'): $L/out/table/TABLE_TW.md"
+---
+>   timeout --kill-after=30 1800 $PY -B -I $L/table_tf.py --cells_check $OUT/cells_check.json --out_dir $L/out/table > $OUT/table.log 2>&1 \
+>     || { echo "[tf] table_tf failed (see $OUT/table.log)"; exit 19; }
+>   echo "[tf] table written $(date '+%F %T %Z'): $L/out/table/TABLE_TF.md"

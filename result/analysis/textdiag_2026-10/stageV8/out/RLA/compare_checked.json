@@ -1,0 +1,10 @@
+{
+ "arm": "RLA",
+ "amendment": 1,
+ "state": "VALIDATED",
+ "validated": {
+  "COMPARE.md": "6d301a045dd71f8e04f04a1c5d10d1bde5eb0299fca083421995388ca0f91ad4",
+  "compare.json": "4e0b81c9c48b18f9dc884abb842c4fb33843ab748b7fd68e43d52a820ddc0eb3"
+ },
+ "screen_state": "FAIL"
+}

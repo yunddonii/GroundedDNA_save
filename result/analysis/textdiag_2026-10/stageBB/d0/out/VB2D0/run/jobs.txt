@@ -1,0 +1,15 @@
+coco mideval VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+coco decoding VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+coco near VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+coco collision VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+coco usage VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+nus mideval VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+nus decoding VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+nus near VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+nus collision VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+nus usage VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+flickr25k mideval VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+flickr25k decoding VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+flickr25k near VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+flickr25k collision VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0
+flickr25k usage VB2D0 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/d0/out VB2D0

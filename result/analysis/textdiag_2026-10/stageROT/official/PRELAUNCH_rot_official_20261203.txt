@@ -1,0 +1,8 @@
+ROT official stage prelaunch record (2026-12-03 12:26:19 KST)
+release: supervision groundeddna-8c conditional once release (B/C), conditions met: source fixes (PINS_ROT v2), refit terminal rc 0 (cells_ok 7bdc52f7c74e958a5887dd0cee29167e8e2854a6bef15f799dc542e8654fd393)
+source PIN: PINS_ROT.txt 26b75117d384f01d161e263688357b7f5283b580468a3ddc92ae1119a3aef4e3 (check --strict OK, frozen before manifest)
+manifest: out/official_manifest.json d4d2255e486a944a9312aeaf802f5b1c77f2730909a70d7ea1fdb16a086f5e5d (92 files; built 12:25:41-12:25:45); static OK, bad []
+runner: run_rot_official.sh 062c764e6444f12e68144f57a62f4ac9a4df8905236c307945b6a6aa77a6f0eb (= 3f2f0cc6 + MAN_SHA literal only; pre-fill copy verification/run_rot_official_prefill_3f2f0cc6.sh.txt)
+plan: rc 0 [rot] plan OK
+shared source: config 9d1600ba / model ff5c9613 / train b7122519 unchanged
+launch: GPUs 0 1 2 (all six idle, 0 compute apps), outer timeout 28800, tmux rot_official_20261203, once, no retry

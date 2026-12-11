@@ -1,0 +1,38 @@
+TMUX_RUN_START=2026-11-27 19:40:37  SESSION=vb2d0_score_mutants_r4
+TMUX_RUN_CMD=timeout 1800 env -u PYTHONPATH CUDA_VISIBLE_DEVICES= /home/yschoi/.conda/envs/dna_hashing/bin/python /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/vb2d0_score/run_vb2d0_score_mutants.py --scratch /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/mutscore4 --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/vb2d0_score/mutants_vb2d0_score_run4.json 
+[score-mut] S01 mideval gate value: DETECTED (1 failed, 21 passed in 0.40s)
+[score-mut] S02 n_query from the entry: DETECTED (1 failed, 21 passed in 0.40s)
+[score-mut] S03 n_gallery from the entry: DETECTED (1 failed, 21 passed in 0.39s)
+[score-mut] S04 mideval file unchanged: DETECTED (1 failed, 21 passed in 0.39s)
+[score-mut] S05 mideval pinned: DETECTED (1 failed, 21 passed in 0.39s)
+[score-mut] S06 unknown kind fails verify: DETECTED (1 failed, 21 passed in 0.39s)
+[score-mut] S07 run folders of 3 datasets: DETECTED (3 failed, 19 passed in 0.41s)
+[score-mut] S08 failed verify refused: DETECTED (1 failed, 21 passed in 0.40s)
+[score-mut] S09 dataset field checked: DETECTED (1 failed, 21 passed in 0.34s)
+[score-mut] S10 population check: DETECTED (1 failed, 21 passed in 0.41s)
+[score-mut] S11 flickr provisional: DETECTED (1 failed, 21 passed in 0.40s)
+[score-mut] S12 mideval result_dir = entry epoch dir: DETECTED (1 failed, 21 passed in 0.41s)
+[score-mut] S13 mideval epoch: DETECTED (1 failed, 21 passed in 0.42s)
+[score-mut] D01 tool sha prefix: DETECTED (1 failed, 32 passed in 3.16s)
+[score-mut] D02 VB2D0 = VB2 expectations: DETECTED (2 failed, 31 passed in 3.20s)
+[score-mut] D03 label set = the 3 VB2 endpoints: DETECTED (2 failed, 31 passed in 3.11s)
+[score-mut] D04 checkpoint sha equal: DETECTED (1 failed, 32 passed in 3.16s)
+[score-mut] D05 values within tolerance: DETECTED (1 failed, 32 passed in 3.10s)
+[score-mut] D06 exactness reported: DETECTED (1 failed, 32 passed in 3.17s)
+[score-mut] D07 stored VB2 rows = the 3 endpoints only: DETECTED (5 failed, 28 passed in 3.15s)
+[score-mut] D08 completion: no duplicate: DETECTED (1 failed, 32 passed in 3.19s)
+[score-mut] D09 completion: exactly the 9 keys: DETECTED (2 failed, 31 passed in 3.16s)
+[score-mut] D10 completion: FZ control: DETECTED (1 failed, 32 passed in 3.16s)
+[score-mut] D11 completion: reproduction passed: DETECTED (1 failed, 32 passed in 3.15s)
+[score-mut] D12 completion: VB2D0 rows finite: DETECTED (2 failed, 31 passed in 3.13s)
+[score-mut] D13 manifest: endpoint only: DETECTED (1 failed, 32 passed in 3.01s)
+[score-mut] D14 manifest: exactly the 9 keys: DETECTED (1 failed, 32 passed in 3.14s)
+[score-mut] D15 manifest: bytes = record: DETECTED (1 failed, 32 passed in 2.98s)
+[score-mut] D16 pins: producer failure stops: DETECTED (1 failed, 32 passed in 2.95s)
+[score-mut] D18 completion: VB2D0 wd 0.0 / VB2 wd 0.06: DETECTED (9 failed, 24 passed in 3.06s)
+[score-mut] D19 wd parsed as a finite float: DETECTED (2 failed, 31 passed in 2.93s)
+[score-mut] D17 pins: exactly 27 row paths: DETECTED (1 failed, 32 passed in 2.91s)
+[score-mut] summary {'applied': 32, 'detected': 32, 'missed': [], 'broken': [], 'not_applied': []}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=91
+TMUX_RUN_END=2026-11-27 19:42:08

@@ -1,0 +1,86 @@
+TMUX_RUN_START=2026-11-29 23:44:31  SESSION=t2ct_t2_mutants_run1_20261129
+TMUX_RUN_CMD=timeout --kill-after=60 14400 /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2_mutants.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/t2mut_run1 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/mutants_t2_run1.json 
+CPDT2 reads the CURT2 manifest                          rc=1 detected=True :: 1 failed, 1 passed, 128 deselected in 21.76s
+unknown arm accepted as CURT2                           rc=1 detected=True :: 1 failed, 3 passed, 128 deselected in 41.93s
+one output dir for both arms                            rc=1 detected=True :: 1 failed, 128 deselected in 13.78s
+argument count not checked                              rc=1 detected=True :: 1 failed, 7 passed, 128 deselected in 50.39s
+CUR-B evidence block skipped                            rc=1 detected=True :: 1 failed, 2 passed, 128 deselected in 45.44s
+CURB_OK bytes check removed                             rc=1 detected=True :: 1 failed, 26 passed, 128 deselected in 140.66s (0:02:20)
+CUR-B gate bytes check removed                          rc=1 detected=True :: 1 failed, 30 passed, 128 deselected in 163.91s (0:02:43)
+CUR-B status check removed                              rc=1 detected=True :: 1 failed, 32 passed, 128 deselected in 174.74s (0:02:54)
+CURB_OK content condition off                           rc=1 detected=True :: 1 failed, 27 passed, 128 deselected in 145.36s (0:02:25)
+CUR-B gate content condition off                        rc=1 detected=True :: 1 failed, 31 passed, 128 deselected in 164.18s (0:02:44)
+T2 preflight rc ignored                                 rc=1 detected=True :: 1 failed, 34 passed, 128 deselected in 182.67s (0:03:02)
+path check: tag condition off                           rc=1 detected=True :: 1 failed, 37 passed, 128 deselected in 204.05s (0:03:24)
+path check: /data condition off                         rc=1 detected=True :: 1 failed, 56 passed, 128 deselected in 325.26s (0:05:25)
+T2 gate rc ignored                                      rc=1 detected=True :: 1 failed, 43 passed, 128 deselected in 248.32s (0:04:08)
+out-exists check removed                                rc=1 detected=True :: 1 failed, 8 passed, 128 deselected in 54.82s
+construction check removed                              rc=1 detected=True :: 1 failed, 48 passed, 128 deselected in 133.73s (0:02:13)
+gate-1 status check removed                             rc=1 detected=True :: 1 failed, 23 passed, 128 deselected in 132.23s (0:02:12)
+applied-tree check removed                              rc=1 detected=True :: 1 failed, 25 passed, 128 deselected in 140.97s (0:02:20)
+run-dir absence check removed                           rc=1 detected=True :: 1 failed, 9 passed, 128 deselected in 52.07s
+df status ignored                                       rc=1 detected=True :: 1 failed, 19 passed, 128 deselected in 112.83s (0:01:52)
+GPU idle check removed                                  rc=1 detected=True :: 1 failed, 12 passed, 128 deselected in 68.77s (0:01:08)
+GPU query without timeout                               rc=1 detected=True :: 1 failed, 39 passed, 128 deselected in 217.24s (0:03:37)
+cell rc ignored                                         rc=1 detected=True :: 1 failed, 41 passed, 128 deselected in 233.23s (0:03:53)
+NUS and Flickr run in parallel on one GPU               rc=1 detected=True :: 1 failed, 128 deselected in 13.73s
+size caps removed                                       rc=1 detected=True :: 1 failed, 128 deselected in 13.61s
+start-PIN identity check removed                        rc=1 detected=True :: 1 failed, 50 passed, 128 deselected in 324.21s (0:05:24)
+PIN check after the run removed                         rc=1 detected=True :: 1 failed, 49 passed, 128 deselected in 309.68s (0:05:09)
+manifest sha check off                                  rc=1 detected=True :: 1 failed, 84 passed, 54 deselected in 14.66s
+manifest version / complete / arm check off             rc=1 detected=True :: 1 failed, 3 passed, 54 deselected in 4.66s
+manifest 9-entry check off                              rc=1 detected=True :: 1 failed, 98 passed, 54 deselected in 16.10s
+manifest P / L / checkpoint check off                   rc=1 detected=True :: 1 failed, 96 passed, 54 deselected in 15.74s
+manifest arm-rule check off                             rc=1 detected=True :: 1 failed, 3 passed, 54 deselected in 4.67s
+manifest failure still reads the entries                rc=1 detected=True :: 1 failed, 84 passed, 54 deselected in 15.86s
+unreadable manifest raises                              rc=1 detected=True :: 1 failed, 86 passed, 54 deselected in 14.93s
+base record sha not checked                             rc=1 detected=True :: 1 failed, 110 passed, 54 deselected in 17.11s
+CURB_OK record content off                              rc=1 detected=True :: 1 failed, 112 passed, 54 deselected in 16.96s
+G-reuse record content off                              rc=1 detected=True :: 1 failed, 114 passed, 54 deselected in 17.10s
+base file sha check off                                 rc=1 detected=True :: 1 failed, 66 passed, 54 deselected in 9.73s
+base seed / split / stop check off                      rc=1 detected=True :: 1 failed, 118 passed, 54 deselected in 17.74s
+base tag check off                                      rc=0 detected=False :: 131 passed, 54 deselected in 17.92s
+base values check off                                   rc=1 detected=True :: 1 failed, 119 passed, 54 deselected in 16.30s
+base absent-key check off                               rc=1 detected=True :: 1 failed, 126 passed, 54 deselected in 16.76s
+base log length check off                               rc=1 detected=True :: 1 failed, 121 passed, 54 deselected in 16.30s
+base content read although a base file changed          rc=1 detected=True :: 1 failed, 116 passed, 54 deselected in 17.46s
+preflight pass ignores base problems                    rc=1 detected=True :: 1 failed, 116 passed, 54 deselected in 14.24s
+preflight pass ignores the base record                  rc=1 detected=True :: 1 failed, 110 passed, 54 deselected in 15.53s
+base-key check off                                      rc=1 detected=True :: 1 failed, 14 passed, 54 deselected in 5.29s
+new-key set check off                                   rc=1 detected=True :: 1 failed, 15 passed, 54 deselected in 5.61s
+new-key value check off                                 rc=1 detected=True :: 1 failed, 6 passed, 54 deselected in 4.24s
+shared-key check off                                    rc=1 detected=True :: 1 failed, 16 passed, 54 deselected in 5.53s
+shared-key check accepts a subset                       rc=1 detected=True :: 1 failed, 17 passed, 54 deselected in 5.66s
+changed-value check off                                 rc=1 detected=True :: 1 failed, 17 passed, 54 deselected in 6.19s
+mix value check off                                     rc=1 detected=True :: 1 failed, 6 passed, 54 deselected in 4.65s
+seeds and stop ignored in the shared keys               rc=1 detected=True :: 1 failed, 19 passed, 54 deselected in 6.48s
+random_seed check off                                   rc=1 detected=True :: 1 failed, 19 passed, 54 deselected in 6.62s
+val_split_seed check off                                rc=1 detected=True :: 1 failed, 20 passed, 54 deselected in 6.61s
+stop check off                                          rc=1 detected=True :: 1 failed, 21 passed, 54 deselected in 6.72s
+tag check off                                           rc=1 detected=True :: 1 failed, 22 passed, 54 deselected in 6.73s
+log epoch check off                                     rc=1 detected=True :: 1 failed, 7 passed, 54 deselected in 4.64s
+log header check off                                    rc=1 detected=True :: 1 failed, 8 passed, 54 deselected in 4.64s
+log header order not checked                            rc=1 detected=True :: 1 failed, 35 passed, 54 deselected in 8.39s
+log base-train finite check off                         rc=1 detected=True :: 1 failed, 36 passed, 54 deselected in 8.64s
+log mix finite check off                                rc=1 detected=True :: 1 failed, 8 passed, 54 deselected in 4.67s
+log w1 range check off                                  rc=1 detected=True :: 1 failed, 8 passed, 54 deselected in 4.64s
+log changed range check off                             rc=1 detected=True :: 1 failed, 8 passed, 54 deselected in 4.65s
+log mix-active check off                                rc=1 detected=True :: 1 failed, 8 passed, 54 deselected in 4.62s
+log mix-active counts validation                        rc=1 detected=True :: 1 failed, 40 passed, 54 deselected in 9.19s
+checkpoint sidecar check off                            rc=1 detected=True :: 1 failed, 52 passed, 54 deselected in 10.44s
+checkpoint keys check off                               rc=1 detected=True :: 1 failed, 54 passed, 54 deselected in 10.28s
+checkpoint keys only (no shape / dtype)                 rc=1 detected=True :: 1 failed, 55 passed, 54 deselected in 10.98s
+checkpoint keys at P only                               rc=1 detected=True :: 1 failed, 10 passed, 54 deselected in 5.36s
+base-files item off                                     rc=1 detected=True :: 1 failed, 66 passed, 54 deselected in 12.45s
+runner rc check off                                     rc=1 detected=True :: 1 failed, 67 passed, 54 deselected in 12.52s
+run-dir count check off                                 rc=1 detected=True :: 1 failed, 68 passed, 54 deselected in 12.49s
+ambiguous entry read further                            rc=0 detected=False :: 131 passed, 54 deselected in 18.57s
+changed-base entry read further                         rc=0 detected=False :: 131 passed, 54 deselected in 18.63s
+route check off                                         rc=1 detected=True :: 1 failed, 71 passed, 54 deselected in 12.84s
+Traceback check off                                     rc=1 detected=True :: 1 failed, 72 passed, 54 deselected in 13.09s
+checkpoint stage not called                             rc=1 detected=True :: 1 failed, 10 passed, 54 deselected in 5.43s
+gate pass ignores the entries                           rc=1 detected=True :: 1 failed, 14 passed, 54 deselected in 6.01s
+DETECTED 77/80
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=4755
+TMUX_RUN_END=2026-11-30 01:03:46

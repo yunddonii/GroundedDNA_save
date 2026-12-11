@@ -1,0 +1,93 @@
+1,8c1,7
+< """TW checker (2026-12-10; PREREGISTRATION_TW.md section 5; derived from stageTR/check_tr.py). Files only, no model forward, no metric
+< verdict. Never overwrites OUT. The reference run of every entry is the BU0 run of the same dataset / seed.
+<   check_tw.py smoke --logdir out/smoke --out out/smoke/smoke_check.json
+<       The arm smoke (BU0TW Flickr s42, stop 1): per-run items + the mechanism items. (No replay gate: the tree is the TR tree, whose
+<       Gate R2 flag-off replay passed on 12-09; PINS_TW re-pins every PINS_TR path and must verify.)
+<   check_tw.py cells --logdir out/cells --out out/cells/cells_check.json
+<       The 9 BU0TW cells: per-run items, stop 59, rows 0..59, checkpoints e004..e059 with matching sidecars, final model present,
+<       mechanism items.
+---
+> """TF checker (2026-12-11; PREREGISTRATION_TF.md section 6; derived from stageTW/check_tw.py, diff kept in check_tf_vs_tw.diff). Files only,
+> no model forward, no metric verdict. Never overwrites OUT. The reference run of every entry is the BU0 run of the same dataset / seed.
+>   check_tf.py smoke --logdir out/smoke --out out/smoke/smoke_check.json
+>       The two arm smokes (BU0TFS and BU0TFD Flickr s42, stop 1): per-run items + the mechanism items.
+>   check_tf.py cells --logdir out/cells --out out/cells/cells_check.json
+>       The 18 cells (2 arms x 3 datasets x 3 seeds): per-run items, stop 59, rows 0..59, checkpoints e004..e059 with matching sidecars,
+>       final model present, mechanism items.
+10,16c9,15
+< plus exactly the new keys of gen_tw.NEW_KEYS (routing_adaptive_topp_full_range False etc.); shared keys equal except paths / date / tag /
+< stop and exactly routing_adaptive_topp_min / _max, which must equal the dataset's NEW window (BU0: the old window);
+< routing_adaptive_topp True, router_type sinkhorn, plan_distill_target postmask and lambda_bu 0.0 as in BU0; log header = BU0 header;
+< rows 0..stop in order; every train_* value finite.
+< Mechanism items: epoch-0 train_routing_mean_effective_k finite, within [1, 4] and != BU0's epoch-0 value; train_ and
+< val_routing_mean_effective_k finite and within [1, 3] in every row (both new windows keep at most 3 of 4 slots: the 4th needs
+< q4 > 1 - b + (b - a) q1 >= .30 resp. .40 > 1/4).
+---
+> plus exactly the new keys of gen_tf.NEW_KEYS (routing_adaptive_topp_full_range False etc.); shared keys equal except paths / date / tag /
+> stop and exactly routing_adaptive_topp_min / _max, which must equal the ARM's window for the dataset (BU0: the old window) and satisfy
+> 0 < min <= max < 1; routing_adaptive_topp True, router_type sinkhorn, plan_distill_target postmask and lambda_bu 0.0 as in BU0; log header
+> = BU0 header; rows 0..stop in order; every train_* value finite.
+> Mechanism items (the mask is active and the window changed something): epoch-0 train_routing_mean_effective_k finite, within [1, 4] and
+> != BU0's epoch-0 value; train_ and val_routing_mean_effective_k finite, >= 1 and < 4 in every row (with the mask off every patch keeps
+> all 4 slots). The stage-TW cap k <= 3 does not hold for these windows and is not checked.
+44,46c43,44
+< G = _mod("gen_tw_for_check", os.path.join(TD, "stageTW", "gen_tw.py"))
+< NG = _mod("nest_gate_for_tw", os.path.join(TD, "stageTCX", "nest_gate.py"))
+< K_CAP_ARM = 3.0                              # both new windows keep at most 3 slots per patch
+---
+> G = _mod("gen_tf_for_check", os.path.join(TD, "stageTF", "gen_tf.py"))
+> NG = _mod("nest_gate_for_tf", os.path.join(TD, "stageTCX", "nest_gate.py"))
+93,94c91,92
+< def check_args(new, ref, is_arm, stop, ds):
+<     """is_arm is always True in stage TW (no replay)."""
+---
+> def check_args(new, ref, is_arm, stop, ds, arm):
+>     """is_arm is always True in stage TF (no replay)."""
+102c100
+<     change = G.arm_shared_change(ds)
+---
+>     change = G.arm_shared_change(arm, ds)
+113a112,115
+>     try:
+>         ok["window 0 < min <= max < 1 (mask applied)"] = 0.0 < float(a.get("routing_adaptive_topp_min")) <= float(a.get("routing_adaptive_topp_max")) < 1.0
+>     except (TypeError, ValueError):
+>         ok["window 0 < min <= max < 1 (mask applied)"] = False
+150,151c152,153
+<             ok[f"mechanism: {c} finite and within [1, 3] in every row (new window caps k at 3)"] = bool(body) and \
+<                 all(in_k_range(r[col[c]]) and float(r[col[c]]) <= K_CAP_ARM for r in body)
+---
+>             ok[f"mechanism: {c} finite, >= 1 and < 4 in every row (mask active)"] = bool(body) and \
+>                 all(in_k_range(r[col[c]]) and float(r[col[c]]) < float(M_LOCAL) for r in body)
+156c158
+< def entry(tag, ds, ref_dir, is_arm, stop, logdir, rcs, ckpts):
+---
+> def entry(tag, arm, ds, ref_dir, is_arm, stop, logdir, rcs, ckpts):
+169c171
+<             a_ok, a_info = check_args(os.path.join(d, "args.txt"), os.path.join(ref_dir, "args.txt"), is_arm, stop, ds)
+---
+>             a_ok, a_info = check_args(os.path.join(d, "args.txt"), os.path.join(ref_dir, "args.txt"), is_arm, stop, ds, arm)
+203,204c205,207
+<         res[G.smoke_tag()] = entry(G.smoke_tag(), "flickr", fl, True, 1, a.logdir, rcs, False)
+<         want = 1
+---
+>         for arm in G.ARMS:
+>             res[G.smoke_tag(arm)] = entry(G.smoke_tag(arm), arm, "flickr", fl, True, 1, a.logdir, rcs, False)
+>         want = len(G.ARMS)
+206,210c209,214
+<         for ds in G.STEM:
+<             for s in G.SEEDS:
+<                 t = G.arm_tag(ds, s)
+<                 res[t] = entry(t, ds, bu0_dir(ds, s), True, 59, a.logdir, rcs, True)
+<         want = 9
+---
+>         for arm in G.ARMS:
+>             for ds in G.STEM:
+>                 for s in G.SEEDS:
+>                     t = G.arm_tag(arm, ds, s)
+>                     res[t] = entry(t, arm, ds, bu0_dir(ds, s), True, 59, a.logdir, rcs, True)
+>         want = len(G.ARMS) * 9
+217c221
+<         json.dump({"mode": a.mode, "arm": G.ARM, "pass": good, "entries": {t: {"checks": ok, "info": i} for t, (ok, i) in res.items()}},
+---
+>         json.dump({"mode": a.mode, "arms": list(G.ARMS), "pass": good, "entries": {t: {"checks": ok, "info": i} for t, (ok, i) in res.items()}},

@@ -1,0 +1,84 @@
+--- pre_ea_review/gmech_harness.py.pre_ea_bbb5530c.txt	2026-11-29 15:05:20.143141400 +0900
++++ gmech_harness.py	2026-11-29 15:53:46.577346967 +0900
+@@ -9,13 +9,16 @@
+             F4 the trainer parser on the run's command argv -> model + quantizer: all top2_weighted / codon_top2_mix True;
+             F5 a real OLD args.txt without the key read by the extraction loader -> model top1, quantizer False.
+   R rows    the harness's validation / gallery rows (val_split carve, seed 42) = the SR npz q_rows / g_rows.
+-  R raw     raw <-> raw: the harness's own deployment forward (model built from the COMMAND argv, e004 weights, eval, no BIOG wrapper,
+-            extraction_siglip2.encode_split) = the SR extraction's dumped raw codes, query then gallery, every row and base.
++  R raw     raw <-> raw: a CPU mid-eval-style encoding of the RECONSTRUCTED e004 (model built from the COMMAND argv, e004 weights,
++            eval, no BIOG wrapper, extraction_siglip2.encode_split -- the same encoder train_siglip2._mid_train_eval uses) = the SR
++            extraction's dumped raw codes, query then gallery, every row and base. This is NOT a comparison with the original GPU
++            training trace or with one_epoch's validation-loss loop.
+   B BIOG    BIOG(raw) <-> BIOG extraction: slot_aware_projection.batch_global_first(harness raw) = SR q_dna / g_dna.
+             (raw and projected DNA are never required to be equal to each other.)
+-  W w=(1,0) offline: on the query pass, the shared head on the captured top-1 STE token (= the mix at w = (1, 0)) gives, per local
+-            slot, the codons of a second model built with --codon_input_mix top1 and the same e004 weights; the head on the captured
+-            mixed token gives the top2 model's own raw codons (consistency).
++  W w=(1,0) offline, fixed at the LOGIT level (w10_items): on the query pass, the shared head's logits on the captured top-1 STE
++            token (= the mix at w = (1, 0)) are finite and bit-identical between the top2 model and a second model built with
++            --codon_input_mix top1 and the same e004 weights, and their argmax = that top1 model's raw codons; the logits on the captured
++            mixed token are finite and their argmax = the top2 model's own raw codons.
+   D obs     per local slot over the query rows (n recorded): mean w1 and the share of rows whose raw codon differs from top-1; finite,
+             w1 in [.5, 1]. Reported, not a separate threshold (the mix-active gate is the training log's img changed > 0).
+   I imports every module file imported from outside the Python environment is in --pins with the same sha.
+@@ -60,6 +63,35 @@
+     return d
+ 
+ 
++def w10_items(heads_top2, heads_top1, top1_tok, mix_tok, raw_top1_codons, raw_top2_codons):
++    """(supervision ea G1-FINITE-HEAD) the w = (1, 0) claim, fixed at the LOGIT level of the shared codon head, local slots 1-4:
++      - logits of the top2 model's head on the captured top-1 STE token, of the top1 model's head on the same token, and of the top2
++        model's head on the captured mixed token are all finite;
++      - the two models' head logits on the top-1 token are bit-identical (torch.equal; same e004 weights) and their difference is finite;
++      - argmax of the top-1-token logits = the top1 model's forward raw codons; argmax of the mixed-token logits = the top2 model's raw.
++    heads_*: sequences indexable by slot with .decode_codeword; *_tok: [N, 5, D] tensors; raw_*: int arrays [N, 5, 3]. Returns (ok, info)."""
++    import numpy as np
++    import torch
++    fin = eq = am1 = am2 = True
++    dmax = 0.0
++    with torch.no_grad():
++        for m in range(1, 5):
++            l1 = heads_top2[m].decode_codeword(top1_tok[:, m, :])
++            l1b = heads_top1[m].decode_codeword(top1_tok[:, m, :])
++            lm = heads_top2[m].decode_codeword(mix_tok[:, m, :])
++            d = (l1 - l1b).abs()
++            fin &= bool(torch.isfinite(l1).all() and torch.isfinite(l1b).all() and torch.isfinite(lm).all() and torch.isfinite(d).all())
++            eq &= bool(torch.equal(l1, l1b))
++            dmax = max(dmax, float(d.max())) if torch.isfinite(d).all() else float("nan")
++            am1 &= np.array_equal(l1.argmax(-1).cpu().numpy().astype(np.int8), np.asarray(raw_top1_codons)[:, m])
++            am2 &= np.array_equal(lm.argmax(-1).cpu().numpy().astype(np.int8), np.asarray(raw_top2_codons)[:, m])
++    ok = {"W logits finite (top-1 token in both models, mixed token, and their difference)": fin,
++          "W w=(1,0): the two models' head logits on the top-1 token are bit-identical": eq,
++          "W w=(1,0): argmax of those logits = the top1 model's local raw codons (query)": am1,
++          "W argmax of the mixed-token logits = the top2 model's own local raw codons (query)": am2}
++    return ok, {"W max |logit difference| (reported; equality is the gate)": dmax}
++
++
+ def argv_of(cmd_file):
+     tok = shlex.split(open(cmd_file).read().strip())
+     return tok[tok.index("train_siglip2.py") + 1:]
+@@ -185,20 +217,10 @@
+     w1 = torch.cat([c["codon_mix_w1"] for c in cap], 0).float()
+     ok["W captured rows = query rows"] = top1_tok.shape[0] == nq
+     rq = raw_q.reshape(-1, 5, 3)
+-    w_ok, m_ok, dmax = True, True, 0.0
+-    with torch.no_grad():
+-        for m in range(1, 5):
+-            head = model.codon_heads[m]
+-            l1 = head.decode_codeword(top1_tok[:, m, :])
+-            lm = head.decode_codeword(mix_tok[:, m, :])
+-            w_ok &= np.array_equal(l1.argmax(-1).numpy().astype(np.int8), raw_q1[:, m])
+-            m_ok &= np.array_equal(lm.argmax(-1).numpy().astype(np.int8), rq[:, m])
+-            l1b = m_t1.codon_heads[m].decode_codeword(top1_tok[:, m, :])
+-            dmax = max(dmax, float((l1 - l1b).abs().max()))
+-    ok["W w=(1,0): head(top-1 token) argmax = the top1 model's local codons (query)"] = w_ok
+-    ok["W head(mixed token) argmax = the top2 model's own local raw codons (query)"] = m_ok
++    wok, winfo = w10_items(model.codon_heads, m_t1.codon_heads, top1_tok, mix_tok, raw_q1, rq)
++    ok.update(wok)
++    info.update(winfo)
+     ok["W global slot raw equal in the top1 and top2 models"] = np.array_equal(raw_q1[:, 0], rq[:, 0])
+-    info["W max |logit difference| between the two models' heads on the top-1 token"] = dmax
+ 
+     # ---- D observed diagnostics (query, deployment forward)
+     chg = (rq[:, 1:] != raw_q1[:, 1:]).any(-1).mean(0)

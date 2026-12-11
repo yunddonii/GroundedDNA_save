@@ -1,0 +1,31 @@
+TMUX_RUN_START=2026-11-25 06:34:42  SESSION=sr_score12_attempt2_20261125
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/run_sr_score.sh 
+[sr-score] preflight ok; start 2026-11-25 06:34:44 KST
+[sr-score] coco_all_vs_CURRENT_s42 start 06:34:44 timeout 2400s
+[sr-score] coco_all_vs_CURRENT_s42 rc=0 373s
+[sr-score] coco_CURRENT_vs_OFF_s42 start 06:40:57 timeout 2400s
+[sr-score] coco_CURRENT_vs_OFF_s42 rc=0 116s
+[sr-score] coco_CURRENT_vs_OFF_s43 start 06:42:54 timeout 2400s
+[sr-score] coco_CURRENT_vs_OFF_s43 rc=0 127s
+[sr-score] coco_CURRENT_vs_OFF_s44 start 06:45:00 timeout 2400s
+[sr-score] coco_CURRENT_vs_OFF_s44 rc=0 112s
+[sr-score] nus_all_vs_CURRENT_s42 start 06:46:52 timeout 1200s
+[sr-score] nus_all_vs_CURRENT_s42 rc=0 169s
+[sr-score] nus_CURRENT_vs_OFF_s42 start 06:49:41 timeout 1200s
+[sr-score] nus_CURRENT_vs_OFF_s42 rc=0 60s
+[sr-score] nus_CURRENT_vs_OFF_s43 start 06:50:41 timeout 1200s
+[sr-score] nus_CURRENT_vs_OFF_s43 rc=0 57s
+[sr-score] nus_CURRENT_vs_OFF_s44 start 06:51:38 timeout 1200s
+[sr-score] nus_CURRENT_vs_OFF_s44 rc=0 49s
+[sr-score] flickr_all_vs_CURRENT_s42 start 06:52:27 timeout 600s
+[sr-score] flickr_all_vs_CURRENT_s42 rc=0 56s
+[sr-score] flickr_CURRENT_vs_OFF_s42 start 06:53:23 timeout 600s
+[sr-score] flickr_CURRENT_vs_OFF_s42 rc=0 16s
+[sr-score] flickr_CURRENT_vs_OFF_s43 start 06:53:39 timeout 600s
+[sr-score] flickr_CURRENT_vs_OFF_s43 rc=0 20s
+[sr-score] flickr_CURRENT_vs_OFF_s44 start 06:53:59 timeout 600s
+[sr-score] flickr_CURRENT_vs_OFF_s44 rc=0 19s
+[sr-score] all 12 runs done; end 2026-11-25 06:54:18 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=1176
+TMUX_RUN_END=2026-11-25 06:54:18

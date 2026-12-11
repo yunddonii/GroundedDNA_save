@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-11-30 02:00:52  SESSION=t2ct_t2_focus3_20261130
+TMUX_RUN_CMD=timeout --kill-after=60 3600 /home/yschoi/.conda/envs/dna_hashing/bin/python -I /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2_focus3.py /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/t2focus3 /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/mutants_t2_focus3_20261130.json 
+base tag check off                       rc=1 detected=True :: 1 failed, 122 passed, 54 deselected in 17.58s
+ambiguous entry read further             rc=1 detected=True :: 1 failed, 69 passed, 54 deselected in 11.89s
+changed-base entry read further          rc=1 detected=True :: 1 failed, 66 passed, 54 deselected in 9.35s
+baseline rc=0 :: 187 passed in 337.29s (0:05:37)
+DETECTED 3/3
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=386
+TMUX_RUN_END=2026-11-30 02:07:18

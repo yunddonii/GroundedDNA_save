@@ -1,0 +1,11 @@
+1c1,4
+< """BI SR checks (no model code). Copy of stageT2CT/score/t2sr_check.py with one change (diff: bi_check_vs_t2sr.diff): the manifest
+---
+> """TW SR checks (no model code). Copy of stageBI/bi_check.py with one change (diff: tw_sr_check_vs_bi.diff): the manifest
+> schema is tw_sr_manifest/1 (PREREGISTRATION_TW.md section 3.3). Entry kinds used by TW: stored_code_gate (BU0 = the bridge to the
+> stageBI stored BU0 codes, gated: arrays bitwise, legacy mAP@R within 1e-9) and new_run (BU0TW). Original header follows.
+> BI SR checks (no model code). Copy of stageT2CT/score/t2sr_check.py with one change (diff: bi_check_vs_t2sr.diff): the manifest
+41c44
+< SCHEMA = "bi_manifest/1"
+---
+> SCHEMA = "tw_sr_manifest/1"

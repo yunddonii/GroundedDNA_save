@@ -1,0 +1,26 @@
+{
+ "tw": "smoke",
+ "arm": "BU0TW",
+ "pass": true,
+ "pins_sha256": "ec239b79181ce9aca085200fbba82b4d1ba879d5896df5bdc97c868cce9c5e5b",
+ "pins_at_start_copy_sha256": "ec239b79181ce9aca085200fbba82b4d1ba879d5896df5bdc97c868cce9c5e5b",
+ "runner_sha256": "e51053fd2dab8cfe8e79997121bb6f28f6bd554ad30599a331e16c3d8559bf98",
+ "check_sha256": "0ce0946b9e1e06e62cf6b696eb2840bc3994e7931c6b14dcefd48fc68ebd2bc9",
+ "timings": [
+  {
+   "tag": "td1_flickr_V6fK64apG0PSBU0TW_smoke1_s42",
+   "gpu": "0",
+   "uuid": "GPU-4ac2ea6b-1925-e1ba-5463-02827507d897",
+   "start": "2026-12-10 20:02:34",
+   "end": "2026-12-10 20:03:37",
+   "seconds": "63",
+   "rc": "0"
+  }
+ ],
+ "gpu_map": [
+  "0\tGPU-4ac2ea6b-1925-e1ba-5463-02827507d897"
+ ],
+ "sizes": [
+  "58262349\t/home/yschoi/GroundedDNA/result/261210+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0TW_smoke1_s42+bs+64+e+60+proj_lr+0.001"
+ ]
+}

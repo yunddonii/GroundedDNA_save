@@ -1,0 +1,11 @@
+--- v1_preserved/PINS_NOT_v1_151149f8.txt	2026-12-03 17:23:40.843056828 +0900
++++ PINS_NOT.txt	2026-12-03 23:22:38.976281487 +0900
+@@ -60,7 +60,7 @@
+ 9d38599dcd07377c3e4b8f89a1da4f5965515529023761c26dae587592cf8565  /home/yschoi/gdna_textdiag/models/visual_encoder.py
+ 4f3f52c9a95be06e865928be282e73f0f1cecef1f0884783cd82ae321c5704b4  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/not_closure.py
+ 79afefc21586d7c5dd870a9dc0255890b3e8aba5a686b4110ffe47196bd6bb37  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/not_encode.py
+-e629df5c9712c7413a158923a2a6d5eb90eb5387315f9113cf13e1238cbf9b90  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/not_features.py
++48e19922133b0ea305c87ff3ca5d451af54eee0b194a93a2127bcb8bada252d6  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/not_features.py
+ 4bfa3c60a76bc212a3ea05497109f9e6eff984ce4d4fc2373678559dca957511  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/not_official_verify.py
+ 8e1886eaeecd7a4f0d7aa3b7ea0c987eb0d46f3cba370c80b79264dd767f4dfe  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/not_score.py
+ 5a984bdc40390b929267fdd749aa4b1dc1e908ddd03b17f0818d805ccbaa7b7d  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNOT/official/not_table.py

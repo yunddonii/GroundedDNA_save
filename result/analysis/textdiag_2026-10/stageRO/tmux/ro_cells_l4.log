@@ -1,0 +1,14 @@
+TMUX_RUN_START=2026-12-03 03:13:12  SESSION=ro_cells_l4
+TMUX_RUN_CMD=timeout --kill-after=120 18500 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/run_ro_lane.sh 4 lane4 td1_coco_V6c1fK64apG0PSLT10W15CURBRO_N59_s42:9000 td1_nus_V6fK64apG0PSCURBRO_N59_s42:9000 
+2026-12-03 03:13:12 KST lane start gpu=4 cells=td1_coco_V6c1fK64apG0PSLT10W15CURBRO_N59_s42:9000 td1_nus_V6fK64apG0PSCURBRO_N59_s42:9000
+2026-12-03 03:13:12 KST exec_manifest_start=OK files=41 bad=[]
+2026-12-03 03:13:12 KST td1_coco_V6c1fK64apG0PSLT10W15CURBRO_N59_s42 start timeout=9000s
+2026-12-03 04:10:28 KST td1_coco_V6c1fK64apG0PSLT10W15CURBRO_N59_s42 rc=0
+2026-12-03 04:10:28 KST td1_nus_V6fK64apG0PSCURBRO_N59_s42 start timeout=9000s
+2026-12-03 05:09:40 KST td1_nus_V6fK64apG0PSCURBRO_N59_s42 rc=0
+2026-12-03 05:09:40 KST exec_manifest_end=OK files=41 bad=[]
+2026-12-03 05:09:40 KST failed_cells=none
+2026-12-03 05:09:40 KST lane done rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=6989
+TMUX_RUN_END=2026-12-03 05:09:40

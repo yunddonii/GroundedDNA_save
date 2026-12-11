@@ -1,0 +1,10 @@
+TMUX_RUN_START=2026-12-03 08:45:29  SESSION=roscore_smoke_base_20261203
+TMUX_RUN_CMD=timeout --kill-after=60 3600 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/verification/smoke_base_repro.sh /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/ro/smoke_base_out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/verification/SMOKE_BASE_REPRO_CURB_nus_e009_20261203.json 
+START 2026-12-03 08:45:29 KST
+extraction rc=0 seconds=116
+compat rc=0 seconds=1
+{"arrays_equal": true, "npz_bytes_equal": true, "legacy_gate_1e-9": true, "compat_rc": 0, "extraction_seconds": 116, "pass": true}
+END 2026-12-03 08:47:26 KST rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=117
+TMUX_RUN_END=2026-12-03 08:47:26

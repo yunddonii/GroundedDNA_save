@@ -1,0 +1,11 @@
+# CJ checker validation on copies of the real smoke output, 2026-12-05 17:15:39 KST; smoke run /home/yschoi/GroundedDNA/result/261205+flickr25k_setting1_td1_flickr_V6fK64apG0PSBU0CJ1_smoke1_s42+bs+64+e+60+proj_lr+0.001
+OK  control: pass=True failed=[]
+OK  lambda_codon_joint .02 (BU0 value): pass=False failed=['lambda_codon_joint = 0.03']
+OK  lambda_dna changed: pass=False failed=['shared keys equal except paths / date / tag / stop / lambda_codon_joint']
+OK  lambda_bu .02: pass=False failed=['shared keys equal except paths / date / tag / stop / lambda_codon_joint', 'lambda_bu = 0.0 in run and reference']
+OK  extra key: pass=False failed=['same key set as the BU0 reference']
+OK  log row 1 removed: pass=False failed=['rows = epochs 0..1 in order']
+OK  train value non-finite: pass=False failed=['every train_* value finite in every row']
+OK  args.txt missing: pass=False failed=['exception FileNotFoundError']
+8/8 as expected (control pass + 7 mutants fail)
+rc=0

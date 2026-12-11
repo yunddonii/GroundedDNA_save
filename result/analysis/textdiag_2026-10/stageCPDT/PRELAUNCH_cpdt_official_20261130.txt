@@ -1,0 +1,20 @@
+prelaunch start 2026-11-30 13:39:35 KST permit CPDT_official_once_20261130
+clearance OK 88bf1e26f32891bc85778f7120131110c07e764ca3dd97ecf6f7d357afdf0c62
+clearance text sha 28e54e76e49f963a1ee86b448c8b94ef218639fb8a8cb9b1435b3871f0113d09
+identity OK package 076acc601469ba1ce92d6bcc7cfa1af36e96bbba7bff98b23a3dab71d739cdef  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCPDT/CPDT_OFFICIAL_PACKAGE_20261130.md
+identity OK pin fd5b9a46dd0a4ec9f9585c09b7bdd603a546215f8ad6b09ac97fe15218bde79f  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCPDT/PINS_CPDT.txt
+identity OK manifest cea0a0f37f2757cfd9e2497524743d13e7f845e67b27a9bd8323fddd8807e75b  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCPDT/out/official_manifest.json
+identity OK runner fe288adb549c643359c1bd490829f972b234c0277852ef50a56de1413f1389b6  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCPDT/run_cpdt_official.sh
+identity OK wrapper ada5d8749bb274a441c874216f4ac3ea588ffe9ffb3c3d9ae34f201fd95fa2b0  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh
+PIN verify rc 0 (93 lines)
+entry OK 65 files
+command = clearance exact_command
+absent: out/official, cpdt_official_20261130.{cmd,log,status}, tmux session
+GPUs 0 1 2 idle; all: 0, 11 MiB;1, 11 MiB;2, 11 MiB;3, 11 MiB;4, 11 MiB;5, 11 MiB;
+/home free 85469 MiB
+trainer processes: 0; load 1.60 1.51 3.07
+launch 2026-11-30 13:39:38 KST (this call spends the permit)
+STARTED tmux session 'cpdt_official_20261130' (local wrapper v2)
+  log    : /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCPDT/tmux/cpdt_official_20261130.log
+  status : /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCPDT/tmux/cpdt_official_20261130.status   (written when it exits)
+launcher rc=0 2026-11-30 13:39:38 KST

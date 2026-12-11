@@ -1,0 +1,8 @@
+TMUX_RUN_START=2026-11-25 07:03:00  SESSION=v8bb_VB2_smoke
+TMUX_RUN_CMD=bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageBB/run_bb.sh smoke VB2 2 
+=== td1_flickr_V6fK64apG0PSVB2SMK_s42 rc=0 2026-11-25 07:04:22
+smoke: not 5 of 5 scorer jobs with rc 0
+run_bb smoke VB2 rc=1 2026-11-25 07:07:59
+TMUX_RUN_RC=1
+TMUX_RUN_SECONDS=299
+TMUX_RUN_END=2026-11-25 07:07:59

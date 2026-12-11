@@ -1,0 +1,14 @@
+PASS  BU0DE0  control  []
+PASS  BU0TKE  control  []
+FAIL  BU0DE0  entropy weight back to default  ['dna_entropy_weight = 0.0']
+FAIL  BU0TKE  geometry back to cosine  ['text_code_kl_geometry = euclidean']
+FAIL  BU0DE0  the other new key set off-default  ['text_code_kl_geometry = cosine']
+FAIL  BU0TKE  a shared key changed (lambda_quant)  ['shared keys equal except paths / date / tag / stop', 'lambda_dna = lambda_quant = 0.05 and eta_base_balance = 0.3 (as BU0)']
+FAIL  BU0DE0  a new key missing  ['key set = BU0 keys + exactly the two new keys', 'dna_entropy_weight = 0.0']
+FAIL  BU0TKE  a log row missing  ['rows = epochs 0..1 in order']
+FAIL  BU0DE0  a non-finite train value  ['every train_* value finite in every row']
+FAIL  BU0DE0  dna identity broken (train row 0)  ['mechanism: loss_dna = eta x loss_base_balance (train and val) in every row']
+FAIL  BU0DE0  dna identity broken (val row 1)  ['mechanism: loss_dna = eta x loss_base_balance (train and val) in every row']
+FAIL  BU0TKE  text_code_kl epoch 0 equal to BU0's  ["mechanism: epoch-0 train_loss_text_code_kl differs from BU0's"]
+controls pass: True; mutants detected 10/10
+rc=0

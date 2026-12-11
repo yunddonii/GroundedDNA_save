@@ -1,0 +1,312 @@
+stage	exclusion_reason	files	bytes
+__pycache__	bytecode_or_test_cache	4	50876
+cleanup_20261124	bulk_log	4	8164
+cleanup_20261124	bytecode_or_test_cache	4	52410
+cleanup_20261124	json_without_declared_reporting_role (per-run scorer output or other)	10	2119772
+cleanup_20261124	per_example_or_bulk_jsonl	2	882518
+cleanup_20261206	json_without_declared_reporting_role (per-run scorer output or other)	1	190718
+cleanup_20261206	per_example_or_bulk_jsonl	1	283741
+cleanup_20261211	json_without_declared_reporting_role (per-run scorer output or other)	1	632958
+cleanup_20261211	per_example_or_bulk_jsonl	1	1249075
+d0	bulk_log	60	200917
+d1	bulk_log	45	132182
+d3	bulk_log	2	3613
+d4d6	bulk_log	12	34545
+d5	bulk_log	8	18681
+disk	bytecode_or_test_cache	1	4726
+mirror_20261209_tmux	bulk_log	1	10384
+mirror_20261209_tmux	phaseB:not_utf8_text	1	10055
+precheck	bulk_log	43	115642
+precheck	bytecode_or_test_cache	2	16118
+precheck	json_without_declared_reporting_role (per-run scorer output or other)	46	747912
+review_20261206	json_without_declared_reporting_role (per-run scorer output or other)	1	4586
+stage1	bulk_log	80	6958277
+stage3	bulk_log	247	872184
+stage3	bytecode_or_test_cache	1	7812
+stageAN	bulk_log	6	6248
+stageAN	bytecode_or_test_cache	1	4190
+stageAN	json_without_declared_reporting_role (per-run scorer output or other)	9	17461
+stageAN	payload_or_binary_extension	6	1156650247
+stageAT	bulk_log	19	20237
+stageAT	json_without_declared_reporting_role (per-run scorer output or other)	19	78095
+stageAT	payload_or_binary_extension	19	108055110
+stageAX	bytecode_or_test_cache	9	105553
+stageAX	json_without_declared_reporting_role (per-run scorer output or other)	7	131901
+stageAX7	bulk_log	3	444
+stageAX7	bytecode_or_test_cache	1	32919
+stageAX7	json_without_declared_reporting_role (per-run scorer output or other)	1	28483
+stageAX7	per_example_or_bulk_jsonl	13	3338926
+stageBB	bulk_log	233	10284147
+stageBB	bytecode_or_test_cache	48	772110
+stageBB	json_without_declared_reporting_role (per-run scorer output or other)	242	2443863
+stageBB	payload_or_binary_extension	47	273687104
+stageBB	phaseB:per_example_scale_array	2	19640
+stageBB	preserved_file_of_unlisted_type	2	12060
+stageBB	txt_without_declared_role	41	22406
+stageBI	bulk_log	252	1593887
+stageBI	json_without_declared_reporting_role (per-run scorer output or other)	343	3197621
+stageBI	payload_or_binary_extension	90	204236532
+stageCC0	bulk_log	20	71857
+stageCC0	json_without_declared_reporting_role (per-run scorer output or other)	19	183738
+stageCJ	bulk_log	16	4125881
+stageCJ	txt_without_declared_role	1	372
+stageCK	bytecode_or_test_cache	1	2836
+stageCOL	bulk_log	1	16
+stageCOL	bytecode_or_test_cache	1	5101
+stageCOL	json_without_declared_reporting_role (per-run scorer output or other)	2	53709
+stageCPDT	bytecode_or_test_cache	5	57732
+stageCPDT	official_access_stage_non_source_file (results, logs, reports not newly published)	75	3249594
+stageCPDT	payload_or_binary_extension	34	1350240472
+stageCS	bytecode_or_test_cache	1	14586
+stageCS	json_without_declared_reporting_role (per-run scorer output or other)	2	8043
+stageCS	payload_or_binary_extension	1	186810572
+stageCURT	disposition:exclude_copied_official_values	3	158169
+stageCURT	official_access_stage_non_source_file (results, logs, reports not newly published)	65	1767551
+stageCURT	payload_or_binary_extension	8	399262104
+stageDA	bulk_log	3	3365
+stageDA	json_without_declared_reporting_role (per-run scorer output or other)	3	10276
+stageDGH	bulk_log	21	564712
+stageDGH	bytecode_or_test_cache	4	31575
+stageDGH	json_without_declared_reporting_role (per-run scorer output or other)	22	117176
+stageDGH	payload_or_binary_extension	1	453376
+stageED0	bulk_log	28	32906
+stageED0	json_without_declared_reporting_role (per-run scorer output or other)	28	731031
+stageEK	bulk_log	32	9482429
+stageEK	bytecode_or_test_cache	4	38425
+stageEK	json_without_declared_reporting_role (per-run scorer output or other)	5	34120
+stageEK	txt_without_declared_role	1	2156
+stageFAX	official_access_stage_non_source_file (results, logs, reports not newly published)	6	107078
+stageFGR	bulk_log	6	2560
+stageFGR	bytecode_or_test_cache	5	60033
+stageFGR	json_without_declared_reporting_role (per-run scorer output or other)	20	3569486
+stageFGR	payload_or_binary_extension	9	40243446
+stageFGR	per_example_or_bulk_jsonl	13	25838381
+stageFGR	tabular_without_declared_role	1	159778
+stageFN	bulk_log	6	24149
+stageFN	bytecode_or_test_cache	1	11171
+stageFN	json_without_declared_reporting_role (per-run scorer output or other)	6	23173
+stageFNE	bulk_log	33	592405
+stageFNE	bytecode_or_test_cache	3	103025
+stageFNE	json_without_declared_reporting_role (per-run scorer output or other)	34	200593
+stageFNE	payload_or_binary_extension	3	2226088
+stageGD	bulk_log	23	473666
+stageGD	bytecode_or_test_cache	4	44062
+stageGD	json_without_declared_reporting_role (per-run scorer output or other)	24	135853
+stageGF	bulk_log	7	50544
+stageGF	json_without_declared_reporting_role (per-run scorer output or other)	10	334540
+stageGM	bytecode_or_test_cache	1	22369
+stageGM	official_access_stage_non_source_file (results, logs, reports not newly published)	9	173653
+stageGR	bulk_log	36	1000591
+stageGR	bytecode_or_test_cache	1	21992
+stageGR	json_without_declared_reporting_role (per-run scorer output or other)	41	277158
+stageGR	payload_or_binary_extension	18	12334768
+stageIA	bulk_log	27	509854
+stageIA	bytecode_or_test_cache	5	39200
+stageIA	json_without_declared_reporting_role (per-run scorer output or other)	27	165470
+stageK1	bulk_log	471	998617
+stageK1	bytecode_or_test_cache	4	32786
+stageK1	extensionless_partition_or_list	47	49041
+stageK1	json_without_declared_reporting_role (per-run scorer output or other)	474	3285491
+stageLDC	bytecode_or_test_cache	1	5696
+stageLDC	json_without_declared_reporting_role (per-run scorer output or other)	2	64860
+stageLRM	bulk_log	26	8278243
+stageLRM	payload_or_binary_extension	4	166670
+stageLRM	txt_without_declared_role	4	2599
+stageMAQ	bulk_log	10	12049
+stageMAQ	bytecode_or_test_cache	7	104879
+stageMAQ	json_without_declared_reporting_role (per-run scorer output or other)	18	116967
+stageMAQ	payload_or_binary_extension	3	5606766
+stageMAQ	txt_without_declared_role	2	14714
+stageNDB	bulk_log	1	454
+stageNDB	bytecode_or_test_cache	1	34250
+stageNDB	json_without_declared_reporting_role (per-run scorer output or other)	1	23051
+stageNDB	payload_or_binary_extension	16	33469195
+stageNOT	official_access_stage_non_source_file (results, logs, reports not newly published)	102	13950230
+stageNOT	payload_or_binary_extension	75	1233755511
+stageNUS	json_without_declared_reporting_role (per-run scorer output or other)	1	256164
+stageP5W	bulk_log	18	33783
+stageP5W	bytecode_or_test_cache	1	7764
+stageP5W	json_without_declared_reporting_role (per-run scorer output or other)	13	110603
+stagePCM	bulk_log	33	2080449
+stagePCM	bytecode_or_test_cache	4	232817
+stagePCM	json_without_declared_reporting_role (per-run scorer output or other)	37	234990
+stagePCM	payload_or_binary_extension	3	2227732
+stagePCM	txt_without_declared_role	2	1352
+stagePCR	bulk_log	37	1944274
+stagePCR	json_without_declared_reporting_role (per-run scorer output or other)	44	264012
+stagePCR	txt_without_declared_role	2	2206
+stagePCS	bulk_log	17	1035091
+stagePCS	bytecode_or_test_cache	3	216064
+stagePCS	json_without_declared_reporting_role (per-run scorer output or other)	18	107961
+stagePCS	txt_without_declared_role	2	676
+stagePCT	bulk_log	17	1030131
+stagePCT	bytecode_or_test_cache	4	219132
+stagePCT	json_without_declared_reporting_role (per-run scorer output or other)	21	108923
+stagePCT	txt_without_declared_role	2	676
+stagePD	bulk_log	7000	68439412
+stagePD	bytecode_or_test_cache	21	245321
+stagePD	extensionless_partition_or_list	152	179751
+stagePD	json_without_declared_reporting_role (per-run scorer output or other)	7203	34329878
+stagePD	payload_or_binary_extension	3	1208234
+stagePD	per_example_or_bulk_jsonl	40	54110955
+stagePDS	bulk_log	73	4387176
+stagePDS	bytecode_or_test_cache	2	22730
+stagePDS	json_without_declared_reporting_role (per-run scorer output or other)	79	495439
+stagePDS	txt_without_declared_role	3	3110
+stagePDV	bulk_log	33	2058832
+stagePDV	bytecode_or_test_cache	1	13859
+stagePDV	json_without_declared_reporting_role (per-run scorer output or other)	33	215694
+stagePDV	txt_without_declared_role	2	1322
+stagePEV	bulk_log	57	1193861
+stagePEV	bytecode_or_test_cache	11	217501
+stagePEV	json_without_declared_reporting_role (per-run scorer output or other)	50	309539
+stagePEV	payload_or_binary_extension	10	21141120
+stagePFK	bulk_log	36	2057274
+stagePFK	bytecode_or_test_cache	1	13558
+stagePFK	json_without_declared_reporting_role (per-run scorer output or other)	33	215612
+stagePFK	txt_without_declared_role	2	1307
+stageQD	bulk_log	11	66970
+stageQD	json_without_declared_reporting_role (per-run scorer output or other)	13	1246621
+stageQD	payload_or_binary_extension	3	337711104
+stageQR	bulk_log	28	7884727
+stageRA	bulk_log	2127	44908711
+stageRA	bytecode_or_test_cache	17	163880
+stageRA	extensionless_partition_or_list	42	12209
+stageRA	json_without_declared_reporting_role (per-run scorer output or other)	2127	19387950
+stageRA	payload_or_binary_extension	101	431074581
+stageRD	bulk_log	12	8577
+stageRD	bytecode_or_test_cache	1	13165
+stageRD	json_without_declared_reporting_role (per-run scorer output or other)	17	555877
+stageRD	payload_or_binary_extension	26	496922007
+stageRG8	bulk_log	19	567977
+stageRG8	bytecode_or_test_cache	2	17032
+stageRG8	json_without_declared_reporting_role (per-run scorer output or other)	16	98862
+stageRGS8	bulk_log	18	473051
+stageRGS8	bytecode_or_test_cache	4	173639
+stageRGS8	json_without_declared_reporting_role (per-run scorer output or other)	18	101225
+stageRK	bulk_log	152	5349353
+stageRK	bytecode_or_test_cache	6	71762
+stageRK	json_without_declared_reporting_role (per-run scorer output or other)	188	1139443
+stageRO	bulk_log	190	6103087
+stageRO	json_without_declared_reporting_role (per-run scorer output or other)	235	2352136
+stageRO	payload_or_binary_extension	96	140367880
+stageRO	txt_without_declared_role	3	1573
+stageROT	bytecode_or_test_cache	1	30926
+stageROT	official_access_stage_non_source_file (results, logs, reports not newly published)	117	2755677
+stageROT	payload_or_binary_extension	40	1466222384
+stageS0	bytecode_or_test_cache	2	16509
+stageS1	bulk_log	130	304111
+stageS1	bytecode_or_test_cache	2	26385
+stageS1	extensionless_partition_or_list	4	2460
+stageS1	json_without_declared_reporting_role (per-run scorer output or other)	133	746170
+stageS1v	bulk_log	50	114303
+stageS1v	bytecode_or_test_cache	1	6348
+stageS1v	extensionless_partition_or_list	8	2139
+stageS1v	json_without_declared_reporting_role (per-run scorer output or other)	52	271066
+stageS2	bulk_log	209	541284
+stageS2	bytecode_or_test_cache	12	67250
+stageS2	extensionless_partition_or_list	18	19260
+stageS2	json_without_declared_reporting_role (per-run scorer output or other)	205	1204667
+stageS2r	bulk_log	19	50579
+stageS2r	bytecode_or_test_cache	1	6232
+stageS2r	json_without_declared_reporting_role (per-run scorer output or other)	24	677015
+stageS2r	payload_or_binary_extension	1	153600128
+stageSI	bulk_log	29	843343
+stageSI	json_without_declared_reporting_role (per-run scorer output or other)	11	251189
+stageSI	payload_or_binary_extension	73	7517784
+stageSI	txt_without_declared_role	1	1190
+stageSIB	bulk_log	50	1022523
+stageSIB	bytecode_or_test_cache	8	153640
+stageSIB	json_without_declared_reporting_role (per-run scorer output or other)	61	417198
+stageSIB	payload_or_binary_extension	21	506882399
+stageSOT	bulk_log	9	37439
+stageSOT	bytecode_or_test_cache	2	13419
+stageSOT	json_without_declared_reporting_role (per-run scorer output or other)	10	78107
+stageSPT	bulk_log	17	1025553
+stageSPT	bytecode_or_test_cache	4	143733
+stageSPT	json_without_declared_reporting_role (per-run scorer output or other)	18	109957
+stageSPT	txt_without_declared_role	2	661
+stageSR	bulk_log	165	3488630
+stageSR	bytecode_or_test_cache	65	938755
+stageSR	json_without_declared_reporting_role (per-run scorer output or other)	261	7231900
+stageSR	payload_or_binary_extension	113	760638885
+stageSR	txt_without_declared_role	10	39338
+stageSVT	bulk_log	33	2067520
+stageSVT	json_without_declared_reporting_role (per-run scorer output or other)	35	217568
+stageSVT	txt_without_declared_role	2	1307
+stageT	bytecode_or_test_cache	2	30654
+stageT	official_access_stage_non_source_file (results, logs, reports not newly published)	114	4618916
+stageT	payload_or_binary_extension	49	1763203358
+stageT	sealed_or_quarantine_path (never opened)	1	31568
+stageT12	bulk_log	52	99667
+stageT12	bytecode_or_test_cache	1	7971
+stageT12	extensionless_partition_or_list	3	1248
+stageT12	json_without_declared_reporting_role (per-run scorer output or other)	51	305220
+stageT2C	bulk_log	25	94117
+stageT2C	bytecode_or_test_cache	7	123974
+stageT2C	json_without_declared_reporting_role (per-run scorer output or other)	36	420106
+stageT2C	payload_or_binary_extension	7	43597090
+stageT2C	txt_without_declared_role	1	4876
+stageT2CT	bulk_log	471	17797482
+stageT2CT	bytecode_or_test_cache	17	258364
+stageT2CT	json_without_declared_reporting_role (per-run scorer output or other)	676	6008221
+stageT2CT	payload_or_binary_extension	188	484350730
+stageT2CT	txt_without_declared_role	17	95902
+stageTA	official_access_stage_non_source_file (results, logs, reports not newly published)	9	3011729
+stageTA	sealed_or_quarantine_path (never opened)	1	989967
+stageTCX	bulk_log	208	10040993
+stageTCX	bytecode_or_test_cache	11	147162
+stageTCX	json_without_declared_reporting_role (per-run scorer output or other)	310	2788695
+stageTCX	payload_or_binary_extension	94	579103123
+stageTCX	txt_without_declared_role	5	19636
+stageTE	bulk_log	358	18822745
+stageTE	json_without_declared_reporting_role (per-run scorer output or other)	703	4948533
+stageTE	payload_or_binary_extension	108	335225580
+stageTE	txt_without_declared_role	1	301
+stageTF	bulk_log	231	9697615
+stageTF	json_without_declared_reporting_role (per-run scorer output or other)	418	749294
+stageTF	payload_or_binary_extension	72	201131748
+stageTK	bulk_log	18	4820047
+stageTK	json_without_declared_reporting_role (per-run scorer output or other)	1	16852
+stageTK	txt_without_declared_role	5	59285
+stageTR	bulk_log	17	4880800
+stageTR	json_without_declared_reporting_role (per-run scorer output or other)	1	18456
+stageTW	bulk_log	239	5150855
+stageTW	bytecode_or_test_cache	2	15758
+stageTW	json_without_declared_reporting_role (per-run scorer output or other)	286	2472178
+stageTW	payload_or_binary_extension	55	134859898
+stageTW	txt_without_declared_role	2	3704
+stageV1	bulk_log	20	1101347
+stageV1	bytecode_or_test_cache	1	24079
+stageV1	json_without_declared_reporting_role (per-run scorer output or other)	20	118843
+stageV1	txt_without_declared_role	2	901
+stageV6	bulk_log	7819	42563252
+stageV6	bytecode_or_test_cache	15	195376
+stageV6	extensionless_partition_or_list	372	165633
+stageV6	json_without_declared_reporting_role (per-run scorer output or other)	7780	40615435
+stageV6	payload_or_binary_extension	24	37200429712
+stageV6	per_example_or_bulk_jsonl	55	90750363
+stageV6	txt_without_declared_role	3	1142
+stageV7	bulk_log	126	4449958
+stageV7	bytecode_or_test_cache	16	188187
+stageV7	json_without_declared_reporting_role (per-run scorer output or other)	123	802394
+stageV7	payload_or_binary_extension	3	1598934
+stageV7	txt_without_declared_role	9	9876
+stageV8	bulk_log	707	29451161
+stageV8	bytecode_or_test_cache	12	192235
+stageV8	json_without_declared_reporting_role (per-run scorer output or other)	629	3164040
+stageV8	txt_without_declared_role	33	16226
+stageVF	json_without_declared_reporting_role (per-run scorer output or other)	1	9049
+stageVG	bulk_log	24	726905
+stageVG	json_without_declared_reporting_role (per-run scorer output or other)	26	91630
+stageVIZ	bulk_log	1	11872
+stageVIZ	bytecode_or_test_cache	2	24242
+stageVIZ	json_without_declared_reporting_role (per-run scorer output or other)	22	1004487
+stageVIZ	payload_or_binary_extension	138	409478345
+stageWD	bulk_log	59	103221
+stageWD	bytecode_or_test_cache	6	164183
+stageWD	json_without_declared_reporting_role (per-run scorer output or other)	64	639813
+stageWD	payload_or_binary_extension	13	1013170983
+stageWD	phaseB:json_parse_error	1	9
+stageWG	bulk_log	12	16803
+stageWG	json_without_declared_reporting_role (per-run scorer output or other)	13	8548

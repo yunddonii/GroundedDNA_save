@@ -1,0 +1,156 @@
+--- verification/submitted_c86b0cb2/make_roscore_seed_pins_vs_make_roscore_pins.diff	2026-12-03 12:24:48.648990203 +0900
++++ make_roscore_seed_pins_vs_make_roscore_pins.diff	2026-12-03 13:25:59.673720329 +0900
+@@ -1,17 +1,28 @@
+ --- /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/make_roscore_pins.py	2026-12-03 08:57:15.310436143 +0900
+-+++ make_roscore_seed_pins.py	2026-12-03 12:20:53.962425566 +0900
+-@@ -1,4 +1,9 @@
+++++ make_roscore_seed_pins.py	2026-12-03 13:15:53.537084137 +0900
++@@ -1,4 +1,15 @@
+ -"""(RO / TSOT scoring; adapted from stageT2CT/score/make_t2score_pins.py: same JSON-then-TXT binding, no self-hash loop; diff in
+ +"""(CPD + RO seed-expansion scoring; copy of stageRO/score/make_roscore_pins.py e4d80343, diff
+ +make_roscore_seed_pins_vs_make_roscore_pins.diff: seed package paths and own files; it also pins the s42 verdict the 3-seed summary reads
+ +(stageRO/score/out/RO_VERDICT_CPDXB.json, bytes only), the seed training lineage records (RO_SEED_CMD_MANIFEST.json,
+-+SEED_EXEC_MANIFEST.json, the 6 cmd files and the seed lane status files) and REFUSES while ro_seed_summary.BINDING_SUMMARY is
+-+"UNDESIGNATED" (the summary rule must be designated before the scoring can start). Original header follows.)
+++SEED_EXEC_MANIFEST.json, the 6 cmd files) and REFUSES while ro_seed_summary.BINDING_SUMMARY is
+++"UNDESIGNATED" (the summary rule must be designated before the scoring can start).
+++(f6 correction 2, 2026-12-03) Before anything is pinned it runs the ONE shared completion check (seeds/seed_completion.py verify on
+++seeds/completion/SEED_COMPLETION.json): the record must be COMPLETE, written by that checker, every bound sha unchanged and the check
+++recomputed now COMPLETE; otherwise it refuses and writes nothing (training NOT ESTABLISHED). It then pins the record, its evidence
+++(the stored launch plan, the exec / cmd manifests, each planned lane's status and tmux cmd / status) and the checker, and writes a
+++"completion" section into PINS_ROSCORE_SEEDS.json that run_roscore_seeds.sh re-verifies at entry. The old "every lanes/*.status that
+++happens to exist" pinning is gone. Original header follows.)
+ +(RO / TSOT scoring; adapted from stageT2CT/score/make_t2score_pins.py: same JSON-then-TXT binding, no self-hash loop; diff in
+  make_roscore_pins_vs_make_t2score_pins.diff) Builds PINS_ROSCORE.json first, then PINS_ROSCORE.txt (sha256sum format) that also pins the
+  JSON. Refuses to overwrite.
+    sources ("sources" map = the import allowlist ro_check verify compares each extraction against): every source of
+-@@ -19,7 +24,9 @@
++@@ -15,11 +26,15 @@
++   own:     this stage's files (the runner must already carry the filled manifest sha)
++ Usage: make_roscore_pins.py"""
++ import hashlib
+++import importlib.util
++ import json
+  import os
+  import sys
+  
+@@ -19,10 +30,11 @@
+ +R = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score_seeds"
+ +SEEDS_DIR = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds"
+ +V42 = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/out/RO_VERDICT_CPDXB.json"
+++SC_PATH = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/seeds/seed_completion.py"   # the shared check
+  TD = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10"
+  T2_PINS_J = f"{TD}/stageT2CT/score/PINS_T2SCORE.json"
+  T2_PINS_J_SHA = "f89d11c0326d75c05a6bd171f9046d9e71059de6ea402b3abc051c2ed89c38e9"
+-@@ -29,11 +36,12 @@
++@@ -29,11 +44,12 @@
+  PRE_APPLY = f"{TD}/stageRO/pre_apply_20261203"
+  APPLIED_TREE = "/home/yschoi/gdna_textdiag"
+  EMB = f"{TD}/stageCS/out/caption_emb_mpnet.npz"
+@@ -40,7 +52,35 @@
+  OWN_DIRS = ["verification"]          # every regular file in it at PIN time (smoke / wiring / mutant scripts and records)
+  TOOLS = [f"{TD}/stageCS/cs_score.py", f"{TD}/stageNUS/nus_diag.py", f"{TD}/stageCOL/col_ties.py", f"{TD}/stageAT/at_t1t2.py",
+           f"{TD}/stageT2CT/tmux_local_run.sh"]
+-@@ -84,11 +92,20 @@
++@@ -47,6 +63,27 @@
++     return h.hexdigest()
++ 
++ 
+++def load_completion():
+++    sys.dont_write_bytecode = True
+++    spec = importlib.util.spec_from_file_location("roseed_seed_completion", SC_PATH)
+++    m = importlib.util.module_from_spec(spec)
+++    spec.loader.exec_module(m)
+++    return m
+++
+++
+++def completion_section(seeds_dir=None):
+++    """(f6) the shared completion check before the PIN. Returns the PIN's "completion" section {record: [path, sha], evidence: {path:
+++    sha}, checker: [path, sha]}; raises ValueError (training NOT ESTABLISHED) when seed_completion.verify refuses."""
+++    SC = load_completion()
+++    seeds_dir = seeds_dir or SEEDS_DIR
+++    rec_p = SC.record_path(seeds_dir)
+++    bad = SC.verify(rec_p, seeds_dir)
+++    if bad:
+++        raise ValueError(f"seed_completion verify refused: {bad}")
+++    ev = json.load(open(rec_p))["evidence"]
+++    return {"record": [rec_p, sha(rec_p)], "evidence": dict(ev), "checker": [SC_PATH, sha(SC_PATH)]}
+++
+++
++ def applied_map(path=APPLIED, tree=APPLIED_TREE):
++     """POST_APPLY.txt ('<rel path> <sha> expect <sha> OK' per line) -> {canonical absolute path: approved sha}; refuses a line whose
++     two shas differ or that is not OK."""
++@@ -84,11 +121,25 @@
+  
+  
+  def main():
+@@ -49,22 +89,27 @@
+      if os.path.exists(txt) or os.path.exists(js):
+ -        print("[roscore-pins] PINS_ROSCORE exists; refusing to overwrite", file=sys.stderr)
+ +        print("[roscore-pins] PINS_ROSCORE_SEEDS exists; refusing to overwrite", file=sys.stderr)
+-         return 1
+--    if "@MAN_SHA@" in open(os.path.join(R, "run_roscore.sh")).read():
+++        return 1
+ +    import ast
+ +    rule = [n.value.value for n in ast.parse(open(os.path.join(R, "ro_seed_summary.py")).read()).body
+ +            if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "BINDING_SUMMARY"]
+ +    if rule != [rule[0]] or rule[0] not in ("PERSEED", "3of3", "2of3"):
+ +        print(f"[roscore-pins] the 3-seed summary rule is not designated ({rule}); refusing", file=sys.stderr)
+ +        return 1
+++    try:
+++        comp = completion_section()
+++    except (OSError, ValueError, KeyError) as ex:
+++        print(f"[roscore-pins] training completion NOT ESTABLISHED; refusing (nothing written): {ex}", file=sys.stderr)
+++        return 1
+ +    if not os.path.isfile(V42):
+ +        print("[roscore-pins] the s42 verdict does not exist; refusing", file=sys.stderr)
+-+        return 1
++         return 1
++-    if "@MAN_SHA@" in open(os.path.join(R, "run_roscore.sh")).read():
+ +    if "@MAN_SHA@" in open(os.path.join(R, "run_roscore_seeds.sh")).read():
+          print("[roscore-pins] runner manifest sha placeholder not filled", file=sys.stderr)
+          return 1
+      if sha(APPLIED) != APPLIED_SHA or sha(T2_PINS_J) != T2_PINS_J_SHA:
+-@@ -111,7 +128,7 @@
++@@ -111,7 +162,7 @@
+          if data[p] != h:
+              print(f"[roscore-pins] attempt-2 data changed since 11-25 (refused): {p}", file=sys.stderr)
+              return 1
+@@ -73,7 +118,7 @@
+      man = json.load(open(man_p))
+      bad = []
+      for e in man["entries"]:
+-@@ -150,6 +167,18 @@
++@@ -150,6 +201,20 @@
+              if not (f.startswith("visual_tokens") and f.endswith(".f16.npy")) and os.path.isfile(os.path.join(CD, c, f)):
+                  data.setdefault(os.path.join(CD, c, f), sha(os.path.join(CD, c, f)))
+      data[man_p] = sha(man_p)
+@@ -86,13 +131,24 @@
+ +            print(f"[roscore-pins] seed cmd changed: {e['cmd']['path']}", file=sys.stderr)
+ +            return 1
+ +        data[e["cmd"]["path"]] = e["cmd"]["sha256"]
+-+    for f in sorted(os.listdir(os.path.join(SEEDS_DIR, "lanes"))):
+-+        if f.endswith(".status"):
+-+            data[os.path.join(SEEDS_DIR, "lanes", f)] = sha(os.path.join(SEEDS_DIR, "lanes", f))
+++    for p, h in [tuple(comp["record"]), tuple(comp["checker"])] + sorted(comp["evidence"].items()):   # (f6) completion binding
+++        if sha(p) != h or data.get(p, h) != h:
+++            print(f"[roscore-pins] completion evidence changed while pinning: {p}", file=sys.stderr)
+++            return 1
+++        data[p] = h
+      own = {os.path.join(R, f): sha(os.path.join(R, f)) for f in OWN}
+      for d in OWN_DIRS:
+          for root, _, fs in os.walk(os.path.join(R, d)):
+-@@ -170,7 +199,7 @@
++@@ -159,7 +224,7 @@
++            "t2score_pins_json": T2_PINS_J, "t2score_pins_json_sha256": sha(T2_PINS_J), "sources_changed_since_t2score_pins": changed,
++            "changed_sources_all_in_the_applied_set": True, "applied_record": [APPLIED, sha(APPLIED)],
++            "applied_sources_equal_to_the_approved_sha": sorted(p for p in src if os.path.realpath(p) in amap),
++-           "n_sources": len(src), "n_data": len(data), "n_own": len(own)}
+++           "n_sources": len(src), "n_data": len(data), "n_own": len(own), "completion": comp}
++     with open(js + ".tmp", "x") as f:
++         json.dump(rec, f, indent=1)
++     os.replace(js + ".tmp", js)
++@@ -170,7 +235,7 @@
+      os.replace(txt + ".tmp", txt)
+      print(f"[roscore-pins] {len(allp)} entries ({len(src)} sources, {len(data)} data, {len(own)} own, + JSON); "
+            f"sources changed since PINS_T2SCORE (all in the applied set): {changed}")

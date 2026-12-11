@@ -1,0 +1,22 @@
+[PASS] tie-aware AP == enumeration (200 random cases) 
+[PASS] tie-aware P@k == enumeration, k may cut a tie group 
+[PASS] tie-aware nDCG@k == enumeration 
+[PASS] k inside a tie group: P@2 = (0 + 1/3) / 2 
+[PASS] tie-aware AP invariant to DB order 
+[PASS] DB-order tie-break AP does change (shows why tie-aware) 
+[PASS] both-present images score 0 in either slot order {'A,B (A in slot 1)': 0, 'A,B (B in slot 1)': 0, 'A only': 3, 'B only': 3, 'none': 6}
+[PASS] both < one-only < none 
+[PASS] D(A, B) == D(B, A) 
+[PASS] no relevant image -> None for AP / P@k / nDCG 
+[PASS] oracle P@50 ceiling min(R,50)/50 
+[PASS] counterexample kept: best-2-of-3 gives 0 to images missing a named object (naive scores [0, 0])
+[PASS] refuse_triple guard raises on 3 objects (guard alone) 
+[PASS] gap reproduced: generic graded nDCG@2 on a partial-only DB is 1.0 
+[PASS] entry point: R_AND = 0 -> not eligible and AP / P@k / nDCG@k / oracle all None 
+[PASS] pair_scores rejects an extra object's codons (C not silently ignored) 
+[PASS] entry point rejects a triple 
+[PASS] entry point rejects extra codons for a pair 
+[PASS] entry point rejects duplicate objects 
+[PASS] entry point on an eligible query equals the generic tie-aware metrics 
+
+ALL PASS

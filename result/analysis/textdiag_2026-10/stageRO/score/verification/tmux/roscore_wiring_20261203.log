@@ -1,0 +1,104 @@
+TMUX_RUN_START=2026-12-03 08:51:31  SESSION=roscore_wiring_20261203
+TMUX_RUN_CMD=timeout --kill-after=60 3300 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRO/score/verification/run_wiring_check.sh 
+START 2026-12-03 08:51:31 KST
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9382.39it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBRO_coco_s42_e044: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10431.77it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBTSOT_coco_s42_e044: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8532.42it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBRO_coco_s42_e059: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8047.15it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBTSOT_coco_s42_e059: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 11941.63it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBRO_coco_s42_e044: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9373.01it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBTSOT_coco_s42_e044: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 14132.52it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBRO_coco_s42_e059: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 12105.30it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBTSOT_coco_s42_e059: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10732.15it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBRO_nus_s42_e009: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9770.47it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBTSOT_nus_s42_e009: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10333.48it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBRO_nus_s42_e059: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 11295.92it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBTSOT_nus_s42_e059: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9667.71it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBRO_nus_s42_e009: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 11166.03it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBTSOT_nus_s42_e009: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 11946.25it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBRO_nus_s42_e059: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8575.28it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBTSOT_nus_s42_e059: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10305.54it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBRO_flickr_s42_e009: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9619.80it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBTSOT_flickr_s42_e009: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9418.01it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBRO_flickr_s42_e059: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10539.52it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CURBTSOT_flickr_s42_e059: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9569.89it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBRO_flickr_s42_e009: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 11406.83it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBTSOT_flickr_s42_e009: ok=True readout=shared tsot=True added=[] removed=[] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13398.93it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBRO_flickr_s42_e059: ok=True readout=per_slot_lowrank tsot=False added=['free_router.w_c', 'free_router.w_o'] removed=['free_router.w_v'] 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 12361.68it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+CPDXBTSOT_flickr_s42_e059: ok=True readout=shared tsot=True added=[] removed=[] 
+PASS=True checked=24
+END 2026-12-03 08:51:51 KST rc=0
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=20
+TMUX_RUN_END=2026-12-03 08:51:51

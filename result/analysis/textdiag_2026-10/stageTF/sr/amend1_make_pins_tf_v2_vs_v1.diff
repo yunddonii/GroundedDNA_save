@@ -1,0 +1,12 @@
+10c10,12
+< # A path listed in (b)-(d) that is already in (a) is kept once (counted, not an error). Excluded: out/, tmux records, __pycache__, disk/.
+---
+> # A path listed in (b)-(d) that is already in (a) is kept once (counted, not an error). Excluded: out/, tmux records, __pycache__, disk/,
+> # v1_preserved/ and sr/v1_preserved/ (superseded copies, kept for the record).
+> # v2 (2026-12-11, PREREGISTRATION_TF_AMEND1.md): adds PREREGISTRATION_TF_AMEND1.md to (b); v1 kept as v1_preserved/make_pins_tf_v1_d274afb7.sh.
+24,25c26,27
+<   for f in PREREGISTRATION_TF.md gen_tf.py check_tf.py check_tf_vs_tw.diff table_tf.py table_tf_vs_tw.diff run_tf.sh run_tf_vs_tw.diff chain_tf.sh \
+<            chain_tf_vs_tw.diff make_pins_tf.sh make_pins_tf_vs_tw.diff; do
+---
+>   for f in PREREGISTRATION_TF.md PREREGISTRATION_TF_AMEND1.md gen_tf.py check_tf.py check_tf_vs_tw.diff table_tf.py table_tf_vs_tw.diff run_tf.sh \
+>            run_tf_vs_tw.diff chain_tf.sh chain_tf_vs_tw.diff make_pins_tf.sh make_pins_tf_vs_tw.diff; do

@@ -1,0 +1,85 @@
+1c1,12
+< """TW SR checks (no model code). Copy of stageBI/bi_check.py with one change (diff: tw_sr_check_vs_bi.diff): the manifest
+---
+> """TF SR checks (no model code). Copy of stageTW/sr/tw_sr_check.py with three changes (diff: tf_sr_check_vs_tw.diff):
+> (1) schema tf_sr_manifest/1 (PREREGISTRATION_TF.md section 2.2); entry kinds: stored_code_gate (BU0 = the bridge to the stage-TW stored
+>     BU0 codes, gated: arrays bitwise, legacy mAP@R within 1e-9) and new_run (BU0TFS, BU0TFD);
+> (2) entry / static: the entry args.txt top-p window must equal the manifest's window_expected and routing_adaptive_topp_full_range
+>     must be False (BU0 runs predate the flag: absent allowed);
+> (3) new command `contract`: checks the SR v2.2 sidecar <out>.contract.json of one sr_score_v22.py output (contract state v2.2, entry /
+>     adapter / contract module / frozen scorer hashes = the pinned sources, mode, dataset, output and perquery files as they are now,
+>     inputs = the expected code files and their current bytes, train admission recorded, official-split readers trapped) and, in score
+>     mode, the output's own population check and paired bootstrap block vs the baseline.
+>   contract PINS_JSON OUT_JSON MODE DATASET BASELINE|- CHECK_OUT NAME=PATH [NAME=PATH ...]     exit 0 ok, 1 refused.
+> Original header follows.
+> TW SR checks (no model code). Copy of stageBI/bi_check.py with one change (diff: tw_sr_check_vs_bi.diff): the manifest
+44c55,59
+< SCHEMA = "tw_sr_manifest/1"
+---
+> SCHEMA = "tf_sr_manifest/1"
+> SR = "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR"
+> V22_FILES = {"entry": "sr_score_v22.py", "adapter": "sr_axes_v22.py", "contract_module": "sr_contract_v22.py"}
+> FROZEN = {"sr_score": "sr_score.py", "sr_axes": "sr_axes.py", "sr_data": "sr_data.py", "sr_metrics": "sr_metrics.py"}
+> TRAPPED = ["official_paths", "official_query_paths", "official_db_only_paths", "_split_paths"]
+108a124,129
+>     win = [arg_value(e["args"], "routing_adaptive_topp_min"), arg_value(e["args"], "routing_adaptive_topp_max")]
+>     if "window_expected" not in e or win != list(e["window_expected"]):
+>         bad.append(f"args top-p window {win} is not the expected {e.get('window_expected')!r}")
+>     fr = arg_value(e["args"], "routing_adaptive_topp_full_range")
+>     if not (fr == "False" or (e.get("arm") == "BU0" and fr is None)):
+>         bad.append(f"args routing_adaptive_topp_full_range {fr!r} (must be False; absent allowed for BU0 only)")
+223a245,285
+> def contract_check(pinned, out_json, mode, ds, baseline, inputs):
+>     """SR v2.2 sidecar of one sr_score_v22.py output. inputs = {name: path}. Returns (items {name: bool}, notes)."""
+>     side_p = out_json + ".contract.json"
+>     it, notes = {}, []
+>     side = json.load(open(side_p))
+>     it["contract_v2.2"] = side.get("sr_contract") == "v2.2" and side.get("contract_state") == "v2.2"
+>     for k, f in V22_FILES.items():
+>         p = os.path.join(SR, f)
+>         r = side.get(k) or {}
+>         it[f"{k}_pinned"] = r.get("path") == p and r.get("sha256") == pinned.get(p) == sha(p)
+>     fz = side.get("frozen_scorer_sha256") or {}
+>     it["frozen_scorer_pinned"] = set(fz) == set(FROZEN) and all(fz[k] == pinned.get(os.path.join(SR, f)) == sha(os.path.join(SR, f))
+>                                                               for k, f in FROZEN.items())
+>     it["scorer_not_replaced"] = side.get("scorer_main_replaced_for_test") is False
+>     it["mode"] = side.get("mode") == mode and mode in ("compat", "score")
+>     it["dataset"] = side.get("dataset") == ds
+>     o = side.get("output") or {}
+>     it["output_is_this_file"] = o.get("path") == os.path.abspath(out_json) and o.get("sha256") == sha(out_json)
+>     pq = side.get("perquery")
+>     if mode == "compat":
+>         it["perquery"] = pq is None and not os.path.lexists(os.path.splitext(out_json)[0] + "_perquery.npz")
+>     else:
+>         pqp = os.path.splitext(os.path.abspath(out_json))[0] + "_perquery.npz"
+>         it["perquery"] = isinstance(pq, dict) and pq.get("path") == pqp and pq.get("sha256") == sha(pqp)
+>     want = {n: {"path": p, "sha256": sha(p)} for n, p in inputs.items()}
+>     res = json.load(open(out_json))
+>     it["inputs_equal_expected"] = side.get("inputs") == want and res.get("inputs") == want
+>     adm = side.get("train_admission") or {}
+>     it["train_admission"] = adm.get("dataset") == ds and isinstance(adm.get("train_txt_sha256"), str) and len(adm["train_txt_sha256"]) == 64
+>     it["official_readers_trapped"] = side.get("official_split_readers_trapped") == TRAPPED
+>     it["output_dataset"] = res.get("dataset") == ds
+>     if mode == "score":
+>         it["population_check"] = (res.get("population_check") or {}).get("same_rows_same_order") is True
+>         others = sorted(n for n in inputs if n != baseline)
+>         bt = res.get("bootstrap_vs_" + baseline) or {}
+>         it["bootstrap_vs_baseline"] = baseline in inputs and sorted(bt) == others and set(res.get("models") or {}) == set(inputs)
+>     else:
+>         it["compat_record"] = isinstance(res.get("compat"), dict) and set(res.get("inputs") or {}) == set(inputs) and len(inputs) == 1
+>     return it, notes
+> 
+> 
+264a327,338
+>         if cmd == "contract":
+>             pins_p, out_json, mode, ds, base, chk = argv[1], argv[2], argv[3], argv[4], argv[5], argv[6]
+>             inputs = dict(x.split("=", 1) for x in argv[7:])
+>             if not inputs or len(inputs) != len(argv[7:]):
+>                 raise T2SRError("contract: NAME=PATH inputs missing or repeated")
+>             it, notes = contract_check(json.load(open(pins_p))["sources"], out_json, mode, ds, None if base == "-" else base, inputs)
+>             rec = {"output": os.path.abspath(out_json), "mode": mode, "dataset": ds, "baseline": base, "items": it, "pass": all(it.values())}
+>             with open(chk, "x") as f:
+>                 json.dump(rec, f, indent=1)
+>             print(json.dumps({"contract": os.path.basename(out_json), "pass": rec["pass"],
+>                               "failed": [k for k, v in it.items() if not v]}))
+>             return 0 if rec["pass"] else 1

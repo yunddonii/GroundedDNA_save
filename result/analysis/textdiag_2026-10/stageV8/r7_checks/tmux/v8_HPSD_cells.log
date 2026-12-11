@@ -1,0 +1,264 @@
+TMUX_RUN_START=2026-11-24 01:47:35  SESSION=v8_HPSD_cells
+TMUX_RUN_CMD=bash stageV8/run_step.sh cells HPSD 0\ 1\ 2 
+=== td1_flickr_V6fK64apG0PSHPSD_N9_s42 rc=0 2026-11-24 01:54:20
+=== td1_nus_V6fK64apG0PSHPSD_N9_s42 rc=0 2026-11-24 02:01:27
+=== td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 rc=0 2026-11-24 02:45:52
+[activity] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_empty_frac per epoch: ['0.23094308035714287', '0.25435267857142857', '0.13978794642857142', '0.06358816964285714', '0.0248046875', '0.009709821428571429', '0.005719866071428571', '0.005022321428571429', '0.0056919642857142854', '0.0033203125', '0.003236607142857143', '0.003236607142857143', '0.0022042410714285714', '0.0014787946428571428', '0.0015345982142857143', '0.0013671875', '0.0006417410714285714', '0.0005022321428571428', '0.0003348214285714286', '0.0003627232142857143', '0.00030691964285714285', '0.0002511160714285714', '8.370535714285714e-05', '8.370535714285714e-05', '0.0001674107142857143', '0.0001953125', '2.7901785714285713e-05', '0.00011160714285714285', '0.00011160714285714285', '0.00011160714285714285', '2.7901785714285713e-05', '2.7901785714285713e-05', '2.7901785714285713e-05', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0']
+[activity] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_empty_frac per epoch: ['0.081', '0.010500000029802323', '0.00625', '0.00525000000745058', '0.0015', '0.0017500000037252903', '0.0015000000037252903', '0.00325', '0.00175', '0.00175', '0.0', '0.00025', '0.00075', '0.00125', '0.00075', '0.0005', '0.0007500000037252903', '0.001', '0.0005', '0.0002500000037252903', '0.001', '0.00125', '0.0005', '0.0007500000037252903', '0.00025', '0.0', '0.0', '0.00025', '0.00025', '0.0', '0.00075', '0.00025', '0.00025', '0.00125', '0.0', '0.001', '0.0005', '0.00125', '0.00075', '0.00025', '0.0005', '0.0005', '0.0005', '0.00075', '0.0005']
+[activity] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_moved_mass per epoch: ['0.7465580527271544', '0.7442042465720858', '0.7456439465284348', '0.7460071299757276', '0.7464901575020382', '0.7465327773775373', '0.7464655395065035', '0.7465818643569946', '0.7464789684329715', '0.7465503994907652', '0.7464450116668429', '0.7463474231106895', '0.7462003456694739', '0.746304110118321', '0.7461817622184753', '0.7459913202694484', '0.7458130082913808', '0.745693325144904', '0.7456505000591278', '0.7454497132982526', '0.7452816111700875', '0.7450572775942939', '0.7447524351733071', '0.7443492748907634', '0.743949464389256', '0.74345241018704', '0.7429652980395726', '0.7425442580665861', '0.7420067348650523', '0.7414283935512815', '0.7406912999493735', '0.7399169236421586', '0.7389325333493096', '0.7376849106379918', '0.7365962696926934', '0.7351901795182909', '0.7333415176187242', '0.7313108852931431', '0.7295731944697244', '0.7280137530394963', '0.7260994383266994', '0.7239112807171685', '0.7227259538003377', '0.7220214507409505', '0.7219193492616925']
+[activity] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_slot_recon_shuffled per epoch: ['0.9750367666993822', '0.9920327731541225', '1.028856754728726', '1.0567914366722106', '1.0715411467211586', '1.0763217321463994', '1.084372422524861', '1.0952592389924185', '1.1028964161872863', '1.1056411359991347', '1.1122007284845625', '1.1153191311018809', '1.1194410741329193', '1.1261214332921163', '1.1292717278003692', '1.1329181449753898', '1.136606958082744', '1.1385237114770073', '1.139659070117133', '1.1435987591743468', '1.1444480657577514', '1.145891031197139', '1.1482487968036106', '1.1480053416320255', '1.1497979896409172', '1.1525365667683738', '1.1523871200425284', '1.1532697796821594', '1.1543831595352718', '1.1564932269709451', '1.1570410021713802', '1.1582083216735295', '1.1594711022717612', '1.159860416821071', '1.160967138835362', '1.1613139254706246', '1.1632836725030626', '1.1640155911445618', '1.1632533439568111', '1.1644279147897447', '1.1637021064758302', '1.16461198585374', '1.1653887348515646', '1.165772659437997', '1.166194360596793']
+[activity] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_slot_recon_shuffled per epoch: ['1.0079825143814087', '1.0263912105560302', '1.0548745784759521', '1.0365816354751587', '1.0642915267944335', '1.0735626668930054', '1.0827585000991822', '1.0915569162368775', '1.0967947406768799', '1.1000302906036377', '1.0993075590133667', '1.110804265975952', '1.1066251363754271', '1.113271240234375', '1.1098627481460572', '1.1194917554855346', '1.125119878768921', '1.1225906772613525', '1.1272921419143678', '1.127600923538208', '1.1338375148773194', '1.1423998517990113', '1.1286391277313232', '1.1384176864624023', '1.1322073678970337', '1.1372210941314698', '1.137144824028015', '1.1418296566009523', '1.1366161422729493', '1.1372343158721925', '1.1397649621963502', '1.1419370517730714', '1.1414557743072509', '1.1451955194473267', '1.1455490407943725', '1.1487837991714478', '1.1502661437988282', '1.1565131769180297', '1.1529441699981688', '1.1481445560455321', '1.1553228168487548', '1.1517125406265258', '1.1512230739593505', '1.1475857381820678', '1.1513418025970459']
+[activity] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_loss_slot_recon per epoch: ['0.981411964893341', '0.9606115303039551', '0.9408882856369019', '0.8906127424240112', '0.893990574836731', '0.8888071103096008', '0.8815259065628052', '0.8764578127861022', '0.8693168935775757', '0.8658358335494996', '0.8548099927902222', '0.8562683525085449', '0.8505173597335816', '0.8486682329177856', '0.8433580284118652', '0.8483469958305359', '0.8468168563842774', '0.840687228679657', '0.8437258024215698', '0.8408483929634094', '0.8392250595092774', '0.8395275030136108', '0.8341136088371277', '0.8392919416427612', '0.8344411764144898', '0.8326784362792968', '0.8324015913009644', '0.8298948593139649', '0.8270539169311524', '0.8280706443786621', '0.8269883108139038', '0.8288979482650757', '0.8252845039367676', '0.8255628747940064', '0.8253996496200562', '0.8242278127670288', '0.8264485940933227', '0.8278932113647461', '0.8256229276657104', '0.8232420077323913', '0.8231445813179016', '0.8214404482841492', '0.8205893850326538', '0.8200074191093445', '0.8200480647087097']
+[activity] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_slot_recon_l0 per epoch: ['0.9968952832221984', '0.9963431973457336', '1.0058418750762939', '0.9791862139701843', '0.9910236654281617', '0.9928701410293579', '0.9950892553329468', '0.9967582902908325', '0.9955654406547546', '0.9960530323982238', '0.9934859685897827', '0.9987463235855103', '0.9952065849304199', '0.9967708568572998', '0.9938951082229615', '0.9985958881378174', '0.9997827763557434', '0.9964570474624633', '0.9995476293563843', '0.9999266872406006', '0.9990745630264283', '1.0012538108825684', '0.9975935468673706', '1.0000027513504028', '1.0001436233520509', '0.998572193145752', '0.9994091186523437', '0.9997802124023437', '0.9972286577224732', '0.9977817420959473', '0.9995387072563171', '1.0004068775177002', '0.9995273838043213', '0.9998324885368347', '0.9998698434829711', '0.9999645376205444', '1.0022544717788697', '1.0034534330368041', '1.0024228138923645', '1.0008644380569458', '1.0004760484695434', '1.0000786962509156', '0.9998636598587036', '0.9987135691642761', '0.9995923686027527']
+[activity] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac per epoch: ['0.1285342261904762', '0.0976828231292517', '0.01987670068027211', '0.01012436224489796', '0.006483843537414966', '0.0032153486394557824', '0.0016741071428571428', '0.0003985969387755102', '5.314625850340136e-05', '2.657312925170068e-05']
+[activity] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac per epoch: ['0.018571428621099107', '0.01119047619047619', '0.0004761904761904762', '0.0009523809612506912', '0.0019047619047619048', '0.0019047619047619048', '0.0014285714285714286', '0.0004761904761904762', '0.0002380952380952381', '0.0011904761904761906']
+[activity] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_moved_mass per epoch: ['0.6544172342131738', '0.6449229271233488', '0.6391201858617821', '0.5742136617096103', '0.5084445689405713', '0.47659017845075957', '0.44534018980402523', '0.4001615657692864', '0.3537453587363366', '0.3276138092790331']
+[activity] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_slot_recon_shuffled per epoch: ['0.8852242693609121', '0.9908625337542319', '1.0702813498827877', '1.1157497743360039', '1.1309671539838622', '1.1438731498458758', '1.153917662951411', '1.1629674183268126', '1.1694678692590623', '1.173077603586677']
+[activity] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_shuffled per epoch: ['0.832922337168739', '1.0680261221386138', '1.087651807694208', '1.097075857434954', '1.120397320247832', '1.1309243227186656', '1.1389749352137248', '1.1531479974020096', '1.157361878667559', '1.178767268771217']
+[activity] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_loss_slot_recon per epoch: ['0.7212755834488641', '0.8808604394821894', '0.8704375559943063', '0.8553873951094492', '0.8379983887218294', '0.8276678580329532', '0.8147947216033935', '0.8154319203467596', '0.8040900124822344', '0.8000430278551011']
+[activity] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_l0 per epoch: ['0.8762077625592549', '0.9874507691746667', '0.9973309248969668', '0.9952594979604086', '0.992287503764743', '0.9983588890802293', '0.9964148357936314', '1.0026683632532756', '0.9991043077196393', '1.0020385748999459']
+[activity] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac per epoch: ['0.17120535714285715', '0.215625', '0.19642857142857142', '0.16752232142857143', '0.14441964285714284', '0.12784598214285714', '0.03571428571428571', '0.002176339285714286', '0.0004464285714285714', '0.00027901785714285713']
+[activity] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac per epoch: ['0.011000000018626452', '0.0035', '0.0005', '0.0025000000186264516', '0.03550000014901161', '0.002', '0.0005', '0.006', '0.001', '0.0005']
+[activity] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_moved_mass per epoch: ['0.7490605166980199', '0.7477090690817152', '0.7465992016451699', '0.7450108902794974', '0.7416495135852269', '0.7380099492413658', '0.7310488062245505', '0.7172995873859951', '0.6755315176078251', '0.6494929407324109']
+[activity] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_slot_recon_shuffled per epoch: ['0.9947968559605734', '0.9582100672381265', '0.999667648758207', '1.0024739554950168', '1.0256734251976014', '1.0334360650607517', '1.0399468047278269', '1.06231689453125', '1.0699449760573252', '1.0809001735278538']
+[activity] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_shuffled per epoch: ['0.974873131275177', '0.9461461009979248', '1.0207177791595459', '1.0181568851470948', '1.0458096313476561', '1.0413468065261842', '1.0489237184524536', '1.065866500854492', '1.0648686075210572', '1.0780994577407836']
+[activity] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_loss_slot_recon per epoch: ['0.9355065865516663', '0.8745313115119934', '0.9500742259025574', '0.9300129933357238', '0.939967092037201', '0.9192491393089295', '0.9119582729339599', '0.9238277878761292', '0.8980440349578858', '0.9077601161003113']
+[activity] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_l0 per epoch: ['0.9646139965057373', '0.9383749299049378', '0.9919288988113404', '0.9840265674591064', '0.9988838090896607', '0.9906322712898255', '0.9918942251205445', '1.0054362392425538', '0.9910602331161499', '1.002204107284546']
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 rc 0, one run dir
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 args = CURRENT + parser additions + arm flags (stop 44)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 run dir is under the stage route
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 45 finite epochs
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_empty_frac present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_moved_mass present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_empty_frac present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_moved_mass present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_loss_slot_recon present, finite and > 0 on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_slot_recon_l0 present, finite and > 0 on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_slot_recon_shuffled present, finite and > 0 on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_loss_slot_recon present, finite and > 0 on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_slot_recon_l0 present, finite and > 0 on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_slot_recon_shuffled present, finite and > 0 on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_slot_recon_active present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 val_slot_recon_active present, finite and in [0, 1] on every epoch
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 train_loss_cibhash_ntxent at epoch 0 differs from CURRENT (the change is live)
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 log line /\[slot_recon\] decoder: 10 of 10 tensors/
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 checkpoint e044
+[PASS] td1_coco_V6c1fK64apG0PSLT10W15HPSD_N44_s42 trainer evaluation at the last epoch is present and finite
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 rc 0, one run dir
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 args = CURRENT + parser additions + arm flags (stop 9)
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 run dir is under the stage route
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 10 finite epochs
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_moved_mass present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_moved_mass present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_loss_slot_recon present, finite and > 0 on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_slot_recon_l0 present, finite and > 0 on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_slot_recon_shuffled present, finite and > 0 on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_loss_slot_recon present, finite and > 0 on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_l0 present, finite and > 0 on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_shuffled present, finite and > 0 on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_slot_recon_active present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_active present, finite and in [0, 1] on every epoch
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 train_loss_cibhash_ntxent at epoch 0 differs from CURRENT (the change is live)
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 log line /\[slot_recon\] decoder: 10 of 10 tensors/
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 checkpoint e009
+[PASS] td1_nus_V6fK64apG0PSHPSD_N9_s42 trainer evaluation at the last epoch is present and finite
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 rc 0, one run dir
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 args = CURRENT + parser additions + arm flags (stop 9)
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 run dir is under the stage route
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 10 finite epochs
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_moved_mass present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_moved_mass present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_empty_frac_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_slot_share_s1 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_slot_share_s2 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_slot_share_s3 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_routing_pool_slot_share_s4 present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_loss_slot_recon present, finite and > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_slot_recon_l0 present, finite and > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_slot_recon_shuffled present, finite and > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_loss_slot_recon present, finite and > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_l0 present, finite and > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_shuffled present, finite and > 0 on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_slot_recon_active present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 val_slot_recon_active present, finite and in [0, 1] on every epoch
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 train_loss_cibhash_ntxent at epoch 0 differs from CURRENT (the change is live)
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 log line /\[slot_recon\] decoder: 10 of 10 tensors/
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 checkpoint e009
+[PASS] td1_flickr_V6fK64apG0PSHPSD_N9_s42 trainer evaluation at the last epoch is present and finite
+# Stage V8 — HPSD: before (CURRENT) / after, seed 42 (PREREGISTRATION.md)
+
+Final global-first DNA, existing scorers. E1 / N1 / U1 / S4 = held-out validation rows (+ non-training caption-file rows on Flickr), all pairs; decoding = fitted on opt_train, read on held-out rows, PYTHONHASHSEED 0; collisions and code counts = opt_train retrieval DB; mAP@R = validation queries vs opt_train DB. One seed per arm, validation rows only: a before / after measurement, not an adoption and not an official or test reading. The CURRENT 42-44 range shows seed spread; a change inside it is not established.
+
+
+## coco_T10W15
+
+| reading | CURRENT s42 (before) | HPSD s42 (after) | change | CURRENT 42-44 range |
+|---|---|---|---|---|
+| mAP@R (validation queries vs opt_train DB) | 0.6260 | 0.5773 | -0.0488 | 0.6074 – 0.6260 |
+| U/N final DNA | 0.4637 | 0.8141 | +0.3504 | 0.4509 – 0.4637 |
+| pair collision | 1.466e-03 | 1.394e-04 | x0.10 | 1.466e-03 – 1.760e-03 |
+| P(collision | no shared label) | 9.936e-05 | 1.616e-05 | x0.16 | 7.878e-05 – 1.493e-04 |
+| S4 (reported) | 0.5936 | 0.6087 | +0.0151 | 0.4964 – 0.6004 |
+| E1 primary (same codon | shared element) | 0.2036 | 0.1549 | -0.0487 | 0.1997 – 0.2036 |
+| N1 primary (distance <= 1 | shared element) | 0.4846 | 0.4197 | -0.0649 | 0.4426 – 0.4846 |
+| U1 primary (same codon | no shared element) | 2.589e-02 | 1.650e-02 | x0.64 | 2.589e-02 – 3.101e-02 |
+| decoding AP primary | 0.5558 | 0.5474 | -0.0084 | 0.5558 – 0.5707 |
+| decoding coverage primary | 1.0000 | 1.0000 | +0.0000 | 1.0000 – 1.0000 |
+| E1 slot 2 (same codon | shared element) | 0.2146 | 0.1337 | -0.0809 | 0.1587 – 0.2146 |
+| N1 slot 2 (distance <= 1 | shared element) | 0.4193 | 0.3533 | -0.0660 | 0.3250 – 0.4193 |
+| U1 slot 2 (same codon | no shared element) | 3.851e-02 | 3.247e-02 | x0.84 | 3.499e-02 – 3.851e-02 |
+| decoding AP slot 2 | 0.6580 | 0.6030 | -0.0549 | 0.6580 – 0.6688 |
+| decoding coverage slot 2 | 0.9990 | 0.9990 | +0.0000 | 0.9990 – 1.0000 |
+| E1 action (same codon | shared element) | 0.2666 | 0.1644 | -0.1022 | 0.2666 – 0.3144 |
+| N1 action (distance <= 1 | shared element) | 0.5311 | 0.3950 | -0.1361 | 0.5097 – 0.5384 |
+| U1 action (same codon | no shared element) | 6.875e-02 | 4.731e-02 | x0.69 | 5.815e-02 – 7.713e-02 |
+| decoding AP action | 0.5797 | 0.5048 | -0.0749 | 0.5682 – 0.5797 |
+| decoding coverage action | 1.0000 | 0.9990 | -0.0010 | 0.9980 – 1.0000 |
+| E1 scene (same codon | shared element) | 0.1873 | 0.1682 | -0.0191 | 0.1654 – 0.1975 |
+| N1 scene (distance <= 1 | shared element) | 0.4140 | 0.4388 | +0.0248 | 0.4140 – 0.4584 |
+| U1 scene (same codon | no shared element) | 2.403e-02 | 1.783e-02 | x0.74 | 2.011e-02 – 2.936e-02 |
+| decoding AP scene | 0.5839 | 0.5848 | +0.0009 | 0.5839 – 0.6181 |
+| decoding coverage scene | 0.9990 | 0.9990 | +0.0000 | 0.9980 – 0.9990 |
+
+| full retrieval DB (opt_train), slots 0-4 | CURRENT s42 | HPSD s42 | CURRENT s43 / s44 |
+|---|---|---|---|
+| unique codes K -> RAW -> final (N 9000) | 4594 -> 4233 -> 4173 | 7934 -> 7454 -> 7327 | 4517 -> 4258 -> 4158 ; 4531 -> 4131 -> 4058 |
+| codewords used of 64 | 64 / 64 / 64 / 64 / 64 | 64 / 64 / 64 / 64 / 64 | 64 / 64 / 63 / 64 / 64 ; 64 / 64 / 64 / 64 / 64 |
+| distinct RAW codons (before the bio projection) | 58 / 52 / 48 / 39 / 51 | 58 / 56 / 52 / 43 / 50 | 60 / 49 / 51 / 39 / 51 ; 55 / 52 / 50 / 38 / 48 |
+
+- codewords used on the first 1,000 opt_train rows (deployment forward), local slots 1-4: CURRENT 64 / 63 / 64 / 63; HPSD 64 / 64 / 63 / 64
+- reference screen items: (a) E1 up >= Delta_gain on 0 / 4 axes (Delta_gain ['0.0200', '0.0559', '0.0478', '0.0321']); (b) N1 FAIL; (c) decoding FAIL; (d) harm ok (U1 ratios ['0.637', '0.843', '0.688', '0.742'], no-label ratio 0.163); (e) mAP floor FAIL, usage floor ok
+
+## nus_base
+
+| reading | CURRENT s42 (before) | HPSD s42 (after) | change | CURRENT 42-44 range |
+|---|---|---|---|---|
+| mAP@R (validation queries vs opt_train DB) | 0.6929 | 0.6822 | -0.0106 | 0.6924 – 0.6937 |
+| U/N final DNA | 0.5484 | 0.7358 | +0.1874 | 0.5444 – 0.5484 |
+| pair collision | 1.335e-03 | 2.621e-04 | x0.20 | 9.832e-04 – 1.335e-03 |
+| P(collision | no shared label) | 1.993e-04 | 3.690e-05 | x0.19 | 1.707e-04 – 1.993e-04 |
+| S4 (reported) | 0.7002 | 0.6351 | -0.0651 | 0.6705 – 0.7964 |
+| E1 primary (same codon | shared element) | 0.2006 | 0.2855 | +0.0850 | 0.1696 – 0.2548 |
+| N1 primary (distance <= 1 | shared element) | 0.4632 | 0.5632 | +0.1000 | 0.4632 – 0.5311 |
+| U1 primary (same codon | no shared element) | 2.674e-02 | 4.060e-02 | x1.52 | 2.609e-02 – 2.674e-02 |
+| decoding AP primary | 0.4251 | 0.3863 | -0.0389 | 0.4194 – 0.4363 |
+| decoding coverage primary | 1.0000 | 0.9990 | -0.0010 | 1.0000 – 1.0000 |
+| E1 slot 2 (same codon | shared element) | 0.1699 | 0.2242 | +0.0542 | 0.1699 – 0.2037 |
+| N1 slot 2 (distance <= 1 | shared element) | 0.3733 | 0.4392 | +0.0659 | 0.3733 – 0.4545 |
+| U1 slot 2 (same codon | no shared element) | 3.164e-02 | 4.337e-02 | x1.37 | 3.164e-02 – 3.952e-02 |
+| decoding AP slot 2 | 0.7475 | 0.7543 | +0.0068 | 0.7443 – 0.7475 |
+| decoding coverage slot 2 | 1.0000 | 0.9962 | -0.0038 | 0.9990 – 1.0000 |
+| E1 action (same codon | shared element) | 0.3869 | 0.2214 | -0.1656 | 0.2493 – 0.3869 |
+| N1 action (distance <= 1 | shared element) | 0.5108 | 0.4417 | -0.0692 | 0.4460 – 0.5108 |
+| U1 action (same codon | no shared element) | 4.005e-02 | 8.068e-02 | x2.01 | 3.009e-02 – 4.005e-02 |
+| decoding AP action | 0.6428 | 0.5665 | -0.0763 | 0.6192 – 0.6428 |
+| decoding coverage action | 0.9962 | 1.0000 | +0.0038 | 0.9962 – 1.0000 |
+| E1 scene (same codon | shared element) | 0.1971 | 0.2099 | +0.0128 | 0.1482 – 0.2131 |
+| N1 scene (distance <= 1 | shared element) | 0.5258 | 0.4420 | -0.0838 | 0.4073 – 0.5258 |
+| U1 scene (same codon | no shared element) | 2.832e-02 | 3.625e-02 | x1.28 | 2.268e-02 – 2.832e-02 |
+| decoding AP scene | 0.5134 | 0.4990 | -0.0144 | 0.5134 – 0.5216 |
+| decoding coverage scene | 0.9990 | 0.9971 | -0.0019 | 0.9971 – 0.9990 |
+
+| full retrieval DB (opt_train), slots 0-4 | CURRENT s42 | HPSD s42 | CURRENT s43 / s44 |
+|---|---|---|---|
+| unique codes K -> RAW -> final (N 9450) | 5871 -> 5347 -> 5182 | 8238 -> 7188 -> 6953 | 5772 -> 5304 -> 5161 ; 5699 -> 5277 -> 5145 |
+| codewords used of 64 | 64 / 64 / 63 / 64 / 64 | 64 / 62 / 64 / 50 / 64 | 64 / 64 / 64 / 64 / 64 ; 64 / 64 / 63 / 63 / 64 |
+| distinct RAW codons (before the bio projection) | 55 / 45 / 36 / 37 / 41 | 54 / 33 / 27 / 30 / 34 | 53 / 46 / 33 / 40 / 42 ; 55 / 44 / 36 / 45 / 45 |
+
+- codewords used on the first 1,000 opt_train rows (deployment forward), local slots 1-4: CURRENT 64 / 63 / 64 / 64; HPSD 57 / 60 / 44 / 57
+- reference screen items: (a) E1 up >= Delta_gain on 1 / 4 axes (Delta_gain ['0.0853', '0.0338', '0.1376', '0.0649']); (b) N1 FAIL; (c) decoding FAIL; (d) harm FAIL (U1 ratios ['1.518', '1.371', '2.015', '1.280'], no-label ratio 0.185); (e) mAP floor ok, usage floor ok
+
+## flickr25k_base
+
+| reading | CURRENT s42 (before) | HPSD s42 (after) | change | CURRENT 42-44 range |
+|---|---|---|---|---|
+| mAP@R (validation queries vs opt_train DB) | 0.7425 | 0.7597 | +0.0172 | 0.7323 – 0.7425 |
+| U/N final DNA | 0.5364 | 0.6289 | +0.0924 | 0.5364 – 0.5816 |
+| pair collision | 1.959e-03 | 8.291e-04 | x0.42 | 1.712e-03 – 1.959e-03 |
+| P(collision | no shared label) | 1.503e-04 | 4.780e-05 | x0.32 | 1.219e-04 – 2.112e-04 |
+| S4 (reported) | 0.4470 | 0.5235 | +0.0765 | 0.4434 – 0.5505 |
+| E1 primary (same codon | shared element) | 0.1833 | 0.6562 | +0.4729 | 0.1699 – 0.1833 |
+| N1 primary (distance <= 1 | shared element) | 0.4308 | 0.8477 | +0.4169 | 0.4308 – 0.5408 |
+| U1 primary (same codon | no shared element) | 2.634e-02 | 9.388e-02 | x3.56 | 2.634e-02 – 3.138e-02 |
+| decoding AP primary | 0.4085 | 0.3834 | -0.0250 | 0.4085 – 0.4210 |
+| decoding coverage primary | 1.0000 | 0.9940 | -0.0060 | 1.0000 – 1.0000 |
+| E1 slot 2 (same codon | shared element) | 0.1577 | 0.7490 | +0.5912 | 0.1577 – 0.1960 |
+| N1 slot 2 (distance <= 1 | shared element) | 0.3883 | 0.8978 | +0.5095 | 0.3883 – 0.4882 |
+| U1 slot 2 (same codon | no shared element) | 6.130e-02 | 4.496e-01 | x7.34 | 5.544e-02 – 7.612e-02 |
+| decoding AP slot 2 | 0.6801 | 0.6426 | -0.0375 | 0.6762 – 0.7016 |
+| decoding coverage slot 2 | 1.0000 | 0.9900 | -0.0100 | 0.9960 – 1.0000 |
+| E1 action (same codon | shared element) | 0.1982 | 0.1632 | -0.0350 | 0.1982 – 0.2647 |
+| N1 action (distance <= 1 | shared element) | 0.4622 | 0.3334 | -0.1288 | 0.4514 – 0.5056 |
+| U1 action (same codon | no shared element) | 4.110e-02 | 5.766e-02 | x1.40 | 3.736e-02 – 4.707e-02 |
+| decoding AP action | 0.5346 | 0.4626 | -0.0719 | 0.5207 – 0.5346 |
+| decoding coverage action | 0.9980 | 0.9980 | +0.0000 | 0.9940 – 1.0000 |
+| E1 scene (same codon | shared element) | 0.0996 | 0.2296 | +0.1300 | 0.0996 – 0.1484 |
+| N1 scene (distance <= 1 | shared element) | 0.2960 | 0.5904 | +0.2943 | 0.2960 – 0.3916 |
+| U1 scene (same codon | no shared element) | 2.524e-02 | 6.722e-02 | x2.66 | 2.524e-02 – 3.776e-02 |
+| decoding AP scene | 0.5428 | 0.4751 | -0.0677 | 0.5119 – 0.5428 |
+| decoding coverage scene | 0.9940 | 0.9940 | +0.0000 | 0.9940 – 0.9960 |
+
+| full retrieval DB (opt_train), slots 0-4 | CURRENT s42 | HPSD s42 | CURRENT s43 / s44 |
+|---|---|---|---|
+| unique codes K -> RAW -> final (N 4500) | 2850 -> 2509 -> 2414 | 4152 -> 2981 -> 2830 | 2994 -> 2661 -> 2617 ; 2892 -> 2582 -> 2527 |
+| codewords used of 64 | 64 / 62 / 60 / 60 / 62 | 64 / 64 / 52 / 60 / 63 | 64 / 63 / 61 / 61 / 62 ; 64 / 62 / 59 / 60 / 61 |
+| distinct RAW codons (before the bio projection) | 45 / 44 / 31 / 36 / 41 | 44 / 27 / 12 / 29 / 20 | 50 / 40 / 29 / 35 / 37 ; 44 / 45 / 29 / 33 / 35 |
+
+- codewords used on the first 1,000 opt_train rows (deployment forward), local slots 1-4: CURRENT 60 / 59 / 57 / 61; HPSD 61 / 49 / 56 / 60
+- reference screen items: (a) E1 up >= Delta_gain on 3 / 4 axes (Delta_gain ['0.0200', '0.0383', '0.0665', '0.0488']); (b) N1 FAIL; (c) decoding FAIL; (d) harm FAIL (U1 ratios ['3.564', '7.335', '1.403', '2.663'], no-label ratio 0.318); (e) mAP floor ok, usage floor ok
+
+## Reference screen (the unchanged PREREGISTRATION_U2 sections 3-4 rule, fixed before any arm of this stage ran)
+
+- (a) met on 1 / 3 datasets; screen FAIL; without the final-usage part of (e): FAIL (reported)
+- The screen asks whether same-element codon sharing rose without harm. An arm aimed at another reading (collisions, usage) is read from the table above; a screen FAIL through item (a) alone means 'E1 did not rise', not 'the arm harmed'.
+run_step cells HPSD rc=0 2026-11-24 02:55:47
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=4092
+TMUX_RUN_END=2026-11-24 02:55:47

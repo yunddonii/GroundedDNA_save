@@ -1,0 +1,15 @@
+coco mideval HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+coco decoding HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+coco near HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+coco collision HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+coco usage HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+nus mideval HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+nus decoding HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+nus near HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+nus collision HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+nus usage HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+flickr25k mideval HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+flickr25k decoding HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+flickr25k near HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+flickr25k collision HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL
+flickr25k usage HPL /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/out HPL

@@ -1,0 +1,32 @@
+{
+ "pass": true,
+ "checks": {
+  "one run dir on the /data route": true,
+  "no run dir on /home": true,
+  "cell rc 0": true,
+  "args equal the parent except tag, paths, stop_after_epoch 1, eval_every 1": true,
+  "2 log rows": true,
+  "train finite": true,
+  "eval finite on both rows": true,
+  "compact final (< 100 MiB)": true,
+  "no heads saved": true,
+  "PCT0: pcm_stats present": true,
+  "PCT0: text path complete, no local statistics": true,
+  "entry record: text_only, bound": true,
+  "PCT0: calibration record present": true,
+  "PCT0: norms finite and positive": true,
+  "PCT0: unscaled ratio within [.1, 10]": true,
+  "PCT0: post-scale ratio within .95-1.05": true,
+  "PCT0: calibration left the RNG unchanged": true,
+  "PCT0: first epoch": true,
+  "PCT0: tensor [B, 4, 12]": true,
+  "PCT0: exactly 2 forwards on the first train batch": true,
+  "PCT0: forward 1 == aug0, != clean, != aug1": true,
+  "PCT0: forward 2 == aug1, != clean, != aug0": true,
+  "PCT0: every train batch has exactly 2 forwards": true,
+  "PCT0: train batches 140, forwards 280": true,
+  "PCT0: probe left RNG unchanged": true,
+  "PCT0: EMA counter +1 per forward": true,
+  "same first-batch input fingerprints as the V1 control smoke (CURRENT inputs)": true
+ }
+}

@@ -1,0 +1,8 @@
+BASE mideval
+BASE decoding
+BASE near
+BASE collision
+FNE mideval
+FNE decoding
+FNE near
+FNE collision

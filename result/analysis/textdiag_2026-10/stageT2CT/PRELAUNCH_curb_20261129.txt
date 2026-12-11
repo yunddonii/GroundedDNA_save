@@ -1,0 +1,38 @@
+T2CT CUR-B 9 + G-nest v2 pre-launch record (permit T2CT_CURB9_GNEST_once_20261129, clearance 9b18ccb9 by groundeddna-b6 21:23:03)
+checked_at=2026-11-29 21:24:54 KST
+--- identities (expected: package c2355a79, PIN 65db5c15, runner df02df0b, checker e678fc24, tests 701f930b, launcher ada5d874, manifest bcaa8001)
+c2355a79d1d5f830f2390b0a6e1f677ac231e35356b4ec4c05836586af436bdf  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/T2CT_CURB_PACKAGE_20261129.md
+65db5c15fbafc2f298b3e974a03b8b99a971dcf03b0d47153f616e4636367734  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/PINS_T2CT_CURB.txt
+df02df0b6638bd456076511a6ba3517a1765e579b7a7a9a808aa3b16ebc1a42c  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2ct_curb.sh
+e678fc24bd2c1628fa3375b4883f7af032248043850193f1519bdc839c4df0ab  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/check_t2ct_gnest.py
+701f930bcf57335a174e94e5a5a6a9ccc90c2a887ccc91e2867f3918073981dc  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tests/test_t2ct_curb.py
+ada5d8749bb274a441c874216f4ac3ea588ffe9ffb3c3d9ae34f201fd95fa2b0  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh
+bcaa8001278cf67a55844028324625697b50ab55cf55c88275aab6a7f58c8734  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/manifests/GNEST_REF_MANIFEST_v2.json
+9b18ccb9581d1f5a46447d6d09843d127f94f01e3793862ba84c29c0ba093eda  /home/yschoi/GroundedDNA/result/research_supervision_20261113/T2CT_CURB_once_clearance_20261129.json
+--- full PIN verify (392 entries)
+pin_verify_rc=0
+--- applied source (POST_APPLY ad63f3eb) on the shared tree
+ad63f3eb883509aae68ae0a41b92519feb07273ad919b78558d0b1bd2cbfa6e5  /home/yschoi/gdna_bb_dev/t2ct_20261129/POST_APPLY_SHA256.txt
+post_apply_verify_rc=0
+--- disk
+home_avail_MiB=110599 (floor 38432)
+--- absence checks
+session t2ct_curb_20261129 absent
+canonical cmd absent
+canonical log absent
+canonical status absent
+out/curb absent
+run dirs for the 9 CUR-B tags (main + worktree result/): 0
+--- GPUs (checked 2026-11-29 21:25:06)
+0, GPU-4ac2ea6b-1925-e1ba-5463-02827507d897, 11 MiB, 0 %
+1, GPU-47b162a4-5db7-e986-03ea-181752d39fd5, 11 MiB, 0 %
+2, GPU-65da79f2-d9fe-007d-c5dd-7f3599156777, 11 MiB, 0 %
+3, GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed, 11 MiB, 0 %
+4, GPU-09e3ce04-0bce-569f-5cc8-e58957758b82, 11 MiB, 0 %
+5, GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99, 11 MiB, 0 %
+compute apps: []
+other trainers: 0
+--- final command (GPU map G0..G5 = 0 1 2 3 4 5; UUIDs above)
+GDNA_TMUX_STATE_DIR=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageV8/r7_checks/tmux bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh t2ct_curb_20261129 timeout --kill-after=120 28800 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/run_t2ct_curb.sh "0 1 2 3 4 5"
+launch_invoked_at=2026-11-29 21:25:19 KST  (permit consumed on this invocation)
+launcher_rc=0

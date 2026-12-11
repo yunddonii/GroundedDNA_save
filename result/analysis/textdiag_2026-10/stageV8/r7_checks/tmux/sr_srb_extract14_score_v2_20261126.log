@@ -1,0 +1,39 @@
+TMUX_RUN_START=2026-11-26 14:51:18  SESSION=sr_srb_extract14_score_v2_20261126
+TMUX_RUN_CMD=bash -c bash\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/run_srb.sh\ extract14\ \&\&\ bash\ /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/run_srb.sh\ score 
+[srb] extract14 preflight ok; start 2026-11-26 14:51:20 KST
+[srb] extract_cibhash_estar start 14:51:20 timeout 600s
+[srb] extract_cibhash_estar rc=0 6s
+[srb] extract_cibhash_final start 14:51:26 timeout 600s
+[srb] extract_cibhash_final rc=0 5s
+[srb] extract_cimon_estar start 14:51:31 timeout 600s
+[srb] extract_cimon_estar rc=0 7s
+[srb] extract_cimon_final start 14:51:38 timeout 600s
+[srb] extract_cimon_final rc=0 6s
+[srb] extract_mls3rduh_estar start 14:51:44 timeout 600s
+[srb] extract_mls3rduh_estar rc=0 5s
+[srb] extract_greedyhash_estar start 14:51:49 timeout 600s
+[srb] extract_greedyhash_estar rc=0 6s
+[srb] extract_bihalf_estar start 14:51:55 timeout 600s
+[srb] extract_bihalf_estar rc=0 5s
+[srb] extract_bihalf_final start 14:52:00 timeout 600s
+[srb] extract_bihalf_final rc=0 6s
+[srb] extract_oh_estar start 14:52:06 timeout 600s
+[srb] extract_oh_estar rc=0 6s
+[srb] extract_sdc_paper_estar start 14:52:12 timeout 600s
+[srb] extract_sdc_paper_estar rc=0 6s
+[srb] extract_sdc_paper_final start 14:52:18 timeout 600s
+[srb] extract_sdc_paper_final rc=0 5s
+[srb] extract_hhch_estar start 14:52:23 timeout 600s
+[srb] extract_hhch_estar rc=0 5s
+[srb] extract_hhch_final start 14:52:28 timeout 600s
+[srb] extract_hhch_final rc=0 4s
+[srb] extract_crovca_estar start 14:52:32 timeout 600s
+[srb] extract_crovca_estar rc=0 4s
+[srb] extract14 done; end 2026-11-26 14:52:36 KST
+[srb] score preflight ok; start 2026-11-26 14:52:38 KST
+[srb] score_srb_s42 start 14:52:38 timeout 3600s
+[srb] score_srb_s42 rc=0 81s
+[srb] score done; end 2026-11-26 14:53:59 KST
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=161
+TMUX_RUN_END=2026-11-26 14:53:59

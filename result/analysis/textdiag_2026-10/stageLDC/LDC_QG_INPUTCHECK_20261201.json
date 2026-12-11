@@ -1,0 +1,20 @@
+{
+ "pass": true,
+ "datasets": {
+  "coco": {
+   "files": 16,
+   "problems": [],
+   "pass": true
+  },
+  "nus": {
+   "files": 16,
+   "problems": [],
+   "pass": true
+  },
+  "flickr": {
+   "files": 16,
+   "problems": [],
+   "pass": true
+  }
+ }
+}

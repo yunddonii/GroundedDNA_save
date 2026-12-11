@@ -1,0 +1,316 @@
+--- a/config.py (round 6, PINS_NULG)
++++ b/config.py (round 7)
+@@ -701,6 +701,15 @@
+                  'the pooled values keep their gradient and every forward value is unchanged. Needs the Sinkhorn router, '
+                  '--lambda_wasserstein > 0 and the default pooling (no slot_sequential_residual / per-cb attention '
+                  'pool / route_global_text) with --routing_space adapted.')
++        siglip2_arg.add_argument('--routing_pool_mode', dest='routing_pool_mode', type=str, default='soft',
++            choices=['soft', 'hard_top1'],
++            help='(2026-11-23, stage V8 R7 arm HPL) how the local slots pool the patches. soft (default) = unchanged: '
++                 'plan-weighted mean. hard_top1 = hard pooling + empty-slot soft fallback: each patch gives its whole '
++                 'post-mask row mass to its top slot of this forward\'s plan (first index on ties; zero-mass rows give '
++                 'nothing); a slot that receives no patch keeps the soft token for that image. Straight-through surrogate '
++                 'gradient to the plan (forward hard, dW/dP = I). Only the pooling weights change: the plan, the Wasserstein '
++                 'term, the mask and the distillation targets are untouched. Same operation in training, validation and '
++                 'extraction. Needs the Sinkhorn router and the default pooling.')
+         siglip2_arg.add_argument('--routing_sparse_ot_gamma_per_eps', dest='routing_sparse_ot_gamma_per_eps',
+             type=float, default=None,
+             help='(2026-10-29, stage V6 addendum SOT) the plan used downstream (slot pooling, the Wasserstein term, the '
+@@ -2550,6 +2559,14 @@
+                  'logits through the softmax Jacobian; no active term of the CURRENT recipe reads the straight-through code). '
+                  'Evaluation and extraction keep the head argmax. Needs --lambda_quant > 0, '
+                  '--disable_global_gate, codon_residual_gamma 0, --codon_input_source quantized and Gumbel off.')
++        # (2026-11-23, stage V8 R7 arm SDC) per-slot patch-feature reconstruction (training-only decoder).
++        loss_arg.add_argument('--lambda_slot_recon', dest='lambda_slot_recon', type=float, default=0.0,
++            help='(stage V8 R7 SDC) weight of the per-slot patch-feature reconstruction: a shared four-layer MLP decoder '
++                 '(pre-VQ local slot token + slot embedding + positional encoding -> patch feature) reconstructs the frozen '
++                 'cached patch tokens (unit direction, standardised per feature over the batch) of the patches each local '
++                 'slot pooled (the forward\'s pooling weights, no gradient). Training: mean of the two augmented forwards; '
++                 'validation: the single forward (diagnostic). The decoder is not used to make codes. 0 (default) = off, '
++                 'no module. The SDC arm pairs it with --cibhash_local_target none --cibhash_ntxent_slot_norm all.')
+         # (2026-11-17, stage V8 arms A / B / C) caption-relation SupCon term on an EXTRA canonical clean forward.
+         loss_arg.add_argument('--lambda_caption_relation', dest='lambda_caption_relation', type=float, default=0.0,
+             help='(stage V8 A / B / C) weight of a SupCon term on the local slots 1-4 of an extra caption-routed forward of the '
+--- a/model_siglip2.py (round 6, PINS_NULG)
++++ b/model_siglip2.py (round 7)
+@@ -1819,6 +1819,73 @@
+ # information actually useful for image recovery -- the natural
+ # architectural justification for the "compositional code" claim.
+ 
++class SlotPatchDecoder(nn.Module):
++    """(2026-11-23, stage V8 R7 arm SDC) training-only per-slot patch-feature decoder.
++
++    Each local slot token s [D] is broadcast to the N patch positions; a learned slot embedding and a learned
++    positional encoding are ADDED (x = s + e_m + p_n), and one shared four-layer ReLU MLP maps x to a patch feature.
++    Input  : [B, L, D]  pre-VQ local slot tokens
++    Output : [B, L, N, D_out]
++    There is no alpha output: the caller weights each slot's error by the router's pooling weights.
++    """
++    def __init__(self, d_slot: int, d_out: int, n_pos: int, n_slots: int, hidden: int = 1024):
++        super().__init__()
++        self.n_pos = int(n_pos); self.n_slots = int(n_slots)
++        self.slot_emb = nn.Parameter(torch.zeros(self.n_slots, int(d_slot)))
++        self.pos_emb = nn.Parameter(torch.randn(self.n_pos, int(d_slot)) * 0.02)
++        self.mlp = nn.Sequential(
++            nn.Linear(int(d_slot), hidden), nn.ReLU(),
++            nn.Linear(hidden, hidden), nn.ReLU(),
++            nn.Linear(hidden, hidden), nn.ReLU(),
++            nn.Linear(hidden, int(d_out)),
++        )
++
++    def forward(self, slot_tokens: torch.Tensor) -> torch.Tensor:
++        if slot_tokens.dim() != 3 or slot_tokens.shape[1] != self.n_slots:
++            raise ValueError(f"SlotPatchDecoder expects [B, {self.n_slots}, D], got {tuple(slot_tokens.shape)}")
++        x = slot_tokens[:, :, None, :] + self.slot_emb[None, :, None, :] + self.pos_emb[None, None, :, :]
++        return self.mlp(x)                                                   # [B, L, N, D_out]
++
++
++def slot_recon_terms(decoder: "SlotPatchDecoder", slot_tokens: torch.Tensor, patch_raw: torch.Tensor,
++                     pool_w: torch.Tensor) -> Dict[str, Optional[torch.Tensor]]:
++    """(2026-11-23, stage V8 R7 arm SDC; DESIGN_R7_HARDPOOL_SLOTDEC.md amendment A1.2 / A1.3) one forward's terms, fp32.
++
++    slot_tokens [B, L, D] pre-VQ local slot tokens (gradient kept); patch_raw [B, N, D_t] frozen patch tokens of this
++    forward; pool_w [B, N, L] the weights the slots were pooled with (no gradient is taken through them here).
++      target  t = (u - mu) / max(sigma, 1e-6), u = y / max(||y||, 1e-6); mu_d, sigma_d = population mean / RMS deviation of
++                  feature d over the B x N patches of THIS forward's batch (never pooled over views); no gradient
++      q[n, m] = pool_w[n, m] / sum_n pool_w[n, m];  active (b, m) = slots with positive pooled mass
++      rec  = mean over active (b, m) of sum_n q ||dec(s)_n - t_n||^2 / D_t
++      l0   = the same reduction with a zero output (NOT the best constant predictor, NOT 1 in general)
++      shuf = rec with only the slot tokens taken from the next image of the batch (q, target, embeddings of the receiving
++             image kept), no gradient; None when B < 2
++    Returns {"rec", "l0", "shuf", "active"}; "active" = share of (b, m) with positive mass. No active term -> rec = l0 = 0.
++    """
++    y = patch_raw.detach().float()
++    u = y / y.norm(dim=-1, keepdim=True).clamp_min(1e-6)
++    mu = u.mean(dim=(0, 1), keepdim=True)
++    sigma = (u - mu).pow(2).mean(dim=(0, 1), keepdim=True).sqrt().clamp_min(1e-6)
++    t = ((u - mu) / sigma).detach()                                          # [B, N, D_t]
++    w = pool_w.detach().float()                                              # [B, N, L]
++    mass = w.sum(dim=1)                                                      # [B, L]
++    active = mass > 0
++    n_act = active.sum().clamp_min(1).to(t.dtype)
++    q = (w / mass.clamp_min(1e-12).unsqueeze(1)).transpose(1, 2)             # [B, L, N]
++    act = active.to(t.dtype)
++
++    def _err(s: torch.Tensor) -> torch.Tensor:
++        pred = decoder(s.float())                                            # [B, L, N, D_t]
++        e = (pred - t.unsqueeze(1)).pow(2).mean(dim=-1)                      # [B, L, N]
++        return ((e * q).sum(dim=-1) * act).sum() / n_act
++
++    rec = _err(slot_tokens)
++    with torch.no_grad():
++        l0 = ((t.pow(2).mean(dim=-1).unsqueeze(1) * q).sum(dim=-1) * act).sum() / n_act
++        shuf = _err(slot_tokens.detach().roll(shifts=-1, dims=0)) if slot_tokens.shape[0] >= 2 else None
++    return {"rec": rec, "l0": l0, "shuf": shuf, "active": active.float().mean()}
++
++
+ class FeatureDecoder(nn.Module):
+     """Reconstruct frozen SigLIP2 visual_global from 6 concatenated codewords.
+ 
+@@ -2691,6 +2758,10 @@
+         # 'adapted' (default) and lambda_ground_distill 0 leave every path untouched.
+         # (2026-10-28, addendum PDT) the local slot pooling reads the plan without gradient.
+         self.routing_plan_detach_pool: bool = bool(getattr(args, "routing_plan_detach_pool", False))
++        # (2026-11-23, stage V8 R7 arm HPL) hard pooling + empty-slot soft fallback; 'soft' (default) leaves the pooling untouched.
++        self.routing_pool_mode: str = str(getattr(args, "routing_pool_mode", "soft") or "soft")
++        if self.routing_pool_mode not in ("soft", "hard_top1"):
++            raise ValueError(f"--routing_pool_mode must be soft|hard_top1, got {self.routing_pool_mode!r}")
+         # (2026-11-19, stage V8 R6 NUL / NULG) dustbin column: kappa of the image-relative eligibility rule (None = off), and the
+         # mix of the null-pooled value into the global token (NULG). See stageV8/DESIGN_R6_NULL_GLOBAL.md (revised design C2).
+         _dk = getattr(args, "routing_dustbin_kappa", None)
+@@ -3343,6 +3414,19 @@
+         else:
+             self.decoder = None
+ 
++        # ---------- (2026-11-23, stage V8 R7 arm SDC) training-only per-slot patch-feature decoder.
++        # Built only when the weight is > 0 (no module, no state-dict key otherwise). The global RNG state is restored
++        # after construction, so every other module keeps the initial values it has without the decoder.
++        self.lambda_slot_recon: float = float(getattr(args, "lambda_slot_recon", 0.0) or 0.0)
++        self.slot_decoder: Optional[SlotPatchDecoder] = None
++        if self.lambda_slot_recon > 0.0:
++            _rng = torch.random.get_rng_state()
++            self.slot_decoder = SlotPatchDecoder(
++                d_slot=self.d_model, d_out=int(self.visual_encoder.hidden_dim),
++                n_pos=int(getattr(args, "slot_recon_positions", 196) or 196), n_slots=NUM_LOCAL_PARTS,
++            )
++            torch.random.set_rng_state(_rng)
++
+         # ---------- freezing --------------------------------------------
+         if bool(getattr(args, "freeze_backbone", True)):
+             for p in self.backbone.parameters():
+@@ -5915,6 +5999,32 @@
+                 torch.bmm(_P_pool.transpose(1, 2), visual_tokens)                     # [B, 5, D]
+                 / denom.unsqueeze(-1)
+             )
++            _slot_pool_w = _P_pool                                                    # the weights the local slots were pooled with
++            if self.routing_pool_mode == "hard_top1":
++                # (2026-11-23, stage V8 R7 arm HPL) hard pooling + empty-slot soft fallback. H: each patch gives its whole
++                # post-mask row mass to its top slot (first index on ties; a zero-mass row gives nothing). Forward value = H;
++                # straight-through surrogate gradient to the plan (dW/dP = I). A slot of an image that receives no patch keeps
++                # the soft token above. The plan itself (Wasserstein, mask, distillation targets, outputs) is not touched.
++                _Pl = local_routing_matrix                                            # [B, N, L] post-mask plan of this forward
++                _r = _Pl.sum(dim=-1)                                                  # [B, N] row mass
++                _has = _r > 0.0
++                _top = _Pl.argmax(dim=-1)                                             # [B, N]
++                _oh = F.one_hot(_top, num_classes=_Pl.shape[-1]).to(_Pl.dtype) * _has.unsqueeze(-1).to(_Pl.dtype)
++                _H = (_oh * _r.unsqueeze(-1)).detach()                                # [B, N, L] hard weights
++                _W = _H + (_Pl - _Pl.detach())                                        # value == _H exactly
++                _hden = _H.sum(dim=1)                                                 # [B, L]
++                _empty = _hden <= 0.0                                                 # [B, L]
++                _z_hard = torch.bmm(_W.transpose(1, 2), visual_tokens) / _W.sum(dim=1).clamp_min(1e-6).unsqueeze(-1)
++                local_semantic_visual_tokens = torch.where(_empty.unsqueeze(-1), local_semantic_visual_tokens, _z_hard)
++                _slot_pool_w = torch.where(_empty.unsqueeze(1), _P_pool.detach(), _H)
++                with torch.no_grad():
++                    _nrow = _has.sum(dim=1).clamp_min(1).to(_Pl.dtype)                # [B]
++                    out["routing_pool_empty_frac"] = _empty.to(_Pl.dtype).mean(dim=-1)
++                    out["routing_pool_moved_mass"] = 1.0 - _Pl.max(dim=-1).values.sum(dim=1) / _r.sum(dim=1).clamp_min(1e-12)
++                    _share = _oh.sum(dim=1) / _nrow.unsqueeze(-1)                     # [B, L] share of non-zero rows won by slot m
++                    for _m in range(_Pl.shape[-1]):
++                        out[f"routing_pool_empty_frac_s{_m + 1}"] = _empty[:, _m].to(_Pl.dtype)
++                        out[f"routing_pool_slot_share_s{_m + 1}"] = _share[:, _m]
+ 
+             # ---- sequential cross-slot residual pooling (2026-07-21) --------
+             # Diagnosis it targets: every local slot pools ~61-64% of the SAME
+@@ -6637,6 +6747,14 @@
+         assert dna_hash_code  .shape == (B, Mp3, 4)
+         assert base_indices   .shape == (B, Mp3)
+ 
++        if self.slot_decoder is not None:
++            # (2026-11-23, stage V8 R7 arm SDC) one forward's reconstruction terms (training: both augmented forwards;
++            # validation / extraction: this single forward, diagnostic only). Codes do not depend on it.
++            if route_global_text_active or self.router_type == "cluster_attn":
++                raise RuntimeError("--lambda_slot_recon needs the default local pooling (the validator should have refused this)")
++            _sr = slot_recon_terms(self.slot_decoder, semantic_visual_tokens[:, 1:, :], feats["visual_tokens_raw"], _slot_pool_w)
++            out["slot_recon_loss"], out["slot_recon_l0"] = _sr["rec"], _sr["l0"]
++            out["slot_recon_shuffled"], out["slot_recon_active"] = _sr["shuf"], _sr["active"]
+         if student_routed_mask is not None:                     # (addendum Y) the SS mask came from the student swap
+             out["anchor_ss_mask"] = student_routed_mask
+         out.update({
+--- a/loss_siglip2.py (round 6, PINS_NULG)
++++ b/loss_siglip2.py (round 7)
+@@ -218,6 +218,10 @@
+         self.cibhash_visual_token_stage = str(getattr(cfg, "cibhash_visual_token_stage", "prevq") or "prevq")
+         # (2026-11-17, stage V8 A / B / C) caption-relation SupCon term on the extra canonical clean forward.
+         self.lambda_caption_relation = float(getattr(cfg, "lambda_caption_relation", 0.0) or 0.0)
++        # (2026-11-23, stage V8 R7 arm SDC) weight of the per-slot patch-feature reconstruction (0 = off; the model then has no decoder)
++        self.lambda_slot_recon = float(getattr(cfg, "lambda_slot_recon", 0.0) or 0.0)
++        if self.lambda_slot_recon < 0.0:
++            raise ValueError(f"--lambda_slot_recon must be >= 0 (got {self.lambda_slot_recon})")
+         self.caption_relation_stage = str(getattr(cfg, "caption_relation_stage", "prevq") or "prevq")
+         if self.caption_relation_stage not in ("prevq", "quantized", "bridge", "codon"):
+             raise ValueError(f"--caption_relation_stage must be prevq|quantized|bridge|codon, got {self.caption_relation_stage!r}")
+@@ -4136,6 +4140,20 @@
+                                   for (p, n), c in zip(_rm, _cov)), flush=True)
+         elif self.lambda_caption_relation > 0.0 and (outputs_clean is None) != (rows is None):
+             raise RuntimeError("the caption-relation term needs BOTH the clean forward and the batch rows (or neither)")
++        # (2026-11-23, stage V8 R7 arm SDC) per-slot patch-feature reconstruction, computed by the model in each forward.
++        # Training: .5 x (view 1 + view 2); validation: the single forward (the total then is a diagnostic only).
++        # Added only when active (default total unchanged).
++        if self.lambda_slot_recon > 0.0:
++            _sr_fw = [outputs] + ([outputs_view2] if outputs_view2 is not None else [])
++            if any(o.get("slot_recon_loss") is None for o in _sr_fw):
++                raise RuntimeError("--lambda_slot_recon > 0 but a forward carries no 'slot_recon_loss' (model built without the decoder?)")
++            _k = float(len(_sr_fw))
++            loss_slot_recon = sum(o["slot_recon_loss"] for o in _sr_fw) / _k
++            slot_recon_l0 = sum(o["slot_recon_l0"].detach() for o in _sr_fw) / _k
++            slot_recon_active = sum(o["slot_recon_active"].detach() for o in _sr_fw) / _k
++            _sh = [o.get("slot_recon_shuffled") for o in _sr_fw]
++            slot_recon_shuffled = None if any(x is None for x in _sh) else sum(x.detach() for x in _sh) / _k   # None = NA (B < 2)
++            total = total + self.lambda_slot_recon * loss_slot_recon
+         # TD (2026-10-07): added only when active so the default total is
+         # bit-identical to the legacy sum.
+         if self.lambda_path_consistency > 0.0 and outputs_notext is not None:
+@@ -4554,6 +4572,11 @@
+             for _k in ("bihalf_changed", "bihalf_maxshare", "bihalf_maxshare_argmax", "bihalf_split_rows"):
+                 _v = outputs.get(_k)
+                 _ret[_k] = _v.detach() if isinstance(_v, torch.Tensor) else u.new_zeros(())
++        if self.lambda_slot_recon > 0.0:                    # (2026-11-23, stage V8 R7 SDC) only when it is on
++            _ret["loss_slot_recon"] = loss_slot_recon
++            _ret["slot_recon_l0"] = slot_recon_l0
++            _ret["slot_recon_active"] = slot_recon_active
++            _ret["slot_recon_shuffled"] = slot_recon_shuffled   # None when NA; the trainer skips None
+         if self.caption_relation_exclude == "positive":     # (2026-11-18, stage V8 RLX) monitoring only
+             _ret["caption_relation_excluded"] = caption_relation_excluded
+         if self.text_hash_ntxent_view == "clean":           # (2026-11-19, TXD / TXS) monitoring only
+--- a/train_siglip2.py (round 6, PINS_NULG)
++++ b/train_siglip2.py (round 7)
+@@ -461,6 +461,11 @@
+     if _on('lambda_concept'):           keys.append('loss_concept')          # (stage 7, A)
+     if _on('lambda_caption_relation'):  keys.extend(['loss_caption_relation', 'caption_relation_coverage'])   # (2026-11-17, V8)
+     if str(getattr(args, 'text_hash_ntxent_view', 'aug')) == 'clean':  keys.append('text_hash_clean_discriminative')   # (2026-11-19)
++    if _on('lambda_slot_recon'):        # (2026-11-23, stage V8 R7 SDC)
++        keys.extend(['loss_slot_recon', 'slot_recon_l0', 'slot_recon_shuffled', 'slot_recon_active'])
++    if str(getattr(args, 'routing_pool_mode', 'soft') or 'soft') == 'hard_top1':   # (2026-11-23, R7 HPL) model outputs (routing_ keys)
++        keys.extend(['routing_pool_empty_frac', 'routing_pool_moved_mass']
++                    + [f'routing_pool_empty_frac_s{m}' for m in (1, 2, 3, 4)] + [f'routing_pool_slot_share_s{m}' for m in (1, 2, 3, 4)])
+     if getattr(args, 'routing_dustbin_kappa', None) is not None:      # (2026-11-19, R6) model outputs, read like the other routing_ keys
+         keys.extend(['routing_null_share', 'routing_null_share_student', 'routing_null_eligible_frac', 'routing_empty_local_frac'])
+         if bool(getattr(args, 'null_to_global', False)):
+@@ -1345,6 +1350,44 @@
+         raise ValueError("; ".join(problems))
+ 
+ 
++def _validate_r7_args(args) -> None:
++    """(2026-11-23, stage V8 R7) startup validator for --routing_pool_mode (HPL) and --lambda_slot_recon (SDC).
++    Runs with the other validators, before the seed, the model or any DataLoader. Defaults always pass."""
++    problems = []
++    mode = str(getattr(args, "routing_pool_mode", "soft") or "soft")
++    lam = float(getattr(args, "lambda_slot_recon", 0.0) or 0.0)
++    if mode not in ("soft", "hard_top1"):
++        problems.append(f"--routing_pool_mode must be soft|hard_top1 (got {mode!r})")
++    if lam < 0.0:
++        problems.append(f"--lambda_slot_recon must be >= 0 (got {lam})")
++    if mode == "hard_top1" or lam > 0.0:
++        what = "--routing_pool_mode hard_top1" if mode == "hard_top1" else "--lambda_slot_recon > 0"
++        if str(getattr(args, "router_type", "sinkhorn") or "sinkhorn") != "sinkhorn":
++            problems.append(f"{what} needs the Sinkhorn router (--router_type sinkhorn)")
++        for flag, on in (("--route_global_text", bool(getattr(args, "route_global_text", False))),
++                         ("--slot_sequential_residual", bool(getattr(args, "slot_sequential_residual", False))),
++                         ("--use_per_cb_attn_pool", bool(getattr(args, "use_per_cb_attn_pool", False)))):
++            if on:
++                problems.append(f"{what} needs the default local pooling: not combined with {flag}")
++    if mode == "hard_top1":
++        for flag, on in (("--routing_hard", bool(getattr(args, "routing_hard", False))),
++                         ("--routing_plan_detach_pool", bool(getattr(args, "routing_plan_detach_pool", False))),
++                         ("--routing_dustbin_kappa", getattr(args, "routing_dustbin_kappa", None) is not None)):
++            if on:
++                problems.append(f"--routing_pool_mode hard_top1 is not combined with {flag}")
++    if lam > 0.0:
++        if not bool(getattr(args, "use_paired_aug_ntxent", False)):
++            problems.append("--lambda_slot_recon > 0 needs --use_paired_aug_ntxent (the two augmented forwards)")
++        if str(getattr(args, "cibhash_ntxent_source", "continuous_code")) != "visual_token":
++            problems.append("--lambda_slot_recon > 0 needs --cibhash_ntxent_source visual_token (the term reads the same pre-VQ slot tokens)")
++        if not getattr(args, "siglip2_feature_cache_dir", None):
++            problems.append("--lambda_slot_recon > 0 needs cached patch tokens (--siglip2_feature_cache_dir)")
++        if bool(getattr(args, "use_decoder", False)):
++            problems.append("--lambda_slot_recon > 0 is not combined with --use_decoder")
++    if problems:
++        raise ValueError("stage V8 R7 arguments refused:\n  - " + "\n  - ".join(problems))
++
++
+ def _validate_free_router_args(args) -> None:
+     """(2026-10-13, Stage PD) startup validator for --free_router / --lambda_plan_distill /
+     --free_router_freeze_epoch. Runs right after _validate_cibhash_path_args, before the
+@@ -1555,6 +1598,7 @@
+     _validate_text_code_kl_share_args(args)
+     _validate_cibhash_path_args(args)
+     _validate_free_router_args(args)
++    _validate_r7_args(args)                              # (2026-11-23, stage V8 R7 HPL / SDC)
+     _validate_epoch_checkpoint_args(args)
+     _validate_ema_writer_args(args)                      # (2026-11-01, DW)
+     _validate_u2_args(args)                              # (2026-11-13, stage V7 U2)
+@@ -1872,6 +1916,14 @@
+     if not param_groups:
+         raise RuntimeError("No trainable parameters in the model.")
+     optimizer = torch.optim.Adam(param_groups)
++    if getattr(model, "slot_decoder", None) is not None:      # (2026-11-23, stage V8 R7 SDC) the decoder must be trained
++        _opt_ids = {id(p) for g in optimizer.param_groups for p in g['params']}
++        _dec = [p for p in model.slot_decoder.parameters()]
++        _in = sum(1 for p in _dec if id(p) in _opt_ids)
++        print(f"[slot_recon] decoder: {_in} of {len(_dec)} tensors in the optimizer, "
++              f"{sum(p.numel() for p in _dec):,} params; lambda {float(args.lambda_slot_recon)}", flush=True)
++        if _in != len(_dec):
++            raise RuntimeError("[slot_recon] the decoder parameters are not all in the optimizer")
+     # ---- LR scheduler ------------------------------------------------------
+     # The legacy default was StepLR(step_size=10, gamma=1e-4) which decayed
+     # lr to ~0 after epoch 10 and froze training. Default is now 'cosine'

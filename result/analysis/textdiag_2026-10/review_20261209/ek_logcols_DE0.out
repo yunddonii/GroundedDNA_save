@@ -1,0 +1,35 @@
+== train_loss_xmodal_commit
+coco   P BU0 0.8372 arm 1.1167 d +0.3197/+0.3402/+0.1788 mean +0.2795 up3 down0
+coco   L BU0 0.8152 arm 1.0323 d +0.2526/+0.2981/+0.1008 mean +0.2172 up3 down0
+nus    P BU0 1.6641 arm 1.6605 d +0.0138/+0.0137/-0.0384 mean -0.0036 up2 down1
+nus    L BU0 1.6898 arm 1.5721 d -0.0669/+0.3045/-0.5906 mean -0.1177 up1 down2
+flickr P BU0 2.0340 arm 2.3690 d +0.1974/+0.3652/+0.4423 mean +0.3350 up3 down0
+flickr L BU0 1.0601 arm 1.6071 d +0.7306/+0.3176/+0.5927 mean +0.5469 up3 down0
+== train_free_plan_agree
+coco   P BU0 0.4347 arm 0.4490 d +0.0200/+0.0178/+0.0053 mean +0.0144 up3 down0
+coco   L BU0 0.4360 arm 0.4549 d +0.0257/+0.0262/+0.0048 mean +0.0189 up3 down0
+nus    P BU0 0.5082 arm 0.5212 d +0.0234/+0.0190/-0.0034 mean +0.0130 up2 down1
+nus    L BU0 0.5511 arm 0.5713 d +0.0182/+0.0268/+0.0155 mean +0.0201 up3 down0
+flickr P BU0 0.4390 arm 0.4430 d +0.0043/-0.0005/+0.0082 mean +0.0040 up2 down1
+flickr L BU0 0.4986 arm 0.5292 d +0.0357/+0.0214/+0.0347 mean +0.0306 up3 down0
+== val_routing_mean_effective_k
+coco   P BU0 2.9662 arm 2.9258 d -0.0585/-0.0543/-0.0084 mean -0.0404 up0 down3
+coco   L BU0 2.9707 arm 2.9015 d -0.0961/-0.1026/-0.0091 mean -0.0693 up0 down3
+nus    P BU0 1.9791 arm 1.9434 d -0.0413/-0.0864/+0.0206 mean -0.0357 up1 down2
+nus    L BU0 1.8175 arm 1.8176 d -0.0007/-0.0199/+0.0210 mean +0.0001 up1 down2
+flickr P BU0 3.1142 arm 3.0730 d -0.0480/-0.0703/-0.0050 mean -0.0411 up0 down3
+flickr L BU0 2.6777 arm 2.6307 d -0.0579/-0.0373/-0.0456 mean -0.0469 up0 down3
+== val_routing_fraction_top1
+coco   P BU0 0.0536 arm 0.0610 d +0.0078/+0.0108/+0.0037 mean +0.0074 up3 down0
+coco   L BU0 0.0517 arm 0.0634 d +0.0127/+0.0169/+0.0055 mean +0.0117 up3 down0
+nus    P BU0 0.2368 arm 0.2549 d +0.0190/+0.0415/-0.0063 mean +0.0181 up2 down1
+nus    L BU0 0.3257 arm 0.3253 d -0.0019/+0.0090/-0.0082 mean -0.0003 up1 down2
+flickr P BU0 0.0325 arm 0.0363 d +0.0008/+0.0074/+0.0031 mean +0.0038 up3 down0
+flickr L BU0 0.0771 arm 0.0867 d +0.0123/+0.0041/+0.0125 mean +0.0096 up3 down0
+== train_routing_mean_effective_k
+coco   P BU0 1.9116 arm 1.9856 d +0.0853/+0.0807/+0.0561 mean +0.0740 up3 down0
+coco   L BU0 1.8906 arm 1.9648 d +0.0835/+0.0898/+0.0495 mean +0.0742 up3 down0
+nus    P BU0 1.5454 arm 1.5516 d +0.0316/-0.0267/+0.0138 mean +0.0062 up2 down1
+nus    L BU0 1.4056 arm 1.4386 d +0.0450/+0.0276/+0.0266 mean +0.0330 up3 down0
+flickr P BU0 2.3628 arm 2.4233 d +0.0651/+0.0097/+0.1066 mean +0.0605 up3 down0
+flickr L BU0 1.8057 arm 1.9081 d +0.1013/+0.0961/+0.1100 mean +0.1025 up3 down0

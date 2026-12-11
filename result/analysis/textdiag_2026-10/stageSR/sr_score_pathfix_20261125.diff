@@ -1,0 +1,130 @@
+--- /tmp/claude-1003/-home-yschoi-GroundedDNA/f99d6c76-b4b4-44c3-a982-e2296632ad1a/scratchpad/sr_score_before_pathfix.py	2026-11-25 04:32:05.264613058 +0900
++++ sr_score.py	2026-11-25 04:32:05.296610097 +0900
+@@ -24,6 +24,7 @@
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import sr_axes as AX  # noqa: E402
++import sr_data as D  # noqa: E402
+ import sr_metrics as SM  # noqa: E402
+ 
+ R_CUT = 5000
+@@ -44,11 +45,34 @@
+     pass
+ 
+ 
+-def split_query_gallery(paths_q, paths_g, axis_paths):
+-    """Map code rows to annotation rows; the query set must not appear in the gallery."""
++def canon_path(p, root):
++    """The ONE path form used whenever npz image paths meet annotation (train.txt) paths. A relative path is kept. An
++    absolute path must start exactly with the dataset's fixed root + "/" and is returned relative to it; an absolute
++    path under any other root, the root itself, or a path that escapes the root ("..", ".", empty segments) raises
++    PopulationError. Incident 2026-11-25: the loader stores absolute paths, train.txt holds relative ones."""
++    p = str(p)
++    if not os.path.isabs(p):
++        return p
++    if not p.startswith(root + "/"):
++        raise PopulationError(f"absolute path outside the dataset root {root}: {p}")
++    rel = p[len(root) + 1:]
++    if not rel or any(part in ("", ".", "..") for part in rel.split("/")):
++        raise PopulationError(f"path escapes the dataset root {root}: {p}")
++    return rel
++
++
++def canonical_paths(paths, root):
++    return [canon_path(p, root) for p in paths]
++
++
++def split_query_gallery(paths_q, paths_g, axis_paths, root):
++    """Map code rows to annotation rows (canonical paths); the query set must not appear in the gallery."""
+     pos = {p: i for i, p in enumerate(axis_paths)}
+-    q = np.asarray([pos[str(p)] for p in paths_q], dtype=np.int64)
+-    g = np.asarray([pos[str(p)] for p in paths_g], dtype=np.int64)
++    try:
++        q = np.asarray([pos[p] for p in canonical_paths(paths_q, root)], dtype=np.int64)
++        g = np.asarray([pos[p] for p in canonical_paths(paths_g, root)], dtype=np.int64)
++    except KeyError as e:
++        raise PopulationError(f"path not in the train split: {e}") from None
+     assert not (set(q.tolist()) & set(g.tolist())), "query rows appear in the gallery"
+     return q, g
+ 
+@@ -56,14 +80,14 @@
+ POP_KEYS = ("q_paths", "g_paths", "q_rows", "g_rows")
+ 
+ 
+-def check_internal(npz, axis_paths, name="model"):
++def check_internal(npz, axis_paths, root, name="model"):
+     """One input's own consistency: no duplicate path / row on either side, and row i <-> path i agree with the
+-    annotation order (train.txt). Returns (q, g) annotation rows."""
++    annotation order (train.txt), comparing canonical paths (canon_path). Returns (q, g) annotation rows."""
+     for k in POP_KEYS:
+         if k not in npz:
+             raise PopulationError(f"{name}: missing {k}")
+     for side in ("q", "g"):
+-        paths = [str(p) for p in npz[f"{side}_paths"]]
++        paths = canonical_paths(npz[f"{side}_paths"], root)
+         rows = np.asarray(npz[f"{side}_rows"], dtype=np.int64)
+         if len(paths) != len(rows):
+             raise PopulationError(f"{name}: {side}_paths and {side}_rows differ in length")
+@@ -76,20 +100,23 @@
+         bad = [i for i, (r, p) in enumerate(zip(rows.tolist(), paths)) if axis_paths[r] != p]
+         if bad:
+             raise PopulationError(f"{name}: {side}_rows / {side}_paths disagree at {len(bad)} positions (first {bad[0]})")
+-    return split_query_gallery(npz["q_paths"], npz["g_paths"], axis_paths)
++    return split_query_gallery(npz["q_paths"], npz["g_paths"], axis_paths, root)
+ 
+ 
+-def check_same_population(named, axis_paths):
++def check_same_population(named, axis_paths, root):
+     """Every input (models and an optional reference) must hold the SAME query and gallery rows in the SAME order, so
+-    per-query arrays can be paired position by position."""
++    per-query arrays can be paired position by position (paths compared in canonical form)."""
+     names = list(named)
+     for n in names:
+-        check_internal(named[n], axis_paths, n)
++        check_internal(named[n], axis_paths, root, n)
++
++    def norm(z, k):
++        return canonical_paths(z[k], root) if k.endswith("_paths") else [str(x) for x in z[k]]
+     ref = names[0]
+     for n in names[1:]:
+         for k in POP_KEYS:
+-            a = [str(x) for x in named[ref][k]]
+-            b = [str(x) for x in named[n][k]]
++            a = norm(named[ref], k)
++            b = norm(named[n], k)
+             if a != b:
+                 if sorted(a) == sorted(b):
+                     raise PopulationError(f"{n} vs {ref}: {k} hold the same items in a different order")
+@@ -126,9 +153,10 @@
+ 
+ 
+ def score_model(ds, axes, npz, clip_km=None):
+-    q, g = check_internal(npz, axes["_paths"])
++    root = D.DS_ROOT[ds]
++    q, g = check_internal(npz, axes["_paths"], root)
+     if clip_km is not None:
+-        check_same_population({"model": npz, "clip_kmeans": clip_km}, axes["_paths"])
++        check_same_population({"model": npz, "clip_kmeans": clip_km}, axes["_paths"], root)
+     assert np.array_equal(npz["q_labels"].astype(np.int8), axes["_labels"][q]), "query labels misaligned"
+     assert np.array_equal(npz["g_labels"].astype(np.int8), axes["_labels"][g]), "gallery labels misaligned"
+     names = [n for n in axes if not n.startswith("_")]
+@@ -230,8 +258,7 @@
+         assert len(models) == 1
+         (name, path), = models.items()
+         z = dict(np.load(path))
+-        import sr_data as D
+-        check_internal(z, D.train_split(a.dataset)[0], name)          # rows <-> paths, no duplicates, disjoint
++        check_internal(z, D.train_split(a.dataset)[0], D.DS_ROOT[a.dataset], name)   # rows <-> paths, no dup, disjoint
+         result["compat"] = compat(z, a.expect)
+         with open(a.out, "w") as f:
+             json.dump(result, f, indent=1)
+@@ -240,7 +267,8 @@
+     axes = AX.build_axes(a.dataset)
+     km = dict(np.load(a.clip_kmeans)) if a.clip_kmeans else None
+     loaded = {name: dict(np.load(path)) for name, path in models.items()}
+-    check_same_population({**loaded, **({"clip_kmeans": km} if km is not None else {})}, axes["_paths"])
++    check_same_population({**loaded, **({"clip_kmeans": km} if km is not None else {})}, axes["_paths"],
++                          D.DS_ROOT[a.dataset])
+     result["population_check"] = {"same_rows_same_order": True, "inputs": list(loaded) + (["clip_kmeans"] if km else [])}
+     perq_all = {}
+     result["models"] = {}

@@ -1,0 +1,12 @@
+TMUX_RUN_START=2026-12-10 23:02:21  SESSION=twa_q1_rp_smoke_20261210
+TMUX_RUN_CMD=env CUDA_VISIBLE_DEVICES=0 GDNA_SNAP=/home/yschoi/gdna_textdiag GDNA_NUM_SEMANTIC_PARTS=5 OMP_NUM_THREADS=8 timeout --kill-after=30 1800 env -u PYTHONPATH /home/yschoi/.conda/envs/dna_hashing/bin/python -I -B /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/router_probe.py --run /home/yschoi/GroundedDNA/result/261204+mscoco_setting1_td1_coco_V6c1fK64apG0PSLT10W15BU0_N59_s42+bs+64+e+60+proj_lr+0.001 --ckpt epoch_ckpt/e044/model_state_dict.pth --targets /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageRA/coco_targets_v6c1f.npz --n 1000 --modes D --out /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTW/analysis_20261210/out_q1_router/smoke_BU0_s42_e044_D.json 
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[siglip2-cache] loaded 2 paired-aug view(s) from /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f.
+[ImgRtvDataset] siglip2 feature cache loaded from /home/yschoi/gdna_cache_dense/mscoco_clip_tokens_s1_v6c1f -- N=10000 images mapped to cache rows.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 11567.77it/s]
+[model_siglip2] backbone_type=clip with d_model unset -> defaulting d_model=768 (= visual hidden_dim) so d_model % 3 == 0 holds for CodonHead.
+[model_siglip2] v113 partial whitening loaded: D=512, gamma=0.250, eps=1.0e-05, PER SLOT (M=5)
+D free_router {"eff_patch_frac": 0.9899, "HI_pairs_mean": 0.5473, "slot_token_cos": 0.7911, "partition_kmeans_cos": 0.1873, "partition_random_cos": 0.9444, "homog_adapted": 0.3718}
+TMUX_RUN_RC=0
+TMUX_RUN_SECONDS=21
+TMUX_RUN_END=2026-12-10 23:02:42

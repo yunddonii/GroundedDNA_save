@@ -1,0 +1,1983 @@
+{
+ "label": "native-DNA predecessors at 15 bases, seed 42, validation queries vs opt_train gallery; stage-1 E* only (no refit, no official test), substitute train-only caches, main_protocol_eligible false; exploratory, no ranking claim",
+ "status": "OK",
+ "controls_problems": [],
+ "notes": {
+  "CURRENT": "CURRENT s42 = our final BIOG 15-nt codes; label-free (unsupervised w.r.t. target labels) but TRAINED WITH Qwen caption text through the text path; the native baselines saw no captions",
+  "PRIMO": "PRIMO-15 = the official 80-nt NUPACK-calibrated yield predictor used frozen at 15 nt (length-transfer adaptation); not a physically validated 15-mer PRIMO",
+  "panels": {
+   "U0-FD": "unsupervised w.r.t. target labels; pseudo-pairs from opt_train CLIP feature distances",
+   "S": "supervised: ground-truth train labels define the triplets (any shared label = positive)"
+  },
+  "koike2026": "primary = author HP output -> GF; sensitivity = neural_raw -> GF (fixed in advance)",
+  "metrics": "GF mAP@R = tie-aware AP@R (R 5000) on the final GF codes; RAW = the trainer's stable-sort AP@R on raw codes (the E* criterion); COCO caption-similarity s@10 and SR A-layer AP are two different metrics, COCO only, never averaged over datasets; whole 15-nt codes, no slot reading; P(d10 = 0) = share_q_ge10_at_d0"
+ },
+ "scorer_sha256": "f2dbf8451e02acfc57d6d7e571e2bc948d9123211279a0ab55da7bfdf792c564",
+ "ndb_score_sha256": "7d3f38bff20970c1eef27f5076199709b4ee20aa2269dae5020d944be693852b",
+ "scoring_manifest": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageNDB/NATIVE_SCORING_MANIFEST.json",
+  "sha256": "fb0294981014b8811e90eea04dae84b871b44eaa9e0742367de8a45bb971d66e",
+  "start": {
+   "check": "start",
+   "ok": true,
+   "n_files": 22,
+   "mismatched_or_missing": []
+  },
+  "end": {
+   "check": "end",
+   "ok": true,
+   "n_files": 22,
+   "mismatched_or_missing": [],
+   "manifest_sha256_end": "fb0294981014b8811e90eea04dae84b871b44eaa9e0742367de8a45bb971d66e"
+  },
+  "loaded_not_in_manifest": []
+ },
+ "embeddings": {
+  "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCS/out/caption_emb_mpnet.npz",
+  "sha256": "4a0f1353a3c8560d93168d00c9c4eb613b23ea64fc02f32344ce9ee7a123cacb"
+ },
+ "projection": "dp_base_hamming_global_first_v1:lexicographic(min_total_edits,max_global_slot_edits);global_slot=bases_0-2;edit_cost_global_999_local_1000;remaining_ties=dp_base_hamming_v1_order(prev_base_ACGT_then_run_asc_then_gc_asc;terminal_base_ACGT_then_run_asc_then_gc_asc)",
+ "bootstrap": {
+  "B": 2000,
+  "rng": "numpy default_rng(20261202) per comparison",
+  "interval": "percentile 95 %, unadjusted"
+ },
+ "lanes": [
+  {
+   "root": "/home/yschoi/gdna_native_runs/full/lane0",
+   "status": "/home/yschoi/gdna_native_runs/full/lane0/logs/lane.status",
+   "jsonl": "/home/yschoi/gdna_native_runs/full/lane0/logs/lane_selection.jsonl",
+   "status_sha256": "30d8180984f5d2f5b41dbf5dc2812a6f4cf55b4ee82a19b123ecaddc87946ebd",
+   "jsonl_sha256": "0177116ad65ed962416be0a688a8029cda1f7e1b13bc3dcef2f156fa09efbcff",
+   "eligible": true,
+   "reason": null,
+   "status_tail": [
+    "2026-12-03 01:53:04 KST failed_cells=none",
+    "2026-12-03 01:53:04 KST not_started_cells=none",
+    "2026-12-03 01:53:04 KST exec_manifest_end=OK manifest_sha256=ebe7e12ada3b1e09d678a6a766aba566cd2407e2df605408cd5543d7867cb8a5 files=36 ok=36 mismatched=[] missing=[]",
+    "2026-12-03 01:53:04 KST lane done rc=0 reason=completed"
+   ]
+  },
+  {
+   "root": "/home/yschoi/gdna_native_runs/full/lane1",
+   "status": "/home/yschoi/gdna_native_runs/full/lane1/logs/lane.status",
+   "jsonl": "/home/yschoi/gdna_native_runs/full/lane1/logs/lane_selection.jsonl",
+   "status_sha256": "1a1c1991b7ebd56ad780b5680b981e3dfca36b5428f557da73156e105a69e238",
+   "jsonl_sha256": "f4729ec5272423ff03f9c62fcd0397423e580dbc5c1dfb16a9423b7f2e72cd62",
+   "eligible": true,
+   "reason": null,
+   "status_tail": [
+    "2026-12-03 01:55:22 KST failed_cells=none",
+    "2026-12-03 01:55:22 KST not_started_cells=none",
+    "2026-12-03 01:55:22 KST exec_manifest_end=OK manifest_sha256=ebe7e12ada3b1e09d678a6a766aba566cd2407e2df605408cd5543d7867cb8a5 files=36 ok=36 mismatched=[] missing=[]",
+    "2026-12-03 01:55:22 KST lane done rc=0 reason=completed"
+   ]
+  },
+  {
+   "root": "/home/yschoi/gdna_native_runs/full/lane2",
+   "status": "/home/yschoi/gdna_native_runs/full/lane2/logs/lane.status",
+   "jsonl": "/home/yschoi/gdna_native_runs/full/lane2/logs/lane_selection.jsonl",
+   "status_sha256": "9a4050a29685b85924392179dc03ca02c2f06bf33d6607e9942297b6b7e5c939",
+   "jsonl_sha256": "9bfff57782dc5372d341f1faac46e227e66a59e934007fe7e0454c5f636246c2",
+   "eligible": true,
+   "reason": null,
+   "status_tail": [
+    "2026-12-03 01:47:21 KST failed_cells=none",
+    "2026-12-03 01:47:21 KST not_started_cells=none",
+    "2026-12-03 01:47:21 KST exec_manifest_end=OK manifest_sha256=ebe7e12ada3b1e09d678a6a766aba566cd2407e2df605408cd5543d7867cb8a5 files=36 ok=36 mismatched=[] missing=[]",
+    "2026-12-03 01:47:21 KST lane done rc=0 reason=completed"
+   ]
+  },
+  {
+   "root": "/home/yschoi/gdna_native_runs/full/lane3",
+   "status": "/home/yschoi/gdna_native_runs/full/lane3/logs/lane.status",
+   "jsonl": "/home/yschoi/gdna_native_runs/full/lane3/logs/lane_selection.jsonl",
+   "status_sha256": "0e295b274a475a826b2cd86f2a0fdb7d2f8fcbe83b530bee7151271480d72684",
+   "jsonl_sha256": "f730690fcd2eafdac0a144dd40bb5b37950d06be571506541077dc39cdf9b652",
+   "eligible": true,
+   "reason": null,
+   "status_tail": [
+    "2026-12-03 02:47:08 KST failed_cells=none",
+    "2026-12-03 02:47:08 KST not_started_cells=none",
+    "2026-12-03 02:47:08 KST exec_manifest_end=OK manifest_sha256=ebe7e12ada3b1e09d678a6a766aba566cd2407e2df605408cd5543d7867cb8a5 files=36 ok=36 mismatched=[] missing=[]",
+    "2026-12-03 02:47:08 KST lane done rc=0 reason=completed"
+   ]
+  },
+  {
+   "root": "/home/yschoi/gdna_native_runs/full/lane4",
+   "status": "/home/yschoi/gdna_native_runs/full/lane4/logs/lane.status",
+   "jsonl": "/home/yschoi/gdna_native_runs/full/lane4/logs/lane_selection.jsonl",
+   "status_sha256": "75614dadd1348884639c959a26e82072eddd4cfd01a0998217b4b6613fe68e45",
+   "jsonl_sha256": "d103c3a21cbd20d5797438a032c59d7a1ef3a5fe4a18f546a5064470d2bd6fa8",
+   "eligible": true,
+   "reason": null,
+   "status_tail": [
+    "2026-12-03 02:25:07 KST failed_cells=none",
+    "2026-12-03 02:25:07 KST not_started_cells=none",
+    "2026-12-03 02:25:07 KST exec_manifest_end=OK manifest_sha256=ebe7e12ada3b1e09d678a6a766aba566cd2407e2df605408cd5543d7867cb8a5 files=36 ok=36 mismatched=[] missing=[]",
+    "2026-12-03 02:25:07 KST lane done rc=0 reason=completed"
+   ]
+  },
+  {
+   "root": "/home/yschoi/gdna_native_runs/full/lane5",
+   "status": "/home/yschoi/gdna_native_runs/full/lane5/logs/lane.status",
+   "jsonl": "/home/yschoi/gdna_native_runs/full/lane5/logs/lane_selection.jsonl",
+   "status_sha256": "ff6b033f27f127ec19c82c4d955a1609533fc64354615ac48329f42b876fddca",
+   "jsonl_sha256": "91b0901c4804a926d8ab5b7958be640b66bda9095af01778eee797cea28f8f56",
+   "eligible": true,
+   "reason": null,
+   "status_tail": [
+    "2026-12-03 02:42:48 KST failed_cells=bee2018:MSCOCO",
+    "2026-12-03 02:42:48 KST not_started_cells=none",
+    "2026-12-03 02:42:48 KST exec_manifest_end=OK manifest_sha256=ebe7e12ada3b1e09d678a6a766aba566cd2407e2df605408cd5543d7867cb8a5 files=36 ok=36 mismatched=[] missing=[]",
+    "2026-12-03 02:42:48 KST lane done rc=124 reason=completed"
+   ]
+  },
+  {
+   "root": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203",
+   "status": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203/logs/lane.status",
+   "jsonl": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203/logs/lane_selection.jsonl",
+   "status_sha256": "4421568f30094843fd58661b70e830306c58b904d13ba6edb2379a4277875a94",
+   "jsonl_sha256": "a408e2dc758fd00b4a85195d5a4e9f43e0d058dc6b7a1ef7987640e1600392cd",
+   "eligible": true,
+   "reason": null,
+   "status_tail": [
+    "2026-12-03 02:44:27 KST failed_cells=none",
+    "2026-12-03 02:44:27 KST not_started_cells=none",
+    "2026-12-03 02:44:27 KST exec_manifest_end=OK manifest_sha256=ebe7e12ada3b1e09d678a6a766aba566cd2407e2df605408cd5543d7867cb8a5 files=36 ok=36 mismatched=[] missing=[]",
+    "2026-12-03 02:44:28 KST lane done rc=0 reason=completed"
+   ]
+  }
+ ],
+ "expected_cells": [
+  "bee2018:MSCOCO",
+  "bee2018:NUSWIDE",
+  "bee2018:Flickr25k",
+  "bee2021:MSCOCO",
+  "bee2021:NUSWIDE",
+  "bee2021:Flickr25k",
+  "koike2024:MSCOCO",
+  "koike2024:NUSWIDE",
+  "koike2024:Flickr25k",
+  "koike2026:MSCOCO",
+  "koike2026:NUSWIDE",
+  "koike2026:Flickr25k"
+ ],
+ "accepted_cells": [
+  "bee2018:Flickr25k",
+  "bee2018:MSCOCO",
+  "bee2018:NUSWIDE",
+  "bee2021:Flickr25k",
+  "bee2021:MSCOCO",
+  "bee2021:NUSWIDE",
+  "koike2024:Flickr25k",
+  "koike2024:MSCOCO",
+  "koike2024:NUSWIDE",
+  "koike2026:Flickr25k",
+  "koike2026:MSCOCO",
+  "koike2026:NUSWIDE"
+ ],
+ "refused_cells": {},
+ "missing_cells": [],
+ "cells": {
+  "koike2026:MSCOCO": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane0",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane0/cells/koike2026_mscoco_15nt_s42/stage1/selection.json",
+    "sha256": "113020347e6a649b27c1f0ba2ef15752224c82c9bec8ea3be8e0e94b3cfdf9ae"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42.npz",
+     "sha256": "8fe893fa07120e6570e99ec059bc79ab31e56fc527eacf9ee031119e8e72831f"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42.json",
+     "sha256": "d42af06b164f6a1d736b336a891c800d23946ffe29865fd3dc40b8f0267128bf"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42_gf.npz",
+     "sha256": "2584a863c2c0f02be79da44986f2436e2614abb4e503105432ca988ed0d17b98"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42_gf.json",
+     "sha256": "a2935535878630998c8a600d1750eb7ab835dbefaeb74502123d56720099bef5"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42_selection_audit.json",
+     "sha256": "5c9bb86499acbcc9b57ddcc1c43bedce1da1b408504a3fbb334b7751f1a64f96"
+    },
+    "nraw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42_nraw.npz",
+     "sha256": "8fe893fa07120e6570e99ec059bc79ab31e56fc527eacf9ee031119e8e72831f"
+    },
+    "nraw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42_nraw.json",
+     "sha256": "3deff68a4a4bde6c02f785568a4c8f4ae70592fe9649f9448b4b077a083359fd"
+    },
+    "nraw_gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42_nraw_gf.npz",
+     "sha256": "2584a863c2c0f02be79da44986f2436e2614abb4e503105432ca988ed0d17b98"
+    },
+    "nraw_gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane0/codes/koike2026_mscoco_s42_nraw_gf.json",
+     "sha256": "69ea3ac9b260901ae097a5fab09106adc2d9079c74f02434c5edf12ea8aa6d8e"
+    }
+   }
+  },
+  "bee2021:MSCOCO": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane3",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane3/cells/bee2021_mscoco_15nt_s42/stage1/selection.json",
+    "sha256": "894fd927aa99f4315cce1f51e6ec43ebb855a31204bf4b8a268a40c7a86a59af"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_mscoco_s42.npz",
+     "sha256": "6667ef60bd1515f40d8ef81a9b8f4b8a02ef99afa703c2dce826ba8705e173a6"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_mscoco_s42.json",
+     "sha256": "bdc165d96eebe07da32d359e169b3fe0d52ad3b2e6393c1b6d4c471a9b921375"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_mscoco_s42_gf.npz",
+     "sha256": "c03cd72bcfcf44fe5f3113be9f78c0d0422ae26fafb6d3b38b196ca9f02b1876"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_mscoco_s42_gf.json",
+     "sha256": "332c6b21a686ff0a43a5cc91da961e4ccbbe128bdcb724be41e64381a0a1101b"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_mscoco_s42_selection_audit.json",
+     "sha256": "5f2083ccf009e76625f8e68b18e8678af8cbd04bd93cf08d5666a84c25cbf273"
+    }
+   }
+  },
+  "koike2024:MSCOCO": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane4",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane4/cells/koike2024_mscoco_15nt_s42/stage1/selection.json",
+    "sha256": "67937af2be0c501229c5d95226956123c76bbb080f337c2223b7b0414f5cf56c"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/koike2024_mscoco_s42.npz",
+     "sha256": "250a164def1d9fd70e7ca114f7619c9c8a3e13432dc8c65029c36e39f6cb8c85"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/koike2024_mscoco_s42.json",
+     "sha256": "7d8179cc826cbe8b139f73e5b3a16f2318ffa9a97abbb72840a96625524db1e8"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/koike2024_mscoco_s42_gf.npz",
+     "sha256": "1a5aaabfe4ed241b16453b59bee6e3eb9e9b6cdb38702cfbd9b3b3456e8cc2a0"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/koike2024_mscoco_s42_gf.json",
+     "sha256": "5797ca2b9ef14f984c6ae16ed0cfdf8c1733f612f8f997eb13831df5787b2315"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/koike2024_mscoco_s42_selection_audit.json",
+     "sha256": "d5917cc8d8cedda075b6f456b4a46d8a2ac51bd714cb0a5b08f0c36cea1f4877"
+    }
+   }
+  },
+  "bee2018:MSCOCO": {
+   "lane": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203",
+   "superseded_attempts": [
+    {
+     "cell": "bee2018:MSCOCO",
+     "lane": "/home/yschoi/gdna_native_runs/full/lane5",
+     "record": {
+      "cell": "bee2018:MSCOCO",
+      "rc": 124,
+      "selection_json": null,
+      "selection_audit": null,
+      "best_epoch": null
+     },
+     "status_rc": [
+      "124"
+     ],
+     "lane_status_sha256": "ff6b033f27f127ec19c82c4d955a1609533fc64354615ac48329f42b876fddca",
+     "replacement_root": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203",
+     "amendment": "stageNDB/NATIVE_AMEND2.md sha256 b00688ab596b5dd60405052f840c052181e27f2dee5bb6f34033f2babe37bef1",
+     "scored": false,
+     "note": "preserved original attempt (timeout rc 124, no selection); superseded by the pinned recovery"
+    }
+   ],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203/cells/bee2018_mscoco_15nt_s42/stage1/selection.json",
+    "sha256": "ba1fcae71fba31ac3ec71c5e63e3e2983dd5d7d614140b03b75eec87c9386f05"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203/codes/bee2018_mscoco_s42.npz",
+     "sha256": "c314dee23e0d014cf9462a031c1a52f1f4293a44c8a27bdfa6557f2dc3e1fcd1"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203/codes/bee2018_mscoco_s42.json",
+     "sha256": "a503b314960d2d9fd869b46f17a5187176f52eef0dc8209339e3cdb533773dd0"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203/codes/bee2018_mscoco_s42_gf.npz",
+     "sha256": "e67d64ac18995831240401240adf26cc68e61f5fb23e9b92efb56bdd4e65e88b"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203/codes/bee2018_mscoco_s42_gf.json",
+     "sha256": "2349cc088151cac4e0523f03954e049dacf26570d24ad6e2d3b8ca1f52157071"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203/codes/bee2018_mscoco_s42_selection_audit.json",
+     "sha256": "25a8d68e51c06e1f606cde9bca5b9efea3d13edf2681074fd18129761ec854de"
+    }
+   }
+  },
+  "koike2026:NUSWIDE": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane1",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane1/cells/koike2026_nuswide_15nt_s42/stage1/selection.json",
+    "sha256": "eec96911dc347b033a1927f6c789ba32ffc1e3e5399ee4172b39eae75cbe7792"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42.npz",
+     "sha256": "359bc759975bff58129920659d39024551e19d057ccb8504c094eed9f42c7ff2"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42.json",
+     "sha256": "2c761da5e7c4e2f7e0be3759f5b6eb2d15d53e3da22e6e0eee8ecd09abfe38f4"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42_gf.npz",
+     "sha256": "56a26cb3c950eea447f197213fe4eba7d3e9fecaadd74518fb575696116718fb"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42_gf.json",
+     "sha256": "a27dd2f10e351a661b07312f2d0e5576b0e60afd85947fb34702ceaf6e5dc110"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42_selection_audit.json",
+     "sha256": "6802ea950a58bb2a108c1086d058fe271b72c8a1f9b159fc0bb39367283c74f4"
+    },
+    "nraw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42_nraw.npz",
+     "sha256": "359bc759975bff58129920659d39024551e19d057ccb8504c094eed9f42c7ff2"
+    },
+    "nraw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42_nraw.json",
+     "sha256": "a97dc926eefc2977c3ac9e398aedb88fcd68fff4d20efa0bd1ec0199709b832f"
+    },
+    "nraw_gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42_nraw_gf.npz",
+     "sha256": "56a26cb3c950eea447f197213fe4eba7d3e9fecaadd74518fb575696116718fb"
+    },
+    "nraw_gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane1/codes/koike2026_nuswide_s42_nraw_gf.json",
+     "sha256": "b5646c519acb3c8b1a9e3f87a28a74a89076e44c0ab86a6d31a0d8edd4671dff"
+    }
+   }
+  },
+  "bee2021:NUSWIDE": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane3",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane3/cells/bee2021_nuswide_15nt_s42/stage1/selection.json",
+    "sha256": "8a3d2070abb747ebfde53793bcca18018aedafa4e7fb41cbb115d42a28b60a6c"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42.npz",
+     "sha256": "342c676bbfc709a0f2408d2327c19db826cf198ecbc7d594ce155fad46926088"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42.json",
+     "sha256": "8b9e280ef05e287f4eeb31f3ea7558a1ea4b945232d9d2aaf899fcc77e6e1cd6"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42_gf.npz",
+     "sha256": "6c83c8f14df781d956140d6782961c00e6f41e09ec7615f526d7b0c00b5e8391"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42_gf.json",
+     "sha256": "f6cee90350e8b0bd5bc41a104e4c58ef14c50214c35ba0011c77a4d71899a80a"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane3/codes/bee2021_nuswide_s42_selection_audit.json",
+     "sha256": "d82f53ac6fee6fd006e99042c34b1245257f2fd139d72ae5a707366e91d8a28a"
+    }
+   }
+  },
+  "bee2018:NUSWIDE": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane5",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane5/cells/bee2018_nuswide_15nt_s42/stage1/selection.json",
+    "sha256": "39d7bad3f4caec4525a184fe407867426035987f69fa080f84b870c135aedf9c"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42.npz",
+     "sha256": "7558b7870be2872aa147252c04227d3ff75963bb9d838f59905ee397d881c93a"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42.json",
+     "sha256": "de7dcaf1cd7d641b0e705162ba067e04ceaf0adc52d21cdd4ecdf94a0de1ed75"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42_gf.npz",
+     "sha256": "930bfe8aababa4de9eddacf47cd0d38a17d1f3d2c4f0958b74c81b2457200cb5"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42_gf.json",
+     "sha256": "a63b5c35e851c838414611905c31b613b72d65b4ed26c933169f7ba998e63411"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_nuswide_s42_selection_audit.json",
+     "sha256": "1787145b9a31c951c5943a30d6552052e2338184a5de749783543bcb0380a70f"
+    }
+   }
+  },
+  "koike2024:NUSWIDE": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane5",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane5/cells/koike2024_nuswide_15nt_s42/stage1/selection.json",
+    "sha256": "238745166f054c0b26b861dc55e1d001d4f158470482c9146e17de4afca82371"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/koike2024_nuswide_s42.npz",
+     "sha256": "891682dee994184d9e3df4a6c9ff131ab086776469f61711314255689e0fc604"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/koike2024_nuswide_s42.json",
+     "sha256": "713fc43cad464d515c6045de573dbe3e20e9bf3ef1be23be6c9393ba59165739"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/koike2024_nuswide_s42_gf.npz",
+     "sha256": "b26b56f81fbc52ec33be61187c1913d86b830657f454935881ac124c33d6ffc7"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/koike2024_nuswide_s42_gf.json",
+     "sha256": "5cd2456bbd7010ec47772a86db70deae015ef2aed717b04c02d493d7f06eea68"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/koike2024_nuswide_s42_selection_audit.json",
+     "sha256": "1a82c82e91ecea81a4518a2a3a2df594bac95aeffd313e69cc61ee45709ecf9f"
+    }
+   }
+  },
+  "koike2026:Flickr25k": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane2",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane2/cells/koike2026_flickr25k_15nt_s42/stage1/selection.json",
+    "sha256": "ecdade1e0c52c2ec90ea00c724bdd1e5255a7d9ee6fef4594ba2581c99afd0ab"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42.npz",
+     "sha256": "9e30b0b74cf5f6f357ab7fa0f554dc6cc76f94ad90253f7e5c9cc4ff9aa32605"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42.json",
+     "sha256": "c1ca00588b9ac23fbad4e1a6b8d987e402ea82dc863a02805143096bbc52e9bc"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42_gf.npz",
+     "sha256": "0fd9bc96053c8847e1512f02fd664f97141478841cf6da753970bc6c5ab084b3"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42_gf.json",
+     "sha256": "3764a7ca7a56ddbd6c315616346207f1b34d5a6a4e5c118950f025c1e9f675dd"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42_selection_audit.json",
+     "sha256": "acce6f47873c8bac1b2bfe28f754d88cfcba4d16e927b39db4c57ee839bb9985"
+    },
+    "nraw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42_nraw.npz",
+     "sha256": "c29915f5c5755bf6683dba3354c61e5672bcbf1350b57cfd1ae0450b3723d3cc"
+    },
+    "nraw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42_nraw.json",
+     "sha256": "297962a2bbf8def7291553f1ee10928b90499f3a42c48acc4eecb483faf76c2e"
+    },
+    "nraw_gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42_nraw_gf.npz",
+     "sha256": "94dfaa6a8acaeb3f78f40889213378ddedf35041199b5958dfd78068bf55f78d"
+    },
+    "nraw_gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2026_flickr25k_s42_nraw_gf.json",
+     "sha256": "b7bd4de8464531e7a97ac33813fed3f9078f31810fef3117c6c8869ba84c1b5b"
+    }
+   }
+  },
+  "koike2024:Flickr25k": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane2",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane2/cells/koike2024_flickr25k_15nt_s42/stage1/selection.json",
+    "sha256": "805c9a7358aafd7c92cdf3ad54b4fa9ce592bfc720e880bae88d148cdcf45784"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2024_flickr25k_s42.npz",
+     "sha256": "cd291ec2b9aca8ca3bf90154ca5f1f44bf78f9e7907e2e4cab7ef18bd03030fc"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2024_flickr25k_s42.json",
+     "sha256": "c2fa961e4aa72e06659fd9e53a06c464d60faf0e4f6eccad4d1b26a348e508ee"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2024_flickr25k_s42_gf.npz",
+     "sha256": "376d46ed72ca83f8aa6ebb743e2732e23d838303c14af55a814045e5e4e62c20"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2024_flickr25k_s42_gf.json",
+     "sha256": "72faad0e1c3a3efeb64a694919ad8b5a9ddd6ecea55adb5a36e2fceff499b8ea"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane2/codes/koike2024_flickr25k_s42_selection_audit.json",
+     "sha256": "b5ce5cc3c0ab225857c1bdb446b5742053eb239cc41199b4888d668fbc04f277"
+    }
+   }
+  },
+  "bee2021:Flickr25k": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane4",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane4/cells/bee2021_flickr25k_15nt_s42/stage1/selection.json",
+    "sha256": "74a60d1e0aadec0ec4ba2c1d39747fafa51f506e680a7e6ffecc03f49216da4d"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/bee2021_flickr25k_s42.npz",
+     "sha256": "2eacd7160224ffcf2cf550cc5febf5b88ada198c51b93d1f990eebd6c83bc047"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/bee2021_flickr25k_s42.json",
+     "sha256": "f3d613f9d926af94c1931eab130a84db9f45c18c49aed65cf1e2dbd54bdff0a4"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/bee2021_flickr25k_s42_gf.npz",
+     "sha256": "561048f75b6a79a8adad25e96e547881a4505b82ebf4d15acbbc0d59e6a77b1d"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/bee2021_flickr25k_s42_gf.json",
+     "sha256": "1d17ff787a92a6fb6f520007815596fcac9f97573f62e95fe81a1ba19dc64b11"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane4/codes/bee2021_flickr25k_s42_selection_audit.json",
+     "sha256": "0e6c086575b00ebd380d1983f236433562f010371c2f8a64377164f7ca9a193d"
+    }
+   }
+  },
+  "bee2018:Flickr25k": {
+   "lane": "/home/yschoi/gdna_native_runs/full/lane5",
+   "superseded_attempts": [],
+   "selection_json": {
+    "path": "/home/yschoi/gdna_native_runs/full/lane5/cells/bee2018_flickr25k_15nt_s42/stage1/selection.json",
+    "sha256": "51270b4910f848183d97d8cac405ee0abf5b96a08dc907161641a5f9ad0d6b9a"
+   },
+   "files": {
+    "raw": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_flickr25k_s42.npz",
+     "sha256": "d4b6f67f6e5bcd324d27118e3090630c5e2a55ba51420545d6cfc011b7234929"
+    },
+    "raw_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_flickr25k_s42.json",
+     "sha256": "277dd47a537c987d5619906c4b8ae18019ba3113326b659f3fa641cb668c0442"
+    },
+    "gf": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_flickr25k_s42_gf.npz",
+     "sha256": "00807d97a3ecb3059382d9915bcc687a77e12f0ca30e18e2d341556ada8eea0c"
+    },
+    "gf_meta": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_flickr25k_s42_gf.json",
+     "sha256": "c261d1985247b55a89a03959e11d4dbf4b335c6de75ec5768e5cb497111e401c"
+    },
+    "audit": {
+     "path": "/home/yschoi/gdna_native_runs/full/lane5/codes/bee2018_flickr25k_s42_selection_audit.json",
+     "sha256": "f7b5cbff1a78ea04aa35dd05f7fa071d76ab4e58162f0f86ab85e42754948c42"
+    }
+   }
+  }
+ },
+ "rows": {
+  "koike2026:MSCOCO": {
+   "gf_tie_mAP_at_R": 0.5066507434043382,
+   "gf_tie_n_query": 1000,
+   "ties": {
+    "share_q_ge10_at_d0": 0.971,
+    "share_q_any_d0": 0.983,
+    "median_d0": 3575.0,
+    "mean_d0": 3760.818,
+    "p90_d0": 4661.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.0047777777777777775,
+    "largest_gallery_code_group": 4661,
+    "exact_tie_pairs_per_query": 3760.818,
+    "P_label_shared_given_d0": 0.6345768394003645,
+    "label_unshared_d0_pairs_per_query": 1374.29,
+    "P_label_shared_given_d1to3": 0.24918105431799975,
+    "P_label_shared_base": 0.3407238888888889,
+    "n_labelled_queries": 1000
+   },
+   "s@10": 0.13690725612884347,
+   "A": {
+    "O": {
+     "ap": 0.5066507434043382,
+     "ap_n": 1000,
+     "p10": 0.5693040174322171,
+     "p100": 0.5642233104067454
+    },
+    "O-p": {
+     "ap": 0.07811341172730028,
+     "ap_n": 999,
+     "p10": 0.13228041051750075,
+     "p100": 0.12615692883969581
+    },
+    "A": {
+     "ap": 0.12596166982712123,
+     "ap_n": 513,
+     "p10": 0.13658422150025276,
+     "p100": 0.133412732489925
+    },
+    "L": {
+     "ap": 0.08134698039010606,
+     "ap_n": 458,
+     "p10": 0.07962432497605676,
+     "p100": 0.07887304726397494
+    }
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.5547593376157035,
+   "best_epoch": 899,
+   "smoke_selection": false,
+   "code_rule": "author homopolymer heuristic output (koike2026 deployment code, max run 4), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.006,
+    "mean_per_code_gallery": 0.0013333333333333333,
+    "share_codes_edited": 0.0018
+   },
+   "anchor_20260911": {
+    "best_epoch": 864,
+    "val_raw": 0.557997189698661,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/koike2026_MSCOCO_15base_seed42_supervised_direct_prior/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/mscoco_clip_tokens",
+    "same_best_epoch": false,
+    "val_raw_diff": -0.0032378520829574597
+   }
+  },
+  "bee2021:MSCOCO": {
+   "gf_tie_mAP_at_R": 0.3621660413211722,
+   "gf_tie_n_query": 1000,
+   "ties": {
+    "share_q_ge10_at_d0": 0.538,
+    "share_q_any_d0": 0.838,
+    "median_d0": 12.0,
+    "mean_d0": 47.105,
+    "p90_d0": 143.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.2501111111111111,
+    "largest_gallery_code_group": 421,
+    "exact_tie_pairs_per_query": 47.105,
+    "P_label_shared_given_d0": 0.48028871669674134,
+    "label_unshared_d0_pairs_per_query": 24.481,
+    "P_label_shared_given_d1to3": 0.4774256694684605,
+    "P_label_shared_base": 0.3407238888888889,
+    "n_labelled_queries": 1000
+   },
+   "s@10": 0.2861563805430157,
+   "A": {
+    "O": {
+     "ap": 0.3621660413211722,
+     "ap_n": 1000,
+     "p10": 0.6597240572374957,
+     "p100": 0.6186329050456238
+    },
+    "O-p": {
+     "ap": 0.23724764759389352,
+     "ap_n": 999,
+     "p10": 0.42475137717773925,
+     "p100": 0.3734333923110886
+    },
+    "A": {
+     "ap": 0.18567311408166706,
+     "ap_n": 513,
+     "p10": 0.2697076866226438,
+     "p100": 0.23779831688797404
+    },
+    "L": {
+     "ap": 0.22215820011901205,
+     "ap_n": 458,
+     "p10": 0.31403605576275384,
+     "p100": 0.2761451884625555
+    }
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.5191417834856984,
+   "best_epoch": 89,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.522,
+    "mean_per_code_gallery": 0.5251111111111111,
+    "share_codes_edited": 0.4446
+   },
+   "anchor_20260911": {
+    "best_epoch": 99,
+    "val_raw": 0.5179964615310625,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/bee2021_MSCOCO_15base_seed42_feature_distance_pair_DIAGNOSTIC_ONLY/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/mscoco_clip_tokens",
+    "same_best_epoch": false,
+    "val_raw_diff": 0.0011453219546359028
+   }
+  },
+  "koike2024:MSCOCO": {
+   "gf_tie_mAP_at_R": 0.433613322948205,
+   "gf_tie_n_query": 1000,
+   "ties": {
+    "share_q_ge10_at_d0": 0.981,
+    "share_q_any_d0": 0.998,
+    "median_d0": 2044.0,
+    "mean_d0": 2266.536,
+    "p90_d0": 3621.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.009555555555555555,
+    "largest_gallery_code_group": 3621,
+    "exact_tie_pairs_per_query": 2266.536,
+    "P_label_shared_given_d0": 0.7152456435723942,
+    "label_unshared_d0_pairs_per_query": 645.406,
+    "P_label_shared_given_d1to3": 0.16830241716612365,
+    "P_label_shared_base": 0.3407238888888889,
+    "n_labelled_queries": 1000
+   },
+   "s@10": 0.1662599621713266,
+   "A": {
+    "O": {
+     "ap": 0.433613322948205,
+     "ap_n": 1000,
+     "p10": 0.5651363032716177,
+     "p100": 0.5615933135731116
+    },
+    "O-p": {
+     "ap": 0.1049299309639214,
+     "ap_n": 999,
+     "p10": 0.17052229834278482,
+     "p100": 0.16613634322908666
+    },
+    "A": {
+     "ap": 0.14384440963251854,
+     "ap_n": 513,
+     "p10": 0.16974985208814974,
+     "p100": 0.16891636151661382
+    },
+    "L": {
+     "ap": 0.10652495809410441,
+     "ap_n": 458,
+     "p10": 0.12087515523493479,
+     "p100": 0.12049514113399122
+    }
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.5490866392201811,
+   "best_epoch": 149,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 2.994,
+    "mean_per_code_gallery": 2.977222222222222,
+    "share_codes_edited": 0.9999
+   },
+   "anchor_20260911": {
+    "best_epoch": 149,
+    "val_raw": 0.549015966952895,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/koike2024_MSCOCO_15base_seed42_supervised_direct_prior/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/mscoco_clip_tokens",
+    "same_best_epoch": true,
+    "val_raw_diff": 7.067226728607601e-05
+   }
+  },
+  "bee2018:MSCOCO": {
+   "gf_tie_mAP_at_R": 0.37467486026093916,
+   "gf_tie_n_query": 1000,
+   "ties": {
+    "share_q_ge10_at_d0": 0.174,
+    "share_q_any_d0": 0.506,
+    "median_d0": 1.0,
+    "mean_d0": 5.721,
+    "p90_d0": 21.0,
+    "median_d_rank10": 2.0,
+    "distinct_gallery_codes_rate": 0.6187777777777778,
+    "largest_gallery_code_group": 81,
+    "exact_tie_pairs_per_query": 5.721,
+    "P_label_shared_given_d0": 0.6565285789197692,
+    "label_unshared_d0_pairs_per_query": 1.965,
+    "P_label_shared_given_d1to3": 0.637675255457107,
+    "P_label_shared_base": 0.3407238888888889,
+    "n_labelled_queries": 1000
+   },
+   "s@10": 0.3013164498687121,
+   "A": {
+    "O": {
+     "ap": 0.37467486026093916,
+     "ap_n": 1000,
+     "p10": 0.6866087654656664,
+     "p100": 0.6449442404209981
+    },
+    "O-p": {
+     "ap": 0.24676967384473858,
+     "ap_n": 999,
+     "p10": 0.46301547941902677,
+     "p100": 0.39928727623897
+    },
+    "A": {
+     "ap": 0.18501544334581738,
+     "ap_n": 513,
+     "p10": 0.2820137067860776,
+     "p100": 0.2445841335589074
+    },
+    "L": {
+     "ap": 0.21047736837870415,
+     "ap_n": 458,
+     "p10": 0.3195346445347055,
+     "p100": 0.268165257255574
+    }
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.5381379727847586,
+   "best_epoch": 64,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.608,
+    "mean_per_code_gallery": 0.6061111111111112,
+    "share_codes_edited": 0.4063
+   },
+   "anchor_20260911": {
+    "best_epoch": 4,
+    "val_raw": 0.5346866544654331,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/bee2018_MSCOCO_15base_seed42_feature_distance_pair/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/mscoco_clip_tokens",
+    "same_best_epoch": false,
+    "val_raw_diff": 0.003451318319325547
+   }
+  },
+  "koike2026:NUSWIDE": {
+   "gf_tie_mAP_at_R": 0.7049503390571961,
+   "gf_tie_n_query": 1050,
+   "ties": {
+    "share_q_ge10_at_d0": 0.8180952380952381,
+    "share_q_any_d0": 0.9714285714285714,
+    "median_d0": 105.0,
+    "mean_d0": 698.0371428571428,
+    "p90_d0": 2171.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.08677248677248678,
+    "largest_gallery_code_group": 2171,
+    "exact_tie_pairs_per_query": 698.0371428571428,
+    "P_label_shared_given_d0": 0.9676712523143126,
+    "label_unshared_d0_pairs_per_query": 22.566666666666666,
+    "P_label_shared_given_d1to3": 0.8730746394301644,
+    "P_label_shared_base": 0.4778700932224742,
+    "n_labelled_queries": 1050
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.7848163120153965,
+   "best_epoch": 944,
+   "smoke_selection": false,
+   "code_rule": "author homopolymer heuristic output (koike2026 deployment code, max run 4), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.08952380952380952,
+    "mean_per_code_gallery": 0.08349206349206349,
+    "share_codes_edited": 0.0839047619047619
+   },
+   "anchor_20260911": {
+    "best_epoch": 849,
+    "val_raw": 0.7884905311610989,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/koike2026_NUSWIDE_15base_seed42_supervised_direct_prior/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/nuswide_clip_tokens",
+    "same_best_epoch": false,
+    "val_raw_diff": -0.0036742191457024287
+   }
+  },
+  "bee2021:NUSWIDE": {
+   "gf_tie_mAP_at_R": 0.5422065033193059,
+   "gf_tie_n_query": 1050,
+   "ties": {
+    "share_q_ge10_at_d0": 0.52,
+    "share_q_any_d0": 0.7980952380952381,
+    "median_d0": 12.0,
+    "mean_d0": 54.78952380952381,
+    "p90_d0": 171.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.29788359788359786,
+    "largest_gallery_code_group": 404,
+    "exact_tie_pairs_per_query": 54.78952380952381,
+    "P_label_shared_given_d0": 0.8846494811312555,
+    "label_unshared_d0_pairs_per_query": 6.32,
+    "P_label_shared_given_d1to3": 0.7830347536660517,
+    "P_label_shared_base": 0.4778700932224742,
+    "n_labelled_queries": 1050
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.689731302643891,
+   "best_epoch": 99,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.41333333333333333,
+    "mean_per_code_gallery": 0.40793650793650793,
+    "share_codes_edited": 0.3544761904761905
+   },
+   "anchor_20260911": {
+    "best_epoch": 99,
+    "val_raw": 0.6895307259330933,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/bee2021_NUSWIDE_15base_seed42_feature_distance_pair_DIAGNOSTIC_ONLY/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/nuswide_clip_tokens",
+    "same_best_epoch": true,
+    "val_raw_diff": 0.00020057671079776185
+   }
+  },
+  "bee2018:NUSWIDE": {
+   "gf_tie_mAP_at_R": 0.5246994852713416,
+   "gf_tie_n_query": 1050,
+   "ties": {
+    "share_q_ge10_at_d0": 0.05714285714285714,
+    "share_q_any_d0": 0.3476190476190476,
+    "median_d0": 0.0,
+    "mean_d0": 2.414285714285714,
+    "p90_d0": 5.0,
+    "median_d_rank10": 2.0,
+    "distinct_gallery_codes_rate": 0.764973544973545,
+    "largest_gallery_code_group": 69,
+    "exact_tie_pairs_per_query": 2.414285714285714,
+    "P_label_shared_given_d0": 0.9530571992110454,
+    "label_unshared_d0_pairs_per_query": 0.11333333333333333,
+    "P_label_shared_given_d1to3": 0.8827979824794266,
+    "P_label_shared_base": 0.4778700932224742,
+    "n_labelled_queries": 1050
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.6920535682965875,
+   "best_epoch": 64,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.3523809523809524,
+    "mean_per_code_gallery": 0.3485714285714286,
+    "share_codes_edited": 0.27895238095238095
+   },
+   "anchor_20260911": {
+    "best_epoch": 9,
+    "val_raw": 0.6893193203167809,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/bee2018_NUSWIDE_15base_seed42_feature_distance_pair/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/nuswide_clip_tokens",
+    "same_best_epoch": false,
+    "val_raw_diff": 0.002734247979806592
+   }
+  },
+  "koike2024:NUSWIDE": {
+   "gf_tie_mAP_at_R": 0.5295069343753576,
+   "gf_tie_n_query": 1050,
+   "ties": {
+    "share_q_ge10_at_d0": 0.8723809523809524,
+    "share_q_any_d0": 0.9742857142857143,
+    "median_d0": 105.0,
+    "mean_d0": 303.08190476190475,
+    "p90_d0": 1091.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.07513227513227513,
+    "largest_gallery_code_group": 1091,
+    "exact_tie_pairs_per_query": 303.08190476190475,
+    "P_label_shared_given_d0": 0.7288113224148116,
+    "label_unshared_d0_pairs_per_query": 82.19238095238096,
+    "P_label_shared_given_d1to3": 0.6240823399674421,
+    "P_label_shared_base": 0.4778700932224742,
+    "n_labelled_queries": 1050
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.6915682864628143,
+   "best_epoch": 149,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 2.525714285714286,
+    "mean_per_code_gallery": 2.445925925925926,
+    "share_codes_edited": 0.8717142857142857
+   },
+   "anchor_20260911": {
+    "best_epoch": 149,
+    "val_raw": 0.6916386851567922,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/koike2024_NUSWIDE_15base_seed42_supervised_direct_prior/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/nuswide_clip_tokens",
+    "same_best_epoch": true,
+    "val_raw_diff": -7.03986939778467e-05
+   }
+  },
+  "koike2026:Flickr25k": {
+   "gf_tie_mAP_at_R": 0.8533426041416928,
+   "gf_tie_n_query": 495,
+   "ties": {
+    "share_q_ge10_at_d0": 0.87,
+    "share_q_any_d0": 0.974,
+    "median_d0": 117.0,
+    "mean_d0": 174.734,
+    "p90_d0": 382.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.06488888888888888,
+    "largest_gallery_code_group": 488,
+    "exact_tie_pairs_per_query": 176.44242424242424,
+    "P_label_shared_given_d0": 0.9806386608502502,
+    "label_unshared_d0_pairs_per_query": 3.416161616161616,
+    "P_label_shared_given_d1to3": 0.9157533205677639,
+    "P_label_shared_base": 0.5554280583613916,
+    "n_labelled_queries": 495
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.8451301934546139,
+   "best_epoch": 464,
+   "smoke_selection": false,
+   "code_rule": "author homopolymer heuristic output (koike2026 deployment code, max run 4), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.0,
+    "mean_per_code_gallery": 0.0011111111111111111,
+    "share_codes_edited": 0.001
+   },
+   "anchor_20260911": {
+    "best_epoch": 749,
+    "val_raw": 0.8455027689123646,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/koike2026_Flickr25k_15base_seed42_supervised_direct_prior/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/flickr25k_clip_tokens",
+    "same_best_epoch": false,
+    "val_raw_diff": -0.0003725754577507123
+   }
+  },
+  "koike2024:Flickr25k": {
+   "gf_tie_mAP_at_R": 0.7378021282436663,
+   "gf_tie_n_query": 495,
+   "ties": {
+    "share_q_ge10_at_d0": 0.85,
+    "share_q_any_d0": 0.952,
+    "median_d0": 167.0,
+    "mean_d0": 172.574,
+    "p90_d0": 422.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.07955555555555556,
+    "largest_gallery_code_group": 422,
+    "exact_tie_pairs_per_query": 172.45656565656566,
+    "P_label_shared_given_d0": 0.8260548696202235,
+    "label_unshared_d0_pairs_per_query": 29.9979797979798,
+    "P_label_shared_given_d1to3": 0.7278641190740858,
+    "P_label_shared_base": 0.5554280583613916,
+    "n_labelled_queries": 495
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.7681645228642352,
+   "best_epoch": 149,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 2.39,
+    "mean_per_code_gallery": 2.386,
+    "share_codes_edited": 0.9856
+   },
+   "anchor_20260911": {
+    "best_epoch": 149,
+    "val_raw": 0.7678334713817144,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/koike2024_Flickr25k_15base_seed42_supervised_direct_prior/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/flickr25k_clip_tokens",
+    "same_best_epoch": true,
+    "val_raw_diff": 0.0003310514825207722
+   }
+  },
+  "bee2021:Flickr25k": {
+   "gf_tie_mAP_at_R": 0.6997586216158627,
+   "gf_tie_n_query": 495,
+   "ties": {
+    "share_q_ge10_at_d0": 0.412,
+    "share_q_any_d0": 0.764,
+    "median_d0": 5.0,
+    "mean_d0": 20.912,
+    "p90_d0": 76.0,
+    "median_d_rank10": 1.0,
+    "distinct_gallery_codes_rate": 0.35977777777777775,
+    "largest_gallery_code_group": 136,
+    "exact_tie_pairs_per_query": 20.785858585858588,
+    "P_label_shared_given_d0": 0.8278744290018466,
+    "label_unshared_d0_pairs_per_query": 3.577777777777778,
+    "P_label_shared_given_d1to3": 0.7790041098338197,
+    "P_label_shared_base": 0.5554280583613916,
+    "n_labelled_queries": 495
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.7070518385323512,
+   "best_epoch": 99,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.686,
+    "mean_per_code_gallery": 0.7411111111111112,
+    "share_codes_edited": 0.5608
+   },
+   "anchor_20260911": {
+    "best_epoch": 94,
+    "val_raw": 0.7072152879449195,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/bee2021_Flickr25k_15base_seed42_feature_distance_pair_DIAGNOSTIC_ONLY/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/flickr25k_clip_tokens",
+    "same_best_epoch": false,
+    "val_raw_diff": -0.00016344941256829504
+   }
+  },
+  "bee2018:Flickr25k": {
+   "gf_tie_mAP_at_R": 0.7040001726193494,
+   "gf_tie_n_query": 495,
+   "ties": {
+    "share_q_ge10_at_d0": 0.006,
+    "share_q_any_d0": 0.208,
+    "median_d0": 0.0,
+    "mean_d0": 0.386,
+    "p90_d0": 1.0,
+    "median_d_rank10": 3.0,
+    "distinct_gallery_codes_rate": 0.8871111111111111,
+    "largest_gallery_code_group": 16,
+    "exact_tie_pairs_per_query": 0.3898989898989899,
+    "P_label_shared_given_d0": 0.9585492227979274,
+    "label_unshared_d0_pairs_per_query": 0.01616161616161616,
+    "P_label_shared_given_d1to3": 0.9194170192759755,
+    "P_label_shared_base": 0.5554280583613916,
+    "n_labelled_queries": 495
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.6993318922470192,
+   "best_epoch": 44,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.416,
+    "mean_per_code_gallery": 0.3917777777777778,
+    "share_codes_edited": 0.2896
+   },
+   "anchor_20260911": {
+    "best_epoch": 9,
+    "val_raw": 0.6994464396055391,
+    "record": "/home/yschoi/GroundedDNA/result/final_result_for_paper__previous_20260915T204135/03_main_baselines_native_dna_15base/bee2018_Flickr25k_15base_seed42_feature_distance_pair/native_p0_run_manifest.json",
+    "cache": "/data/yschoi/groundeddna_cache_v6prov/flickr25k_clip_tokens",
+    "same_best_epoch": false,
+    "val_raw_diff": -0.00011454735851990083
+   }
+  }
+ },
+ "koike2026_sensitivity_rows": {
+  "koike2026:MSCOCO": {
+   "gf_tie_mAP_at_R": 0.5066507434043382,
+   "gf_tie_n_query": 1000,
+   "ties": {
+    "share_q_ge10_at_d0": 0.971,
+    "share_q_any_d0": 0.983,
+    "median_d0": 3575.0,
+    "mean_d0": 3760.818,
+    "p90_d0": 4661.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.0047777777777777775,
+    "largest_gallery_code_group": 4661,
+    "exact_tie_pairs_per_query": 3760.818,
+    "P_label_shared_given_d0": 0.6345768394003645,
+    "label_unshared_d0_pairs_per_query": 1374.29,
+    "P_label_shared_given_d1to3": 0.24918105431799975,
+    "P_label_shared_base": 0.3407238888888889,
+    "n_labelled_queries": 1000
+   },
+   "s@10": 0.13690725612884347,
+   "A": {
+    "O": {
+     "ap": 0.5066507434043382,
+     "ap_n": 1000,
+     "p10": 0.5693040174322171,
+     "p100": 0.5642233104067454
+    },
+    "O-p": {
+     "ap": 0.07811341172730028,
+     "ap_n": 999,
+     "p10": 0.13228041051750075,
+     "p100": 0.12615692883969581
+    },
+    "A": {
+     "ap": 0.12596166982712123,
+     "ap_n": 513,
+     "p10": 0.13658422150025276,
+     "p100": 0.133412732489925
+    },
+    "L": {
+     "ap": 0.08134698039010606,
+     "ap_n": 458,
+     "p10": 0.07962432497605676,
+     "p100": 0.07887304726397494
+    }
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.5547593376157035,
+   "best_epoch": 899,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw, before the author heuristic), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.006,
+    "mean_per_code_gallery": 0.0013333333333333333,
+    "share_codes_edited": 0.0018
+   }
+  },
+  "koike2026:NUSWIDE": {
+   "gf_tie_mAP_at_R": 0.7049503390571961,
+   "gf_tie_n_query": 1050,
+   "ties": {
+    "share_q_ge10_at_d0": 0.8180952380952381,
+    "share_q_any_d0": 0.9714285714285714,
+    "median_d0": 105.0,
+    "mean_d0": 698.0371428571428,
+    "p90_d0": 2171.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.08677248677248678,
+    "largest_gallery_code_group": 2171,
+    "exact_tie_pairs_per_query": 698.0371428571428,
+    "P_label_shared_given_d0": 0.9676712523143126,
+    "label_unshared_d0_pairs_per_query": 22.566666666666666,
+    "P_label_shared_given_d1to3": 0.8730746394301644,
+    "P_label_shared_base": 0.4778700932224742,
+    "n_labelled_queries": 1050
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.7848163120153965,
+   "best_epoch": 944,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw, before the author heuristic), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.08952380952380952,
+    "mean_per_code_gallery": 0.08349206349206349,
+    "share_codes_edited": 0.0839047619047619
+   }
+  },
+  "koike2026:Flickr25k": {
+   "gf_tie_mAP_at_R": 0.8533215169025764,
+   "gf_tie_n_query": 495,
+   "ties": {
+    "share_q_ge10_at_d0": 0.87,
+    "share_q_any_d0": 0.974,
+    "median_d0": 117.0,
+    "mean_d0": 174.716,
+    "p90_d0": 382.0,
+    "median_d_rank10": 0.0,
+    "distinct_gallery_codes_rate": 0.0651111111111111,
+    "largest_gallery_code_group": 488,
+    "exact_tie_pairs_per_query": 176.42424242424244,
+    "P_label_shared_given_d0": 0.9806481163403183,
+    "label_unshared_d0_pairs_per_query": 3.414141414141414,
+    "P_label_shared_given_d1to3": 0.9157619984639048,
+    "P_label_shared_base": 0.5554280583613916,
+    "n_labelled_queries": 495
+   },
+   "raw_selection_stable_sort_mAP_at_R": 0.8451301934546139,
+   "best_epoch": 464,
+   "smoke_selection": false,
+   "code_rule": "argmax of the 4-way softmax per position (neural_raw, before the author heuristic), canonical bases",
+   "edits": {
+    "mean_per_code_query": 0.0,
+    "mean_per_code_gallery": 0.0015555555555555555,
+    "share_codes_edited": 0.0014
+   }
+  }
+ },
+ "superseded_attempts": [
+  {
+   "cell": "bee2018:MSCOCO",
+   "lane": "/home/yschoi/gdna_native_runs/full/lane5",
+   "record": {
+    "cell": "bee2018:MSCOCO",
+    "rc": 124,
+    "selection_json": null,
+    "selection_audit": null,
+    "best_epoch": null
+   },
+   "status_rc": [
+    "124"
+   ],
+   "lane_status_sha256": "ff6b033f27f127ec19c82c4d955a1609533fc64354615ac48329f42b876fddca",
+   "replacement_root": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203",
+   "amendment": "stageNDB/NATIVE_AMEND2.md sha256 b00688ab596b5dd60405052f840c052181e27f2dee5bb6f34033f2babe37bef1",
+   "scored": false,
+   "note": "preserved original attempt (timeout rc 124, no selection); superseded by the pinned recovery"
+  }
+ ],
+ "attempt_summary": {
+  "expected_cells": 12,
+  "unique_cells_accepted": 12,
+  "attempts_recorded": 13,
+  "preserved_timeouts": 1
+ },
+ "recovery_map": {
+  "bee2018:MSCOCO": {
+   "old_root": "/home/yschoi/gdna_native_runs/full/lane5",
+   "new_root": "/home/yschoi/gdna_native_runs/recovery/bee2018_mscoco_once_20261203",
+   "old_record": {
+    "cell": "bee2018:MSCOCO",
+    "rc": 124,
+    "selection_json": null,
+    "selection_audit": null,
+    "best_epoch": null
+   },
+   "old_status_rc": [
+    "124"
+   ],
+   "amendment": "stageNDB/NATIVE_AMEND2.md sha256 b00688ab596b5dd60405052f840c052181e27f2dee5bb6f34033f2babe37bef1"
+  }
+ },
+ "ours_rows": {
+  "coco/CURRENT_s42": {
+   "gf_tie_mAP_at_R": 0.4692068725184937,
+   "gf_tie_n_query": 1000,
+   "ties": {
+    "share_q_ge10_at_d0": 0.297,
+    "share_q_any_d0": 0.64,
+    "median_d0": 2.0,
+    "mean_d0": 12.628,
+    "p90_d0": 35.0,
+    "median_d_rank10": 2.0,
+    "distinct_gallery_codes_rate": 0.46366666666666667,
+    "largest_gallery_code_group": 105,
+    "exact_tie_pairs_per_query": 12.628,
+    "P_label_shared_given_d0": 0.9541495090275578,
+    "label_unshared_d0_pairs_per_query": 0.579,
+    "P_label_shared_given_d1to3": 0.854030578016313,
+    "P_label_shared_base": 0.3407238888888889,
+    "n_labelled_queries": 1000
+   },
+   "s@10": 0.3952271436739989,
+   "A": {
+    "O": {
+     "ap": 0.4692068725184937,
+     "ap_n": 1000,
+     "p10": 0.8781342232381223,
+     "p100": 0.8132259906636439
+    },
+    "O-p": {
+     "ap": 0.3770708536371667,
+     "ap_n": 999,
+     "p10": 0.7296929266594426,
+     "p100": 0.6370663404610535
+    },
+    "A": {
+     "ap": 0.2137345009413913,
+     "ap_n": 513,
+     "p10": 0.37671351327803476,
+     "p100": 0.3081861364037483
+    },
+    "L": {
+     "ap": 0.4096488089205025,
+     "ap_n": 458,
+     "p10": 0.5964354028329513,
+     "p100": 0.5014275738640481
+    }
+   }
+  },
+  "coco/CPD_s42": {
+   "gf_tie_mAP_at_R": 0.4621287285536977,
+   "gf_tie_n_query": 1000,
+   "ties": {
+    "share_q_ge10_at_d0": 0.349,
+    "share_q_any_d0": 0.651,
+    "median_d0": 3.0,
+    "mean_d0": 18.319,
+    "p90_d0": 67.0,
+    "median_d_rank10": 2.0,
+    "distinct_gallery_codes_rate": 0.4221111111111111,
+    "largest_gallery_code_group": 180,
+    "exact_tie_pairs_per_query": 18.319,
+    "P_label_shared_given_d0": 0.957912549811671,
+    "label_unshared_d0_pairs_per_query": 0.771,
+    "P_label_shared_given_d1to3": 0.8355938875568121,
+    "P_label_shared_base": 0.3407238888888889,
+    "n_labelled_queries": 1000
+   },
+   "s@10": 0.3970687192696341,
+   "A": {
+    "O": {
+     "ap": 0.4621287285536977,
+     "ap_n": 1000,
+     "p10": 0.8722190748894735,
+     "p100": 0.8089695425610444
+    },
+    "O-p": {
+     "ap": 0.3796784776935071,
+     "ap_n": 999,
+     "p10": 0.7270513495294327,
+     "p100": 0.6409098410457665
+    },
+    "A": {
+     "ap": 0.21229953312249045,
+     "ap_n": 513,
+     "p10": 0.37167182359256634,
+     "p100": 0.3019264078805223
+    },
+    "L": {
+     "ap": 0.4392105184904984,
+     "ap_n": 458,
+     "p10": 0.6047227599940764,
+     "p100": 0.5163516829373506
+    }
+   }
+  },
+  "nus/CURRENT_s42": {
+   "gf_tie_mAP_at_R": 0.5229801939023984,
+   "gf_tie_n_query": 1050,
+   "ties": {
+    "share_q_ge10_at_d0": 0.23238095238095238,
+    "share_q_any_d0": 0.5342857142857143,
+    "median_d0": 1.0,
+    "mean_d0": 12.253333333333334,
+    "p90_d0": 36.0,
+    "median_d_rank10": 2.0,
+    "distinct_gallery_codes_rate": 0.5483597883597884,
+    "largest_gallery_code_group": 212,
+    "exact_tie_pairs_per_query": 12.253333333333334,
+    "P_label_shared_given_d0": 0.9158246541271569,
+    "label_unshared_d0_pairs_per_query": 1.0314285714285714,
+    "P_label_shared_given_d1to3": 0.8917341977309562,
+    "P_label_shared_base": 0.4778700932224742,
+    "n_labelled_queries": 1050
+   }
+  },
+  "nus/CPD_s42": {
+   "gf_tie_mAP_at_R": 0.5277588229514684,
+   "gf_tie_n_query": 1050,
+   "ties": {
+    "share_q_ge10_at_d0": 0.2723809523809524,
+    "share_q_any_d0": 0.5866666666666667,
+    "median_d0": 1.0,
+    "mean_d0": 12.56,
+    "p90_d0": 50.0,
+    "median_d_rank10": 2.0,
+    "distinct_gallery_codes_rate": 0.5085714285714286,
+    "largest_gallery_code_group": 112,
+    "exact_tie_pairs_per_query": 12.56,
+    "P_label_shared_given_d0": 0.9008189262966333,
+    "label_unshared_d0_pairs_per_query": 1.2457142857142858,
+    "P_label_shared_given_d1to3": 0.8999455307000244,
+    "P_label_shared_base": 0.4778700932224742,
+    "n_labelled_queries": 1050
+   }
+  },
+  "flickr/CURRENT_s42": {
+   "gf_tie_mAP_at_R": 0.750104924741971,
+   "gf_tie_n_query": 495,
+   "ties": {
+    "share_q_ge10_at_d0": 0.314,
+    "share_q_any_d0": 0.58,
+    "median_d0": 1.0,
+    "mean_d0": 9.984,
+    "p90_d0": 37.0,
+    "median_d_rank10": 2.0,
+    "distinct_gallery_codes_rate": 0.5364444444444444,
+    "largest_gallery_code_group": 72,
+    "exact_tie_pairs_per_query": 10.038383838383838,
+    "P_label_shared_given_d0": 0.9700140873415174,
+    "label_unshared_d0_pairs_per_query": 0.301010101010101,
+    "P_label_shared_given_d1to3": 0.9479078229229836,
+    "P_label_shared_base": 0.5554280583613916,
+    "n_labelled_queries": 495
+   }
+  },
+  "flickr/CPD_s42": {
+   "gf_tie_mAP_at_R": 0.7557987158029812,
+   "gf_tie_n_query": 495,
+   "ties": {
+    "share_q_ge10_at_d0": 0.27,
+    "share_q_any_d0": 0.574,
+    "median_d0": 1.0,
+    "mean_d0": 9.9,
+    "p90_d0": 38.0,
+    "median_d_rank10": 2.0,
+    "distinct_gallery_codes_rate": 0.562,
+    "largest_gallery_code_group": 82,
+    "exact_tie_pairs_per_query": 9.915151515151516,
+    "P_label_shared_given_d0": 0.9557864710676447,
+    "label_unshared_d0_pairs_per_query": 0.4383838383838384,
+    "P_label_shared_given_d1to3": 0.944412835685025,
+    "P_label_shared_base": 0.5554280583613916,
+    "n_labelled_queries": 495
+   }
+  }
+ },
+ "inputs": {
+  "control/srb_dna": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/baseline/dna/out_20261129/SRB_DNA_s42.json",
+   "sha256": "307994c6e859a044975d7bd753c1f28da5ce353501198bc400fa6eb636d22ae8"
+  },
+  "control/col_ties": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCOL/out/COL_TIES_20261202.json",
+   "sha256": "c42d924e4edc420257fceba8470bb0dd5e5042948d4c3cae84ef61119a9954da"
+  },
+  "control/cs": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageCS/out/CS_RESULTS_20261202.json",
+   "sha256": "483e16314879f6fa6a38c7a39d5df0af7bee096b42fc83ef93e55bbfbb686d7f"
+  },
+  "coco/CURRENT_s42": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_coco_s42.npz",
+   "sha256": "f44f7eb00acfeb600e9d68bce7c58fcba9f289e15dfa9c1f2db42bf4591cdd98"
+  },
+  "coco/CPD_s42": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_coco_s42.npz",
+   "sha256": "6ef71fd1ec78048a833e1c3aac8d524eebc03a22739c31722217059f9798ec0c"
+  },
+  "nus/CURRENT_s42": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_nus_s42.npz",
+   "sha256": "7e3c9d1e2f7c93c28127d6d86a7448b08d6fb5311dbf00f339e5d57469ee9dc9"
+  },
+  "nus/CPD_s42": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_nus_s42.npz",
+   "sha256": "902ba07fd58fc92195183e8c2f8d55d9a3502379deb16760aca4b7979a3a6e9c"
+  },
+  "flickr/CURRENT_s42": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CURRENT_flickr_s42.npz",
+   "sha256": "d63373730cfd5334a2d551795f90aa38da09ec6a08ea497d972c1256698b30d5"
+  },
+  "flickr/CPD_s42": {
+   "path": "/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageSR/out/codes_attempt2_20261125/CPD_flickr_s42.npz",
+   "sha256": "660c610476e168866fc70617264e07bed926966f7783380b65e8390d2529356d"
+  }
+ },
+ "comparisons_vs_ours": {
+  "koike2026:MSCOCO": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": 0.037443870885844555,
+    "gf_ap_bootstrap": {
+     "mean": 0.03744387088584452,
+     "ci95": [
+      0.012047351900382697,
+      0.06429549163867919
+     ],
+     "n_query": 1000,
+     "reading": "above 0"
+    },
+    "caption_similarity_s@10": -0.25831988754515545,
+    "s@10_bootstrap": {
+     "mean": -0.25831988754515545,
+     "ci95": [
+      -0.267327444708875,
+      -0.24950811072401877
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "SR_A_layer_ap": {
+     "O": 0.037443870885844555,
+     "O-p": -0.2989574419098664,
+     "A": -0.08777283111427006,
+     "L": -0.3283018285303964
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": 0.04452201485064056,
+    "gf_ap_bootstrap": {
+     "mean": 0.04452201485064058,
+     "ci95": [
+      0.020414113006578503,
+      0.07126540156080453
+     ],
+     "n_query": 1000,
+     "reading": "above 0"
+    },
+    "caption_similarity_s@10": -0.26016146314079064,
+    "s@10_bootstrap": {
+     "mean": -0.2601614631407906,
+     "ci95": [
+      -0.26914056910287804,
+      -0.2517854121719134
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "SR_A_layer_ap": {
+     "O": 0.04452201485064056,
+     "O-p": -0.3015650659662068,
+     "A": -0.08633786329536922,
+     "L": -0.35786353810039234
+    }
+   }
+  },
+  "bee2021:MSCOCO": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": -0.1070408311973215,
+    "gf_ap_bootstrap": {
+     "mean": -0.1070408311973215,
+     "ci95": [
+      -0.1189413815650602,
+      -0.09475952836540144
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "caption_similarity_s@10": -0.10907076313098324,
+    "s@10_bootstrap": {
+     "mean": -0.10907076313098323,
+     "ci95": [
+      -0.11592059717121707,
+      -0.10245096415679045
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "SR_A_layer_ap": {
+     "O": -0.1070408311973215,
+     "O-p": -0.13982320604327317,
+     "A": -0.02806138685972423,
+     "L": -0.18749060880149043
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": -0.0999626872325255,
+    "gf_ap_bootstrap": {
+     "mean": -0.09996268723252544,
+     "ci95": [
+      -0.11122137132538773,
+      -0.08848076794134808
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "caption_similarity_s@10": -0.11091233872661843,
+    "s@10_bootstrap": {
+     "mean": -0.11091233872661842,
+     "ci95": [
+      -0.11778617250275844,
+      -0.10441823487670121
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "SR_A_layer_ap": {
+     "O": -0.0999626872325255,
+     "O-p": -0.14243083009961358,
+     "A": -0.026626419040823385,
+     "L": -0.21705231837148636
+    }
+   }
+  },
+  "koike2024:MSCOCO": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": -0.03559354957028871,
+    "gf_ap_bootstrap": {
+     "mean": -0.0355935495702887,
+     "ci95": [
+      -0.05662500856409502,
+      -0.01442747555242212
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "caption_similarity_s@10": -0.2289671815026723,
+    "s@10_bootstrap": {
+     "mean": -0.2289671815026723,
+     "ci95": [
+      -0.2375253726605688,
+      -0.22085795313937603
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "SR_A_layer_ap": {
+     "O": -0.03559354957028871,
+     "O-p": -0.2721409226732453,
+     "A": -0.06989009130887275,
+     "L": -0.3031238508263981
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": -0.028515405605492705,
+    "gf_ap_bootstrap": {
+     "mean": -0.028515405605492632,
+     "ci95": [
+      -0.04836143492267873,
+      -0.007514311600150354
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "caption_similarity_s@10": -0.2308087570983075,
+    "s@10_bootstrap": {
+     "mean": -0.23080875709830753,
+     "ci95": [
+      -0.23909258455067475,
+      -0.22333493496627876
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "SR_A_layer_ap": {
+     "O": -0.028515405605492705,
+     "O-p": -0.2747485467295857,
+     "A": -0.0684551234899719,
+     "L": -0.332685560396394
+    }
+   }
+  },
+  "bee2018:MSCOCO": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": -0.09453201225755453,
+    "gf_ap_bootstrap": {
+     "mean": -0.09453201225755456,
+     "ci95": [
+      -0.1047554051906596,
+      -0.08416286792627431
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "caption_similarity_s@10": -0.09391069380528683,
+    "s@10_bootstrap": {
+     "mean": -0.09391069380528681,
+     "ci95": [
+      -0.10004781683314365,
+      -0.0873516370954497
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "SR_A_layer_ap": {
+     "O": -0.09453201225755453,
+     "O-p": -0.1303011797924281,
+     "A": -0.028719057595573916,
+     "L": -0.19917144054179833
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": -0.08745386829275853,
+    "gf_ap_bootstrap": {
+     "mean": -0.0874538682927585,
+     "ci95": [
+      -0.09704290501082921,
+      -0.07725568088385182
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "caption_similarity_s@10": -0.09575226940092202,
+    "s@10_bootstrap": {
+     "mean": -0.09575226940092202,
+     "ci95": [
+      -0.10204097971751162,
+      -0.08957642726522737
+     ],
+     "n_query": 1000,
+     "reading": "below 0"
+    },
+    "SR_A_layer_ap": {
+     "O": -0.08745386829275853,
+     "O-p": -0.13290880384876852,
+     "A": -0.02728408977667307,
+     "L": -0.22873315011179426
+    }
+   }
+  },
+  "koike2026:NUSWIDE": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": 0.1819701451547977,
+    "gf_ap_bootstrap": {
+     "mean": 0.18197014515479765,
+     "ci95": [
+      0.1700704422612584,
+      0.19398408759809707
+     ],
+     "n_query": 1050,
+     "reading": "above 0"
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": 0.1771915161057277,
+    "gf_ap_bootstrap": {
+     "mean": 0.17719151610572767,
+     "ci95": [
+      0.16603092649879322,
+      0.18814408306470864
+     ],
+     "n_query": 1050,
+     "reading": "above 0"
+    }
+   }
+  },
+  "bee2021:NUSWIDE": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": 0.019226309416907506,
+    "gf_ap_bootstrap": {
+     "mean": 0.019226309416907394,
+     "ci95": [
+      0.010921530039095307,
+      0.02722457869262047
+     ],
+     "n_query": 1050,
+     "reading": "above 0"
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": 0.014447680367837501,
+    "gf_ap_bootstrap": {
+     "mean": 0.014447680367837435,
+     "ci95": [
+      0.0068794975945114245,
+      0.02204035004201548
+     ],
+     "n_query": 1050,
+     "reading": "above 0"
+    }
+   }
+  },
+  "bee2018:NUSWIDE": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": 0.001719291368943221,
+    "gf_ap_bootstrap": {
+     "mean": 0.0017192913689431828,
+     "ci95": [
+      -0.005711061788433239,
+      0.008737601963047315
+     ],
+     "n_query": 1050,
+     "reading": "includes 0"
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": -0.0030593376801267835,
+    "gf_ap_bootstrap": {
+     "mean": -0.0030593376801267783,
+     "ci95": [
+      -0.010228180194307409,
+      0.003882776951518109
+     ],
+     "n_query": 1050,
+     "reading": "includes 0"
+    }
+   }
+  },
+  "koike2024:NUSWIDE": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": 0.006526740472959203,
+    "gf_ap_bootstrap": {
+     "mean": 0.006526740472959231,
+     "ci95": [
+      -0.004470408519560424,
+      0.016919192349931306
+     ],
+     "n_query": 1050,
+     "reading": "includes 0"
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": 0.0017481114238891982,
+    "gf_ap_bootstrap": {
+     "mean": 0.0017481114238892695,
+     "ci95": [
+      -0.008937128638128499,
+      0.012117228865563514
+     ],
+     "n_query": 1050,
+     "reading": "includes 0"
+    }
+   }
+  },
+  "koike2026:Flickr25k": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": 0.10323767939972184,
+    "gf_ap_bootstrap": {
+     "mean": 0.10323767939972177,
+     "ci95": [
+      0.09367301446514989,
+      0.11348513300415074
+     ],
+     "n_query": 495,
+     "reading": "above 0"
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": 0.09754388833871164,
+    "gf_ap_bootstrap": {
+     "mean": 0.09754388833871169,
+     "ci95": [
+      0.08815713403112252,
+      0.10693065016499949
+     ],
+     "n_query": 495,
+     "reading": "above 0"
+    }
+   }
+  },
+  "koike2024:Flickr25k": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": -0.01230279649830468,
+    "gf_ap_bootstrap": {
+     "mean": -0.012302796498304682,
+     "ci95": [
+      -0.023332598291981692,
+      -0.0004288723180529381
+     ],
+     "n_query": 495,
+     "reading": "below 0"
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": -0.01799658755931488,
+    "gf_ap_bootstrap": {
+     "mean": -0.017996587559314756,
+     "ci95": [
+      -0.029141208793393453,
+      -0.006926531526587331
+     ],
+     "n_query": 495,
+     "reading": "below 0"
+    }
+   }
+  },
+  "bee2021:Flickr25k": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": -0.05034630312610833,
+    "gf_ap_bootstrap": {
+     "mean": -0.05034630312610836,
+     "ci95": [
+      -0.058881717873726924,
+      -0.04222890276580636
+     ],
+     "n_query": 495,
+     "reading": "below 0"
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": -0.05604009418711853,
+    "gf_ap_bootstrap": {
+     "mean": -0.056040094187118444,
+     "ci95": [
+      -0.0650154132045949,
+      -0.04752541222920956
+     ],
+     "n_query": 495,
+     "reading": "below 0"
+    }
+   }
+  },
+  "bee2018:Flickr25k": {
+   "minus_CURRENT_s42": {
+    "gf_tie_mAP_at_R": -0.04610475212262155,
+    "gf_ap_bootstrap": {
+     "mean": -0.04610475212262153,
+     "ci95": [
+      -0.0537307512824709,
+      -0.03833721023452409
+     ],
+     "n_query": 495,
+     "reading": "below 0"
+    }
+   },
+   "minus_CPD_s42": {
+    "gf_tie_mAP_at_R": -0.05179854318363175,
+    "gf_ap_bootstrap": {
+     "mean": -0.0517985431836316,
+     "ci95": [
+      -0.06020823873825074,
+      -0.043297305521946536
+     ],
+     "n_query": 495,
+     "reading": "below 0"
+    }
+   }
+  }
+ },
+ "seconds": 102.6
+}

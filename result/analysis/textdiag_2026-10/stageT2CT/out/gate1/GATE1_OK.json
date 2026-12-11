@@ -1,0 +1,20 @@
+{
+ "gate1": "T2CT G-off + G-mech",
+ "pass": true,
+ "pins_sha256": "6bf31c6defc8ddd4cccdeafdff016abc998d4a0718fe572e86dad025b129dcc7",
+ "start_pins_sha256": "6bf31c6defc8ddd4cccdeafdff016abc998d4a0718fe572e86dad025b129dcc7",
+ "pins_at_start_copy_sha256": "6bf31c6defc8ddd4cccdeafdff016abc998d4a0718fe572e86dad025b129dcc7",
+ "runner_sha256": "b6a9b7105b08ff642dd54ddce2dd19dd0adfc891350e3452a5fb2ebb8828860b",
+ "goff_run": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDT2OFF_N4_s42+bs+64+e+60+proj_lr+0.001",
+ "gmech_run": "/home/yschoi/GroundedDNA/result/261129+flickr25k_setting1_td1_flickr_V6fK64apG0PSCPDT2MECH_N4_s42+bs+64+e+60+proj_lr+0.001",
+ "goff_e004_sha256": "630c95b30f4614f52a169dcffad07dfb91dcc50a47f1308c75b322d79c1ab201",
+ "gmech_e004_sha256": "4a8c95661459a12ef0bc2643e80210c2f7d40a9968b3ef4504bd21ad7cb95346",
+ "files": {
+  "run_goff": "f456391d3cf4a64e0b4f4600fd5f6a167f45c0555f5a7bc3b5f96c852319291c",
+  "run_gmech": "7a78d4dcdc9bbead33e30fa5ed51b5a86917bddbc9f27d6ce28e0339c440de06",
+  "goff_gate": "b97e95e5c8eaf68281827df10df7684848d050e902fd403382076249402e2e34",
+  "gmech_harness": "d5e7421b554e86e2fdeaec9643af587239c8d1f9268aca31ef7872c763b87881"
+ },
+ "sr_npz_sha256": "6cdcdce6f1548efcc009f695dd1eea4c819229d5a316f28583981c0dbd60cfaf",
+ "sr_dump_sha256": "7a419a405d18fe7b7831fdc227ba1c8086cf475f2ccbecec35d349080fa9973c"
+}

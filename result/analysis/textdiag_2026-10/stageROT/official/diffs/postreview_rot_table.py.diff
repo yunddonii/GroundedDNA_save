@@ -1,0 +1,54 @@
+--- verification/submitted_67195461/rot_table.py	2026-12-03 11:43:23.671965121 +0900
++++ rot_table.py	2026-12-03 12:08:09.576243759 +0900
+@@ -24,14 +24,21 @@
+ OWN = {"coco": ["slot1/O", "slot3/A", "slot4/L"], "nus": ["slot1/object", "slot4/scene"], "flickr": ["slot1/object", "slot4/scene"]}
+ 
+ LIMITS_B = [
+-    "Descriptive only. CPD + RO is ONE seed (42); CPD and CURRENT rows are 3 seeds; no statistical hypothesis test was run; nothing is selected by this table.",
+-    "Reported model = CPD + RO at L (e059), fixed before any test value from the validation verdict (stageRO/score/out/RO_VERDICT_CPDXB.md); P (COCO e044, NUS / Flickr e009) is reported as well.",
++    "Descriptive only. CPD + RO is ONE seed (42); CPD and CURRENT rows are 3 seeds; no statistical hypothesis test was run; nothing is selected or adopted by this table.",
++    "Reported model = CPD + RO at L (e059), fixed before any test value from the validation verdict (stageRO/score/out/RO_VERDICT_CPDXB.md); P (COCO e044, NUS / Flickr e009) is reported separately.",
++    "P and L come from the SAME seed-42 refit (two checkpoints of one run): they are never averaged or treated as seeds.",
++    "The seed 43 / 44 rows of CPD and CURRENT are descriptive references; the seed-42-matched differences are shown separately.",
++    "Differences are absolute mAP differences: +0.01 = +1 percentage point (pp), not +1 %.",
+     "CURRENT and CPD official values exist only at P. CPD + RO at L versus CURRENT / CPD crosses endpoints: it includes a training-length difference (60 epochs vs 45 COCO / 10 NUS-Flickr) and is NOT an isolated RO effect. Only CPD + RO P vs CPD P (seed 42) shares the endpoint; the matched own-base validation comparison (stageRO) stays the intervention evidence.",
+     "Previously exposed test comparisons (NUS / Flickr splits seen in development; COCO official split read for CURRENT 11-05 / 11-09 and CPD 11-30) are not a fresh held-out confirmation.",
+     "Baselines and CURRENT are the stored 11-09 records and CPD the stored CPDT 11-30 record (same function, same official split); they are not re-scored together with CPD + RO (CURRENT NUS / Flickr are re-scored as a control).",
+     "One metric only: GF 15-nt mAP@5000 with stable DB-order ties (CalcTopMap denominator). No legacy-raw, tie-aware SR, native-DNA or NDB value is placed in this table."]
+ LIMITS_C = [
+-    "Descriptive only; no test, no verdict, no aggregate across axes or datasets. Flickr axes are provisional = not established; they never enter any primary aggregate.",
++    "Descriptive only; no test, no verdict, no adoption, no aggregate across axes or datasets. Flickr axes are provisional = not established; they never enter any primary aggregate.",
++    "Part C measures how the codes associate with annotation / caption semantics. It does not show direct natural-language decoding, role binding or causal faithfulness.",
++    "CPD + RO is one seed (42); P and L are two checkpoints of the same refit, never averaged; seed 43 / 44 reference rows are descriptive.",
++    "CS coverage: the 1 % missingness threshold uses query + gallery rows combined as its denominator; query and gallery exclusion counts and rates are reported separately. CS covers caption-covered rows only and does not establish >= 99 % query coverage.",
++    "Test splits were exposed before (NUS / Flickr in development; COCO official read for CURRENT and CPD): not a fresh held-out confirmation.",
+     "SR = shared-annotation proxy (COCO: instance labels, action / place words of human captions with the opt_train dictionaries; NUS / Flickr: label groups), not semantic accuracy; caption similarity = an evaluator not trained in our pipeline, object words can dominate.",
+     "The label-overlap relevance of SR is not semantic equivalence. Own-slot pair measures are point values. A higher U1 is not an improvement.",
+     "Reference rows: CPD (CPDT official codes) and CURRENT NUS / Flickr (stored official codes) at P. CURRENT COCO official codes are on /data (Input/output error): unavailable. Baseline official codes are unreadable (EIO): no baseline row.",
+@@ -118,7 +125,7 @@
+         for lab, y, who in (("CPD (CPDT 11-30 record)", r["cpd"], cpd), ("CURRENT (11-09 record)", r["current"], cur)):
+             md.append(f"| {lab} | P = {y['endpoint']} | " + " | ".join(f"{who[x]['mAP_at_R']:.4f}" for x in SEEDS) +
+                       f" | {y['mean']:.4f} ± {y['sd']:.4f} | {y['rank']} | {y['U_over_N']:.3f} | {y['pair_collision']:.5f} |")
+-        md += ["", "Seed-42 differences: " + "; ".join(f"{a} {b:+.4f}" for a, b in r["differences_seed42"].items()),
++        md += ["", "Seed-42-matched differences (absolute; pp = percentage points): " + "; ".join(f"{a} {b:+.4f} ({100 * b:+.2f} pp)" for a, b in r["differences_seed42"].items()),
+                f"Baselines (11-09 record, own protocol, 3-seed means): " + ", ".join(f"{m} {v:.4f}" for m, v in r["baseline_means"].items())
+                + f". Best {best} {bm[best]:.4f}.", ""]
+     return out, md
+@@ -161,9 +168,14 @@
+                       + (f" | {fmt(row['cs']['s@10'])} | {fmt(row['cs']['s@10-s_rand'])} |" if cs else " |"))
+         md += ["", "Unavailable: " + "; ".join(d["unavailable"]), ""]
+         if cs:
+-            d["cs"] = {"coverage": cs["coverage"], "G3": cs["G3"], "established": cs["established"], "oracle": cs.get("oracle")}
+-            md += [f"CS: G3 {cs['G3']['pass']}, rows without captions {cs['coverage']['query_rows_0_captions']} query / "
+-                   f"{cs['coverage']['gallery_rows_0_captions']} gallery, established {cs['established']}.", ""]
++            nq0, ng0 = cs["coverage"]["query_rows_0_captions"], cs["coverage"]["gallery_rows_0_captions"]
++            nq, ng = sr["population"]["n_query"], sr["population"]["n_gallery"]
++            d["cs"] = {"coverage": cs["coverage"], "G3": cs["G3"], "established": cs["established"], "oracle": cs.get("oracle"),
++                       "query_excluded": nq0, "query_excluded_rate": nq0 / nq, "gallery_excluded": ng0, "gallery_excluded_rate": ng0 / ng,
++                       "combined_excluded_rate": (nq0 + ng0) / (nq + ng)}
++            md += [f"CS: G3 {cs['G3']['pass']}; rows without captions removed: query {nq0} / {nq} ({nq0 / nq:.4%}), gallery {ng0} / {ng} "
++                   f"({ng0 / ng:.4%}); combined {(nq0 + ng0) / (nq + ng):.4%} vs the 1 % threshold (query + gallery denominator); "
++                   f"established {cs['established']}. Caption-covered rows only.", ""]
+         out["datasets"][k] = d
+     return out, md
+ 

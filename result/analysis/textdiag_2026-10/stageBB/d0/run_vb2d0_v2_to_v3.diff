@@ -1,0 +1,15 @@
+1a2,3
+> # (v3, 2026-11-27 17:4x, supervision review of 0f02e20a) a COPY of run_vb2d0_v2.sh (kept) with only: checker = check_vb2d0_v3.py
+> #   (preflight stop + exact completion check set), PINS = PINS_BB_VB2D0_v3.txt. Usage: run_vb2d0_v3.sh recover VB2D0 | cells VB2D0 "<3 gpus>"
+38c40
+< pins() { ( cd $O && sha256sum -c --quiet PINS_BB_VB2D0_v2.txt ) || { echo "pins broken"; return 1; }; }
+---
+> pins() { ( cd $O && sha256sum -c --quiet PINS_BB_VB2D0_v3.txt ) || { echo "pins broken"; return 1; }; }
+72c74
+< CHK=$O/check_vb2d0_v2.py
+---
+> CHK=$O/check_vb2d0_v3.py
+113c115
+< echo "run_vb2d0_v2 $MODE $ARM rc=$rc $(date '+%F %T')"; exit "$rc"
+---
+> echo "run_vb2d0_v3 $MODE $ARM rc=$rc $(date '+%F %T')"; exit "$rc"

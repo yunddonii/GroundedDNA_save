@@ -1,0 +1,55 @@
+# PRELAUNCH record, stage TE round 1 (PREREGISTRATION_TE.md + AMEND1 A7). Written 2026-12-12 00:50:46 KST immediately before the one launch.
+key: TE_chain_once_20261212 (supervision TE_package_supervision_20261212.json db72afd8; audit_TE_package_20261212.txt 8da67096); status before launch: unspent (no launch/ dir)
+command: bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/launch_te.sh TE_chain_once_20261212 "0 1 2 3" "0 1 2 3 4 5"  -> tmux te_chain_20261212: bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/chain_te.sh "0 1 2 3" "0 1 2 3 4 5"
+## identities (sha256)
+2a07044f2c0f20e4d2a64ff9a7a963573b12295e07d4e3d084aab04f742ba642  PINS_TE.txt
+78305581dc9dd481bd15ccaffbf7fb0217027469f6e28bc4022c89bc52071ea5  PINS_TE_v1_78305581.txt
+6ff7668e6ccb3942f73c348a516a914454e9b45b34959195011b269708ef7f5c  chain_te.sh
+2bc5b95b192f3286a26b453c15b8b61633adb557b20d94b364b28b53bedea897  launch_te.sh
+014d99de34dd37d6a7a011277d7b66b58af810b314316e8fc5c28e99a8a34440  run_te.sh
+a610732e6bfee04ee1e3e43a447d6ef225131b47188adc2d9dc5fba6f7257404  gen_te.py
+77140f3a853cb1e06ab360d5aa5719439eed878ae1079493dc3b95f74a231e80  check_te.py
+9384b301eec6052337f3a6dab2c030ca6bad377af4debce8ec5e16580a7fc0d2  table_te.py
+b21da4f32205755c64d24bd090d622f0437b1fecc4406bca73eef3e11a8a8021  make_pins_te.sh
+1ab67f6a0d2bfe6535339881c2420b4a1d3d4ce7b63535cb89048ee225c4e8b1  PREREGISTRATION_TE.md
+ffdc847273400953df9c28641de76c56d0413d5ab6fcaf7b429796b7ae9e8736  PREREGISTRATION_TE_AMEND1.md
+d87a095fbda1e0a1d8802e20a34dcb76ddb18818957f4f71eaafb9ace89779a7  TE_PACKAGE_20261212.md
+1525dce27ea8c0a30950874040c9efaef60d344bba618dea5dc295f59df33ae3  sr/te_results.py
+99622cf6fb370dfbb8c3e3faec971873d5bad6f3fc449f692180e5d7ee3589f0  sr/te_sr_manifest.py
+0a3be2487a5f5f39eced651d325abddacd3ce77825a19eed75a958bda12aff59  sr/make_te_sr_pins.py
+ad813f1764c7b63b0f4c47922bca294c722788b26ba5a6f7bfe9a2c98237dff6  sr/run_te_sr.sh
+b050b0e3a4b53bdfb91a1e132dcdc32f614bd6bf68502f63a1ab8975ac65147c  launch_precheck/precheck_launch_te.py
+56fa307e39a405b72a24b710ca17cebdc847afcfa8dc6a82aeb3a67aace179d9  launch_precheck/precheck_launch_te_v2.out
+a4b1c0970b6c494fdae27c9f34052fcfc2f3af9333c005cc5cba74a84369b866  sr/precheck/amend1_md_only_check.out
+f6762ee5bd33f9df556dd515f2191ddbe1cfed299b5ceb2e30186fb44d9b2afe  sr/precheck/precheck_te_sr_amend1.out
+59d0ce533d5cc1e2adcdcfb036fbb8936e9100c381fb7cb687c0223e2b61f8fd  /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTF/PINS_TF.txt
+PINS_TE.txt: 972 paths
+## checks
+launcher precheck v2: [precheck-launch-te] 30/30 cases hold rc=0 
+AMEND1 md-only check: [amend1-md-only] 7/7 hold rc=0 
+SR precheck on the amended te_results.py: [precheck-te-sr] 49/49 expectations hold rc=0 
+## GPU (nvidia-smi 00:50:46)
+0, GPU-4ac2ea6b-1925-e1ba-5463-02827507d897, 11 MiB, 0 %
+1, GPU-47b162a4-5db7-e986-03ea-181752d39fd5, 11 MiB, 0 %
+2, GPU-65da79f2-d9fe-007d-c5dd-7f3599156777, 11 MiB, 0 %
+3, GPU-c1b4c38b-bf2f-40c3-a1b7-2107d7d0cfed, 11 MiB, 0 %
+4, GPU-09e3ce04-0bce-569f-5cc8-e58957758b82, 11 MiB, 0 %
+5, GPU-bf4ed000-d77c-f059-2bb2-31ee39703e99, 11 MiB, 0 %
+compute apps: []
+## disk
+/dev/sda4         882047 749581     87590  90% /
+## launcher --dry on the real tree (00:50:47)
+[launch] preconditions hold 2026-12-12 00:51:19 KST: pins 2a07044f2c0f20e4d2a64ff9a7a963573b12295e07d4e3d084aab04f742ba642 verified; chain 6ff7668e6ccb3942f73c348a516a914454e9b45b34959195011b269708ef7f5c; /home free 87589 MiB (floor 51200); smoke GPUs 0 1 2 3; cell GPUs 0 1 2 3 4 5; 10 paths + TE_RESULTS_* + BU0TE* run dirs + te_chain records absent
+[launch] dry: would consume TE_chain_once_20261212 and run: GDNA_TMUX_STATE_DIR=/home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/tmux /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageT2CT/tmux_local_run.sh te_chain_20261212 bash /home/yschoi/gdna_textdiag/result/analysis/textdiag_2026-10/stageTE/chain_te.sh 0 1 2 3 0 1 2 3 4 5
+dry rc=0
+## absence (ls)
+absent out
+absent sr/out
+absent sr/te_sr_manifest.json
+absent sr/PINS_TESR.txt
+absent sr/PINS_TESR.json
+absent sr/run_te_sr.log
+absent sr/run_te_sr.rc
+absent launch
+TE_RESULTS_*: []; te_chain tmux records: []; BU0TE run dirs: [0]
+tmux sessions: gdna_research_supervision_20261113 

@@ -1,0 +1,7 @@
+OK   B1 coco: 48 (arm, endpoint, seed, axis) recounts = TW exact and v2.1 scorer blocks
+OK   B1 nus: 24 (arm, endpoint, seed, axis) recounts = TW exact and v2.1 scorer blocks
+OK   B2 flickr: 36 recounts = Q2 recount and Q2 v2.2 scorer blocks
+OK   B3 CLI on the real v2.2 entry output: rc 0, pass, = Q2
+OK   B4 swapped codes: rc 1, pass false, no pair block
+B3 stderr tail: 
+ALL OK

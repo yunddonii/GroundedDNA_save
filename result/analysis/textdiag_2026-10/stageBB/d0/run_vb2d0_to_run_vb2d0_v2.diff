@@ -1,0 +1,64 @@
+1a2,9
+> # (v2, 2026-11-27, supervision fa18c088 F1 + F2) a COPY of run_vb2d0.sh (v1 stays unchanged and pinned) with only:
+> #   PINS = PINS_BB_VB2D0_v2.txt; checker = check_vb2d0_v2.py; the smoke mode REMOVED (the smoke ran once, rc 1; it is never rerun);
+> #   new mode "recover": pins v2 + the frozen RECOVERY_INPUTS list -> check_vb2d0_v2.py --recover-smoke (CPU, one attempt, on the PRESERVED
+> #   smoke outputs; writes only $REC) -> pins + inputs again; cells: smoke_ok_v2 only through --resolve-smoke-ok-v2, cells checked with
+> #   --check-cells-v2 (F1 args rule). Launch the recovery as tmux v8bb_VB2D0_recover.
+> #   run_vb2d0_v2.sh recover VB2D0
+> #   run_vb2d0_v2.sh cells VB2D0 "<3 gpus>"
+> # ---- v1 header ----
+16c24,25
+< MODE=${1:-}; ARM=${2:-}; [[ "$ARM" =~ ^VB2D0$ ]] || { echo "usage: run_vb2d0.sh smoke VB2D0 GPU | cells VB2D0 \"<3 gpus>\""; exit 2; }
+---
+> REC=$O/out_recovery_VB2D0_smoke_v2; INPUTS=$O/RECOVERY_INPUTS_VB2D0.txt
+> MODE=${1:-}; ARM=${2:-}; [[ "$ARM" =~ ^VB2D0$ ]] || { echo "usage: run_vb2d0_v2.sh recover VB2D0 | cells VB2D0 \"<3 gpus>\""; exit 2; }
+29c38,39
+< pins() { ( cd $O && sha256sum -c --quiet PINS_BB_$ARM.txt ) || { echo "pins broken"; return 1; }; }
+---
+> pins() { ( cd $O && sha256sum -c --quiet PINS_BB_VB2D0_v2.txt ) || { echo "pins broken"; return 1; }; }
+> inputs() { sha256sum -c --quiet $INPUTS || { echo "recovery inputs changed"; return 1; }; }
+62c72
+< CHK=$O/check_vb2d0.py
+---
+> CHK=$O/check_vb2d0_v2.py
+65,80c75,81
+< smoke)
+<   g=${3:-}; [[ "$g" =~ ^[0-9]+$ ]] || { echo "give one GPU"; exit 2; }
+<   pins || exit 1; floorm smoke || exit 1; gpufree $g || exit 1
+<   [ ! -e $SO ] || { echo "$SO exists; the smoke runs once"; exit 1; }
+<   mkdir -p $SO || exit 1
+<   echo "start $(date +%s)" > $SO/times.txt
+<   cell $g $SMTAG 3600 $SO || rc=1
+<   echo "end $(date +%s)" >> $SO/times.txt
+<   if [ $rc -eq 0 ]; then d=$(rdir $SMTAG) || rc=1; fi
+<   if [ $rc -eq 0 ]; then
+<     J=$SO/jobs.txt; : > $J
+<     for k in mideval decoding near collision usage; do echo "flickr25k $k $d $SO/$ARM/$k flickr25k_base_s42 $SO/decoder_calls.txt" >> $J; done
+<     xargs -P 5 -L 1 bash -c 'score_dir "$0" "$1" "$2" "$3" "$4" "$5"; r=$?; echo "$r|$1 $(date +%T)" >> $SO/job_rc.txt; exit $r' < $J > $SO/scoring.log 2>&1 || rc=1
+<     [ "$(grep -c '^0|' $SO/job_rc.txt 2>/dev/null)" = 5 ] || { echo "smoke: not 5 of 5 scorer jobs with rc 0"; rc=1; }
+<   fi
+<   if [ $rc -eq 0 ]; then env -u PYTHONPATH HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= $PY $CHK --check-smoke $ARM || rc=1; fi;;
+---
+> recover)
+>   [ $# -eq 2 ] || { echo "usage: run_vb2d0_v2.sh recover VB2D0"; exit 2; }
+>   pins || exit 1; inputs || exit 1
+>   [ ! -e $REC ] || { echo "$REC exists; the recovery runs once"; exit 1; }
+>   echo "[recover] pins v2 + recovery inputs ok; start $(date '+%F %T %Z')"
+>   timeout --kill-after=60 1800 env -u PYTHONPATH -u POSTBIO_DUMP HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 GDNA_NUM_SEMANTIC_PARTS=5 nice -n 10 $PY $CHK --recover-smoke || rc=1
+>   pins || rc=1; inputs || rc=1;;
+88c89
+<   SOK=$(env -u PYTHONPATH HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= $PY $CHK --resolve-smoke-ok $ST/$SMOKE_SESSION.status) || { echo "no usable smoke_ok.json (refusal above)"; exit 1; }
+---
+>   SOK=$(env -u PYTHONPATH HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= $PY $CHK --resolve-smoke-ok-v2 $ST/$SMOKE_SESSION.status) || { echo "no usable smoke_ok_v2.json (refusal above)"; exit 1; }
+100c101
+<   if [ $rc -eq 0 ]; then env -u PYTHONPATH HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= $PY $CHK --check-cells $ARM || rc=1; fi
+---
+>   if [ $rc -eq 0 ]; then env -u PYTHONPATH HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= $PY $CHK --check-cells-v2 $ARM || rc=1; fi
+110c111
+< *) echo "usage: run_vb2d0.sh smoke VB2D0 GPU | cells VB2D0 \"<3 gpus>\""; exit 2;;
+---
+> *) echo "usage: run_vb2d0_v2.sh recover VB2D0 | cells VB2D0 \"<3 gpus>\" (the smoke mode is removed: the smoke ran once)"; exit 2;;
+112c113
+< echo "run_vb2d0 $MODE $ARM rc=$rc $(date '+%F %T')"; exit "$rc"
+---
+> echo "run_vb2d0_v2 $MODE $ARM rc=$rc $(date '+%F %T')"; exit "$rc"

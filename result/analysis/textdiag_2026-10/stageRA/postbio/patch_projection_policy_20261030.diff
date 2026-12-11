@@ -1,0 +1,531 @@
+--- gdna_textdiag/dna_utils/bio_constraints.py	2026-09-29 23:17:22.497207510 +0900
++++ gdna_textdiag_stage_pb/dna_utils/bio_constraints.py	2026-10-30 22:53:34.466667823 +0900
+@@ -49,6 +49,25 @@
+     "then_run_asc_then_gc_asc"
+ )
+ 
++# (2026-10-30, text-path addendum PB, adopted by the user) Global-first tie-break: the constraints and the
++# minimum number of edited bases are those of dp_base_hamming_v1; among the minimum-edit solutions the bases of
++# the first codon (the global slot, bases 0..2) are edited first. Edit cost 999 on a global base and 1000 on a
++# local one, i.e. cost = 1000*D - G with G <= 3, so one more edit always costs >= 997 more: the policy is
++# lexicographic (min total edits, then max global edits = min local edits). Remaining ties follow the v1 order.
++# It minimises edited LOCAL BASES, not edited local codons.
++PROJECTION_POLICY_DP: str = "dp_base_hamming_v1"
++PROJECTION_POLICY_GLOBAL_FIRST: str = "dp_base_hamming_global_first_v1"
++GLOBAL_FIRST_N_BASES: int = 3
++GLOBAL_FIRST_TIE_POLICY: str = (
++    "dp_base_hamming_global_first_v1:lexicographic(min_total_edits,max_global_slot_edits);"
++    "global_slot=bases_0-2;edit_cost_global_999_local_1000;remaining_ties=dp_base_hamming_v1_order("
++    "prev_base_ACGT_then_run_asc_then_gc_asc;terminal_base_ACGT_then_run_asc_then_gc_asc)"
++)
++PROJECTION_POLICIES: Dict[str, str] = {
++    PROJECTION_POLICY_DP: PROJECTION_TIE_POLICY,
++    PROJECTION_POLICY_GLOBAL_FIRST: GLOBAL_FIRST_TIE_POLICY,
++}
++
+ 
+ def _validate_constraint_parameters(
+     gc_min_frac: float,
+@@ -306,6 +325,87 @@
+     return out, best_cost
+ 
+ 
++def project_to_valid_global_first(
++    code: np.ndarray,
++    gc_min_frac: float = DEFAULT_GC_MIN_FRAC,
++    gc_max_frac: float = DEFAULT_GC_MAX_FRAC,
++    max_run:     int   = DEFAULT_MAX_HOMOPOLYMER_RUN,
++    n_global:    int   = GLOBAL_FIRST_N_BASES,
++) -> Tuple[np.ndarray, int]:
++    """``project_to_valid`` with the global-first tie-break (policy dp_base_hamming_global_first_v1).
++
++    Same state space (last base, run length, GC count so far), same constraints, same minimum number of edited
++    bases; an edit at positions ``< n_global`` costs 999, elsewhere 1000. Returns ``(proj_code int8 [L], edit
++    count)``, or ``(copy of code, -1)`` when no valid sequence exists -- exactly as ``project_to_valid``.
++    """
++    gc_min_frac, gc_max_frac, max_run = _validate_constraint_parameters(
++        gc_min_frac, gc_max_frac, max_run)
++    c = _validated_code_array(code, ndim=1)
++    L = c.shape[0]
++    if is_valid(c, gc_min_frac, gc_max_frac, max_run):
++        return c.copy(), 0
++    gc_min, gc_max = _resolve_gc_count_range(L, gc_min_frac, gc_max_frac)
++    INF = 10 ** 12
++    R = max_run + 1
++    G = L + 1
++    step = np.where(np.arange(L) < int(n_global), 999, 1000).astype(np.int64)
++    dp = np.full((NUM_BASES, R, G), INF, dtype=np.int64)
++    parent = np.full((L, NUM_BASES, R, G, 3), -1, dtype=np.int64)
++    for b in range(NUM_BASES):
++        g0 = int(_IS_GC[b])
++        if g0 < G:
++            dp[b][1][g0] = 0 if int(c[0]) == b else int(step[0])
++    for i in range(1, L):
++        new_dp = np.full((NUM_BASES, R, G), INF, dtype=np.int64)
++        for b in range(NUM_BASES):
++            for r in range(1, max_run + 1):
++                for g in range(G):
++                    base_cost = dp[b][r][g]
++                    if base_cost >= INF:
++                        continue
++                    for bp in range(NUM_BASES):
++                        if bp == b:
++                            rp = r + 1
++                            if rp > max_run:
++                                continue
++                        else:
++                            rp = 1
++                        gp = g + int(_IS_GC[bp])
++                        if gp >= G:
++                            continue
++                        cand = base_cost + (0 if int(c[i]) == bp else int(step[i]))
++                        if cand < new_dp[bp][rp][gp]:
++                            new_dp[bp][rp][gp] = cand
++                            parent[i][bp][rp][gp][0] = b
++                            parent[i][bp][rp][gp][1] = r
++                            parent[i][bp][rp][gp][2] = g
++        dp = new_dp
++    best_cost = INF
++    best_state: Optional[Tuple[int, int, int]] = None
++    for b in range(NUM_BASES):
++        for r in range(1, max_run + 1):
++            for g in range(gc_min, gc_max + 1):
++                if dp[b][r][g] < best_cost:
++                    best_cost = int(dp[b][r][g])
++                    best_state = (b, r, g)
++    if best_state is None:
++        return c.copy(), -1
++    out = np.zeros(L, dtype=np.int8)
++    b, r, g = best_state
++    out[L - 1] = b
++    for i in range(L - 1, 0, -1):
++        prev = parent[i][b][r][g]
++        b, r, g = int(prev[0]), int(prev[1]), int(prev[2])
++        out[i - 1] = b
++    return out, int((out != c).sum())
++
++
++_PROJECT_ONE = {
++    PROJECTION_POLICY_DP: project_to_valid,
++    PROJECTION_POLICY_GLOBAL_FIRST: project_to_valid_global_first,
++}
++
++
+ def batch_project_to_valid(
+     codes: np.ndarray,
+     gc_min_frac: float = DEFAULT_GC_MIN_FRAC,
+@@ -313,6 +413,8 @@
+     max_run:     int   = DEFAULT_MAX_HOMOPOLYMER_RUN,
+     progress:    bool  = True,
+     allow_projection_failures: bool = False,
++    *,
++    policy:      str   = PROJECTION_POLICY_DP,
+ ) -> Dict[str, np.ndarray]:
+     """Per-row projection over a ``[N, L]`` batch.
+ 
+@@ -324,8 +426,14 @@
+           "was_valid"       : np.ndarray [N]    bool   (input already valid),
+           "compliance_rate" : float    fraction of OUTPUT rows that are valid,
+           "mean_edit_distance": float (over all N),
++          "projection_policy": str     the full tie-policy string of ``policy``,
+         }
++    ``policy`` selects the tie-break among minimum-edit solutions (PROJECTION_POLICIES); the default is the
++    original dp_base_hamming_v1, unchanged.
+     """
++    if policy not in _PROJECT_ONE:
++        raise ValueError(f"unknown projection policy {policy!r}; expected one of {sorted(_PROJECT_ONE)}")
++    project_one = _PROJECT_ONE[policy]
+     gc_min_frac, gc_max_frac, max_run = _validate_constraint_parameters(
+         gc_min_frac, gc_max_frac, max_run)
+     arr = _validated_code_array(codes, ndim=2)
+@@ -347,7 +455,7 @@
+             out_codes[i] = arr[i]
+             edits[i]     = 0
+             continue
+-        proj, cost = project_to_valid(arr[i], gc_min_frac, gc_max_frac, max_run)
++        proj, cost = project_one(arr[i], gc_min_frac, gc_max_frac, max_run)
+         out_codes[i] = proj
+         edits[i]     = cost
+ 
+@@ -368,4 +476,5 @@
+         "n_failed":          n_failed,
+         "compliance_rate":   compliance_rate,
+         "mean_edit_distance": mean_edit,
++        "projection_policy": PROJECTION_POLICIES[policy],
+     }
+--- gdna_textdiag/dna_utils/__init__.py	2026-09-29 23:17:22.497207510 +0900
++++ gdna_textdiag_stage_pb/dna_utils/__init__.py	2026-10-30 22:41:07.714636723 +0900
+@@ -60,10 +60,15 @@
+     DEFAULT_GC_MAX_FRAC,
+     DEFAULT_MAX_HOMOPOLYMER_RUN,
+     PROJECTION_TIE_POLICY,
++    PROJECTION_POLICY_DP,
++    PROJECTION_POLICY_GLOBAL_FIRST,
++    GLOBAL_FIRST_TIE_POLICY,
++    PROJECTION_POLICIES,
+     is_valid,
+     is_valid_batch,
+     violation_report,
+     project_to_valid,
++    project_to_valid_global_first,
+     batch_project_to_valid,
+ )
+ 
+@@ -106,9 +111,14 @@
+     "DEFAULT_GC_MAX_FRAC",
+     "DEFAULT_MAX_HOMOPOLYMER_RUN",
+     "PROJECTION_TIE_POLICY",
++    "PROJECTION_POLICY_DP",
++    "PROJECTION_POLICY_GLOBAL_FIRST",
++    "GLOBAL_FIRST_TIE_POLICY",
++    "PROJECTION_POLICIES",
+     "is_valid",
+     "is_valid_batch",
+     "violation_report",
+     "project_to_valid",
++    "project_to_valid_global_first",
+     "batch_project_to_valid",
+ ]
+--- gdna_textdiag/evaluation_siglip2.py	2026-09-29 23:17:22.657192929 +0900
++++ gdna_textdiag_stage_pb/evaluation_siglip2.py	2026-10-30 22:46:02.907738541 +0900
+@@ -530,9 +530,13 @@
+     gc_max_frac: float,
+     max_run:     int,
+     tag:         str,
++    policy:      str = "dp_base_hamming_v1",
+ ) -> Dict[str, Any]:
+     """Project all DNA codes in `extract` to bio-valid via DP minimum-edit.
+ 
++    ``policy`` (2026-10-30) selects the tie-break among minimum-edit solutions
++    (dna_utils.PROJECTION_POLICIES); the default is the original dp_base_hamming_v1.
++
+     Mutates `extract['base_indices']` and (if present) `extract['hash_2bit']`
+     so downstream retrieval uses the projected codes. Returns a stats dict.
+     """
+@@ -542,11 +546,12 @@
+         base_indices_to_2bit_flat,
+     )
+     import torch as _t
+-    bi = np.ascontiguousarray(extract["base_indices"]).astype(np.int8)        # [N, L]
++    from dna_utils.bio_constraints import _validated_code_array
++    bi = np.ascontiguousarray(_validated_code_array(extract["base_indices"], ndim=2))   # [N, L] int8, checked before the cast
+     pre_valid = is_valid_batch(bi, gc_min_frac, gc_max_frac, max_run)
+     pre_compliance = float(pre_valid.mean())
+     res = batch_project_to_valid(
+-        bi, gc_min_frac=gc_min_frac, gc_max_frac=gc_max_frac, max_run=max_run,
++        bi, gc_min_frac=gc_min_frac, gc_max_frac=gc_max_frac, max_run=max_run, policy=policy,
+     )
+     extract["base_indices"] = res["projected_codes"].astype(np.int64)
+     # rebuild hash_2bit from the projected base indices so bit2-mode distance
+@@ -557,6 +562,7 @@
+     edits = res["edit_distances"]
+     succ_mask = edits >= 0
+     stats = {
++        f"{tag}_projection_policy": res["projection_policy"],
+         f"{tag}_pre_compliance":   pre_compliance,
+         f"{tag}_post_compliance":  res["compliance_rate"],
+         f"{tag}_mean_edit_distance":   res["mean_edit_distance"],
+@@ -589,6 +595,7 @@
+     map_at_r: Optional[int] = None,
+     query_chunk_size: int = 64,
+     dataset_name: Optional[str] = None,
++    bio_projection_policy: str = "dp_base_hamming_v1",
+ ) -> Dict[str, Any]:
+     if distance_mode not in {"base", "bit2"}:
+         raise ValueError(f"[evaluation] unknown distance_mode={distance_mode!r}")
+@@ -660,9 +667,11 @@
+                 "mAP_R_cutoff"]
+         bio_stats.update(_apply_bio_projection(
+             db, bio_gc_min_frac, bio_gc_max_frac, bio_max_homopolymer_run, tag="db",
++            policy=bio_projection_policy,
+         ))
+         bio_stats.update(_apply_bio_projection(
+             qy, bio_gc_min_frac, bio_gc_max_frac, bio_max_homopolymer_run, tag="qy",
++            policy=bio_projection_policy,
+         ))
+ 
+     retrieval = evaluate_retrieval(
+@@ -707,8 +716,11 @@
+         result["bio_gc_max_frac"] = float(bio_gc_max_frac)
+         result["bio_max_homopolymer_run"] = int(bio_max_homopolymer_run)
+         result["bio_stats"] = bio_stats
+-        # tag the output filename so pre/post artifacts don't overwrite each other
+-        suffix = "_bioproj"
++        from dna_utils import PROJECTION_POLICIES as _PP
++        result["bio_projection_policy"] = _PP[bio_projection_policy]
++        # tag the output filename so pre/post artifacts don't overwrite each other; a non-default projection
++        # policy gets its own file (2026-10-30: the default name is kept for dp_base_hamming_v1 only)
++        suffix = "_bioproj" if bio_projection_policy == "dp_base_hamming_v1" else f"_bioproj__{bio_projection_policy}"
+     else:
+         suffix = ""
+ 
+@@ -767,6 +779,10 @@
+     parser.add_argument("--bio_gc_min_frac", type=float, default=0.40)
+     parser.add_argument("--bio_gc_max_frac", type=float, default=0.60)
+     parser.add_argument("--bio_max_homopolymer_run", type=int, default=3)
++    parser.add_argument("--bio_projection_policy", default="dp_base_hamming_v1",
++        choices=["dp_base_hamming_v1", "dp_base_hamming_global_first_v1"],
++        help="Tie-break among minimum-edit projections (2026-10-30). The text-path model uses "
++             "dp_base_hamming_global_first_v1 (user decision); the default keeps the original policy.")
+     cfg = parser.parse_args()
+     cutoff = cfg.map_at_r
+     if cfg.dataset is not None and cutoff is None:
+@@ -784,4 +800,5 @@
+         bio_gc_min_frac=cfg.bio_gc_min_frac,
+         bio_gc_max_frac=cfg.bio_gc_max_frac,
+         bio_max_homopolymer_run=cfg.bio_max_homopolymer_run,
++        bio_projection_policy=cfg.bio_projection_policy,
+     )
+--- gdna_textdiag/scripts/apply_bio_projection.py	2026-09-29 23:17:22.781181630 +0900
++++ gdna_textdiag_stage_pb/scripts/apply_bio_projection.py	2026-10-30 22:42:07.833158685 +0900
+@@ -38,6 +38,7 @@
+     is_valid_batch, project_to_valid,
+     DEFAULT_GC_MIN_FRAC, DEFAULT_GC_MAX_FRAC, DEFAULT_MAX_HOMOPOLYMER_RUN,
+     PROJECTION_TIE_POLICY,
++    PROJECTION_POLICIES, PROJECTION_POLICY_DP, project_to_valid_global_first,
+ )
+ from baseline.base_model import _ap_at_r, _multi_hot_relevance  # noqa: E402
+ from baseline.cache_provenance import (                       # noqa: E402
+@@ -305,8 +306,10 @@
+     max_run: int,
+     *,
+     allow_projection_failures: bool = False,
++    policy: str = PROJECTION_POLICY_DP,
+ ) -> dict:
+     """Same as batch_project_to_valid but projects each UNIQUE code once.
++    ``policy`` (2026-10-30) selects the tie-break among minimum-edit solutions (dna_utils.PROJECTION_POLICIES).
+ 
+     The DP projection is a pure function of the code, so identical codes map to
+     identical projections. Our codes have low DB-unique (0.19-0.40), so most
+@@ -328,6 +331,9 @@
+         raise ValueError(
+             f"no integer GC count satisfies [{gc_min}, {gc_max}] for L={L}: "
+             f"[{gc_min_count}, {gc_max_count}]")
++    if policy not in PROJECTION_POLICIES:
++        raise ValueError(f"unknown projection policy {policy!r}")
++    project_one = project_to_valid if policy == PROJECTION_POLICY_DP else project_to_valid_global_first
+     uniq, inv = np.unique(arr, axis=0, return_inverse=True)      # [U, L], [N]
+     valid_u = is_valid_batch(uniq, gc_min, gc_max, max_run)      # [U]
+     proj_u = uniq.copy()
+@@ -335,7 +341,7 @@
+     for i in range(len(uniq)):
+         if valid_u[i]:
+             continue
+-        p, cost = project_to_valid(uniq[i], gc_min, gc_max, max_run)
++        p, cost = project_one(uniq[i], gc_min, gc_max, max_run)
+         proj_u[i] = p
+         edit_u[i] = cost
+     out = proj_u[inv]
+@@ -356,6 +362,7 @@
+         "max_edit_distance": int(succ.max()) if succ.size else 0,
+         "n_failed": n_failed,
+         "n_unique": int(len(uniq)),
++        "projection_policy": PROJECTION_POLICIES[policy],
+     }
+ 
+ CUTOFF = {"Flickr25k": 5000, "MSCOCO": 5000, "NUSWIDE": 5000, "CIFAR10": 1000}
+@@ -942,6 +949,7 @@
+     allow_projection_failures: bool = False,
+     require_provenance: bool = False,
+     device: Optional[str] = None,
++    projection_policy: str = PROJECTION_POLICY_DP,
+ ) -> dict:
+     directory = Path(ddir)
+     db = _load_extraction(
+@@ -988,10 +996,10 @@
+ 
+     proj_db = project_batch_memoized(
+         dbb, gc_min, gc_max, max_run,
+-        allow_projection_failures=allow_projection_failures)
++        allow_projection_failures=allow_projection_failures, policy=projection_policy)
+     proj_qy = project_batch_memoized(
+         qb, gc_min, gc_max, max_run,
+-        allow_projection_failures=allow_projection_failures)
++        allow_projection_failures=allow_projection_failures, policy=projection_policy)
+     dbb_p, qb_p = proj_db["projected_codes"], proj_qy["projected_codes"]
+     map_post = map_at_r(qb_p, dbb_p, ql, dl, R, device=retrieval_device)
+     dna_unique_post = dna_unique(dbb_p)
+@@ -1017,7 +1025,7 @@
+                 "bio_gc_min_frac": np.asarray(gc_min, dtype=np.float64),
+                 "bio_gc_max_frac": np.asarray(gc_max, dtype=np.float64),
+                 "bio_max_homopolymer_run": np.asarray(max_run, dtype=np.int64),
+-                "projection_tie_policy": np.asarray(PROJECTION_TIE_POLICY),
++                "projection_tie_policy": np.asarray(PROJECTION_POLICIES[projection_policy]),
+                 "source_npz_sha256": np.asarray(source["sha256"]),
+                 "protocol_identity_sha256": np.asarray(
+                     provenance.get("protocol_identity_sha256") or ""),
+@@ -1036,7 +1044,8 @@
+ 
+         for tag, source, projection in (
+                 ("db", db, proj_db), ("query", qy, proj_qy)):
+-            destination = directory / f"extract_{tag}_bioproj.npz"
++            destination = directory / (f"extract_{tag}_bioproj.npz" if projection_policy == PROJECTION_POLICY_DP
++                                       else f"extract_{tag}_bioproj__{projection_policy}.npz")
+             digest = _atomic_savez(
+                 destination, **projected_payload(source, projection))
+             output_artifacts[tag] = {
+@@ -1073,7 +1082,7 @@
+         "R": R,
+         "ranking_tie_policy": RETRIEVAL_TIE_POLICY,
+         "retrieval_device": retrieval_device,
+-        "projection_tie_policy": PROJECTION_TIE_POLICY,
++        "projection_tie_policy": PROJECTION_POLICIES[projection_policy],
+         "input_artifacts": {
+             "db": {"path": db["path"], "sha256": db["sha256"],
+                    "image_paths_status": db["image_paths_status"]},
+@@ -1091,6 +1100,8 @@
+     ap.add_argument("--gc_min", type=float, default=DEFAULT_GC_MIN_FRAC)
+     ap.add_argument("--gc_max", type=float, default=DEFAULT_GC_MAX_FRAC)
+     ap.add_argument("--max_run", type=int, default=DEFAULT_MAX_HOMOPOLYMER_RUN)
++    ap.add_argument("--projection_policy", default=PROJECTION_POLICY_DP, choices=sorted(PROJECTION_POLICIES),
++                    help="tie-break among minimum-edit projections (2026-10-30); the same rule is applied to every method")
+     ap.add_argument(
+         "--device", default=None,
+         help="Device for retrieval-distance evaluation (e.g. cpu or cuda:1).",
+@@ -1172,7 +1183,7 @@
+         "max_homopolymer_run": args.max_run,
+         "expected_length": args.expected_length,
+         "device_request": args.device,
+-        "projection_tie_policy": PROJECTION_TIE_POLICY,
++        "projection_tie_policy": PROJECTION_POLICIES[args.projection_policy],
+         "ranking_tie_policy": RETRIEVAL_TIE_POLICY,
+         "allow_projection_failures": args.allow_projection_failures,
+         "allow_missing_provenance": args.allow_missing_provenance,
+@@ -1187,6 +1198,7 @@
+             allow_projection_failures=args.allow_projection_failures,
+             require_provenance=(explicit_cells and not args.allow_missing_provenance),
+             device=args.device,
++            projection_policy=args.projection_policy,
+         )
+         results.append(r)
+         print(f"{name:10s}{ds:10s}{r['pre_compliance_db']:>9.3f}{r['mean_edit_db']:>9.3f}"
+--- /dev/null	2026-10-01 20:15:43.654460372 +0900
++++ gdna_textdiag_stage_pb/tests/test_bio_projection_global_first.py	2026-10-30 22:52:19.733445580 +0900
+@@ -0,0 +1,127 @@
++"""Global-first bio projection policy (text-path addendum PB, adopted 2026-10-30) and policy-tagged evaluation outputs.
++
++The default policy (dp_base_hamming_v1) must stay bit-identical; the global-first policy must keep the constraints and the minimum number of
++edited bases, and among minimum-edit solutions edit the first codon's bases as often as possible (checked by brute force); invalid inputs and
++infeasible constraint sets behave exactly as with the default; the evaluator records the policy and writes a separate file per policy."""
++from __future__ import annotations
++
++import itertools
++import json
++
++import numpy as np
++import pytest
++
++import evaluation_siglip2 as evaluation
++from dna_utils import bio_constraints as bc
++
++
++def _gc(x):
++    return int(np.isin(x, (1, 2)).sum())
++
++
++def _max_run(x):
++    m = r = 1
++    for i in range(1, len(x)):
++        r = r + 1 if x[i] == x[i - 1] else 1
++        m = max(m, r)
++    return m
++
++
++def test_policy_table_and_default_string_unchanged():
++    assert bc.PROJECTION_POLICIES[bc.PROJECTION_POLICY_DP] == bc.PROJECTION_TIE_POLICY
++    assert bc.PROJECTION_POLICIES[bc.PROJECTION_POLICY_GLOBAL_FIRST] == bc.GLOBAL_FIRST_TIE_POLICY
++    assert bc.PROJECTION_TIE_POLICY.startswith("dp_base_hamming_v1:")
++    with pytest.raises(ValueError, match="unknown projection policy"):
++        bc.batch_project_to_valid(np.zeros((1, 15), dtype=np.int8), progress=False, policy="nope")
++
++
++def test_default_policy_is_the_original_row_function():
++    codes = np.random.default_rng(0).integers(0, 4, size=(400, 15)).astype(np.int8)
++    res = bc.batch_project_to_valid(codes, progress=False)
++    ref = np.stack([bc.project_to_valid(c)[0] for c in codes])
++    assert np.array_equal(res["projected_codes"], ref)
++    assert res["projection_policy"] == bc.PROJECTION_TIE_POLICY
++
++
++@pytest.mark.parametrize("L,lo,hi,max_run", [(6, 0.4, 0.6, 2), (6, 0.3, 0.7, 2), (7, 0.4, 0.6, 3), (6, 0.4, 0.6, 1)])
++def test_global_first_is_lexicographically_optimal_by_brute_force(L, lo, hi, max_run):
++    allc = np.array(list(itertools.product(range(4), repeat=L)), dtype=np.int8)
++    gmin, gmax = bc._resolve_gc_count_range(L, lo, hi)
++    ok = np.array([gmin <= _gc(c) <= gmax and _max_run(c) <= max_run for c in allc])
++    feas = allc[ok]
++    assert len(feas)
++    checked = 0
++    for c in allc[~ok][::3]:
++        diff = feas != c
++        d = diff.sum(1); dmin = int(d.min())
++        gbest = int(diff[d == dmin][:, :3].sum(1).max())
++        p, cost = bc.project_to_valid_global_first(c, lo, hi, max_run)
++        assert cost == dmin == int((p != c).sum())
++        assert gmin <= _gc(p) <= gmax and _max_run(p) <= max_run
++        assert int((p[:3] != c[:3]).sum()) == gbest
++        assert bc.project_to_valid(c, lo, hi, max_run)[1] == dmin
++        checked += 1
++    assert checked > 100
++
++
++def test_global_first_15mer_same_edit_count_valid_idempotent():
++    codes = np.random.default_rng(1).integers(0, 4, size=(1500, 15)).astype(np.int8)
++    dp = bc.batch_project_to_valid(codes, progress=False)
++    gf = bc.batch_project_to_valid(codes, progress=False, policy=bc.PROJECTION_POLICY_GLOBAL_FIRST)
++    assert gf["compliance_rate"] == 1.0 and gf["projection_policy"] == bc.GLOBAL_FIRST_TIE_POLICY
++    assert np.array_equal(gf["edit_distances"], dp["edit_distances"])
++    p, q = gf["projected_codes"], dp["projected_codes"]
++    assert ((p[:, :3] != codes[:, :3]).sum(1) >= (q[:, :3] != codes[:, :3]).sum(1)).all()
++    again = bc.batch_project_to_valid(p, progress=False, policy=bc.PROJECTION_POLICY_GLOBAL_FIRST)
++    assert np.array_equal(again["projected_codes"], p) and (again["edit_distances"] == 0).all()
++    assert ((p[:, 3:] != codes[:, 3:]).sum() < (q[:, 3:] != codes[:, 3:]).sum())
++
++
++@pytest.mark.parametrize("policy", ["dp_base_hamming_v1", "dp_base_hamming_global_first_v1"])
++@pytest.mark.parametrize("bad,exc", [("plus256", ValueError), ("float", TypeError), ("negative", ValueError), ("rank1", ValueError)])
++def test_invalid_inputs_are_rejected_under_both_policies(policy, bad, exc):
++    good = np.random.default_rng(2).integers(0, 4, size=(4, 15))
++    x = {"plus256": good + 256, "float": good + 0.5, "negative": good - 5, "rank1": good[0]}[bad]
++    with pytest.raises(exc):
++        bc.batch_project_to_valid(x, progress=False, policy=policy)
++
++
++@pytest.mark.parametrize("policy", ["dp_base_hamming_v1", "dp_base_hamming_global_first_v1"])
++def test_infeasible_constraints_fail_closed_or_report_minus_one(policy):
++    one = np.array([[0], [1]], dtype=np.int8)               # L = 1: no integer GC count in [40 %, 60 %]
++    with pytest.raises(RuntimeError, match="bio-projection failed for 2/2 rows"):
++        bc.batch_project_to_valid(one, progress=False, policy=policy)
++    r = bc.batch_project_to_valid(one, progress=False, allow_projection_failures=True, policy=policy)
++    assert r["edit_distances"].tolist() == [-1, -1] and r["n_failed"] == 2
++
++
++def _bits(base):
++    table = np.asarray(((0, 0), (0, 1), (1, 0), (1, 1)), dtype=np.uint8)
++    return table[np.asarray(base, dtype=np.int64)].reshape(len(base), -1)
++
++
++def test_evaluation_records_the_policy_and_keeps_one_file_per_policy(tmp_path):
++    rng = np.random.default_rng(3)
++    db = rng.integers(0, 4, size=(12, 15)); qy = rng.integers(0, 4, size=(4, 15))
++    for name, b, lab in (("extract_db.npz", db, np.arange(12) % 3), ("extract_query.npz", qy, np.arange(4) % 3)):
++        np.savez(tmp_path / name, base_indices=b, hash_2bit=_bits(b), codebook_indices=np.zeros((len(b), 5), dtype=np.int64),
++                 labels=lab.astype(np.int64), image_paths=np.asarray([f"x{i}" for i in range(len(b))]))
++    r_dp = evaluation.evaluation(str(tmp_path), codebook_size=64, bio_project=True, precision_at_k_list=(1,))
++    f_dp = tmp_path / "evaluation_siglip2_base_bioproj.json"; before = f_dp.read_bytes()
++    r_gf = evaluation.evaluation(str(tmp_path), codebook_size=64, bio_project=True, precision_at_k_list=(1,),
++                                 bio_projection_policy="dp_base_hamming_global_first_v1")
++    f_gf = tmp_path / "evaluation_siglip2_base_bioproj__dp_base_hamming_global_first_v1.json"
++    assert f_dp.read_bytes() == before, "the global-first run overwrote the default-policy file"
++    assert json.loads(f_dp.read_text())["bio_projection_policy"] == bc.PROJECTION_TIE_POLICY
++    assert json.loads(f_gf.read_text())["bio_projection_policy"] == bc.GLOBAL_FIRST_TIE_POLICY
++    assert r_dp["bio_stats"]["db_projection_policy"] == bc.PROJECTION_TIE_POLICY
++    assert r_gf["bio_stats"]["qy_projection_policy"] == bc.GLOBAL_FIRST_TIE_POLICY
++    assert r_dp["bio_stats"]["db_mean_edit_distance"] == r_gf["bio_stats"]["db_mean_edit_distance"]
++
++
++def test_more_global_edits_never_buy_fewer_local_edits():
++    """Regression found by a mutant (global edit cost 1 instead of 999): with no repeats allowed, 'GTAACG' needs one edit; a policy that
++    minimised local edits FIRST would edit two global bases instead. The adopted policy keeps the minimum total first."""
++    c = np.array([2, 3, 0, 0, 1, 2], dtype=np.int8)        # G T A A C G
++    p, cost = bc.project_to_valid_global_first(c, 0.4, 0.6, 1)
++    assert cost == 1 == int((p != c).sum()) == bc.project_to_valid(c, 0.4, 0.6, 1)[1]

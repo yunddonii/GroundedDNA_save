@@ -1,0 +1,10 @@
+
+A smoke-like (31 used, top ~.27, cos ~.48): hard used 31 of 64, top bucket 0.275, mean cos to assigned 0.480
+  d = 2D(1-cos)  [as implemented]    mean max P 1.000 | soft-usage perplexity  20.8 | cb_balance 1.23e-03 cb_uncorr 0.00e+00 | |grad lambda*bu| / |grad commit| 0.00e+00  / |grad KL| 0.00e+00
+  d = 2(1-cos)   [/ D]               mean max P 0.995 | soft-usage perplexity  21.2 | cb_balance 1.21e-03 cb_uncorr 1.08e-07 | |grad lambda*bu| / |grad commit| 6.18e-05  / |grad KL| 5.32e-05
+  d = (1-cos)    [/ 2D]              mean max P 0.647 | soft-usage perplexity  40.4 | cb_balance 5.14e-04 cb_uncorr 2.13e-04 | |grad lambda*bu| / |grad commit| 8.67e-04  / |grad KL| 7.45e-04
+
+B collapsed with low margin (5 used, cos ~.10, other cosines ~0): hard used 5 of 64, top bucket 0.375, mean cos to assigned 0.100
+  d = 2D(1-cos)  [as implemented]    mean max P 1.000 | soft-usage perplexity   4.6 | cb_balance 3.49e-03 cb_uncorr 0.00e+00 | |grad lambda*bu| / |grad commit| 0.00e+00  / |grad KL| 0.00e+00
+  d = 2(1-cos)   [/ D]               mean max P 0.106 | soft-usage perplexity  61.2 | cb_balance 3.01e-05 cb_uncorr 2.85e-04 | |grad lambda*bu| / |grad commit| 1.97e-04  / |grad KL| 6.98e-05
+  d = (1-cos)    [/ 2D]              mean max P 0.042 | soft-usage perplexity  63.7 | cb_balance 2.57e-06 cb_uncorr 2.45e-04 | |grad lambda*bu| / |grad commit| 1.46e-05  / |grad KL| 5.18e-06
